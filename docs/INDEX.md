@@ -261,6 +261,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
+- `arkV(b)` · `AKV` iconos SVG de las 6 partes (`s`,`m`,`c`,`h`,`w`,`a`), 36 px en 48×48, que pinta la cabecera de `arkCard`; el emoji `i` de `AK` ya no se muestra
 - `arkLv(k)` · S.ark · `arkN()` niveles sumados · `arkPct()` % del Arca
 - `arkReq()` · S.cs · edificios del Hogar exigidos para iniciar el Arca (Almacén, Hangar, Laboratorio, Centro de mando, Astillero): `[nombre, nivel, máximo]`, con el máximo de `maxL` · → maxL
 - `arkWhy(i)` · S.cs · motivo por el que no se puede subir la parte i ('' si se puede): nivel máximo, mientras `arkN()==0` los edificios del Hogar que falten según `arkReq` («Requiere Almacén 12 (tienes 9)»), Hogar fuera de la red, Superestructura insuficiente, `capN` por debajo del coste («Sube el Almacén») o recursos de `R(Hogar)` insuficientes · → R,capN
