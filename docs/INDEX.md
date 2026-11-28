@@ -281,6 +281,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `infoUnB(p,k,L)` · p.b · qué desbloquea el nivel L de un edificio: recorre `RQ` de los demás edificios (hasta `maxL`) y apunta los requisitos que pasan a cumplirse al subir de L−1 a L; para `z` devuelve '' (su efecto ya sale en «da») · → RQ,maxL
 - `infoBox(t,d,u,r)` · bloque «Nivel …» con lo que da (`d`), lo que desbloquea (`u`) y lo que falta para subirlo (`r`) · `infoOpen(img,name,sub,lore,sum,boxes)` · modal sobre `#md` con botón «Cerrar» (`closeM`)
 - `infoB(k)` · P(SP) · modal de un edificio de la colonia seleccionada: imagen `bic`, nivel actual y siguiente (`RQ` para «para subirlo»; si está dañado avisa) · → bic,maxL,RQ,prod,rbT,capK,reqTxt,U,P · `infoT(k)` · S.tech · modal de una tecnología: imagen `tic`, nivel actual y siguiente (laboratorio y `trq` para «para subirlo») · → tic,lv,trq,P
+- `INLS` textos largos de ambientación por nave (solo texto) · `infoBx(t,a)` bloque con título y líneas (las que empiezan por `<div` van sin `<p>`) · `infoS(t)` · S.fleet,S.tech · P(SP) · modal de una nave: imagen `sic`, «Tu flota» (`statsFl`; poder y carga con Armamento y Bodegas; `rdLost`; `exPc` con dificultad 1; `cvMax`; `SUC`, `SUR`) y «Construirla en este planeta» (`chipsS`, `tS`, `lv(p,'s')`, `shUn`/`shUnT`) · → sic,statsFl,rdLost,exPc,cvMax,tS,shUn,shUnT,chipsS,fmtT,fmt,lv,infoOpen
 
 ## ui-art.js
 - `icon(p,c)`
@@ -304,7 +305,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `warn(p)` · p.rb,p.dm
 - `chips(c)` · → fmt
 - `chipsS(c)` · → fmt
-- `card()` · → fmtT · 13.º parámetro opcional `inf` (onclick de la ⓘ; si viene, abre el modal de info en vez de desplegar la descripción; lo pasan `view` con `infoB`/`infoT`)
+- `card()` · → fmtT · 13.º parámetro opcional `inf` (onclick de la ⓘ; si viene, abre el modal de info en vez de desplegar la descripción; lo pasan `view` con `infoB`/`infoT`/`infoS`)
 - `showAway(ms,t0,ev)` · S.rf · → fmt,fmtT,tot,closeM
 - `toast(t,pid,v)` · localStorage setItem:je_sp · → render
 - `QTY` (modal de cantidad abierta; no se guarda)
@@ -331,7 +332,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `queueView()` · S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rr,p.rq,p.sq,p.bq,p.sqq · → goTo,mTx,spTx,exTx
 - `raidView()` · S.fleet,S.mis,S.tech,S.ru,S.rk,S.wr,S.rd,S.tr · «Contraataque X %» por puesto con `semC(cp,20,40)` y botón `dpEx` · desgaste del planeta con color (`semC(wp,10,30)`: verde <10 %, amarillo <30 %, rojo) · → fmtT,planet,need,exOpen,openRaid,rdTy,rdN,wrP,rdDef,semC,cxPct,cxN,dpEx
 - `portView(p)` · sub-pestañas Colonización (`mapView`), Saqueos (`raidView`) y Misiones en curso (`missionsView`); cada una solo si `tabVis` lo permite (Misiones, siempre) · `empireView(p)` · sub-pestañas Estadísticas (`statsView`), Eventos (`histView`), Comercio (`tradeView`) y Colas (`queueView`) · → tabVis,subTabs,histView,rcEx
-- `view(p)` · pestañas Colonia (Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba), Laboratorio (bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rr,p.rq,p.sq,p.dm · → infoB,infoT,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rrCard,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx
+- `view(p)` · pestañas Colonia (Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba), Laboratorio (bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rr,p.rq,p.sq,p.dm · → infoB,infoT,infoS,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rrCard,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx
 
 ## render.js
 - `render()` · S.cs · p.nj · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,load,logout,view,arkIc

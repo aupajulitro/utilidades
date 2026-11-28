@@ -1,4 +1,4 @@
-/* info.js — Modal de información de edificios e investigaciones (la ⓘ de las tarjetas de Colonia y Laboratorio): imagen grande, texto largo, qué da y qué desbloquea el nivel actual y el siguiente. infoB(k) / infoT(k).
+/* info.js — Modal de información de edificios e investigaciones (la ⓘ de las tarjetas de Colonia y Laboratorio): imagen grande, texto largo, qué da y qué desbloquea el nivel actual y el siguiente. infoB(k) / infoT(k) / infoS(t) (naves del Astillero, sin niveles).
  * Lee: S, P(SP), B, T, SH y las fórmulas de rules (prod, rbT, capK, maxL, RQ, trq, lv). Escribe: nada.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas. Los textos largos (INLB, INLT) son solo ambientación; las cifras salen de rules o de las descripciones de data. Se cierra con closeM(). */
 const INLB={z:'Todo asentamiento empieza con una sala sin ventanas y un puñado de pantallas que nadie se atreve a apagar. Desde el Centro de mando se reparten los turnos, se vigilan los suministros y se decide qué se construye primero. Cuanto más crece, más lejos puede mirar la colonia sin perder el rumbo.',
@@ -18,6 +18,13 @@ p:'Cada mercader que atraca trae noticias, caprichos y monedas de otros mundos. 
 d:'Pequeñas máquinas con alas o con patas, ensambladas por otras máquinas, que reparan, transportan y vigilan sin cobrar. La Fábrica de drones acorta las obras y aprieta la producción. Los colonos las llaman «las abejas» y ya no saben vivir sin ellas.',
 v:'Un mástil, un radar y operadores que miran al cielo y a los instrumentos a la vez. La Estación escucha las tormentas antes de que lleguen y avisa de rocas que aún son un punto en la oscuridad. Cuando suena la alarma, la colonia ya está a cubierto.',
 r:'Un arco de metal oscuro que se abre sobre la nada. Dicen que atraviesa el espacio hasta el Arca, la obra más grande que ha emprendido tu gente. Quien lo cruza con la mirada siente que todo lo vivido hasta ahora ha sido preparación.'};
+const INLS={e:'Un casco ligero, unas lentes enormes y un piloto que sabe que no volverá a casa con la nave. Los exploradores van delante, miran lo que nadie ha mirado y envían lo que ven antes de que el vacío se los trague. Sin ellos, el mapa sería un espejo de la oscuridad.',
+c:'Dentro caben semillas, herramientas, planos y cientos de sueños en hibernación. El colonizador no regresa: se posa, se abre y se convierte en el primer edificio de un mundo nuevo. Quien sube a bordo sabe que ya no hay vuelta atrás.',
+r:'Pequeños, rápidos y un poco sucios. Los corsarios viven del botín y de los despistes del enemigo. No son la nave más temida del cielo, pero hay pocas que se atrevan a ir tan lejos por tan poco.',
+f:'Más blindaje, más cañones y menos sitio para la carga. La fragata no huye de una pelea: la busca, porque sabe que sale cara a quien se la da. Sus capitanes presumen de volver con menos agujeros que el resto.',
+k:'Un casco panzudo, casi sin armas y con bodegas del tamaño de un almacén. Los cargueros no ganan batallas, pero sin ellos nadie se llevaría el botín a casa. Se les ve rezagados en cada saqueo, y cobran su parte igual.',
+a:'Una fortaleza con motores. Cada placa del acorazado se ha pensado para aguantar lo que otros no aguantan, y cada cañón para que el enemigo se lo piense. Cuando aparece en el horizonte, los puestos rivales empiezan a negociar.',
+s:'Sin una sola arma y con las bodegas cerradas a cal y canto, la nave de suministros hace el trabajo menos glorioso del imperio: llevar víveres, piezas y combustible adonde hacen falta. Nadie le canta canciones, pero las colonias lejanas la esperan con ansia.'};
 const INLT={p:'Cada generación de motores acorta el vacío entre mundos. Los ingenieros hablan de empuje y de eficiencia; los pilotos, de volver antes a casa.',
 c:'Fundar un mundo exige más que una nave: manuales, semillas, voluntarios y mucha suerte. Los equipos de colonización aprenden de cada fracaso, y los fracasos en el espacio salen caros.',
 m:'Una nave sola es una apuesta; una flota, un plan. Con protocolos comunes y rutas que no se cruzan, tu imperio sostiene varias misiones a la vez sin que se estorben.',
@@ -93,6 +100,16 @@ function infoB(k){const p=P(SP);if(!p||!B[k])return;const L=p.b[k],mx=maxL(p,k),
 let h=infoBox(`Nivel actual (${L})`,(dm?'⚠ Dañado: no funciona hasta que lo repares. ':'')+eff(L),infoUnB(p,k,L));
 h+=L<mx?infoBox(`Nivel siguiente (${L+1})`,eff(L+1),infoUnB(p,k,L+1),RQ(p,k,L+1).join(', ')):'<p class=st style="margin-top:10px">Nivel máximo en este planeta.</p>';
 infoOpen(bic(k,L,dm),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h)}
+const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b>${a.filter(Boolean).map(x=>x.startsWith('<div')?x:`<p>${x}</p>`).join('')}</div>`;
+/* Modal de una nave del Astillero (la ⓘ de sus tarjetas): como infoB/infoT, pero sin niveles: cuántas tienes, lo que hacen con tus mejoras y lo que cuesta y exige construirla. Solo lectura. */
+function infoS(t){const p=P(SP),d=SH[t];if(!p||!d)return;const hm=S.fleet[t]||0,tt=statsFl(t),a=S.tech.a||0,b=S.tech.b||0,s=lv(p,'s');
+const st=[`En casa: <b>${hm}</b> · en vuelo: <b>${tt-hm}</b> · total: <b>${tt}</b>`];
+if(d.pw)st.push(`Poder ${infN(d.pw*(1+.1*a))} · carga ${fmt(Math.round(d.cg*(1+.25*b)))} (con tus mejoras).`,`Si un saqueo falla, se pierde un ${Math.round(100*rdLost(1,t))} % de las naves de este modelo enviadas (con tu Blindaje).`);
+if(t==='e')st.push(`Éxito por unidad: ${Math.round(100*exPc('x',0,1))} % en un planeta de dificultad 1 (con tu Espionaje); baja 8 puntos por cada punto más de dificultad.`);
+if(t==='c')st.push(`Éxito por unidad: ${Math.round(100*exPc('c',0,1))} % en un planeta de dificultad 1 (con tu Colonización); baja 8 puntos por cada punto más de dificultad.`,cvMax()?`Puede llevar hasta ${fmt(cvMax())} de cada recurso (Convoyes de colonización).`:'Sin Convoyes de colonización no lleva recursos.');
+if(t==='s')st.push(`Carga ${fmt(SUC)} por nave. Riesgo en ruta: ${Math.round(100*SUR.tot)} % de perder todo y ${Math.round(100*SUR.par)} % de saqueo parcial.`);
+const bd=[`<div class=chs>${chipsS(d.b)}<i class=ch>⏱ ${fmtT(tS(t,p))}</i></div>`,`Astillero nivel ${d.s} (tienes ${s}).`,shUn(t)?'🔓 Disponible para construir.':'🔒 '+shUnT(t)];
+infoOpen(sic(t),d.n,`Astillero nivel ${d.s}`,INLS[t]||'',d.d,infoBx('Tu flota',st)+infoBx('Construirla en este planeta',bd))}
 function infoT(k){const p=P(SP),L=S.tech[k],mx=T[k].max,eff=l=>l||'pcmqxrs'.includes(k)?INET[k](l)||'Aún sin efecto.':'Aún sin efecto.',un=l=>l<1||!INUT[k]?'':INUT[k](l);
 let h=infoBox(`Nivel actual (${L})`,eff(L),un(L));
 if(L<mx){const nl=k==='h'?Math.max(3,L+1):L+1,lb=lv(p,'l');h+=infoBox(`Nivel siguiente (${L+1})`,eff(L+1),un(L+1),[lb<nl?`Laboratorio nivel ${nl} (tienes ${lb})`:'',trq(k,L).replace(/^Requiere /,'')].filter(Boolean).join(' · '))}
