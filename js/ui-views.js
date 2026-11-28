@@ -33,7 +33,7 @@ btn=`<button class=go ${off?'disabled':''} onclick="${k==='c'?`cvOpen(${u.id})`:
 h+=`<div class=card><div class=pl>${planet(u.id,60,!kn&&!own)}<div><b>${kn||own?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist} · ${info}</div></div></div>${own?'<div class=tag>Colonizado</div>':''}<div style="margin-top:8px">${btn}</div></div>`});return h}
 function portView(p){const ss=[];if(tabVis('m'))ss.push(['c','Colonización']);if(tabVis('r'))ss.push(['s','Saqueos']);ss.push(['m','Misiones en curso']);
 if(!ss.some(([k])=>k===SUBP))SUBP=ss[0][0];
-return subTabs('p',ss,SUBP)+(SUBP==='c'?mapView():SUBP==='s'?raidView():missionsView())}
+return subTabs('p',ss,SUBP)+(SUBP==='c'?mpView():SUBP==='s'?raidView():missionsView())}
 function empireView(p){const ss=[['s','Estadísticas'],['h','Eventos']];if(tabVis('x'))ss.push(['x','Comercio']);if(tabVis('q'))ss.push(['q','Colas']);
 if(!ss.some(([k])=>k===SUBE))SUBE=ss[ss.length-1][0];
 return subTabs('e',ss,SUBE)+(SUBE==='x'?tradeView(p):SUBE==='q'?queueView():SUBE==='h'?histView():statsView())}
