@@ -57,3 +57,5 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);backg
 html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){overflow:hidden}
 /* Modal de información (info.js): imagen grande */
 .big{display:flex;justify-content:center;margin-bottom:8px}.big .ic{width:min(60vw,200px);height:min(60vw,200px);border-radius:16px}.big .ic svg{width:60%;height:60%}
+/* Botón ✕ de cierre de las modales (lo pone index.html): pegado arriba a la derecha de la tarjeta, sin ocupar alto */
+.mxw{position:sticky;top:-4px;height:0;text-align:right;z-index:2}.card button.mx{width:28px;height:28px;padding:0;border-radius:50%;background:#26344f;color:var(--tx);font-size:14px;font-weight:400;line-height:1;position:relative;top:-6px;right:-6px}
