@@ -268,7 +268,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `arkIc(p)` · icono 🛸 sin texto, solo si `arkBn(p)` (Hogar con el Arca completa; colonia con Portal y el Arca completa); si no, cadena vacía; lo pintan `render` (a la izquierda del 🔗 bajo el nombre de la colonia) y `statsBody` (tras el 🔗 junto al nombre en la tabla de producción) · → arkBn
 - `arkBtn()` · S.ark · botón «🛸 El Arca · X %» (lo pone `view` al principio de Edificios) · `arkCard(x,i)` tarjeta de una parte; los chips de coste llevan `data-ak`/`data-an` (para que `tick` no los toque) y usan la clase `lack` si falta ese recurso en `R(Hogar)`; `arkTx(k,n)` da el texto, igual que `tick`
 - `arkLive()` · S.cs · mientras `#md` muestra el Arca, cada segundo (intervalo `AKT`, se para solo al cerrar) repinta los chips (`lack` y texto con `arkTx`) y habilita/deshabilita los botones con `arkWhy` · → R,arkWhy
-- `arkOpen()` · S.ark,S.cs · ventana dedicada sobre `#md` (con botón «Cerrar» al final): dibujo, progreso global, recursos de la red, sin iniciar la línea «Para empezar, en el Hogar: …» y una tarjeta por parte · → arkImg,arkCard,arkReq,R,fmt · arranca `arkLive`
+- `arkOpen()` · S.ark,S.cs · ventana dedicada sobre `#md` (con botón «Cerrar» al final): título, imagen (`arkImg`), barra gruesa con el % dentro, descripción, sin iniciar la línea «Para empezar, en el Hogar: …» y una tarjeta por parte · → arkImg,arkCard,arkReq · arranca `arkLive`
 - `arkBuy(k)` · S.ark · R(Hogar) · paga el coste del siguiente nivel, sube la parte, toast, `dirty`, reabre la ventana conservando el scroll y `render()` · → arkWhy,toast,arkOpen,render
 
 ## confirm.js
