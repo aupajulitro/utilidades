@@ -69,7 +69,7 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
 #mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
-body:has(#mpo) #toast,body:has(#cio) #toast{z-index:25}
+body:has(#mpo) #toast,body:has(#cio) #toast,body:has(#tro) #toast{z-index:25}
 /* Vista de colonia a pantalla completa (city.js): capa propia #cio bajo #md (z 20); lienzo cuadrado centrado con el terreno en SVG y los edificios en HTML por porcentajes */
 #cio{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden;overscroll-behavior:contain;touch-action:none}
 #cio #cit{position:absolute;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);transform:translate(-50%,-50%)}
@@ -80,3 +80,15 @@ body:has(#mpo) #toast,body:has(#cio) #toast{z-index:25}
 #cio .ct .cb{left:-4px;top:-6px;font-size:16px}
 #cio .cix{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
 #cio .cii{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 70px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
+/* Árbol de tecnologías a pantalla completa (tree.js): capa propia #tro bajo #md (z 20); lista con scroll, tecnologías en HTML por píxeles y líneas en SVG */
+#tro{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden}
+#tro #trs{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(var(--sat) + 56px) 0 24px}
+#tro #trc{position:relative;width:360px;margin:0 auto}
+#tro #trc svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tro .th{position:absolute;left:10px;font:700 13px 'Chakra Petch',system-ui,sans-serif;color:var(--mu)}
+#tro .tn{position:absolute;display:flex;gap:8px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:5px 8px;cursor:pointer;opacity:.6}
+#tro .tn.on{opacity:1}#tro .tn.mx{opacity:1;border-color:var(--ok)}
+#tro .tn .ic,#tro .tn .ic.im{width:38px;height:38px;border-radius:8px;flex:none}#tro .tn .ic svg{width:60%;height:60%}
+#tro .tn b{display:block;font-size:12px;line-height:1.15}#tro .tn span{font-size:11px;color:var(--mu)}
+#tro .trx{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
+#tro .tri{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 70px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
