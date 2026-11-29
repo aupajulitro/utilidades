@@ -39,7 +39,10 @@ s	Espionaje	single eye inside a satellite dish or radar scope
 
 EDIFICIOS  img/buildings:
 
-variantes 1.- large, 2.- fully developed, 3.- elaborate and glowing
+variantes:
+	1.- small, early stage, simple construction
+	2.- medium, upgraded, more details and lights
+	3.- large, fully developed, elaborate and glowing
 
 Flat vector game icon, single centered object, bold simple shapes, soft rim light from top-left, subtle glow, limited palette of deep navy, steel blue and warm amber (#e8a86a) with small cyan accents, dark navy background (#111c31), no text, no border, no extra objects, readable at 34 px, square 1:1
 
@@ -63,31 +66,49 @@ h	Hangar de transporte	1	SVG	1	wide hangar with open doors and a transport ship 
 r	Portal al Arca	1	SVG	1	large circular gateway ring with a glowing violet portal and a spaceship silhouette inside
 
 
-Los pasos son los mismos para todo, con una pequeña variante en los edificios. Para las que ya has creado en Perchance no hay que repetir nada: solo falta pasarlas a su formato y carpeta (pasos 4 a 6).
+ARCA:
 
-Para cada imagen de investigación o nave
+Flat vector game icon, single centered object, bold simple shapes, soft rim light from top-left, subtle glow, limited palette of deep navy, steel blue and warm amber (#e8a86a) with small cyan accents, dark navy background (#111c31), no text, no border, no extra objects, readable at 34 px, square 1:1
 
-Abre el generador (perchance.org/ai-text-to-image-generator) y pega el prompt completo de prompts-imagenes.md, tal cual, sin editar la frase de estilo.
-Pon formato cuadrado si el generador te deja elegir proporción. Si sale rectangular, vuelve a generar: al pasarla a 128×128 se deformaría.
-Genera, elige la que mejor se lea pequeña y descárgala.
-Abre Squoosh (squoosh.app) y arrastra la imagen.
-Ajusta: en Resize, 128×128 (método por defecto); en Compress, WebP con calidad 85.
-Descarga y renombra con su id en minúscula (p.webp, a.webp…), y cópiala a img/research/ (investigaciones) o img/ships/ (naves).
+A. Fases de la imagen grande (6 imágenes, según arkPct)
+Id	Elemento	Tramo	Hoy	Variantes	Motivo (prompt)
+fase1	Arca: quilla	1-20 %	SVG	1	unfinished giant ark spaceship, only a central keel and a few ribs visible, bare steel scaffolding
+fase2	Arca: bastidor	21-40 %	SVG	1	giant ark spaceship under construction, full skeleton frame with exposed girders, a few hull plates attached
+fase3	Arca: casco	41-60 %	SVG	1	giant ark spaceship with the hull mostly plated, one open frame section, engine bay at the rear, a few lit windows
+fase4	Arca: sistemas	61-80 %	SVG	1	giant ark spaceship with a complete hull, large engine nozzles glowing amber, a glass habitat ring on top
+fase5	Arca: casi lista	81-99 %	SVG	1	almost finished giant ark spaceship, armored hull, glowing amber engines, glass dome, small turrets on the hull
+fase6	Arca completa	100 %	SVG	1	completed giant ark spaceship, massive armored hull, blazing amber engines, glass dome with cyan lights, heavy turrets, shimmering cyan shield bubble
 
-Para cada edificio (una tira con sus variantes)
+Con 0 % se queda el dibujo SVG actual.
 
-Genera las variantes del mismo edificio seguidas, usando cada prompt del archivo (la variante 1 de nivel pequeño, la 2 intermedia, la 3 desarrollada). Si Perchance te permite mantener la misma semilla entre generaciones, úsala para que parezca el mismo sitio.
-Descarga cada una y nómbralas 1.png, 2.png, 3.png (en ese orden; el Puerto comercial solo 2, el Hangar y el Portal solo 1).
-Abre tools/strips.html en el navegador y arrastra todas las variantes del edificio a la vez.
-Escribe el id del edificio en el campo (por ejemplo w) y deja la calidad en 85.
-Descarga la tira y cópiala a img/buildings/ (queda como w.webp).
+B. Tiras de cada parte (6 partes × 3 variantes = 18 prompts)
 
-La página recorta cada imagen al centro y la deja a 128×128, así que aquí no necesitas pasar por Squoosh.
+Una fila por variante. Variante 1 = niveles 1-2, variante 2 = niveles 3-4, variante 3 = nivel 5. Móntalas con strips.html (orden alfabético del nombre: 1.png, 2.png, 3.png). Si prefieres una sola imagen y strips2.html, usa solo la fila de variante 3.
 
-Para comprobar que funciona
+Flat vector game illustration, single centered spaceship seen from the side, bold simple shapes, soft rim light from top-left, subtle glow, limited palette of deep navy, steel blue and warm amber (#e8a86a) with small cyan accents, dark navy background (#111c31), no text, no border, no extra objects, wide 5:2 landscape
 
-Súbelo al repositorio y abre el juego. Si no ves las imágenes nuevas, recarga forzando la caché (Ctrl+F5) o sube BUILD.
-Mira Laboratorio (investigaciones), Astillero (naves) y Colonia (edificios con niveles distintos, apagados y dañados).
-Si una imagen no aparece, casi siempre es el nombre: debe ser el id exacto en minúscula, con extensión .webp, y en la carpeta correcta (research, ships o buildings).
+Id	Parte	Variante	Hoy	Motivo (prompt)
+s	Superestructura	1	SVG	bare spaceship keel with a few steel ribs
+s	Superestructura	2	SVG	spaceship frame with girders and bulkheads, half plated
+s	Superestructura	3	SVG	fully plated spaceship hull section with decks, finished steel structure
+m	Motores	1	SVG	two small auxiliary thrusters with a faint amber glow
+m	Motores	2	SVG	large fusion engine with a bright amber glow
+m	Motores	3	SVG	massive warp drive ring with intense amber and cyan glow
+c	Criogenia	1	SVG	a few frosted cryo chambers with a faint cyan light
+c	Criogenia	2	SVG	rows of glass cryo pods with cyan light
+c	Criogenia	3	SVG	huge genetic archive vault full of glowing cyan pods
+h	Hábitat	1	SVG	small space living quarters module with a few warm amber windows
+h	Hábitat	2	SVG	habitat module with several lit windows and a small dome
+h	Hábitat	3	SVG	large glass garden dome with a hospital wing, warm amber lights
+w	Coraza	1	SVG	a few simple steel armor plates on a hull
+w	Coraza	2	SVG	layered composite armor plates on a hull
+w	Coraza	3	SVG	fully reinforced armored hull with a glowing cyan deflector shield bubble
+a	Armamento	1	SVG	two small defense turrets on a hull
+a	Armamento	2	SVG	missile pods and a railgun on a hull
+a	Armamento	3	SVG	large laser cannon array with amber glow and a full defense grid
 
-Un detalle sobre Perchance: no he podido comprobar ahora qué opciones exactas tiene su pantalla (proporción, semilla, prompt negativo), así que si alguna no está donde te digo, ignora ese consejo. Lo que sí importa es que salga cuadrada y sin texto; si el generador mete texto o bordes, repite esa imagen.v
+Dónde van los archivos
+img/ark/fase1.webp … fase6.webp (apaisadas, sin pasar por convert.html, que recorta a cuadrado)
+img/ark/s.webp, m.webp, c.webp, h.webp, w.webp, a.webp (tiras de 3 variantes de 128×128, 384×128)
+
+
