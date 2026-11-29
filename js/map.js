@@ -2,20 +2,20 @@
  * Lee: S.u, S.ru, S.known, S.rk, S.cs, S.mis, S.fleet, S.tech (y, vía rules, wrP, cxN, cxPct). Escribe: nada de S ni de localStorage. Estado propio (no se guarda): MPV, MPS, MPL, MPT, MPC, MPG, MPP.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas; las órdenes reales son exOpen, cvOpen, openRaid, rcEx, dpEx. La posición de cada planeta sale de su id (no se guarda).
  */
-const MPR=34,MPH=300,MPK={x:'#76d6f2',c:'#6fcf97',r:'#e8a86a',s:'#b9a2ff',b:'#93a4c4'};
-let MPV={x:0,y:0,z:1},MPS=null,MPL=false,MPT=0,MPC=null,MPG=null;const MPP=new Map();
+const MPR=34,MPK={x:'#76d6f2',c:'#6fcf97',r:'#e8a86a',s:'#b9a2ff',b:'#93a4c4'};
+let MPH=300,MPM=8,MPV={x:0,y:0,z:1},MPS=null,MPL=false,MPT=0,MPC=null,MPG=null;const MPP=new Map();
 /* Posición [x,y] de cada planeta (id → [x,y]): anillo = distancia, ángulo desde el id y un pequeño reparto para que no se pisen. Se calcula una vez por nº de planetas. */
 const mpPos=()=>{const us=[...S.u,...S.ru],k=us.length;if(MPC&&MPC.k===k)return MPC.p;const p={},g={};
 us.forEach(u=>{if(!u.id){p[u.id]=[0,0];return}(g[u.dist]=g[u.dist]||[]).push([u.id,rng(u.id*104729+17)()*6.2832])});
 for(const d in g){const a=g[d].sort((x,y)=>x[1]-y[1]),n=a.length,mg=Math.min(.6,34/(d*MPR));
 for(let it=0;it<8&&n>1;it++)for(let i=0;i<n;i++){const j=(i+1)%n,gp=(a[j][1]-a[i][1]+6.2832)%6.2832;if(gp<mg){const s=(mg-gp)/2;a[i][1]-=s;a[j][1]+=s}}
 a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
-MPC={k,p};return p};
+MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);MPC={k,p};return p};
 const mpDur=m=>m.k==='s'?spT(m.to):m.k==='b'?0:Math.ceil(U(m.to).dist*20/(1+.25*S.tech.p))*(m.k==='r'?2:1);
 const mpDot=(m,now)=>{const ps=mpPos(),a=ps[m.o!=null?m.o:0],b=ps[m.to],d=mpDur(m);if(!a||!b||!d)return null;let f=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
 function mpSvg(){const ps=mpPos(),now=Date.now(),us=[...S.u,...S.ru],h=MPH/MPV.z,rg=(2+2*S.tech.p)*MPR;
 let s=`<svg id=mpsvg viewBox="${(MPV.x-h).toFixed(1)} ${(MPV.y-h).toFixed(1)} ${(2*h).toFixed(1)} ${(2*h).toFixed(1)}" onpointerdown="mpDn(event)" onpointermove="mpMv(event)" onpointerup="mpUp(event)" onpointercancel="mpUp(event)" onwheel="mpWh(event)" style="width:100%;display:block;aspect-ratio:1;touch-action:none">`;
-for(let d=1;d<=8;d++)s+=`<circle r="${d*MPR}" fill="none" stroke="#2a3b5e" stroke-dasharray="3 5"/><text x="3" y="${-d*MPR-3}" font-size="9" fill="#5b6d92">${d}</text>`;
+for(let d=1;d<=MPM;d++)s+=`<circle r="${d*MPR}" fill="none" stroke="#2a3b5e" stroke-dasharray="3 5"/><text x="3" y="${-d*MPR-3}" font-size="9" fill="#5b6d92">${d}</text>`;
 s+=`<path fill-rule="evenodd" fill="#05080f" fill-opacity=".55" pointer-events="none" d="M-2000-2000H2000V2000H-2000Z M${rg} 0A${rg} ${rg} 0 1 0 ${-rg} 0A${rg} ${rg} 0 1 0 ${rg} 0Z"/><circle r="${rg}" fill="none" stroke="#5be3b0" stroke-opacity=".4" stroke-width="1.5" pointer-events="none"/>`;
 S.mis.forEach(m=>{const a=ps[m.o!=null?m.o:0],b=ps[m.to];if(a&&b)s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${MPK[m.k]||MPK.b}" stroke-opacity=".6" stroke-dasharray="${m.k==='b'?'2 4':'5 4'}" pointer-events="none"/>`});
 us.forEach(u=>{const q=ps[u.id];if(!q)return;const rv=u.id>=100,own=!rv&&P(u.id),kn=rv?S.rk.includes(u.id):S.known.includes(u.id),vis=own||kn,hu=(u.id*47+20)%360,far=!vis&&need(u)>S.tech.p,
