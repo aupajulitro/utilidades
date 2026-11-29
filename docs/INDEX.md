@@ -13,7 +13,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## state.js
 - `S` · localStorage getItem:je_v,getItem:je_code · también `V` (pestaña: b Colonia · i Laboratorio · f Astillero · p Puerto · e Imperio), `SUBP`/`SUBE` (al arrancar: c y s; sub-pestaña de Puerto: c Colonización, s Saqueos, m Misiones; de Imperio: s Estadísticas, x Comercio, q Colas; no se guardan) y `TABMAP` (ids antiguos m,r,x,q → [pestaña, sub-pestaña]; lo usan state al leer `je_v` y `go`)
-- `P(id)` · S.cs,S.u,S.ru
+- `P(id)` · S.cs,S.u,S.ru · `U(id)` también resuelve ids ≥ 1000 como zona con `fgZ` (fog.js)
 - `R(p)` · S.net,S.cs · p.nj,p.r
 - `LOG`
 
@@ -62,7 +62,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
 - `newGame()` · → rng
-- `done(m)` · S.rk,S.known,S.fleet,S.rd,S.wr,S.cnt,S.cs,S.ev,S.tech,S.un · exploración y colonización con `n`/`pr`: tirada con `m.pr` (en exploración con éxito y `n`, `exEvt` puede añadir un evento: su texto va tras el de la exploración, en aviso e historial), se gastan todas las unidades (si falla una colonización, los recursos del convoy vuelven al origen; sin hueco de colonia vuelven los colonizadores; sin `n` = misión antigua, éxito seguro) · saqueo con flota mixta; en éxito, 12 % de desbloquear el Carguero; colonización: los recursos del convoy (`m.res`) se suman a la colonia nueva o, sin hueco, vuelven al planeta de origen (`m.o`) · misiones de vuelta (`k:'b'`) → `rcDone` (no se anotan en el historial) · saqueo (`r`), exploración y colonización (`x`) anotan su resultado con `histAdd` · → exEvt,norm,toast,rdPct,rdLoot,rdLost,rdTy,mFl,cxPlan,P,R,supDone,rcDone,histAdd
+- `done(m)` · S.fg · exploración de zona (`m.to` ≥ 1000): con éxito añade la zona a `S.fg` y el texto sale de `fgTx` (a cuántos planetas y puestos rivales desvela); el resto, igual · S.rk,S.known,S.fleet,S.rd,S.wr,S.cnt,S.cs,S.ev,S.tech,S.un · exploración y colonización con `n`/`pr`: tirada con `m.pr` (en exploración con éxito y `n`, `exEvt` puede añadir un evento: su texto va tras el de la exploración, en aviso e historial), se gastan todas las unidades (si falla una colonización, los recursos del convoy vuelven al origen; sin hueco de colonia vuelven los colonizadores; sin `n` = misión antigua, éxito seguro) · saqueo con flota mixta; en éxito, 12 % de desbloquear el Carguero; colonización: los recursos del convoy (`m.res`) se suman a la colonia nueva o, sin hueco, vuelven al planeta de origen (`m.o`) · misiones de vuelta (`k:'b'`) → `rcDone` (no se anotan en el historial) · saqueo (`r`), exploración y colonización (`x`) anotan su resultado con `histAdd` · → exEvt,norm,toast,rdPct,rdLoot,rdLost,rdTy,mFl,cxPlan,P,R,supDone,rcDone,histAdd
 - `supDone(m)` · S.fleet,S.ev · llegada de una misión de suministros (`m.k==='s'`): 70 % llega todo y las naves vuelven; 20 % saqueo parcial (se pierde 30-70 % de la carga, cada nave 30 %); 10 % pérdida total · suma la carga a `R(destino)` (si el destino ya no existe, al origen o al hogar) · anota el resultado en el historial (`s`) · → toast,P,R,U,histAdd
 - `visitor()` · S.cs,S.rf,S.ev,S.tech · p.b · el botín ignora las tecnologías `i` (Convoyes), `h` (Mantenimiento) y `s` (Espionaje) al sumar niveles de tecnología, y los edificios `v` (Estación de vigilancia) y `r` (Portal al Arca) al sumar niveles de edificios · → toast,histAdd
 - `attack(p)` · S.cnt,S.ev · p.rb,p.b,p.dm · → toast,histAdd
@@ -159,7 +159,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## recall.js
 - `RCM` (estado del modal: misión elegida por `to` y `end`; no se guarda)
 - `rcFind(to,end)` · S.mis · misión de exploración, colonización o saqueo identificada por objetivo y hora de llegada (no por posición)
-- `rcT(m)` · S.tech · segundos totales de la misión (×2 en saqueos) · `rcEl(m)` · tiempo ya recorrido (con la Propulsión actual, acotado) · `rcOff(m)` · saqueo ya pasada la mitad (ya vuelve; no se puede cancelar) · `rcNm(m)` nombre del objetivo
+- `rcNm(m)` nombre del objetivo de una misión (las zonas dan su nombre, no «un puesto rival») · `rcT(m)` · S.tech · segundos totales de la misión (×2 en saqueos) · `rcEl(m)` · tiempo ya recorrido (con la Propulsión actual, acotado) · `rcOff(m)` · saqueo ya pasada la mitad (ya vuelve; no se puede cancelar) · `rcNm(m)` nombre del objetivo
 - `rcEx(m)` · S.mis · botón «Cancelar misión» de cada misión en Puerto → Misiones en curso (y en Colonización y Saqueos) (deshabilitado «Cancelar misión · Ya está de vuelta» en saqueos pasada la mitad)
 - `rcOpen(to,end)` · S.mis · modal de confirmación con el tiempo de vuelta · → rcFind,rcOff,rcEl,fmtT,mTx,U,P
 - `rcSend()` · → closeM,recall
@@ -170,7 +170,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `EXM` (estado del modal: destino y nº de exploradores; no se guarda)
 - `exLn(k,to,n)` · línea «Éxito X % · dificultad D/5» y gasto de unidades; la usa también convoy; al explorar añade «Si sale bien, X % de hallazgo» · → exPc,exDf,exEvP
 - `exUpd()` · → exLn
-- `exOpen(to)` · S.fleet,S.tech · modal para elegir cuántos exploradores enviar (inicial 1) con % de éxito; avisa de que se gastan todos · → exUpd,exLn
+- `exOpen(to)` · S.fleet,S.tech · (con `to` ≥ 1000 explora una zona: título «Explorar una zona», «dificultad de la zona» y aviso de que aparecen los planetas de dentro) modal para elegir cuántos exploradores enviar (inicial 1) con % de éxito; avisa de que se gastan todos · → exUpd,exLn
 - `exStep(d)` · `exSl(v)` · S.fleet · → exUpd
 - `exSend()` · → closeM,send
 
@@ -188,7 +188,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `restFile(inp)` · → toast
 - `openBk()` · Firebase · → fmtT,closeM
 - `setSt()`
-- `prep()` · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
+- `prep()` · S.fg (`[]` por defecto) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
 - `load(c)` · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (login/arranque) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
 - `logout()` · localStorage removeItem:je_code · → render
 
@@ -330,30 +330,28 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `subTabs(g,l,c)` · fila de sub-pestañas (`g` p/e, lista `[id,texto]`, actual `c`) · `subGo(g,k)` · cambia `SUBP`/`SUBE` y repinta · → render
 - `selPlanet(id)` · localStorage setItem:je_sp · → render
 
+## fog.js
+- `FGON` (1; 0 apaga la niebla) · `FGG` (zonas; caché por `MPM` y nº de planetas) · `FGV` (zonas desveladas; caché por contenido de `S.fg`, `S.known`, `S.rk` y colonias); no se guardan
+- `fgGeo()` · S.u,S.ru · `{z,of}`: `z[i]` = `{id:1000+i,name,po (polígono),c (centro),dist (anillos del borde de la zona más cercano al Hogar; 0 la central)}` y `of[id planeta]` = zona del planeta (semilla más cercana a su posición); semillas: la 0 en el Hogar y `round(MPM×1,5)−1` en espiral con azar fijo (`rng(4242)`); cada zona es la celda de Voronoi de su semilla recortada al círculo del mapa · → mpPos,MPM,MPR,rng
+- `fgRv()` · S.fg,S.known,S.rk,S.cs · conjunto de zonas desveladas (índices): las de `S.fg` y las que contienen una colonia o un planeta o puesto explorado · → fgGeo
+- `fgVis(id)` · ¿se ve el planeta o puesto `id`? Sí si su zona está desvelada o hay una misión hacia él · `fgZ(id)` · la zona `id` como «planeta» `{id,name,dist,rich:[0,0,0],zn:1}` (lo usa `U`) · `fgIs(id)` · ¿zona desvelada? · `fgC(id)` · centro de la zona
+- `fgN(rv)` · planetas (rv=0) o puestos rivales (rv=1) ocultos · `fgZN()` · zonas con niebla · `fgNote(rv,sep)` · frase «Sin descubrir: N …» para las listas ('' si no hay) · `fgTx(id)` · texto del resultado de explorar una zona («Zona 3 explorada: aparecen 2 planetas y 1 puesto rival» o «está vacía»)
+
 ## map.js
 - `MPR` (34, unidades por anillo) · `MPH` (medio lado del viewBox, 300 como mínimo; crece con el planeta más lejano) · `MPM` (distancia máxima de todos los planetas, mínimo 8: nº de anillos) · `MPK` colores por tipo de misión · `MPV` (vista `{x,y,z}`, zoom 1-5) · `MPS` (planeta tocado) · `MPT` (intervalo) · `MPC` (caché de posiciones) · `MPQ` (firma de lo pintado) · `MPG`/`MPP` (gesto y punteros activos); ninguno se guarda
-- `mpPos()` · S.u,S.ru · posición `[x,y]` de cada planeta: anillo = `dist`, ángulo desde `rng(id*104729+17)` y reparto para que no se pisen (Hogar en el centro); se recalcula solo si cambia el nº de planetas, y con él `MPM` y `MPH` · → rng
+- `mpXY(id)` · posición de un planeta o, si es una zona, su centro (`fgC`) · `mpPos()` · S.u,S.ru · posición `[x,y]` de cada planeta: anillo = `dist`, ángulo desde `rng(id*104729+17)` y reparto para que no se pisen (Hogar en el centro); se recalcula solo si cambia el nº de planetas, y con él `MPM` y `MPH` · → rng
 - `mpDur(m)` · S.tech · segundos de una misión (explorar/colonizar `⌈dist·20/(1+0,25·Propulsión)⌉`, ×2 en saqueos, `spT` en suministros, 0 en las de vuelta) · `mpDot(m,now)` · punto `[x,y]` de una misión en vuelo (origen `m.o` o el Hogar; en saqueos ida y vuelta) · → mpPos,mpDur
-- `mpSvg()` · S.u,S.ru,S.known,S.rk,S.cs,S.mis,S.tech · SVG: anillos 1 a `MPM`, zona fuera de alcance oscurecida (alcance = `2+2·Propulsión`), líneas de misiones, planetas (propios en verde, rombo para puestos rivales, «?» sin explorar), selección, aro parpadeante si hay misión y puntos de misiones con id `mpd<to>_<end>`; planetas, nombres y rótulos llevan `data-t`/`data-x`/`data-y` y los escala `mpApply` · → mpPos,mpDot,P,need
-- `mpPanel()` · S.fleet,S.mis,S.cs,S.tech,S.known,S.rk · tarjeta del planeta tocado ('' si no hay) con los mismos botones y motivos que `mapView` (planetas: Ir a la colonia —cierra el mapa—, Explorar, Colonizar, cancelar) y `raidView` (puestos: Explorar, Saquear, Diplomacia, cancelar), más dificultad (`exDf`); la lógica de botones está duplicada de esas dos vistas · → U,P,need,wrP,cxPct,cxN,rdDef,rdN,exDf,rcEx,dpEx,planet,semC,fmtT
+- `mpSvg()` · S.u,S.ru,S.known,S.rk,S.cs,S.mis,S.tech,S.fg · SVG: zonas (con niebla: oscuras con trama, borde discontinuo y nombre «☁ Zona N · sin explorar», tocables; desveladas: más claras con borde), anillos 1 a `MPM`, solo los planetas visibles (`fgVis`), zona fuera de alcance oscurecida (alcance = `2+2·Propulsión`), líneas de misiones, planetas (propios en verde, rombo para puestos rivales, «?» sin explorar), selección, aro parpadeante si hay misión y puntos de misiones con id `mpd<to>_<end>`; planetas, nombres y rótulos llevan `data-t`/`data-x`/`data-y` y los escala `mpApply` · → mpPos,mpDot,P,need
+- `mpPanel()` · S.fleet,S.mis,S.cs,S.tech,S.known,S.rk · tarjeta del planeta o zona tocados ('' si no hay; zona con niebla: «Explorar zona (tiempo)» con `exOpen` y cancelar si hay misión) con los mismos botones y motivos que `mapView` (planetas: Ir a la colonia —cierra el mapa—, Explorar, Colonizar, cancelar) y `raidView` (puestos: Explorar, Saquear, Diplomacia, cancelar), más dificultad (`exDf`); la lógica de botones está duplicada de esas dos vistas · → U,P,need,wrP,cxPct,cxN,rdDef,rdN,exDf,rcEx,dpEx,planet,semC,fmtT
 - `mpOpen()` · crea `#mpo` (capa a pantalla completa: mapa, línea de alcance/misiones/colonias `mpIn`, ✕, botones ＋ － 🎯 y panel inferior `#mpan`) y arranca `mpLive` · `mpClose()` · quita `#mpo` · `mpRef()` · repinta mapa, panel y línea sin tocar el zoom · `mpSg()` · firma de misiones, flota y planetas · → mpSvg,mpPanel,mpApply
 - `mpLive()` · cada segundo mueve los puntos de las misiones en vuelo, pone los tiempos de `[data-end]` del panel y repinta (`mpRef`) si cambia la firma, sin modal encima ni gesto en curso; se para solo cuando `#mpo` ya no está (como `statsLive`) · `mpSel(id)` · tocar otra vez el mismo planeta, o el vacío, quita la selección · `mpApply()` · pone el viewBox según el tamaño de la capa y mantiene el tamaño de los planetas en pantalla (6-9 px) · `mpCl()` `mpZ(f)` `mpCen()` · zoom, límites y centrar (en el planeta tocado, o vista completa) · `mpDn` `mpMv` `mpUp` `mpWh` `mpD` · punteros: un dedo arrastra, dos dedos hacen zoom, un toque sin mover selecciona
 
-## city.js
-- `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
-- `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)
-- `ciBic(k,L,dm)` · tira `img/city/<k>.webp` si está en `CIT` (variante 1-4 / 5-7 / 8+); si no, `bic` · → bic
-- `ciSvg(p)` · p.b,p.dm · terreno (tono según el id del planeta), anillo de murallas (grosor 3 + 1,1 × nivel; discontinuo y apagado a nivel 0; amarillo si están dañadas) y una torrecilla por nivel de torretas; solo adorno (no se tocan; Murallas y Torretas se tocan en su tarjeta)
-- `ciTile(p,k)` · p.b,p.dm,p.q,p.rr · edificio en su hueco: mismo tamaño siempre, apagado a nivel 0, nivel, ⚠️/🛠️/🔧; tocarlo abre `infoB` · → ciBic,infoB
-- `ciHtml(p)` · HTML de la capa (el Portal al Arca solo en colonias con el Arca completa) · → ciSvg,ciTile,arkDone,U
-- `ciSg(p)` firma de lo pintado · `ciRef()` repinta la capa con la colonia `P(SP)` · `ciOpen()` crea `#cio` y arranca `ciLive` · `ciClose()` · `ciLive()` · cada segundo repinta solo si cambia la firma (otra colonia, niveles, daños, obras, Arca); se para solo al cerrar · → P,ciSg,ciRef
-
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
-- `queueView()` · S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rr,p.rq,p.sq,p.bq,p.sqq · → goTo,mTx,spTx,exTx
-- `raidView()` · S.fleet,S.mis,S.tech,S.ru,S.rk,S.wr,S.rd,S.tr · «Contraataque X %» por puesto con `semC(cp,20,40)` y botón `dpEx` · desgaste del planeta con color (`semC(wp,10,30)`: verde <10 %, amarillo <30 %, rojo) · → fmtT,planet,need,exOpen,openRaid,rdTy,rdN,wrP,rdDef,semC,cxPct,cxN,dpEx
+- `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rr,p.rq,p.sq,p.bq,p.sqq · → goTo,mTx,spTx,exTx
+- `raidView()` · solo puestos rivales de zonas desveladas (`fgVis`) y, si faltan, «Sin descubrir: N puestos rivales» (`fgNote`) · S.fleet,S.mis,S.tech,S.ru,S.rk,S.wr,S.rd,S.tr · «Contraataque X %» por puesto con `semC(cp,20,40)` y botón `dpEx` · desgaste del planeta con color (`semC(wp,10,30)`: verde <10 %, amarillo <30 %, rojo) · → fmtT,planet,need,exOpen,openRaid,rdTy,rdN,wrP,rdDef,semC,cxPct,cxN,dpEx
 - `portView(p)` · sub-pestañas Colonización (`mapView`, lista), Saqueos (`raidView`, lista) y, encima de las sub-pestañas, el botón «🗺️ Abrir mapa» (`mpOpen` de map.js), Saqueos (`raidView`) y Misiones en curso (`missionsView`); cada una solo si `tabVis` lo permite (Misiones, siempre) · `empireView(p)` · sub-pestañas Estadísticas (`statsView`), Eventos (`histView`), Comercio (`tradeView`) y Colas (`queueView`) · → tabVis,subTabs,histView,rcEx
-- `view(p)` · pestañas Colonia (botón «🏙️ Ver colonia» al principio, `ciOpen` de city.js; Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba), Laboratorio (bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rr,p.rq,p.sq,p.dm · → infoB,infoT,infoS,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rrCard,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen
+- `view(p)` · pestañas Colonia (Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba), Laboratorio (bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rr,p.rq,p.sq,p.dm · → infoB,infoT,infoS,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rrCard,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx
 
 ## render.js
 - `render()` · S.cs · p.nj · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,load,logout,view,arkIc

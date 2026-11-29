@@ -7,7 +7,7 @@ const rcFind=(to,end)=>S.mis.find(m=>m.to===to&&m.end===end&&'xcr'.includes(m.k)
 const rcT=m=>{const t=Math.ceil(U(m.to).dist*20/(1+.25*S.tech.p));return m.k==='r'?2*t:t};
 const rcEl=(m,now=Date.now())=>Math.max(0,Math.min(rcT(m),rcT(m)-(m.end-now)/1000));
 const rcOff=m=>m.k==='r'&&2*rcEl(m)>rcT(m);
-const rcNm=m=>m.to>=100&&!S.rk.includes(m.to)?'un puesto rival':U(m.to).name;
+const rcNm=m=>m.to>=100&&m.to<1000&&!S.rk.includes(m.to)?'un puesto rival':U(m.to).name;
 const RCK={x:'exploración',c:'colonización',r:'saqueo'};
 function rcEx(m){if(!'xcr'.includes(m.k))return'';const off=rcOff(m);return`<button class=go style="margin-top:8px;background:#e8a86a" ${off?'disabled':''} onclick="rcOpen(${m.to},${m.end})">${off?'Cancelar misión · Ya está de vuelta':'Cancelar misión'}</button>`}
 function rcOpen(to,end){const m=rcFind(to,end);if(!m)return;if(rcOff(m))return toast('Ya está de vuelta: no se puede cancelar');RCM={to,end};const o=m.res?P(m.o)||S.cs[0]:null,md=$('#md');md.style.display='flex';
