@@ -17,3 +17,4 @@
 1. Nunca renombrar ni borrar campos de `S` o de `p`.
 2. Campo nuevo ⇒ valor por defecto en `prep()` (global) o `norm()` (por colonia) en `storage.js`.
 3. Cada cambio que toque estado se prueba cargando un JSON de partida real (exportado) antes de darlo por bueno.
+4. Todo lo que llega de fuera (Firebase, archivo importado, copias) pasa por `okS` y por `san` al principio de `prep`: textos sin `< > " ' ``, números acotados a ±1e15, arrays y textos recortados a 2.000. Un texto de `S` nunca lleva HTML: si un campo nuevo necesita formato, el formato se pone al pintarlo, no en `S`. El código de partida no va en `S` ni en el archivo exportado (tampoco en su nombre).

@@ -182,18 +182,19 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `DB`
 - `norm(p)` · p.bq,p.sqq,p.rqq,p.b,p.rb0,p.rb,p.dm,p.q,p.rr,p.st
 - `key()`
+- `escH(s)` escapa `& < > " ' `` para pintar texto en HTML · `san(o)` · S · sanea recursivamente lo que llega de fuera (quita `< > " ' ``, acota números a ±1e15, recorta arrays y textos de más de 2.000, descarta claves `__proto__`/`constructor`/`prototype`, anidado máx. 24); cuenta lo corregido en `SAN` (global de módulo) · `okS(d)` · ¿tiene `d` la forma mínima de una partida? (`t`, `u`, `tech`, `fleet`, `cs` con `id`, `b` y `r`) · `cdWeak(c)` ¿código de menos de 10 caracteres? · `cdHint()` pinta el aviso de código corto bajo el campo del login · `cdGen()` rellena el campo con un código largo aleatorio (`crypto.getRandomValues`, 16 caracteres en grupos de 4) y avisa
 - `ET` (ETag de la última carga/guardado; global de módulo, no va en S), `SV` (guardando), `CK` (comprobando)
 - `save()` · Firebase · PUT con if-match=ET; antes comprueba la sesión (`seOk`); si responde 412 avisa y recarga · → seOk,advance,toast,load
 - `checkNew()` · Firebase · al volver a primer plano, sin cambios pendientes, recarga si el ETag cambió · → load
 - `BK`
 - `autoBackup()` · Firebase; localStorage getItem:lk,setItem:lk
-- `dlBackup()` · → advance
-- `restState(d)` · S.t,S.cs · Firebase · → toast,closeM,render
-- `restFile(inp)` · → toast
-- `openBk()` · Firebase · → fmtT,closeM
+- `dlBackup()` · el archivo se llama `colonias-AAAA-MM-DD-HH-MM.json` (sin el código) · → advance
+- `restState(d)` · valida con `okS` · S.t,S.cs · Firebase · → toast,closeM,render
+- `restFile(inp)` · rechaza archivos de más de 5 MB · → toast
+- `openBk()` · Firebase · solo lista `s0`-`s2` y `previa`; avisa si el código es corto (`cdWeak`) · → fmtT,closeM
 - `setSt()`
-- `prep()` · S.fg (`[]` por defecto) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
-- `load(c)` · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (login/arranque) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
+- `prep()` · lo primero es `san(S)` (si corrige algo, `console.warn`) · S.fg (`[]` por defecto) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
+- `load(c)` · si lo que llega no pasa `okS`, error en el login y no toca nada ni reclama sesión · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (login/arranque) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
 - `logout()` · localStorage removeItem:je_code · → render
 
 ## session.js
@@ -406,7 +407,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `gdTo(i)` · `gdStep(d)` · cambian de página · `gdGo(v,s)` · cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
 
 ## render.js
-- `render()` · S.cs · p.nj · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
+- `render()` · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet
 - `avTx(s)` · texto corto de un tiempo (45 s, 3 min, 2 h) · `avSet(b,c,p)` · añade « · en X» / «Sube el Almacén» / «Sin producción» al botón deshabilitado por recursos (solo `build`, `research`, `ship`, sin hijos); guarda el texto original en `data-t0` y lo restaura al poder pagar · → avT,avTx
 
