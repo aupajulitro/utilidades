@@ -344,7 +344,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior a 82 y exterior a 144)
 - `ciBic(k,L,dm)` · tira `img/city/<k>.webp` si está en `CIT` (variante 1-4 / 5-7 / 8+); si no, `bic` · → bic
 - `ciSvg(p)` · p.b,p.dm · terreno (tono según el id del planeta), anillo de murallas (grosor 3 + 1,1 × nivel; discontinuo y apagado a nivel 0; amarillo si están dañadas) y una torrecilla por nivel de torretas; tocar el anillo o una torreta abre `infoB` · → infoB
-- `ciTile(p,k)` · p.b,p.dm,p.q,p.rr · edificio en su hueco: tamaño según nivel, apagado a nivel 0, nivel, ⚠️/🛠️/🔧; tocarlo abre `infoB` · → ciBic,maxL,infoB
+- `ciTile(p,k)` · p.b,p.dm,p.q,p.rr · edificio en su hueco: mismo tamaño siempre, apagado a nivel 0, nivel, ⚠️/🛠️/🔧; tocarlo abre `infoB` · → ciBic,infoB
 - `ciHtml(p)` · HTML de la capa (el Portal al Arca solo en colonias con el Arca completa) · → ciSvg,ciTile,arkDone,U
 - `ciSg(p)` firma de lo pintado · `ciRef()` repinta la capa con la colonia `P(SP)` · `ciOpen()` crea `#cio` y arranca `ciLive` · `ciClose()` · `ciLive()` · cada segundo repinta solo si cambia la firma (otra colonia, niveles, daños, obras, Arca); se para solo al cerrar · → P,ciSg,ciRef
 
