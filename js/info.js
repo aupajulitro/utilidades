@@ -88,6 +88,8 @@ y:L=>L===1?'La sección Saqueos del Puerto.':'',
 v:L=>L===1?'El Acorazado (con Astillero de nivel 4).':'',
 b:L=>L===5?'Cuenta para Ingeniería naval.':'',a:L=>L===5?'Cuenta para Ingeniería naval.':'',
 f:L=>L===3?'Cuenta para Ingeniería naval.':'',r:L=>L===3?'Cuenta para Ingeniería naval.':''};
+/* Tecnologías que pasan a poder empezarse al llegar a L en la tecnología k (sale de TDEP de rules.js; Convoyes e Ingeniería naval ya tienen su texto en INUT). */
+const infoUnD=(k,L)=>{const a=Object.entries(TDEP).filter(([j,r])=>'iv'.indexOf(j)<0&&r.some(([x,n])=>x===k&&n===L)).map(([j])=>T[j].n);return a.length?'Permite empezar: '+a.join(', ')+'.':''};
 /* Qué desbloquea el nivel L de un edificio: recorre los requisitos (RQ) del resto de edificios y apunta los que pasan de no cumplirse a cumplirse al subir de L-1 a L. */
 function infoUnB(p,k,L){if(L<1||k==='z')return'';const pf=B[k].n+' ',b0={...p.b,[k]:L-1},b1={...p.b,[k]:L},g={};
 for(const j in B){if(j===k||j==='r')continue;const lim=maxL(p,j),ts=[];for(let t=1;t<=lim;t++)if(RQ(p,j,t,b0).some(x=>x.startsWith(pf))&&!RQ(p,j,t,b1).some(x=>x.startsWith(pf)))ts.push(t);
@@ -110,7 +112,7 @@ if(t==='c')st.push(`Éxito por unidad: ${Math.round(100*exPc('c',0,1))} % en un 
 if(t==='s')st.push(`Carga ${fmt(SUC)} por nave. Riesgo en ruta: ${Math.round(100*SUR.tot)} % de perder todo y ${Math.round(100*SUR.par)} % de saqueo parcial.`);
 const bd=[`<div class=chs>${chipsS(d.b)}<i class=ch>⏱ ${fmtT(tS(t,p))}</i></div>`,`Astillero nivel ${d.s} (tienes ${s}).`,shUn(t)?'🔓 Disponible para construir.':'🔒 '+shUnT(t)];
 infoOpen(sic(t),d.n,`Astillero nivel ${d.s}`,INLS[t]||'',d.d,infoBx('Tu flota',st)+infoBx('Construirla en este planeta',bd))}
-function infoT(k){const p=P(SP),L=S.tech[k],mx=T[k].max,eff=l=>l||'pcmqxrs'.includes(k)?INET[k](l)||'Aún sin efecto.':'Aún sin efecto.',un=l=>l<1||!INUT[k]?'':INUT[k](l);
+function infoT(k){const p=P(SP),L=S.tech[k],mx=T[k].max,eff=l=>l||'pcmqxrs'.includes(k)?INET[k](l)||'Aún sin efecto.':'Aún sin efecto.',un=l=>l<1?'':[INUT[k]?INUT[k](l):'',infoUnD(k,l)].filter(Boolean).join(' ');
 let h=infoBox(`Nivel actual (${L})`,eff(L),un(L));
 if(L<mx){const nl=k==='h'?Math.max(3,L+1):L+1,lb=lv(p,'l');h+=infoBox(`Nivel siguiente (${L+1})`,eff(L+1),un(L+1),[lb<nl?`Laboratorio nivel ${nl} (tienes ${lb})`:'',trq(k,L).replace(/^Requiere /,'')].filter(Boolean).join(' · '))}
 else h+='<p class=st style="margin-top:10px">Nivel máximo.</p>';
