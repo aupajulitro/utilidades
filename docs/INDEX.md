@@ -292,7 +292,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, pin, clock, refugee, fog
-- `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
+- `GLC` · color por defecto de los iconos con significado (ark y reward ámbar, net y shield cian, storm, accel y warn amarillo, anomaly lila) · `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el de `GLC` y, si no tiene, el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
 
 ## ui-art.js
 - `icon(p,c)`

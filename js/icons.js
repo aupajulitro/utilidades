@@ -1,4 +1,4 @@
-/* icons.js — Iconos propios del juego: SVG planos de un solo color (currentColor, trazo 2 en una cuadrícula de 24) que sustituyen a los emojis en toda la interfaz. GLY = tabla nombre → trazos; gly(k,s,c) = SVG en línea (s = tamaño en px, por defecto 1,1 em; c = color opcional, por defecto el del texto).
+/* icons.js — Iconos propios del juego: SVG planos de un solo color (currentColor, trazo 2 en una cuadrícula de 24) que sustituyen a los emojis en toda la interfaz. GLY = tabla nombre → trazos; gly(k,s,c) = SVG en línea (s = tamaño en px, por defecto 1,1 em; c = color opcional, por defecto el de `GLC` si el icono tiene uno —Arca, recompensa, red, escudo, tormenta, acelerador, aviso, anomalía— y si no el del texto).
  * Lee: nada. Escribe: nada (funciones puras). Las usan render, ui-views, ui-core, stats, objectives, ark, city, tree y map (esta última pinta `GLY[k]` dentro de su propio SVG).
  * NO debe: depender de S ni del DOM, ni contener reglas. Un icono nuevo = una entrada nueva en GLY, nunca un emoji (ver CONVENTIONS). */
 const GLY={city:'<path d="M3 21h18"/><path d="M5 21V11l5-3v13"/><path d="M10 21V4l6 3v14"/><path d="M16 21v-8l3 2v6"/>',
@@ -27,4 +27,6 @@ pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle
 clock:'<circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/>',
 refugee:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 010 6M18 14.5c2 .7 3 2.6 3 5.5"/>',
 fog:'<path d="M7 18a4.5 4.5 0 01-.5-9A6 6 0 0118 10a4 4 0 01-1 8z"/>'};
-const gly=(k,s,c)=>`<svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s||c?` style="${s?`width:${s}px;height:${s}px;`:''}${c?`color:${c}`:''}"`:''}>${GLY[k]||''}</svg>`;
+/* Color por defecto de los iconos con significado (el color pasado a gly lo sustituye; el resto hereda el del texto) */
+const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff'};
+const gly=(k,s,c)=>(c=c||GLC[k],`<svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s||c?` style="${s?`width:${s}px;height:${s}px;`:''}${c?`color:${c}`:''}"`:''}>${GLY[k]||''}</svg>`);
