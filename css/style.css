@@ -69,4 +69,14 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
 #mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
-body:has(#mpo) #toast{z-index:25}
+body:has(#mpo) #toast,body:has(#cio) #toast{z-index:25}
+/* Vista de colonia a pantalla completa (city.js): capa propia #cio bajo #md (z 20); lienzo cuadrado centrado con el terreno en SVG y los edificios en HTML por porcentajes */
+#cio{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden;overscroll-behavior:contain;touch-action:none}
+#cio #cit{position:absolute;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);transform:translate(-50%,-50%)}
+#cio .ct{position:absolute;aspect-ratio:1;cursor:pointer}.ct.z0{opacity:.4;filter:grayscale(1)}
+#cio .ct .ic,#cio .ct .ic.sp{width:100%;height:100%;border-radius:10px;box-shadow:0 2px 8px #0009}#cio .ct .ic svg{width:60%;height:60%}
+#cio .ct i{position:absolute;font-style:normal;line-height:1;pointer-events:none}
+#cio .ct .cl{right:-3px;bottom:-3px;background:#16213a;border:1px solid var(--ln);border-radius:8px;padding:2px 5px;font-size:11px;color:var(--tx)}
+#cio .ct .cb{left:-4px;top:-6px;font-size:16px}
+#cio .cix{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
+#cio .cii{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 70px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
