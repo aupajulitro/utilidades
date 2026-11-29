@@ -1,5 +1,3 @@
-
-100 %
 /* data.js — Tablas de reglas: RN/IDX/K (recursos), B (edificios), T (tecnologías), SH (naves), BT/ST/ef (tiempos).
  * Lee: S solo dentro de ef. Escribe: nada.
  * NO debe: tener lógica de UI ni de guardado. Cambiar aquí = cambio de regla.
