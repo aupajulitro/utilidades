@@ -43,10 +43,8 @@ if(V==='b')for(const k in B){if(k==='r'&&!(p.id&&arkDone()))continue;const L=p.b
 let d=B[k].d+(i!==undefined?` Ahora: ${prod(p,i).toFixed(1)}/s. Este planeta limita la mina al nivel ${mx}. Más nivel, más rebelión.`:'');
 if(k==='v')d+=` Ahora: ${Math.round(warnP(p)*100)}% de preaviso.`;
 d+=reqTxt(k);
-const cq=Lq<mx?cost(B[k].b,B[k].f,Lq):null,rq=Lq>=mx?'Nivel máximo':RQ(p,k,Lq+1,vbb).length?'Requiere '+RQ(p,k,Lq+1,vbb).join(', '):used(p)>=slots()?`Cola llena (${used(p)}/${slots()})`:'';
-const eq=`<button class=go style="margin-top:8px" ${rq?'disabled data-off=1':`data-cost='${JSON.stringify(cq)}'`} onclick="build('${k}')">${rq?Lq>=mx?rq:`Encolar nivel ${Lq+1} · ${rq}`:`Encolar nivel ${Lq+1} · ${Object.entries(cq).map(([x,v])=>fmt(v)+' '+RN[x].toLowerCase()).join(', ')}`}</button>`;
-if(p.q&&p.q.k===k){h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,p.q.c,`Cancelar construcción (<span data-end="${p.q.end}"></span>)`,'cancelB()','',bic(k,L,false),tB(k,L,p),undefined,1,eq+dbEx(p,k),`infoB('${k}')`);continue}
-h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,cq,p.q?'Encolar':'Mejorar',`build('${k}')`,rq&&Lq<mx?`${p.q?'Encolar':'Mejorar'} nivel ${Lq+1} · ${rq}`:rq,bic(k,p.b[k],p.dm.includes(k)),Lq<mx?tB(k,Lq,p):0,undefined,undefined,dbEx(p,k),`infoB('${k}')`)}
+const cq=Lq<mx?cost(B[k].b,B[k].f,Lq):null;
+h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,cq,'','','',bic(k,L,false),Lq<mx?tB(k,Lq,p):0,undefined,undefined,lvBar(p,k)+dbEx(p,k),`infoB('${k}')`,1)}
 else if(V==='i')for(const k in T){const L=S.tech[k],lab=lv(p,'l');
 if(p.rq&&p.rq.k===k){h+=card(T[k].n,`Nivel ${L}/${T[k].max}`,T[k].d,p.rq.c,`Cancelar investigación (<span data-end="${p.rq.end}"></span>)`,'cancelR()','',tic(k),tT(k,L,p),undefined,1,'',`infoT('${k}')`);continue}
 h+=card(T[k].n,`Nivel ${L}/${T[k].max}`,T[k].d,L<T[k].max?cost(T[k].b,T[k].f,L):null,'Investigar',`research('${k}')`,L>=T[k].max?'Nivel máximo':aR(`Investigar nivel ${L+1}`,p.rq?`Investigación en curso (<span data-end="${p.rq.end}"></span>)`:S.cs.some(q=>q.rq&&q.rq.k===k)?'Ya se investiga en otro planeta':lab<(k==='h'?Math.max(3,L+1):L+1)?`Requiere laboratorio nivel ${k==='h'?Math.max(3,L+1):L+1}`:trq(k,L)),tic(k),L<T[k].max?tT(k,L,p):0,undefined,undefined,'',`infoT('${k}')`)}
