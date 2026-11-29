@@ -1,5 +1,5 @@
-/* levels.js — Casillas de nivel en las tarjetas de edificios de Colonia (lvBar): una casilla por nivel; verde lleno = hecho; amarillo lleno = en obra; borde amarillo = en cola; borde verde = se puede subir (tocarla llama a `build`); gris = no se puede (tocar la siguiente dice por qué). Tocar una casilla amarilla pide confirmación (`cfOpen`) y cancela como los botones de cancelar de las colas. Debajo, solo los requisitos de edificios y tecnologías que NO se cumplen, en amarillo con «(tienes N)», y «Hueco en la cola» si la cola está llena.
- * Lee: P(SP), p.b, p.q, p.bq, B, T, S.tech, RQ, vb, maxL, used, slots, cost, afford, R. Escribe: nada directo; construye con `build(k)` y cancela con `cancelB()` / `cancelQ(i)` (actions.js) tras confirmar.
+/* levels.js — Casillas de nivel en las tarjetas de edificios de Colonia (lvBar) y de investigaciones de Laboratorio (rsBar, y `rsWhy` para el árbol): una casilla por nivel; verde lleno = hecho; amarillo lleno = en obra; borde amarillo = en cola; borde verde = se puede subir (tocarla llama a `build`); gris = no se puede (tocar la siguiente dice por qué). Tocar una casilla amarilla pide confirmación (`cfOpen`) y cancela como los botones de cancelar de las colas. Debajo, solo los requisitos de edificios y tecnologías que NO se cumplen, en amarillo con «(tienes N)», y «Hueco en la cola» si la cola está llena.
+ * Lee: P(SP), p.b, p.q, p.bq, B, T, S.tech, RQ, vb, maxL, used, slots, cost, afford, R. Escribe: nada directo; construye con `build(k)` y cancela con `cancelB()` / `cancelQ(i)`; investiga con `research(k)` y cancela con `cancelR()` / `cancelRQ(i)` (actions.js) tras confirmar.
  * NO debe: mutar S, tocar colas por su cuenta, guardado ni fórmulas. Sin estado propio.
  */
 /* Por qué no se puede subir el siguiente nivel de k ('' si se puede): mismas condiciones que `build`, menos los recursos */
@@ -29,3 +29,35 @@ const cu=p.q&&p.q.k===k&&n===p.b[k]+1;
 cfOpen({t:cu?`Detener la obra: ${B[k].n} nivel ${n}`:`Quitar de la cola: ${B[k].n} nivel ${n}`,i:`Recuperas <b>todos los materiales</b> de este nivel.${later.length?` Se cancelan también los niveles <b>${later.join(', ')}</b> en cola.`:''} Las obras en cola que dependan de esta también se cancelan, con sus materiales devueltos.`,g:cu?'Detener obra':'Quitar de la cola',c:'#ff8a8a',f:()=>lvCancel(k,n)})}
 /* Acción real, sin preguntar: la misma que los botones de cancelar de las colas (`cancelB` / `cancelQ`) */
 function lvCancel(k,n){const p=P(SP);if(p.q&&p.q.k===k&&n===p.b[k]+1){cancelB();return}const i=(p.bq||[]).findIndex(it=>it.k===k&&it.L+1===n);if(i>=0)cancelQ(i)}
+
+/* ===== Investigaciones (Laboratorio y árbol): mismo patrón, cola de RQN (1 en curso + 2 en cola) por colonia ===== */
+/* Por qué no se puede investigar el siguiente nivel de k en la colonia p ('' si se puede; sin los recursos): mismas condiciones y orden que `research` y el árbol */
+function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=RQN)return`Cola llena (${rqUsed(p)}/${RQN})`;return''}
+/* Requisitos que faltan para el siguiente nivel, en amarillo: tecnologías (con «tienes»), Laboratorio, requisitos propios (saqueos, niveles de edificios), otra colonia y cola llena */
+function rsReq(p,k){const L=rqL(p,k);if(L>=T[k].max)return'';const lb=lv(p,'l'),n=rqLab(k,L),c=[];
+trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} ${x}`,h))});
+if(lb<n)c.push(lvCp(`Laboratorio ${n}`,lb));
+trS(k,L).forEach(x=>c.push(lvCp(x)));
+if(rqOt(p,k))c.push(lvCp('Ya se investiga en otro planeta'));
+if(rqUsed(p)>=RQN)c.push(lvCp(`Hueco en la cola (${rqUsed(p)}/${RQN})`));
+return c.length?`<div style="margin-top:8px"><div class=st>Nivel ${L+1} exige:</div>${c.join('')}</div>`:''}
+/* Casillas, tiempo de la investigación en curso y requisitos que faltan (parámetro `extra` de `card`) */
+function rsBar(p,k){const L=S.tech[k]||0,Lr=rqL(p,k),mx=T[k].max,w=rsWhy(p,k),cur=p.rq&&p.rq.k===k,qi={},
+bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
+oc=n=>` onclick="rsTap('${k}',${n})"`;(p.rqq||[]).forEach(it=>{if(it.k===k)qi[it.L+1]=1});let s='';
+for(let n=1;n<=mx;n++){
+if(n<=L)s+=`<div style="${bs}background:#6fcf97;color:#0b1220;border:2px solid #6fcf97">${n}</div>`;
+else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
+else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
+else if(n===Lr+1&&!w)s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer">${n}</div>`;
+else s+=`<div${n===Lr+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lr+1?';cursor:pointer':''}">${n}</div>`}
+return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur?`<div class=st style="margin-top:6px">Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span></div>`:''}${rsReq(p,k)}`}
+/* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → investigar o encolar (o motivo / falta de recursos) */
+function rsTap(k,n){const p=P(SP),cur=p.rq&&p.rq.k===k&&n===(S.tech[k]||0)+1;
+if(cur||(p.rqq||[]).some(it=>it.k===k&&it.L+1===n)){rsAsk(k,n);return}
+const L=rqL(p,k);if(n!==L+1)return;const w=rsWhy(p,k);if(w){toast(w);return}
+if(!afford(R(p),cost(T[k].b,T[k].f,L))){toast(`Faltan recursos para ${T[k].n} nivel ${n} (mira el coste en rojo)`);return}research(k)}
+function rsAsk(k,n){const p=P(SP),cu=p.rq&&p.rq.k===k&&n===(S.tech[k]||0)+1,later=(p.rqq||[]).filter(it=>it.k===k&&it.L+1>n).map(it=>it.L+1);
+cfOpen({t:cu?`Detener la investigación: ${T[k].n} nivel ${n}`:`Quitar de la cola: ${T[k].n} nivel ${n}`,i:`Recuperas <b>todos los materiales</b> de este nivel.${later.length?` Se cancelan también los niveles <b>${later.join(', ')}</b> en cola.`:''}`,g:cu?'Detener investigación':'Quitar de la cola',c:'#ff8a8a',f:()=>rsCancel(k,n)})}
+/* Acción real, sin preguntar: `cancelR` (en curso) o `cancelRQ` (en cola); `revalR` cancela solo lo que deja de ser posible */
+function rsCancel(k,n){const p=P(SP);if(p.rq&&p.rq.k===k&&n===(S.tech[k]||0)+1){cancelR();return}const i=(p.rqq||[]).findIndex(it=>it.k===k&&it.L+1===n);if(i>=0)cancelRQ(i)}

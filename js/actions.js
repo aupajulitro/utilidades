@@ -10,7 +10,10 @@ function build(k){const p=P(SP),b=vb(p),L=b[k];if(used(p)>=slots()||p.dm.include
 if(!p.q)p.q={k,end:Date.now()+tB(k,L,p)*1000,c};else p.bq.push({k,L,c});change()}
 function cancelQ(i){const p=P(SP),it=p.bq[i];if(!it)return;for(const x in it.c)R(p)[x]+=it.c[x];p.bq.splice(i,1);reval(p);change()}
 function cancelSQ(i){const p=P(SP),it=p.sqq[i];if(!it)return;for(const x in it.c)R(p)[x]+=it.c[x];p.sqq.splice(i,1);change()}
-function research(k){const p=P(SP),L=S.tech[k];if(p.rq||S.cs.some(q=>q.rq&&q.rq.k===k)||L>=T[k].max||lv(p,'l')<L+1||trq(k,L))return;const c=cost(T[k].b,T[k].f,L);if(!afford(R(p),c))return;for(const x in c)R(p)[x]-=c[x];p.rq={k,end:Date.now()+tT(k,L,p)*1000,c};change()}
+function research(k){const p=P(SP),L=rqL(p,k);if(rqUsed(p)>=RQN||rqOt(p,k)||L>=T[k].max||lv(p,'l')<rqLab(k,L)||trq(k,L))return;const c=cost(T[k].b,T[k].f,L);if(!afford(R(p),c))return;for(const x in c)R(p)[x]-=c[x];if(!p.rq)p.rq={k,end:Date.now()+tT(k,L,p)*1000,c};else p.rqq.push({k,L,c});change()}
+function revalR(p){const v={};if(p.rq)v[p.rq.k]=1;const keep=[];let n=0;(p.rqq||[]).forEach(it=>{const L=(S.tech[it.k]||0)+(v[it.k]||0);if(it.L===L&&L<T[it.k].max&&lv(p,'l')>=rqLab(it.k,L)&&!trq(it.k,L)){v[it.k]=(v[it.k]||0)+1;keep.push(it)}else{for(const x in it.c)R(p)[x]+=it.c[x];n++}});p.rqq=keep;if(n)toast(`Se cancelaron ${n} investigación(es) en cola de ${U(p.id).name} que ya no se podían hacer (materiales devueltos)`,p.id,'i')}
+function startNextR(p,t){revalR(p);if(!p.rq&&p.rqq.length){const it=p.rqq.shift();p.rq={k:it.k,end:t+tT(it.k,it.L,p)*1000,c:it.c}}}
+function cancelRQ(i){const p=P(SP),it=(p.rqq||[])[i];if(!it)return;for(const x in it.c)R(p)[x]+=it.c[x];p.rqq.splice(i,1);revalR(p);change()}
 function ship(t){const p=P(SP),d=SH[t];if(!shUn(t)||sUsed(p)>=slots()||lv(p,'s')<d.s||!afford(R(p),d.b))return;for(const x in d.b)R(p)[x]-=d.b[x];if(!p.sq)p.sq={t,end:Date.now()+tS(t,p)*1000,c:d.b};else p.sqq.push({t,c:d.b});change()}
 function repair(k){const p=P(SP);if(p.rr||!p.dm.includes(k))return;const c=repC(p,k);if(!afford(R(p),c))return;for(const x in c)R(p)[x]-=c[x];p.rr={k,end:Date.now()+repT(p,k)*1000,c};change()}
 function accel(){const p=P(SP),r=p.rr;if(!r||r.acc)return;const c=repC(p,r.k);if(!afford(R(p),c))return;for(const x in c){R(p)[x]-=c[x];r.c[x]=(r.c[x]||0)+c[x]}r.acc=1;r.end=Date.now()+Math.max(0,r.end-Date.now())/2;change()}
@@ -18,7 +21,7 @@ function cancelRR(){const p=P(SP);if(!p.rr)return;for(const x in p.rr.c)R(p)[x]+
 function refugee(a){const f=S.rf;if(!f)return;const p=P(f.pid);delete S.rf;
 if(a&&p){const pool=R(p);for(const k in f.c)pool[k]=Math.max(0,pool[k]-f.c[k]);p.rb=Math.max(0,p.rb-8);p.rb0=Math.max(0,p.rb0-2);S.cnt.ref++;S.ev=`Has acogido a los refugiados en ${U(p.id).name}: baja la rebelión.`}else S.ev='Has rechazado a los refugiados.';histRes(S.ev);toast(S.ev);change()}
 function cancelB(){const p=P(SP);if(!p.q)return;for(const x in p.q.c)R(p)[x]+=p.q.c[x];delete p.q;startNext(p,Date.now());change()}
-function cancelR(){const h=P(SP);if(!h.rq)return;for(const x in h.rq.c)R(h)[x]+=h.rq.c[x];delete h.rq;change()}
+function cancelR(){const h=P(SP);if(!h.rq)return;for(const x in h.rq.c)R(h)[x]+=h.rq.c[x];delete h.rq;startNextR(h,Date.now());change()}
 function cancelS(){const p=P(SP);if(!p.sq)return;for(const x in p.sq.c)R(p)[x]+=p.sq.c[x];delete p.sq;nextShip(p,Date.now());change()}
 function send(k,to,res,n){const u=U(to);let rs=null;if(S.tech.p<need(u)||S.mis.length>=1+S.tech.m)return;n=Math.max(1,n|0);
 if(k==='x'){if(S.fleet.e<n)return;S.fleet.e-=n}
@@ -26,7 +29,7 @@ else{if(S.fleet.c<n||S.cs.length+S.mis.filter(m=>m.k==='c').length>=1+S.tech.c)r
 const ms={k,to,end:Date.now()+Math.ceil(u.dist*20/(1+.25*S.tech.p))*1000,n,pr:exPc(k,to,n)};if(rs){ms.res=rs;ms.o=SP}S.mis.push(ms);change()}
 function sendSupply(to,o,n,res){const d=P(to),s=P(o);if(!d||!s||d.nj||to===o||S.mis.length>=1+S.tech.m)return;n=Math.min(n|0,S.fleet.s);if(n<1)return;const r=spTake(s,n,res);if(!r)return;S.fleet.s-=n;S.mis.push({k:'s',to,end:Date.now()+spT(to)*1000,n,res:r,o});change()}
 
-function refundOf(p){const r={m:0,c:0,g:0};for(const k in B)for(let l=0;l<p.b[k];l++){const c=cost(B[k].b,B[k].f,l);for(const x in c)r[x]+=Math.floor(c[x]/2)}for(const x in r)r[x]+=Math.floor(R(p)[x]);for(const q of[p.q,p.rq,p.sq,p.rr])if(q)for(const x in q.c)r[x]+=q.c[x];return r}
+function refundOf(p){const r={m:0,c:0,g:0};for(const k in B)for(let l=0;l<p.b[k];l++){const c=cost(B[k].b,B[k].f,l);for(const x in c)r[x]+=Math.floor(c[x]/2)}for(const x in r)r[x]+=Math.floor(R(p)[x]);for(const q of[p.q,p.rq,p.sq,p.rr,...(p.rqq||[])])if(q)for(const x in q.c)r[x]+=q.c[x];return r}
 function abOpen(){const p=P(SP);if(!p||!p.id||S.mis.some(m=>m.to===p.id))return toast('No puedes abandonarla con misiones en curso hacia ella');const r=refundOf(p);
 cfOpen({t:`Abandonar ${U(p.id).name}`,i:`Recibirás en ${U(S.cs[0].id).name}: <b>${fmt(r.m)}</b> de metal, <b>${fmt(r.c)}</b> de cristal y <b>${fmt(r.g)}</b> de gas (la mitad de lo invertido en edificios más lo almacenado). <b>No se puede deshacer.</b>`,g:'Abandonar',c:'#ff8a8a',f:abandon})}
 function abandon(){const p=P(SP);if(!p||!p.id||S.mis.some(m=>m.to===p.id))return toast('No puedes abandonarla con misiones en curso hacia ella');const r=refundOf(p);

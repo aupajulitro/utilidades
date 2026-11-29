@@ -31,6 +31,8 @@ const CM={m:1,c:.75,g:.5},capK=(p,k)=>Math.round(CM[k]*cap(p)),capN=(p,k)=>p.nj?
 const maxL=(p,k)=>k in IDX?U(p.id).rich[IDX[k]]:B[k].max;
 const tot=()=>{const r={m:0,c:0,g:0};S.cs.forEach(p=>{if(!p.nj)for(const k in r)r[k]+=p.r[k]});for(const k in r)r[k]+=S.net[k]||0;return r};
 const slots=()=>1+(S.tech.q||0),used=p=>(p.q?1:0)+(p.bq||[]).length,sUsed=p=>(p.sq?1:0)+(p.sqq||[]).length;
+/* Cola de investigaciones por colonia: `RQN` (3 en total: 1 en curso + 2 en cola), `rqUsed(p)` ocupadas, `rqL(p,k)` nivel que tendrá la tecnología k en esa colonia contando lo en curso y encolado, `rqLab(k,L)` Laboratorio que exige investigar el nivel L+1 (Mantenimiento, al menos 3), `rqOt(p,k)` ¿se investiga o está encolada en otra colonia? */
+const RQN=3,rqUsed=p=>(p.rq?1:0)+(p.rqq||[]).length,rqL=(p,k)=>(S.tech[k]||0)+(p.rq&&p.rq.k===k?1:0)+(p.rqq||[]).filter(i=>i.k===k).length,rqLab=(k,L)=>k==='h'?Math.max(3,L+1):L+1,rqOt=(p,k)=>S.cs.some(c=>c!==p&&(c.rq&&c.rq.k===k||(c.rqq||[]).some(i=>i.k===k)));
 const vb=p=>{const b={...p.b};if(p.q)b[p.q.k]++;(p.bq||[]).forEach(it=>b[it.k]++);return b};
 const need=u=>Math.max(0,Math.ceil((u.dist-2)/2));
 const rdDef=u=>Math.ceil(u.dist*u.dist/2)+2;

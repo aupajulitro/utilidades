@@ -42,6 +42,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `maxL(p,k)`
 - `tot()` · S.cs,S.net · p.nj,p.r
 - `slots()` · S.tech · p.q,p.bq,p.sq,p.sqq
+- `RQN` (3) · `rqUsed(p)` · p.rq,p.rqq · ocupadas de la cola de investigaciones (en curso + en cola) · `rqL(p,k)` · S.tech · p.rq,p.rqq · nivel que tendrá la tecnología `k` contando lo en curso y encolado en esa colonia · `rqLab(k,L)` Laboratorio que exige el nivel L+1 (Mantenimiento: al menos 3) · `rqOt(p,k)` · S.cs · ¿se investiga o está encolada en otra colonia?
 - `vb(p)` · p.b,p.q,p.bq
 - `need(u)`
 - `avT(p,c)` · S.net · p.nj,p.r · segundos hasta poder pagar el coste `c` (máximo de los recursos que faltan; con red usa `R`, `capN`, `prodN`); 0 si ya se puede, -1 si `c` supera la capacidad del almacén, -2 si falta un recurso sin producción
@@ -68,7 +69,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `supDone(m)` · S.fleet,S.ev · llegada de una misión de suministros (`m.k==='s'`): 70 % llega todo y las naves vuelven; 20 % saqueo parcial (se pierde 30-70 % de la carga, cada nave 30 %); 10 % pérdida total · suma la carga a `R(destino)` (si el destino ya no existe, al origen o al hogar) · anota el resultado en el historial (`s`) · → toast,P,R,U,histAdd
 - `visitor()` · S.cs,S.rf,S.ev,S.tech · p.b · el botín ignora las tecnologías `i` (Convoyes), `h` (Mantenimiento) y `s` (Espionaje) al sumar niveles de tecnología, y los edificios `v` (Estación de vigilancia) y `r` (Portal al Arca) al sumar niveles de edificios · → toast,histAdd
 - `attack(p)` · S.cnt,S.ev · p.rb,p.b,p.dm · → toast,histAdd
-- `advance(now)` · próxima visita a los 15-30 min (÷ (1 + 0,15 × niveles de Puerto comercial)) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.rr,p.dm,p.q,p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,evento,histRes,cxRun,rtRun
+- `advance(now)` · próxima visita a los 15-30 min (÷ (1 + 0,15 × niveles de Puerto comercial)) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.rr,p.dm,p.q,p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,startNextR,evento,histRes,cxRun,rtRun
 - `genRU()` · → rng
 
 ## events.js
@@ -89,18 +90,19 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `build(k)` · p.dm,p.q,p.bq · → cost,afford,maxL,slots
 - `cancelQ(i)` · p.bq
 - `cancelSQ(i)` · p.sqq
-- `research(k)` · S.tech,S.cs · p.rq · → cost,afford,trq
+- `research(k)` · S.tech,S.cs · p.rq,p.rqq · investiga o, con una en curso, encola (hasta `RQN` por colonia; coste pagado al momento; nivel `rqL`) · → rqL,rqUsed,rqOt,rqLab,cost,afford,trq
+- `revalR(p)` · p.rq,p.rqq · cancela (con aviso y materiales devueltos) las investigaciones en cola que ya no se pueden hacer (nivel que no encaja, Laboratorio, `trq`) · `startNextR(p,t)` · p.rq,p.rqq · `revalR` y arranca la primera de la cola en `t` (la llama `advance` al terminar una y `cancelR`) · `cancelRQ(i)` · p.rqq · quita la i-ésima de la cola, devuelve su coste y llama a `revalR`
 - `ship(t)` · p.sq,p.sqq · → afford,slots,shUn
 - `repair(k)` · p.rr,p.dm · → afford,repC
 - `accel()` · p.rr · → afford,repC
 - `cancelRR()` · p.rr
 - `refugee(a)` · S.rf,S.cnt,S.ev · p.rb,p.rb0 · → toast,histRes
 - `cancelB()` · p.q
-- `cancelR()`
+- `cancelR()` · p.rq · devuelve el coste y arranca la siguiente con `startNextR`
 - `cancelS()` · p.sq
 - `send(k,to,res,n)` · S.tech,S.mis,S.fleet,S.cs · `res` {m,c,g} opcional, solo al colonizar: se descuenta del planeta seleccionado y la misión guarda `res` y `o` (origen) · `n` unidades (1 por defecto) se descuentan de golpe y la misión guarda `n` y `pr` (con `exPc`) · → need,cvTake,exPc
 - `sendSupply(to,o,n,res)` · S.fleet,S.mis · lanza una misión `{k:'s',to,end,n,res,o}`; valida destino sin red, origen distinto y hueco de misión; la carga se descuenta del origen con `spTake` y las naves de `S.fleet.s` · → spTake,spT,change
-- `refundOf(p)` · p.b,p.q,p.rq,p.sq,p.rr · → cost
+- `refundOf(p)` · p.b,p.q,p.rq,p.rqq,p.sq,p.rr · → cost
 - `abandon()` · S.mis,S.cs · → toast,selPlanet
 - `useAcc(kind)` · S.acc
 
@@ -178,7 +180,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## storage.js
 - `DB`
-- `norm(p)` · p.bq,p.sqq,p.b,p.rb0,p.rb,p.dm,p.q,p.rr,p.st
+- `norm(p)` · p.bq,p.sqq,p.rqq,p.b,p.rb0,p.rb,p.dm,p.q,p.rr,p.st
 - `key()`
 - `ET` (ETag de la última carga/guardado; global de módulo, no va en S), `SV` (guardando), `CK` (comprobando)
 - `save()` · Firebase · PUT con if-match=ET; antes comprueba la sesión (`seOk`); si responde 412 avisa y recarga · → seOk,advance,toast,load
@@ -321,6 +323,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `qToggle()`
 - `bqList(p)` · p.bq · → cancelQ
 - `sqList(p)` · p.sqq · → cancelSQ
+- `rqList(p)` · p.rqq · tarjetas «En cola: tecnología → nivel N» con «Quitar de la cola» · → cancelRQ
 - `rrCard(p)` · p.rr · → repC,accel,cancelRR
 - `rfCard()` · S.rf · → refugee
 - `qe(t)`
@@ -359,7 +362,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## tree.js
 - `TRG` (grupos `[nombre, [claves]]` en orden de dependencia: Expansión p c s m n i; Economía l e d x q h; Saqueo y b a r f v; solo el agrupado es propio, las dependencias salen de `TDEP`) · `TRL` (intervalo) · `TRQ` (firma de lo pintado); ninguno se guarda
-- `trNl(k,L)` · nivel de Laboratorio que exige el nivel L+1 (como `infoT`: Mantenimiento, al menos 3) · `trWhy(k,p)` · S.tech · motivo por el que no se puede empezar el siguiente nivel de `k` en la colonia `p` ('' si se puede): nivel máximo, sin Laboratorio, `trq`, nivel de Laboratorio, colonia ocupada (`p.rq`) o tecnología ya en investigación en otro planeta; mismas condiciones y mismo orden de comprobación que `research` y la tarjeta de Laboratorio · → trq,lv,trNl
+- `trNl(k,L)` · nivel de Laboratorio que exige el nivel L+1 (como `infoT`: Mantenimiento, al menos 3) · `trWhy(k,p)` · S.tech · motivo por el que no se puede empezar el siguiente nivel de `k` en la colonia `p` ('' si se puede): nivel máximo, sin Laboratorio, `trq`, nivel de Laboratorio, colonia ocupada (`p.rq`) o tecnología ya en investigación en otro planeta; ahora delega en `rsWhy` de levels.js (misma lógica que `research` y la tarjeta de Laboratorio, con la cola de investigaciones: la casilla siguiente es la que sigue a lo encolado, las casillas en cola salen en amarillo y tocarlas llama a `rsAsk`) · → rsWhy
 - `trCp(j,n)` · etiqueta de una dependencia (✓ verde / ✗ amarilla con «tienes»; tocarla llama a `trJump`) · `trCh(c,p)` · coste en texto con `lack` en rojo («en (tiempo)», «sin producción», «mejora el almacén») comparado con `R(p)` · → R,prodN,capN,fmt,fmtT
 - `trCard(k,p)` · S.tech,S.cs · tarjeta de una tecnología: cabecera (imagen `tic`, nombre, N/máx; oscurecida sin empezar; tocarla abre `infoT`), cadena de casillas (una por nivel: verde lleno hecho; borde verde investigable → `trAsk`; 🧪 en investigación; borde discontinuo bloqueado → `trTip`; oscuro aún no), «Nivel N exige» (`trDe`, Laboratorio si falta, `trS` con 🔒) y «Con nivel X abre» (recorre `TDEP`) · → trWhy,trDe,trS,trCp,tic
 - `trHtml()` · S.cs,SP · HTML de la capa: estilo propio del tamaño de imagen, colonia donde se investiga (y botones `selPlanet` si hay varias con Laboratorio), leyenda, grupos y tarjetas; solo scroll vertical; título y ✕ · → trCard,P,U,lv
@@ -369,18 +372,24 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `trRef()` repinta la capa conservando el scroll · `trOpen()` crea `#tro` y arranca `trLive` · `trClose()` · `trLive()` · cada segundo repinta solo si cambia la firma; se para sola al cerrar · lo único que escribe es `research` (vía `trDo`, tras confirmar)
 
 ## levels.js
+(edificios de Colonia, `lv*`, e investigaciones de Laboratorio y árbol, `rs*`)
 - `lvWhy(p,k)` · p.b,p.q,p.bq · motivo por el que no se puede subir el siguiente nivel ('' si se puede; mismas condiciones que `build`, sin los recursos): nivel máximo, requisitos (`RQ`) o cola llena · → vb,maxL,RQ,used,slots
 - `lvCp(t,h)` etiqueta amarilla «✗ texto (tienes N)» · `lvReq(p,k)` · p.b,p.q,p.bq,S.tech · bloque «Nivel N exige:» con solo los requisitos de `RQ` que faltan; el «(tienes N)» sale del nivel del edificio (con lo encolado) o de la tecnología por su nombre · → vb,maxL,RQ
 - `lvBar(p,k)` · p.b,p.q,p.bq · HTML de las casillas (una por nivel hasta `maxL`: verde lleno hecho, amarillo lleno en obra, borde amarillo en cola, borde verde siguiente nivel posible, gris el resto), «Construyendo nivel N · tiempo» (`data-end`) y `lvReq`; lo pasa `view` como `extra` de `card` (con `nb`), antes de `dbEx` · → lvWhy,lvReq,vb,maxL
 - `lvTap(k,n)` · casilla tocada: amarilla → `lvAsk`; la siguiente → `toast` con el motivo, `toast` si faltan recursos o `build(k)` · → lvAsk,lvWhy,afford,cost,R,toast,build
 - `lvAsk(k,n)` · confirmación (`cfOpen`) con aviso de niveles posteriores en cola y de dependientes · → cfOpen,lvCancel · `lvCancel(k,n)` · p.q,p.bq · cancela con `cancelB()` (obra en curso) o `cancelQ(i)` (en cola); `reval` cancela solo lo que deja de ser posible · → cancelB,cancelQ
 
+- `rsWhy(p,k)` · S.tech,p.rq,p.rqq · motivo por el que no se puede investigar o encolar el siguiente nivel ('' si se puede; sin recursos): nivel máximo, sin Laboratorio, `trq`, Laboratorio, otra colonia o cola llena; lo usa también `trWhy` del árbol · → rqL,rqLab,rqOt,rqUsed,trq,lv
+- `rsReq(p,k)` · bloque «Nivel N exige:» con solo lo que falta (`trDe` con «tienes N», Laboratorio, `trS`, otra colonia, «Hueco en la cola») · → lvCp,trDe,trS
+- `rsBar(p,k)` · p.rq,p.rqq · casillas (hecho, en curso, en cola, siguiente posible, gris), «Investigando nivel N · tiempo» (`data-end`) y `rsReq`; lo pasa `view` como `extra` de `card` (con `nb`) en Laboratorio · → rsWhy,rsReq,rqL
+- `rsTap(k,n)` · casilla tocada: amarilla → `rsAsk`; la siguiente → `toast` con el motivo, `toast` si faltan recursos o `research(k)` · `rsAsk(k,n)` · confirmación (`cfOpen`) · `rsCancel(k,n)` · `cancelR()` o `cancelRQ(i)`; `revalR` cancela solo lo que deja de ser posible
+
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
-- `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rr,p.rq,p.sq,p.bq,p.sqq · → goTo,mTx,spTx,exTx
+- `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rr,p.rq,p.rqq,p.sq,p.bq,p.sqq · → goTo,mTx,spTx,exTx
 - `raidView()` · solo puestos rivales de zonas desveladas (`fgVis`) y, si faltan, «Sin descubrir: N puestos rivales» (`fgNote`) · S.fleet,S.mis,S.tech,S.ru,S.rk,S.wr,S.rd,S.tr · «Contraataque X %» por puesto con `semC(cp,20,40)` y botón `dpEx` · desgaste del planeta con color (`semC(wp,10,30)`: verde <10 %, amarillo <30 %, rojo) · → fmtT,planet,need,exOpen,openRaid,rdTy,rdN,wrP,rdDef,semC,cxPct,cxN,dpEx
 - `portView(p)` · sub-pestañas Colonización (`mapView`, lista), Saqueos (`raidView`, lista) y, encima de las sub-pestañas, el botón «🗺️ Abrir mapa» (`mpOpen` de map.js), Saqueos (`raidView`) y Misiones en curso (`missionsView`); cada una solo si `tabVis` lo permite (Misiones, siempre) · `empireView(p)` · sub-pestañas Estadísticas (`statsView`), Eventos (`histView`), Comercio (`tradeView`) y Colas (`queueView`) · → tabVis,subTabs,histView,rcEx
-- `view(p)` · pestañas Colonia (botón «🏙️ Ver colonia» al principio, `ciOpen` de city.js; Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba), Laboratorio (botón «🌳 Árbol de tecnologías» al principio, `trOpen` de tree.js, desde donde también se puede investigar; bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rr,p.rq,p.sq,p.dm · → infoB,infoT,infoS,lvBar,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rrCard,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen,trOpen
+- `view(p)` · pestañas Colonia (botón «🏙️ Ver colonia» al principio, `ciOpen` de city.js; Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba), Laboratorio (botón «🌳 Árbol de tecnologías» al principio, `trOpen` de tree.js, desde donde también se puede investigar; bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rr,p.rq,p.sq,p.dm · → infoB,infoT,infoS,lvBar,rsBar,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rrCard,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen,trOpen
 
 ## render.js
 - `render()` · S.cs · p.nj · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,load,logout,view,arkIc
