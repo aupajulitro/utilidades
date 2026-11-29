@@ -13,9 +13,9 @@ let s=`<svg viewBox="-200 -200 400 400" style="position:absolute;inset:0;width:1
 s+=`<circle r="186" fill="none" stroke="${wd?'#f2c94c':'#8d97ab'}" stroke-width="${w?3+w*1.1:2}"${w&&!wd?'':' stroke-dasharray="6 6"'} opacity="${w?1:.4}"/>${w?`<circle r="186" fill="none" stroke="#4d576d" stroke-width="1.5" opacity=".8"/>`:''}`;
 for(let i=0;i<t;i++){const a=(i*360/t-90+180/t)*Math.PI/180;s+=`<g transform="translate(${(186*Math.cos(a)).toFixed(1)} ${(186*Math.sin(a)).toFixed(1)})"><rect x="-6" y="-8" width="12" height="15" rx="2" fill="#3b4f7d" stroke="#9fb4e0" stroke-width="1.5"/><circle cy="-11" r="5" fill="${td?'#f2c94c':'#76d6f2'}" stroke="#0d1523" stroke-width="1"/></g>`}
 return s+'</svg>'}
-/* Un edificio en su hueco: mismo tamaño siempre (sin construir, apagado), nivel abajo a la derecha, ⚠️ si está dañado, 🔧 en obra y 🛠️ en reparación */
+/* Un edificio en su hueco: mismo tamaño siempre (sin construir, apagado), nivel abajo a la derecha, icono de aviso si está dañado, de obra si se construye y de llave si se repara */
 function ciTile(p,k){const q=ciPos[k],L=p.b[k]||0,dm=p.dm.includes(k),z=k==='z';
-return`<div class="ct${L?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${z?19:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}')">${ciBic(k,L,dm)}${L?`<i class=cl>${L}</i>`:''}${dm?'<i class=cb>⚠️</i>':p.rr&&p.rr.k===k?'<i class=cb>🛠️</i>':p.q&&p.q.k===k?'<i class=cb>🔧</i>':''}</div>`}
+return`<div class="ct${L?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${z?19:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}')">${ciBic(k,L,dm)}${L?`<i class=cl>${L}</i>`:''}${dm?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:p.rr&&p.rr.k===k?`<i class=cb>${gly('repair',15,'#e8a86a')}</i>`:p.q&&p.q.k===k?`<i class=cb>${gly('build',15,'#5be3b0')}</i>`:''}</div>`}
 function ciHtml(p){const ks=['z',...CI1,...CI2].filter(k=>k!=='r'||(p.id&&arkDone()));
 return`<div id=cit>${ciSvg(p)}${ks.map(k=>ciTile(p,k)).join('')}</div><div class=cii><b>${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button>`}
 const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.rr&&p.rr.k,!!(p.id&&arkDone()),Object.keys(CIT).length]);

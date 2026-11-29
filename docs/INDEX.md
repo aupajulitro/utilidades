@@ -290,6 +290,10 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `infoB(k)` · P(SP) · modal de un edificio de la colonia seleccionada: imagen `bic`, nivel actual y siguiente (`RQ` para «para subirlo»; si está dañado avisa) · → bic,maxL,RQ,prod,rbT,capK,reqTxt,U,P · `infoT(k)` · S.tech · modal de una tecnología: imagen `tic`, nivel actual y siguiente (laboratorio y `trq` para «para subirlo»; «Permite empezar: …» con `infoUnD`, que recorre `TDEP`, junto a `INUT`) · → tic,lv,trq,P
 - `INLS` textos largos de ambientación por nave (solo texto) · `infoBx(t,a)` bloque con título y líneas (las que empiezan por `<div` van sin `<p>`) · `infoS(t)` · S.fleet,S.tech · P(SP) · modal de una nave: imagen `sic`, «Tu flota» (`statsFl`; poder y carga con Armamento y Bodegas; `rdLost`; `exPc` con dificultad 1; `cvMax`; `SUC`, `SUR`) y «Construirla en este planeta» (`chipsS`, `tS`, `lv(p,'s')`, `shUn`/`shUnT`) · → sic,statsFl,rdLost,exPc,cvMax,tS,shUn,shUnT,chipsS,fmtT,fmt,lv,infoOpen
 
+## icons.js
+- `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, pin, clock, refugee, fog
+- `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
+
 ## ui-art.js
 - `icon(p,c)`
 - `INV` (Set de ids de investigación con imagen cargada) · `INVN` (contador de pruebas terminadas; al llegar a todas y con `S`, hace `render`) · `tic(k)` · icono de investigación: imagen `img/research/<k>.webp` si está en `INV`, si no el SVG de `TI`; lo usa la vista Laboratorio (`view`)

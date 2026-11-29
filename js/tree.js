@@ -28,7 +28,7 @@ ot=!cur&&!qd&&n===L+1&&S.cs.some(c=>c!==p&&c.rq&&c.rq.k===k),
 dn=n<=L,nx=!dn&&!cur&&!qd&&!ot&&n===Lv+1,act=cur||qd||ot,w=nx?rsWhy(p,k):'',rq=!dn&&!act?trRq(p,k,n-1,nx):[],go=nx&&!w;
 let bd='1px solid #1d2b49',bg='#0b1222',dim=1,body='',tap=0,cl='#7d8fb5';
 if(dn){bd='2px solid #2f7d5c';bg='#17233f';dim=0;cl='#e8eefb';body='<div style="color:#6fcf97">✓ investigada</div>'}
-else if(cur){bd='2px solid #f2c94c';bg='#3a3114';tap=1;cl='#e8eefb';body=`🧪 <span data-end="${p.rq.end}"></span>`}
+else if(cur){bd='2px solid #f2c94c';bg='#3a3114';tap=1;cl='#e8eefb';body=`${gly('research',12)} <span data-end="${p.rq.end}"></span>`}
 else if(qd){bd='2px solid #f2c94c';bg='#2a2410';tap=1;cl='#e8eefb';body='En cola'}
 else if(ot){bd='2px dashed #f2c94c';bg='#2a2410';tap=1;cl='#e8eefb';body='Ya se investiga en otro planeta'}
 else if(go){bd='2px solid #6fcf97';bg='#0f2a1f';tap=1;cl='#e8eefb'}

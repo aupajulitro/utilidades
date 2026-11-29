@@ -43,7 +43,8 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);backg
 .hd .tab.on{background:#1d4d41;border-width:2px;border-color:var(--ok);color:#fff;font-weight:700}
 .ic.sp{width:76px;height:76px;border:0;display:block;background:url(../img/edificios.webp) no-repeat;background-size:500% 500%;background-position:calc(var(--c)*25%) calc(var(--r)*25%)}
 .ic.sp.off{opacity:.4;filter:grayscale(1)}.ic.sp.dmg{filter:grayscale(.7) brightness(.65)}
-.ind{display:inline-flex;gap:2px;margin-left:4px}.ind i{font-style:normal;font-size:12px;opacity:.25;filter:grayscale(1)}.ind i.on{opacity:1;filter:none}
+.gi{width:1.1em;height:1.1em;vertical-align:-.2em;flex:none}.go>.gi{margin-right:6px}
+.ind{display:inline-flex;gap:2px;margin-left:4px}.ind i{font-style:normal;font-size:14px;line-height:1;opacity:.3}.ind i.on{opacity:1;color:var(--ok)}
 .tip{display:none}.tip.show{display:block}
 .info{color:var(--mu);border:1px solid var(--ln);border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;font-size:12px;margin-left:8px;cursor:pointer}
 .obn{color:var(--ok);font-weight:700;font-size:13px;animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
@@ -77,7 +78,7 @@ body:has(#mpo) #toast,body:has(#cio) #toast,body:has(#tro) #toast{z-index:25}
 #cio .ct .ic,#cio .ct .ic.sp{width:100%;height:100%;border-radius:10px;box-shadow:0 2px 8px #0009}#cio .ct .ic svg{width:60%;height:60%}
 #cio .ct i{position:absolute;font-style:normal;line-height:1;pointer-events:none}
 #cio .ct .cl{right:-3px;bottom:-3px;background:#16213a;border:1px solid var(--ln);border-radius:8px;padding:2px 5px;font-size:11px;color:var(--tx)}
-#cio .ct .cb{left:-4px;top:-6px;font-size:16px}
+#cio .ct .cb{left:-5px;top:-7px;display:grid;place-items:center;padding:3px;background:#16213a;border:1px solid var(--ln);border-radius:8px}#cio .ct .cb .gi{width:15px;height:15px;vertical-align:0}
 #cio .cix{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
 #cio .cii{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 70px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
 /* Árbol de tecnologías a pantalla completa (tree.js): capa propia #tro bajo #md (z 20); lista con scroll, tecnologías en HTML por píxeles y líneas en SVG */
