@@ -59,7 +59,14 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 .big{display:flex;justify-content:center;margin-bottom:8px}.big .ic{width:min(60vw,200px);height:min(60vw,200px);border-radius:16px}.big .ic svg{width:60%;height:60%}
 /* Botón ✕ de cierre de las modales (lo pone index.html): pegado arriba a la derecha de la tarjeta, sin ocupar alto */
 .mxw{position:sticky;top:-4px;height:0;text-align:right;z-index:2}.card button.mx{width:28px;height:28px;padding:0;border-radius:50%;background:#26344f;color:var(--tx);font-size:14px;font-weight:400;line-height:1;position:relative;top:-6px;right:-6px}
-/* Mapa de Colonización (map.js) */
-.mpw{background:#0a111d;border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin-bottom:8px}
+/* Mapa a pantalla completa (map.js): capa propia #mpo bajo #md (z 20); el toast pasa por encima mientras está abierto */
+#mpo{position:fixed;inset:0;z-index:12;background:#070c16;overscroll-behavior:contain;touch-action:none;overflow:hidden}
+#mpmap{position:absolute;inset:0}
 #mpsvg text{font-family:'Chakra Petch',system-ui,sans-serif;pointer-events:none;user-select:none;-webkit-user-select:none}#mpsvg [data-pid]{cursor:pointer}
 .mpb{stroke:#f2c94c;stroke-width:2;fill:none;animation:mpp 1.2s ease-in-out infinite}@keyframes mpp{50%{opacity:.25}}
+#mpo .mpx{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
+#mpo .mpi{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 70px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
+#mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
+#mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
+#mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
+body:has(#mpo) #toast{z-index:25}

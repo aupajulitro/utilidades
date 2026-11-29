@@ -1,9 +1,9 @@
-/* map.js — Mapa visual de Puerto → Colonización (mpView): planetas y puestos rivales en SVG alrededor del Hogar, anillos por distancia, zona fuera de alcance oscurecida, misiones en vuelo y panel del planeta tocado con los mismos botones de mapView y raidView. Zoom y arrastre con eventos de puntero.
- * Lee: S.u, S.ru, S.known, S.rk, S.cs, S.mis, S.fleet, S.tech (y, vía rules, wrP, cxN, cxPct). Escribe: nada de S ni de localStorage. Estado propio (no se guarda): MPV, MPS, MPL, MPT, MPC, MPG, MPP.
+/* map.js — Mapa visual a pantalla completa (mpOpen): planetas y puestos rivales en SVG alrededor del Hogar, anillos por distancia, zona fuera de alcance oscurecida, misiones en vuelo y panel del planeta tocado con los mismos botones de mapView y raidView. Zoom y arrastre con eventos de puntero. Se abre con el botón de Puerto; las listas de Colonización y Saqueos no cambian.
+ * Lee: S.u, S.ru, S.known, S.rk, S.cs, S.mis, S.fleet, S.tech (y, vía rules, wrP, cxN, cxPct). Escribe: nada de S ni de localStorage. Crea y borra su propio `#mpo` (no usa `#md`, para que las modales de explorar, colonizar o saquear se abran encima y al cerrarlas el mapa siga ahí). Estado propio (no se guarda): MPV, MPS, MPT, MPC, MPQ, MPG, MPP.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas; las órdenes reales son exOpen, cvOpen, openRaid, rcEx, dpEx. La posición de cada planeta sale de su id (no se guarda).
  */
 const MPR=34,MPK={x:'#76d6f2',c:'#6fcf97',r:'#e8a86a',s:'#b9a2ff',b:'#93a4c4'};
-let MPH=300,MPM=8,MPV={x:0,y:0,z:1},MPS=null,MPL=false,MPT=0,MPC=null,MPG=null;const MPP=new Map();
+let MPH=300,MPM=8,MPV={x:0,y:0,z:1},MPS=null,MPT=0,MPC=null,MPQ='',MPG=null;const MPP=new Map();
 /* Posición [x,y] de cada planeta (id → [x,y]): anillo = distancia, ángulo desde el id y un pequeño reparto para que no se pisen. Se calcula una vez por nº de planetas. */
 const mpPos=()=>{const us=[...S.u,...S.ru],k=us.length;if(MPC&&MPC.k===k)return MPC.p;const p={},g={};
 us.forEach(u=>{if(!u.id){p[u.id]=[0,0];return}(g[u.dist]=g[u.dist]||[]).push([u.id,rng(u.id*104729+17)()*6.2832])});
@@ -13,18 +13,18 @@ a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
 MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);MPC={k,p};return p};
 const mpDur=m=>m.k==='s'?spT(m.to):m.k==='b'?0:Math.ceil(U(m.to).dist*20/(1+.25*S.tech.p))*(m.k==='r'?2:1);
 const mpDot=(m,now)=>{const ps=mpPos(),a=ps[m.o!=null?m.o:0],b=ps[m.to],d=mpDur(m);if(!a||!b||!d)return null;let f=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
-function mpSvg(){const ps=mpPos(),now=Date.now(),us=[...S.u,...S.ru],h=MPH/MPV.z,rg=(2+2*S.tech.p)*MPR;
-let s=`<svg id=mpsvg viewBox="${(MPV.x-h).toFixed(1)} ${(MPV.y-h).toFixed(1)} ${(2*h).toFixed(1)} ${(2*h).toFixed(1)}" onpointerdown="mpDn(event)" onpointermove="mpMv(event)" onpointerup="mpUp(event)" onpointercancel="mpUp(event)" onwheel="mpWh(event)" style="width:100%;display:block;aspect-ratio:1;touch-action:none">`;
-for(let d=1;d<=MPM;d++)s+=`<circle r="${d*MPR}" fill="none" stroke="#2a3b5e" stroke-dasharray="3 5"/><text x="3" y="${-d*MPR-3}" font-size="9" fill="#5b6d92">${d}</text>`;
-s+=`<path fill-rule="evenodd" fill="#05080f" fill-opacity=".55" pointer-events="none" d="M-2000-2000H2000V2000H-2000Z M${rg} 0A${rg} ${rg} 0 1 0 ${-rg} 0A${rg} ${rg} 0 1 0 ${rg} 0Z"/><circle r="${rg}" fill="none" stroke="#5be3b0" stroke-opacity=".4" stroke-width="1.5" pointer-events="none"/>`;
-S.mis.forEach(m=>{const a=ps[m.o!=null?m.o:0],b=ps[m.to];if(a&&b)s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${MPK[m.k]||MPK.b}" stroke-opacity=".6" stroke-dasharray="${m.k==='b'?'2 4':'5 4'}" pointer-events="none"/>`});
+function mpSvg(){const ps=mpPos(),now=Date.now(),us=[...S.u,...S.ru],rg=(2+2*S.tech.p)*MPR;
+let s=`<svg id=mpsvg viewBox="${-MPH} ${-MPH} ${2*MPH} ${2*MPH}" onpointerdown="mpDn(event)" onpointermove="mpMv(event)" onpointerup="mpUp(event)" onpointercancel="mpUp(event)" onwheel="mpWh(event)" style="width:100%;height:100%;display:block;touch-action:none">`;
+for(let d=1;d<=MPM;d++)s+=`<circle r="${d*MPR}" fill="none" stroke="#2a3b5e" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><text data-t="1" data-x="3" data-y="${-d*MPR-3}" font-size="12" fill="#5b6d92">${d}</text>`;
+s+=`<path fill-rule="evenodd" fill="#05080f" fill-opacity=".55" pointer-events="none" d="M-2000-2000H2000V2000H-2000Z M${rg} 0A${rg} ${rg} 0 1 0 ${-rg} 0A${rg} ${rg} 0 1 0 ${rg} 0Z"/><circle r="${rg}" fill="none" stroke="#5be3b0" stroke-opacity=".4" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
+S.mis.forEach(m=>{const a=ps[m.o!=null?m.o:0],b=ps[m.to];if(a&&b)s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${MPK[m.k]||MPK.b}" stroke-opacity=".6" stroke-dasharray="${m.k==='b'?'2 4':'5 4'}" vector-effect="non-scaling-stroke" pointer-events="none"/>`});
 us.forEach(u=>{const q=ps[u.id];if(!q)return;const rv=u.id>=100,own=!rv&&P(u.id),kn=rv?S.rk.includes(u.id):S.known.includes(u.id),vis=own||kn,hu=(u.id*47+20)%360,far=!vis&&need(u)>S.tech.p,
 fill=vis?`hsl(${hu} 60% 42%)`:'#111c31',st=own?'#5be3b0':rv?'#e8a86a':vis?'#8fa3c8':'#3a4d73';
-s+=`<g data-pid="${u.id}" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})" opacity="${far?.55:1}"><circle r="22" fill="transparent"/>${MPS===u.id?'<circle r="17" fill="none" stroke="#fff" stroke-width="1.5"/>':''}${S.mis.some(m=>m.to===u.id)?'<circle r="14" class="mpb"/>':''}${rv?`<polygon points="0,-11 11,0 0,11 -11,0" fill="${fill}" stroke="${st}" stroke-width="2"/>`:`<circle r="9" fill="${fill}" stroke="${st}" stroke-width="${own?2.5:1.5}"${vis?'':' stroke-dasharray="3 3"'}/>`}${vis?`<text y="25" text-anchor="middle" font-size="10" fill="#cfd9ee">${u.name}</text>`:'<text y="4" text-anchor="middle" font-size="12" fill="#93a4c4">?</text>'}${own&&own.nj?'<text x="8" y="-8" font-size="9">🔗</text>':''}</g>`});
-S.mis.forEach(m=>{const d=mpDot(m,now);if(d)s+=`<circle id="mpd${m.to}_${m.end}" cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="4" fill="${MPK[m.k]||MPK.b}" stroke="#fff" stroke-width="1" pointer-events="none"/>`});
+s+=`<g data-pid="${u.id}" data-t="1" data-x="${q[0].toFixed(1)}" data-y="${q[1].toFixed(1)}" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})" opacity="${far?.55:1}"><circle r="22" fill="transparent"/>${MPS===u.id?'<circle r="17" fill="none" stroke="#fff" stroke-width="1.5"/>':''}${S.mis.some(m=>m.to===u.id)?'<circle r="14" class="mpb"/>':''}${rv?`<polygon points="0,-11 11,0 0,11 -11,0" fill="${fill}" stroke="${st}" stroke-width="2"/>`:`<circle r="9" fill="${fill}" stroke="${st}" stroke-width="${own?2.5:1.5}"${vis?'':' stroke-dasharray="3 3"'}/>`}${vis?`<text class="mpt" y="25" text-anchor="middle" font-size="10" fill="#cfd9ee">${u.name}</text>`:'<text y="4" text-anchor="middle" font-size="12" fill="#93a4c4">?</text>'}${own&&own.nj?'<text x="8" y="-8" font-size="9">🔗</text>':''}</g>`});
+S.mis.forEach(m=>{const d=mpDot(m,now);if(d)s+=`<circle id="mpd${m.to}_${m.end}" data-d="1" cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="4" fill="${MPK[m.k]||MPK.b}" stroke="#fff" stroke-width="1" pointer-events="none"/>`});
 return s+'</svg>'}
 /* Panel del planeta tocado: mismos botones y motivos que mapView (planetas) y raidView (puestos rivales). */
-function mpPanel(){const u=MPS!==null&&U(MPS);if(!u)return'<p class=st>Toca un planeta del mapa para ver sus datos y enviar misiones.</p>';
+function mpPanel(){const u=MPS!==null&&U(MPS);if(!u)return'';
 const rv=u.id>=100,bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+.25*S.tech.p)),fr=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:'';let kn,own=null,tit,inf,btn;
 if(rv){kn=S.rk.includes(u.id);const wp=wrP(u.id),cp=Math.round(100*cxPct(cxN(u.id)+1));tit=kn?u.name:'Puesto sin explorar';
 inf=`Distancia ${u.dist}`+(kn?` · Defensa ${rdDef(u)} · Desgaste <b style="color:${semC(wp,10,30)}">${wp}%</b> · Contraataque <b style="color:${semC(cp,20,40)}">${cp}%</b>`:'');
@@ -33,21 +33,32 @@ else if(!kn){const off=fr||(S.fleet.e<1?'Necesitas un explorador':'');btn=`<butt
 else{const off=fr||(rdN(S.fleet)<1?'Necesitas corsarios':'');btn=`<button class=go style="background:#e8a86a" ${off?'disabled':''} onclick="openRaid(${u.id})">${off?`Saquear · ${off}`:'Saquear'}</button>`+dpEx(u.id)}}
 else{own=P(u.id);kn=S.known.includes(u.id);tit=kn||own?u.name:'Planeta sin explorar';
 inf=`Distancia ${u.dist} · `+(kn||own?`Máx. de minas: metal ${u.rich[0]}, cristal ${u.rich[1]}, gas ${u.rich[2]}`:'Recursos desconocidos')+(own?'':` · Dificultad ${exDf(u.id)}/5`);
-if(own)btn=`<button class=go onclick="selPlanet(${u.id});go('b')">Ir a la colonia</button>`;
+if(own)btn=`<button class=go onclick="mpClose();selPlanet(${u.id});go('b')">Ir a la colonia</button>`;
 else{const k=kn?'c':'x',lab=kn?'Colonizar':'Explorar',have=kn?S.fleet.c:S.fleet.e,slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c;
 const off=bm?`En camino (<span data-end="${bm.end}"></span>)`:fr||(have<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'');
 btn=`<button class=go ${off?'disabled':''} onclick="${k==='c'?`cvOpen(${u.id})`:`exOpen(${u.id})`}">${off?`${lab} · ${off}`:lab+' ('+fmtT(secs)+')'}</button>`+(bm?rcEx(bm):'')}}
 return`<div class=card><div class=pl>${planet(u.id,60,!(own||kn))}<div><b>${tit}</b><div class=st>${inf}</div></div></div>${own?'<div class=tag>Colonizado</div>':''}<div style="margin-top:8px">${btn}</div></div>`}
-function mpView(){const bt=`<div class=tabs><button class=tab type=button onclick="mpList()">${MPL?'🗺️ Ver mapa':'📋 Ver lista'}</button></div>`;
-if(MPL)return bt+mapView();
-if(!MPT)MPT=setInterval(mpLive,1000);
-return`<p class=st>Alcance actual: distancia ${2+2*S.tech.p}. Misiones: ${S.mis.length}/${1+S.tech.m}. Colonias: ${S.cs.length}/${1+S.tech.c}.</p>`+bt+`<div class=mpw id=mpmap>${mpSvg()}</div><div class=tabs><button class=tab type=button onclick="mpZ(1.4)">＋</button><button class=tab type=button onclick="mpZ(1/1.4)">－</button><button class=tab type=button onclick="mpCen()">🎯 Centrar</button></div><p class=st>Verde: colonia · círculo: planeta · rombo: puesto rival · «?»: sin explorar · zona oscura: fuera de alcance · punto en el aire: misión en vuelo.</p><div id=mpan>${mpPanel()}</div>`}
-/* Cada segundo mueve los puntos de las misiones en vuelo; se para solo cuando el mapa deja de estar en pantalla. */
-function mpLive(){if(!$('#mpsvg')){clearInterval(MPT);MPT=0;return}if(!S)return;const n=Date.now();S.mis.forEach(m=>{const e=$('#mpd'+m.to+'_'+m.end),d=mpDot(m,n);if(e&&d){e.setAttribute('cx',d[0].toFixed(1));e.setAttribute('cy',d[1].toFixed(1))}})}
-function mpList(){MPL=!MPL;render()}
-function mpSel(id){MPS=id;const a=$('#mpmap'),b=$('#mpan');if(a)a.innerHTML=mpSvg();if(b)b.innerHTML=mpPanel()}
-function mpApply(){const e=$('#mpsvg');if(!e)return;const h=MPH/MPV.z;e.setAttribute('viewBox',`${(MPV.x-h).toFixed(1)} ${(MPV.y-h).toFixed(1)} ${(2*h).toFixed(1)} ${(2*h).toFixed(1)}`)}
-const mpCl=()=>{MPV.z=Math.max(1,Math.min(4,MPV.z));const l=MPH-MPH/MPV.z;MPV.x=Math.max(-l,Math.min(l,MPV.x));MPV.y=Math.max(-l,Math.min(l,MPV.y))};
+const mpIn=()=>`Alcance ${2+2*S.tech.p} · Misiones ${S.mis.length}/${1+S.tech.m} · Colonias ${S.cs.length}/${1+S.tech.c}`;
+const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.length,S.cs.map(c=>c.id+(c.nj?'n':'')),S.fleet.e,S.fleet.c,rdN(S.fleet),S.tech.p,S.tech.m,S.tech.c]);
+/* Abre el mapa a pantalla completa en su propia capa #mpo (bajo #md, para que las modales de las órdenes se abran encima). */
+function mpOpen(){if(!S)return;let o=$('#mpo');if(!o){o=document.createElement('div');o.id='mpo';document.body.appendChild(o)}
+o.innerHTML=`<div id=mpmap>${mpSvg()}</div><div class=mpi id=mpin>${mpIn()}</div><button class=mpx type=button aria-label=Cerrar onclick="mpClose()">✕</button><div class=mpz><button type=button onclick="mpZ(1.4)">＋</button><button type=button onclick="mpZ(1/1.4)">－</button><button type=button onclick="mpCen()">🎯</button></div><div id=mpan>${mpPanel()}</div>`;
+MPQ=mpSg();mpApply();if(!MPT)MPT=setInterval(mpLive,1000)}
+function mpClose(){const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null}
+/* Repinta mapa, panel y línea de estado sin tocar el zoom. */
+function mpRef(){const a=$('#mpmap'),b=$('#mpan'),c=$('#mpin');if(!a)return;a.innerHTML=mpSvg();b.innerHTML=mpPanel();c.textContent=mpIn();mpApply()}
+/* Cada segundo mueve los puntos de las misiones en vuelo, pone los tiempos del panel y repinta si han cambiado misiones, flota o planetas (sin modal encima ni gesto en curso); se para solo cuando el mapa se cierra. */
+function mpLive(){if(!$('#mpo')){clearInterval(MPT);MPT=0;return}if(!S){mpClose();return}const n=Date.now();
+S.mis.forEach(m=>{const e=$('#mpd'+m.to+'_'+m.end),d=mpDot(m,n);if(e&&d){e.setAttribute('cx',d[0].toFixed(1));e.setAttribute('cy',d[1].toFixed(1))}});
+document.querySelectorAll('#mpan [data-end]').forEach(e=>{e.textContent=fmtT(Math.max(0,Math.ceil((+e.dataset.end-n)/1000)))});
+const q=mpSg();if(q!==MPQ&&$('#md').style.display==='none'&&!MPP.size){MPQ=q;mpRef()}}
+function mpSel(id){MPS=id===MPS?null:id;mpRef()}
+function mpApply(){const e=$('#mpsvg');if(!e)return;const w=e.clientWidth||innerWidth,hh=e.clientHeight||innerHeight,u=2*MPH/MPV.z/Math.min(w,hh),pr=6+3*Math.min(1,(MPV.z-1)/2),gs=u*pr/9;
+e.setAttribute('viewBox',`${(MPV.x-w*u/2).toFixed(1)} ${(MPV.y-hh*u/2).toFixed(1)} ${(w*u).toFixed(1)} ${(hh*u).toFixed(1)}`);
+e.querySelectorAll('[data-t]').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${gs.toFixed(4)})`));
+e.querySelectorAll('.mpt').forEach(t=>{t.style.display=MPV.z<1.8?'none':''});
+e.querySelectorAll('[data-d]').forEach(c=>c.setAttribute('r',(5*gs).toFixed(2)))}
+const mpCl=()=>{const e=$('#mpsvg'),w=e?e.clientWidth||innerWidth:innerWidth,hh=e?e.clientHeight||innerHeight:innerHeight;MPV.z=Math.max(1,Math.min(5,MPV.z));const u=2*MPH/MPV.z/Math.min(w,hh),lx=Math.max(0,MPH-w*u/2),ly=Math.max(0,MPH-hh*u/2);MPV.x=Math.max(-lx,Math.min(lx,MPV.x));MPV.y=Math.max(-ly,Math.min(ly,MPV.y))};
 function mpZ(f){MPV.z*=f;mpCl();mpApply()}
 function mpCen(){const q=MPS!==null&&mpPos()[MPS];if(q){MPV.z=Math.max(MPV.z,2.5);MPV.x=q[0];MPV.y=q[1]}else MPV={x:0,y:0,z:1};mpCl();mpApply()}
 /* Punteros: un dedo arrastra, dos dedos hacen zoom, un toque sin mover selecciona el planeta. */
@@ -56,6 +67,7 @@ function mpDn(e){MPP.set(e.pointerId,[e.clientX,e.clientY]);if(MPP.size===1){con
 function mpMv(e){const o=MPP.get(e.pointerId);if(!o||!MPG)return;MPP.set(e.pointerId,[e.clientX,e.clientY]);
 if(MPP.size>1){const d=mpD();if(MPG.d)mpZ(d/MPG.d);MPG.d=d;return}
 if(!MPG.mv){if(Math.hypot(e.clientX-MPG.x,e.clientY-MPG.y)<6)return;MPG.mv=1;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}}
-const k=2*MPH/MPV.z/e.currentTarget.clientWidth;MPV.x-=(e.clientX-o[0])*k;MPV.y-=(e.clientY-o[1])*k;mpCl();mpApply()}
-function mpUp(e){const g=MPG;MPP.delete(e.pointerId);if(!MPP.size){MPG=null;if(g&&!g.mv&&g.pid!==null&&e.type==='pointerup')mpSel(g.pid)}}
+const k=2*MPH/MPV.z/Math.min(e.currentTarget.clientWidth,e.currentTarget.clientHeight);MPV.x-=(e.clientX-o[0])*k;MPV.y-=(e.clientY-o[1])*k;mpCl();mpApply()}
+function mpUp(e){const g=MPG;MPP.delete(e.pointerId);if(!MPP.size){MPG=null;if(g&&!g.mv&&e.type==='pointerup')mpSel(g.pid)}}
 function mpWh(e){e.preventDefault();mpZ(e.deltaY<0?1.2:1/1.2)}
+addEventListener('resize',()=>mpApply());
