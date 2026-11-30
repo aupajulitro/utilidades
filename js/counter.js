@@ -6,7 +6,7 @@ function cxHit(c){const p=S.cs[Math.floor(Math.random()*S.cs.length)],r=U(c.from
 if(S.sh>0)x=`Contraataque de ${r} contra ${z}: el escudo lo detiene.`;
 else if(Math.random()>=Math.min(.85,.3+.05*(c.n-2))*(1-defRed(p)))x=`Contraataque de ${r} contra ${z}: tus defensas lo repelen.`;
 else{const pool=R(p),lo={};for(const k of['m','c','g']){lo[k]=Math.floor(pool[k]*.2);pool[k]-=lo[k]}
-const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));let d='';if(ok.length){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);d=` ${B[k].n} dañado.`}
+const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));let d='';if(ok.length){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{})[k]='c';d=` ${B[k].n} dañado.`}
 x=`Contraataque de ${r} en ${z}: roban ${lo.m} de metal, ${lo.c} de cristal y ${lo.g} de gas.${d}`}
 S.ev=x;histAdd('c',p.id,x);toast(x,p.id,'b')}
 function cxRun(now,dt){if(!S.cx.length)return false;

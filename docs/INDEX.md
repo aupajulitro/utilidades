@@ -9,7 +9,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `fmt(n)`
 - `fmtT(s)`
 - `rng(a)`
-- `semC(v,g,y)` · color semántico (verde `#6fcf97` / amarillo `#f2c94c` / rojo `#ff8a8a`): con `g>y` más alto es mejor (≥g verde, ≥y amarillo), con `g<y` más bajo es mejor (<g verde, <y amarillo); lo usan `raidView` (desgaste) y `mUpd` (éxito)
+- `semC(v,g,y)` · color semántico (verde `#6fcf97` / amarillo `#f2c94c` / rojo `#ff8a8a`): con `g>y` más alto es mejor (≥g verde, ≥y amarillo), con `g<y` más bajo es mejor (<g verde, <y amarillo); lo usan `raidView` (desgaste), `mUpd` (éxito de saqueo), `tick` (rebelión, `semC(rb,40,50)`) y `exLn` (éxito de explorar/colonizar, `semC(pc,70,40)`)
 
 ## state.js
 - `S` · localStorage getItem:je_v,getItem:je_code · también `V` (pestaña: b Colonia · i Laboratorio · f Astillero · p Puerto · e Imperio), `SUBP`/`SUBE` (al arrancar: c y s; sub-pestaña de Puerto: c Colonización, s Saqueos, m Misiones; de Imperio: s Estadísticas, x Comercio, q Colas; no se guardan) y `TABMAP` (ids antiguos m,r,x,q → [pestaña, sub-pestaña]; lo usan state al leer `je_v` y `go`)
@@ -68,18 +68,18 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `done(m)` · S.fg · exploración de zona (`m.to` ≥ 1000): con éxito añade la zona a `S.fg` y el texto sale de `fgTx` (a cuántos planetas y puestos rivales desvela); el resto, igual · S.rk,S.known,S.fleet,S.rd,S.wr,S.cnt,S.cs,S.ev,S.tech,S.un · exploración y colonización con `n`/`pr`: tirada con `m.pr` (en exploración con éxito y `n`, `exEvt` puede añadir un evento: su texto va tras el de la exploración, en aviso e historial), se gastan todas las unidades (si falla una colonización, los recursos del convoy vuelven al origen; sin hueco de colonia vuelven los colonizadores; sin `n` = misión antigua, éxito seguro) · saqueo con flota mixta; en éxito, 12 % de desbloquear el Carguero; colonización: los recursos del convoy (`m.res`) se suman a la colonia nueva o, sin hueco, vuelven al planeta de origen (`m.o`) · misiones de vuelta (`k:'b'`) → `rcDone` (no se anotan en el historial) · saqueo (`r`), exploración y colonización (`x`) anotan su resultado con `histAdd` · → exEvt,norm,toast,rdPct,rdLoot,rdLost,rdTy,mFl,cxPlan,P,R,supDone,rcDone,histAdd
 - `supDone(m)` · S.fleet,S.ev · llegada de una misión de suministros (`m.k==='s'`): 70 % llega todo y las naves vuelven; 20 % saqueo parcial (se pierde 30-70 % de la carga, cada nave 30 %); 10 % pérdida total · suma la carga a `R(destino)` (si el destino ya no existe, al origen o al hogar) · anota el resultado en el historial (`s`) · → toast,P,R,U,histAdd
 - `visitor()` · S.cs,S.rf,S.ev,S.tech · p.b · el botín ignora las tecnologías `i` (Convoyes), `h` (Mantenimiento) y `s` (Espionaje) al sumar niveles de tecnología, y los edificios `v` (Estación de vigilancia) y `r` (Portal al Arca) al sumar niveles de edificios · → toast,histAdd
-- `attack(p)` · S.cnt,S.ev · p.rb,p.b,p.dm · → toast,histAdd
+- `attack(p)` · S.cnt,S.ev · p.rb,p.b,p.dm,p.dc (causa `a`) · → toast,histAdd
 - `advance(now)` · próxima visita a los 15-30 min (÷ (1 + 0,15 × niveles de Puerto comercial)) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.rr,p.dm,p.q,p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,startNextR,evento,histRes,cxRun,rtRun
 - `genRU()` · → rng
 
 ## events.js
-- `warnP(p)` · p.b,p.dm
-- `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.b · → warnP,prod,toast,histAdd
+- `warnP(p)` · p.b,p.dm · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
+- `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.dc,p.b · el meteorito anota la causa `m` · → warnP,prod,toast,histAdd
 - `exEvt(to,end)` · S.tech,S.bo,S.sh,S.cs · evento al explorar con éxito (si sale `exEvP`): piratas (solo al explorar un planeta o puesto, `to`<1000; en zonas no salen; 25 % − 3 pts × Espionaje; roban (12 − 2 × Espionaje) % del Hogar, mín. 2 %; el escudo los anula), anomalía (reparto 40:35 con las ruinas; +25 % de producción en todas las colonias durante 20 + 5 × Espionaje min, `S.bo`) o ruinas (15 + 5 × Espionaje min de producción del Hogar); devuelve el texto ('' si no hay) · → exEvP,prod,R,U
 
 ## counter.js
 - `cxPlan(to,n)` · S.cx,S.tr · resta los saqueos olvidados (`cxE`) y, con n efectivo ≥3, probabilidad `cxPct(n)` (15 % +10 % por saqueo extra, máx. 60 %); programa el golpe a 5-10 min con el n efectivo · → cxE,cxPct
-- `cxHit(c)` · S.cx,S.sh,S.cs,S.ev · p.dm · resuelve: escudo → nada; si no, 30 % +5 % por saqueo sobre 2 (máx. 85 %) × (1−defRed); roba 20 % y daña un edificio · → defRed,histAdd,toast
+- `cxHit(c)` · S.cx,S.sh,S.cs,S.ev · p.dm,p.dc (causa `c`) · resuelve: escudo → nada; si no, 30 % +5 % por saqueo sobre 2 (máx. 85 %) × (1−defRed); roba 20 % y daña un edificio · → defRed,histAdd,toast
 - `cxRun(now,dt)` · S.cx · lanza los pendientes; si dt>120 (ausente) los aplaza 2 min
 
 ## actions.js
@@ -180,7 +180,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## storage.js
 - `DB`
-- `norm(p)` · p.bq,p.sqq,p.rqq,p.b,p.rb0,p.rb,p.dm,p.q,p.rr,p.st
+- `norm(p)` · p.bq,p.sqq,p.rqq,p.b,p.rb0,p.rb,p.dm,p.dc,p.q,p.rr,p.st
 - `key()`
 - `escH(s)` escapa `& < > " ' `` para pintar texto en HTML · `san(o)` · S · sanea recursivamente lo que llega de fuera (quita `< > " ' ``, acota números a ±1e15, recorta arrays y textos de más de 2.000, descarta claves `__proto__`/`constructor`/`prototype`, anidado máx. 24); cuenta lo corregido en `SAN` (global de módulo) · `okS(d)` · ¿tiene `d` la forma mínima de una partida? (`t`, `u`, `tech`, `fleet`, `cs` con `id`, `b` y `r`) · `cdWeak(c)` ¿código de menos de 10 caracteres? · `cdHint()` pinta el aviso de código corto bajo el campo del login · `cdGen()` rellena el campo con un código largo aleatorio (`crypto.getRandomValues`, 16 caracteres en grupos de 4) y avisa
 - `ET` (ETag de la última carga/guardado; global de módulo, no va en S), `SV` (guardando), `CK` (comprobando)

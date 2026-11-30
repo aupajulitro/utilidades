@@ -37,7 +37,7 @@ S.ev=`${who} han visitado ${U(p.id).name} y dejan ${g.m} de metal, ${g.c} de cri
 function attack(p){const n=U(p.id).name;
 if(Math.random()>=rebWin(p)){p.rb=Math.max(0,p.rb-3);S.cnt.rep++;S.ev=`Ataque separatista repelido en ${n}.`;histAdd('a',p.id,S.ev);toast(S.ev,p.id,'b');return}
 const pool=R(p),st={};for(const k of['m','c','g']){st[k]=Math.floor(pool[k]*.2);pool[k]-=st[k]}
-const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));let d='';if(ok.length){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);d=` ${B[k].n} dañado.`}
+const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));let d='';if(ok.length){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{})[k]='a';d=` ${B[k].n} dañado.`}
 S.ev=`Ataque separatista en ${n}: roban ${st.m} de metal, ${st.c} de cristal y ${st.g} de gas.${d}`;histAdd('a',p.id,S.ev);toast(S.ev,p.id,'b')}
 function advance(now){const dt=Math.min((now-S.t)/1000,172800);S.t=now;if(dt<=0)return false;if(S.sh>0&&dt<=120)S.sh=Math.max(0,S.sh-dt*1000);
 S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dt)}});

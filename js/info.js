@@ -99,7 +99,7 @@ const infoBox=(t,d,u,r)=>`<div style="border-top:1px solid var(--ln);margin-top:
 function infoOpen(img,name,sub,lore,sum,boxes){const m=$('#md');m.style.display='flex';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${img}</div><div style="text-align:center"><b style="font-size:18px">${name}</b><div class=st>${sub}</div></div><p style="color:var(--tx);line-height:1.5;margin:10px 0 6px">${lore}</p><p class=st style="margin:0">${sum}</p>${boxes}<button class=go style="margin-top:12px" onclick="closeM()">Cerrar</button></div>`;m.firstChild.scrollTop=0}
 function infoB(k){const p=P(SP);if(!p||!B[k])return;const L=p.b[k],mx=maxL(p,k),dm=p.dm&&p.dm.includes(k),eff=l=>l||'zacmg'.includes(k)?INEB[k](l,p,infQ(p,k,l)):'Aún sin efecto.';
-let h=infoBox(`Nivel actual (${L})`,(dm?gly('warn')+' Dañado: no funciona hasta que lo repares. ':'')+eff(L),infoUnB(p,k,L));
+let h=infoBox(`Nivel actual (${L})`,(dm?gly('warn')+' '+dmTx(p,k)+'. ':'')+eff(L),infoUnB(p,k,L));
 h+=L<mx?infoBox(`Nivel siguiente (${L+1})`,eff(L+1),infoUnB(p,k,L+1),RQ(p,k,L+1).join(', ')):'<p class=st style="margin-top:10px">Nivel máximo en este planeta.</p>';
 infoOpen(bic(k,L,dm),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h)}
 const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b>${a.filter(Boolean).map(x=>x.startsWith('<div')?x:`<p>${x}</p>`).join('')}</div>`;

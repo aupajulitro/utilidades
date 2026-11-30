@@ -17,7 +17,7 @@ const okS=d=>!!d&&typeof d==='object'&&typeof d.t==='number'&&Array.isArray(d.u)
 const cdWeak=c=>!!c&&c.trim().length<10;
 function cdHint(){const e=$('#cdw');if(e)e.textContent=cdWeak($('#cd').value)?'Código corto: cualquiera podría adivinarlo y entrar en tu partida. Para una partida nueva, usa uno largo.':''}
 function cdGen(){const a=new Uint8Array(16),c='abcdefghjkmnpqrstuvwxyz23456789';crypto.getRandomValues(a);const s=Array.from(a,x=>c[x%c.length]).join('').replace(/(.{4})(?=.)/g,'$1-');$('#cd').value=s;const e=$('#cdw');if(e)e.textContent='Apúntalo: es la llave de tu partida. Si ya tienes una partida, no lo uses aquí (se crearía una nueva).'}
-function norm(p){p.bq=p.bq||[];p.sqq=p.sqq||[];p.rqq=p.rqq||[];for(const k of['o','k','w','t','p','v','r'])p.b[k]=p.b[k]||0;if(p.b.z==null)p.b.z=Math.min(10,Math.max(0,Math.max(...['m','c','g','a','s','l','u','d','h','w','t','p'].map(x=>p.b[x]||0))-2));p.rb0=p.rb0??(p.id?8+(p.id*7)%23:10);p.rb=p.rb??p.rb0;p.dm=p.dm||[];p.st=p.st||0;if(p.q&&p.q.rep){p.rr={k:p.q.k,end:Math.min(p.q.end,Date.now()+repT(p,p.q.k)*1000),c:p.q.c};delete p.q}}
+function norm(p){p.bq=p.bq||[];p.sqq=p.sqq||[];p.rqq=p.rqq||[];for(const k of['o','k','w','t','p','v','r'])p.b[k]=p.b[k]||0;if(p.b.z==null)p.b.z=Math.min(10,Math.max(0,Math.max(...['m','c','g','a','s','l','u','d','h','w','t','p'].map(x=>p.b[x]||0))-2));p.rb0=p.rb0??(p.id?8+(p.id*7)%23:10);p.rb=p.rb??p.rb0;p.dm=p.dm||[];p.dc=p.dc||{};p.st=p.st||0;if(p.q&&p.q.rep){p.rr={k:p.q.k,end:Math.min(p.q.end,Date.now()+repT(p,p.q.k)*1000),c:p.q.c};delete p.q}}
 const key=()=>encodeURIComponent(code.replace(/[.$#\[\]\/]/g,'_'));
 let ET=null,SV=0,CK=0;
 async function save(){if(!S||!code||SV)return;SV=1;advance(Date.now());
