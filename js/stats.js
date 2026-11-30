@@ -12,7 +12,7 @@ return `<div class=card><b>Mejoras temporales</b>`+r(gly('accel')+' Aceleradores
 const statsShips=()=>{const ty=Object.keys(SH).filter(t=>shUn(t)||statsFl(t)>0),td=(x)=>`<td style="text-align:right">${x}</td>`;
 let h=`<div class=card><b>Naves</b><table style="width:100%;margin-top:8px;border-collapse:collapse"><tr class=st><td></td>${['Total','Poder','Carga','Pérdidas'].map(x=>td(x)).join('')}</tr>`;
 ty.forEach(t=>{const d=SH[t],f=S.fleet[t]||0,tt=statsFl(t),ft=tt-f;let po='—',cg='—',ls='—';
-if(d.pw){po=sn(d.pw*(1+.1*(S.tech.a||0)));cg=fmt(Math.round(d.cg*(1+.25*(S.tech.b||0))));ls=sn(rdLost(1,t)*100)+' %'}
+if(d.pw){po=sn(d.pw*(1+LVP.ar*(S.tech.a||0)));cg=fmt(Math.round(d.cg*(1+LVP.bc*(S.tech.b||0))));ls=sn(rdLost(1,t)*100)+' %'}
 else if(t==='c'&&cvMax())cg=fmt(cvMax());else if(t==='s')cg=fmt(SUC);
 h+=`<tr><td>${d.n}</td>${td('<b>'+fmt(tt)+'</b>'+(ft>0?'<div class=st>'+fmt(ft)+' en vuelo</div>':''))}${td(po)}${td(cg)}${td(ls)}</tr>`});
 return h+`</table><p class=st>Total = en casa + en vuelo. Valores con tus mejoras: Armamento (poder), Bodegas de carga (carga) y Blindaje de campaña (% de naves que se pierden en un saqueo fallido). El colonizador lleva esa carga de cada recurso con Convoyes. Éxito por unidad con dificultad 1: explorador <b>${Math.round(100*exPc('x',0,1))} %</b> (Espionaje), colonizador <b>${Math.round(100*exPc('c',0,1))} %</b> (Colonización).</p></div>`};

@@ -36,9 +36,9 @@ const RQN=3,rqUsed=p=>(p.rq?1:0)+(p.rqq||[]).length,rqL=(p,k)=>(S.tech[k]||0)+(p
 const vb=p=>{const b={...p.b};if(p.q)b[p.q.k]++;(p.bq||[]).forEach(it=>b[it.k]++);return b};
 const need=u=>Math.max(0,Math.ceil((u.dist-2)/2));
 const rdDef=u=>Math.ceil(u.dist*u.dist/2)+2;
-const rdPct=(fl,u)=>Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+.1*(S.tech.a||0))-rdDef(u)))),rdLost=(n,t)=>n*SH[t].ls*(50-10*(S.tech.f||0))/5000;
+const rdPct=(fl,u)=>Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+LVP.ar*(S.tech.a||0))-rdDef(u)))),rdLost=(n,t)=>n*SH[t].ls*(100-Math.round(100*LVP.bf)*(S.tech.f||0))/10000;
 const RDN=10,wrW=(id,now=Date.now())=>{const e=S.wr&&S.wr['p'+id];return e?e.w*Math.max(0,Math.min(1,1-(now-e.t)/864e5)):0},wrP=id=>Math.round(100*(1-Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(id))));
-const rdLoot=(fl,u)=>{const f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id)),mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+.25*(S.tech.b||0))),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
+const rdLoot=(fl,u)=>{const f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id)),mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+LVP.bc*(S.tech.b||0))),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
 const mtL=()=>Math.max(...S.cs.map(p=>'zaslu'.concat('hokwtpdv').split('').reduce((a,k)=>a+(p.b[k]||0),0)));
 /* Dependencias entre tecnologías (TDEP, tabla única): {tecnología:[[requisito,nivel],…]}. Se piden solo para EMPEZAR (nivel 1; trq con L===0) y tree.js las usa para dibujar las líneas. Convoyes (i) escala con su nivel (trC: el nivel L+1 pide el doble de L+1); Mantenimiento (h) y los saqueos (f, r) suman además sus propios requisitos. */
 const TDEP={s:[['p',1]],m:[['p',2]],n:[['l',2]],q:[['l',1]],x:[['l',1]],e:[['l',1]],d:[['l',1]],c:[['p',1]],h:[['d',1]],b:[['y',1]],a:[['y',1]],f:[['a',1]],r:[['p',2]],i:[['c',2],['p',2]],v:[['b',5],['a',5],['f',3],['r',3]]};

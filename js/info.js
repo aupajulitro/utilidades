@@ -69,9 +69,9 @@ l:L=>`Almacén y Fábrica de drones pueden llegar al nivel ${2*L}.`,
 y:L=>L?'Puedes saquear puestos rivales.':'',
 q:L=>`${1+L} hueco${L?'s':''} en las colas de obras y de naves de cada planeta.`,
 e:L=>`+${Math.round(100*LVP.ee*L)} % de producción en todas las minas.`,
-b:L=>`+${25*L} % de capacidad de carga de las naves de saqueo.`,
-a:L=>`+${10*L} % de poder de ataque en saqueos.`,
-f:L=>`−${20*L} % de naves perdidas en un saqueo fallido.`,
+b:L=>`+${Math.round(100*LVP.bc*L)} % de capacidad de carga de las naves de saqueo.`,
+a:L=>`+${Math.round(100*LVP.ar*L)} % de poder de ataque en saqueos.`,
+f:L=>`−${Math.round(100*LVP.bf*L)} % de naves perdidas en un saqueo fallido.`,
 r:L=>`Desgaste del botín por saqueo: ×${infN(LVP.rt[0]+LVP.rt[1]*L)}.`,
 v:L=>L?'Puedes construir el Acorazado (requiere Astillero de nivel 4).':'',
 i:L=>L?`Cada colonizador puede llevar hasta ${fmt(cvAt(L))} de cada recurso.`:'',
@@ -106,7 +106,7 @@ const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;
 /* Modal de una nave del Astillero (la ⓘ de sus tarjetas): como infoB/infoT, pero sin niveles: cuántas tienes, lo que hacen con tus mejoras y lo que cuesta y exige construirla. Solo lectura. */
 function infoS(t){const p=P(SP),d=SH[t];if(!p||!d)return;const hm=S.fleet[t]||0,tt=statsFl(t),a=S.tech.a||0,b=S.tech.b||0,s=lv(p,'s');
 const st=[`En casa: <b>${hm}</b> · en vuelo: <b>${tt-hm}</b> · total: <b>${tt}</b>`];
-if(d.pw)st.push(`Poder ${infN(d.pw*(1+.1*a))} · carga ${fmt(Math.round(d.cg*(1+.25*b)))} (con tus mejoras).`,`Si un saqueo falla, se pierde un ${Math.round(100*rdLost(1,t))} % de las naves de este modelo enviadas (con tu Blindaje).`);
+if(d.pw)st.push(`Poder ${infN(d.pw*(1+LVP.ar*a))} · carga ${fmt(Math.round(d.cg*(1+LVP.bc*b)))} (con tus mejoras).`,`Si un saqueo falla, se pierde un ${Math.round(100*rdLost(1,t))} % de las naves de este modelo enviadas (con tu Blindaje).`);
 if(t==='e')st.push(`Éxito por unidad: ${Math.round(100*exPc('x',0,1))} % en un planeta de dificultad 1 (con tu Espionaje); baja ${Math.round(100*LVP.xd)} puntos por cada punto más de dificultad.`);
 if(t==='c')st.push(`Éxito por unidad: ${Math.round(100*exPc('c',0,1))} % en un planeta de dificultad 1 (con tu Colonización); baja ${Math.round(100*LVP.xd)} puntos por cada punto más de dificultad.`,cvMax()?`Puede llevar hasta ${fmt(cvMax())} de cada recurso (Convoyes de colonización).`:'Sin Convoyes de colonización no lleva recursos.');
 if(t==='s')st.push(`Carga ${fmt(SUC)} por nave. Riesgo en ruta: ${Math.round(100*SUR.tot)} % de perder todo y ${Math.round(100*SUR.par)} % de saqueo parcial.`);
