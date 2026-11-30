@@ -3,14 +3,14 @@
  * NO debe: mutar S, llamar a toast/render ni tocar storage.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)));
-const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+.15*lv(p,'l'))/ef(p)));
-const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+.15*lv(p,'s'))/ef(p)));
+const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)));
+const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)));
 const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L))]));
 const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a));
-const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+.1*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?.5:1)*(S.bo>Date.now()?1.25:1)*(arkBn(p)?1.1:1)};
+const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?.5:1)*(S.bo>Date.now()?1.25:1)*(arkBn(p)?1.1:1)};
 const lv=(p,k)=>p.dm&&p.dm.includes(k)?0:p.b[k];
 const arkDone=()=>'smchwa'.split('').every(k=>((S.ark||{})[k]||0)>=5),arkBn=p=>arkDone()&&(!p.id||lv(p,'r')>0);
-const rbT=p=>Math.max(0,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-4*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?10:0)));
+const rbT=p=>Math.max(0,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-LVP.oc*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?10:0)));
 const defRed=p=>Math.min(LVP.dx,LVP.w*lv(p,'w')+LVP.t*lv(p,'t')),rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
 const RQ=(p,k,tL,b=p.b)=>{const o=[],nd=(x,n)=>{if((b[x]||0)<n)o.push(`${B[x].n} ${n}`)};
 if(!'zok'.includes(k))nd('z',tL-2);
@@ -26,7 +26,7 @@ if((k==='a'||k==='d')&&tL>2*(S.tech.l||0))o.push(`Logística ${Math.ceil(tL/2)}`
 if(k==='t'){nd('l',4);nd('w',tL)}
 return o};
 const reqTxt=k=>(!'zok'.includes(k)?' Máx. nivel: Centro de mando + 2.':'')+({m:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',c:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',g:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',l:' Máx. nivel: Universidad + 2.',h:' Requiere Almacén 5 y Astillero 1.',v:' Requiere Laboratorio 2.',p:' Requiere Almacén 4 y Astillero 2.',w:' Requiere Mina de metal 3. Máx. nivel: el doble de Ingeniería defensiva.',a:' Máx. nivel: el doble de Logística.',d:' Máx. nivel: el doble de Logística.',t:' Requiere Laboratorio 4 y nivel igual o menor que las Murallas. Máx. nivel: el doble de Ingeniería defensiva.',r:' Solo en colonias y con el Arca completa.'}[k]||'');
-const repC=(p,k)=>Object.fromEntries(Object.entries(cost(B[k].b,B[k].f,p.b[k]-1)).map(([x,v])=>[x,Math.ceil(v/10)])),repT=(p,k)=>Math.max(5,Math.round(.25*tB(k,Math.max(0,p.b[k]-1),p)*(1-.15*(S.tech.h||0))));
+const repC=(p,k)=>Object.fromEntries(Object.entries(cost(B[k].b,B[k].f,p.b[k]-1)).map(([x,v])=>[x,Math.ceil(v/10)])),repT=(p,k)=>Math.max(5,Math.round(.25*tB(k,Math.max(0,p.b[k]-1),p)*(1-LVP.mt*(S.tech.h||0))));
 const CM={m:1,c:.75,g:.5},capK=(p,k)=>Math.round(CM[k]*cap(p)),capN=(p,k)=>p.nj?mem().reduce((a,q)=>a+capK(q,k),0):capK(p,k),prodN=(p,i)=>p.nj?mem().reduce((a,q)=>a+prod(q,i),0):prod(p,i);
 const maxL=(p,k)=>k in IDX?U(p.id).rich[IDX[k]]:B[k].max;
 const tot=()=>{const r={m:0,c:0,g:0};S.cs.forEach(p=>{if(!p.nj)for(const k in r)r[k]+=p.r[k]});for(const k in r)r[k]+=S.net[k]||0;return r};
@@ -37,8 +37,8 @@ const vb=p=>{const b={...p.b};if(p.q)b[p.q.k]++;(p.bq||[]).forEach(it=>b[it.k]++
 const need=u=>Math.max(0,Math.ceil((u.dist-2)/2));
 const rdDef=u=>Math.ceil(u.dist*u.dist/2)+2;
 const rdPct=(fl,u)=>Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+.1*(S.tech.a||0))-rdDef(u)))),rdLost=(n,t)=>n*SH[t].ls*(50-10*(S.tech.f||0))/5000;
-const RDN=10,wrW=(id,now=Date.now())=>{const e=S.wr&&S.wr['p'+id];return e?e.w*Math.max(0,Math.min(1,1-(now-e.t)/864e5)):0},wrP=id=>Math.round(100*(1-Math.pow(.85+.03*(S.tech.r||0),wrW(id))));
-const rdLoot=(fl,u)=>{const f=Math.pow(.85+.03*(S.tech.r||0),wrW(u.id)),mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+.25*(S.tech.b||0))),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
+const RDN=10,wrW=(id,now=Date.now())=>{const e=S.wr&&S.wr['p'+id];return e?e.w*Math.max(0,Math.min(1,1-(now-e.t)/864e5)):0},wrP=id=>Math.round(100*(1-Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(id))));
+const rdLoot=(fl,u)=>{const f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id)),mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+.25*(S.tech.b||0))),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
 const mtL=()=>Math.max(...S.cs.map(p=>'zaslu'.concat('hokwtpdv').split('').reduce((a,k)=>a+(p.b[k]||0),0)));
 /* Dependencias entre tecnologías (TDEP, tabla única): {tecnología:[[requisito,nivel],…]}. Se piden solo para EMPEZAR (nivel 1; trq con L===0) y tree.js las usa para dibujar las líneas. Convoyes (i) escala con su nivel (trC: el nivel L+1 pide el doble de L+1); Mantenimiento (h) y los saqueos (f, r) suman además sus propios requisitos. */
 const TDEP={s:[['p',1]],m:[['p',2]],n:[['l',2]],q:[['l',1]],x:[['l',1]],e:[['l',1]],d:[['l',1]],c:[['p',1]],h:[['d',1]],b:[['y',1]],a:[['y',1]],f:[['a',1]],r:[['p',2]],i:[['c',2],['p',2]],v:[['b',5],['a',5],['f',3],['r',3]]};
@@ -54,8 +54,8 @@ const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||
 const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
 const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
 const SUC=500,SUR={tot:.1,par:.2,lo:[.3,.7],ship:.3},spT=to=>Math.ceil(Math.max(1,U(to).dist)*20/(1+.25*S.tech.p)*1.5),spTx=m=>' ('+m.n+(m.n>1?' naves':' nave')+')';
-const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{const p=Math.max(.1,Math.min(.9,(k==='x'?.5+.08*(S.tech.s||0):.4+.08*(S.tech.c||0))-.08*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
-const exEvP=()=>.1+.03*(S.tech.s||0);
+const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{const p=Math.max(.1,Math.min(.9,(k==='x'?LVP.xb+LVP.xs*(S.tech.s||0):LVP.cb+LVP.xs*(S.tech.c||0))-LVP.xd*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
+const exEvP=()=>LVP.ev[0]+LVP.ev[1]*(S.tech.s||0);
 /* Dificultad máxima de los planetas y puestos que quedan ya explorados al desvelar una zona: Espionaje − 1 (0 = ninguno); exAv(L) con un nivel dado (la usa info.js), exAu() con el actual. */
 const exAv=L=>Math.max(0,L-1),exAu=()=>exAv(S.tech.s||0);
 const avT=(p,c)=>{let t=0;for(const k in c){const m=c[k]-R(p)[k];if(m<=0)continue;if(c[k]>capN(p,k))return -1;const q=prodN(p,IDX[k]);if(q<=0)return -2;t=Math.max(t,m/q)}return t};

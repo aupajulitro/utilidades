@@ -43,8 +43,8 @@ v:'El casco de un acorazado es una ciudad con motores. Reunir en un solo diseño
 i:'Los primeros colonos llegaban con lo puesto. Con convoyes, la colonia nueva nace con provisiones, herramientas y un colchón para los primeros días, que son los más duros.',
 h:'Una colonia sana repara antes de que algo se rompa. Los equipos de mantenimiento llevan sus herramientas a todas partes y ya saben de memoria dónde fallan las cosas.',
 s:'Sensores silenciosos, mapas robados y un par de infiltrados con buena memoria. El espionaje aumenta la probabilidad de que un explorador vuelva con información, hace más frecuentes los hallazgos en ruta y reduce el riesgo de piratas.'};
-/* Qué da cada nivel L de un edificio: (L,p,q) con q = copia de la colonia con ese edificio a nivel L. Las cifras por nivel de los edificios sin fórmula en rules salen de sus descripciones en data.js. */
-const infN=x=>String(+x.toFixed(2)).replace('.',','),infS=L=>Math.round(100*(1-1/(1+.15*L))),infQ=(p,k,L)=>({...p,b:{...p.b,[k]:L},dm:(p.dm||[]).filter(x=>x!==k)});
+/* Qué da cada nivel L de un edificio: (L,p,q) con q = copia de la colonia con ese edificio a nivel L. Las cifras por nivel salen de LVP (data.js) cuando también las usan las fórmulas; las que viven en engine, trade, events, stats o map siguen escritas a mano (ver BACKLOG). */
+const infN=x=>String(+x.toFixed(2)).replace('.',','),infS=L=>Math.round(100*(1-1/(1+LVP.lb*L))),infQ=(p,k,L)=>({...p,b:{...p.b,[k]:L},dm:(p.dm||[]).filter(x=>x!==k)});
 const infM=k=>(L,p,q)=>{const r=prod(q,IDX[k]);return `Produce ${infN(r)}/s (${fmt(r*3600)}/h). Tendencia de rebelión del planeta: ${infN(rbT(q))} %.`};
 const INEB={z:L=>`Los demás edificios (salvo Ocio y Parque) pueden llegar al nivel ${L+2}.`,m:infM('m'),c:infM('c'),g:infM('g'),
 a:(L,p,q)=>`Capacidad de la colonia: ${fmt(capK(q,'m'))} de metal, ${fmt(capK(q,'c'))} de cristal y ${fmt(capK(q,'g'))} de gas.`,
@@ -53,14 +53,14 @@ l:L=>`Permite investigar tecnologías hasta el nivel ${L}; investigaciones un ${
 u:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${Math.round(100*LVP.ut*L)} % más rápidos (se suma a la Fábrica de drones).`,
 d:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${Math.round(100*LVP.ut*L)} % más rápidos (se suma a la Universidad).`,
 h:()=>'Puede unirse a la red de recursos compartidos (requiere la tecnología Redes de transporte).',
-o:L=>`−${4*L} de rebelión hacia la que tiende el planeta.`,k:L=>`−${4*L} de rebelión hacia la que tiende el planeta.`,
+o:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,k:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,
 w:L=>`−${Math.round(100*LVP.w*L)} % de probabilidad de que los rebeldes ganen un ataque (con las Torretas, máx. ${Math.round(100*LVP.dx)} %).`,t:L=>`−${Math.round(100*LVP.t*L)} % de probabilidad de que los rebeldes ganen un ataque (con las Murallas, máx. ${Math.round(100*LVP.dx)} %).`,
 p:L=>`Visitas ${15*L} % más frecuentes, ${5*L} % más de lo que dejan los mercaderes y menos refugiados.`,
 v:(L,p,q)=>`Preaviso del ${Math.round(100*warnP(q))} % de los eventos de este planeta (la tormenta dura la mitad y el meteorito no hace daño).`,
 r:()=>'+10 % de producción y −10 de rebelión hacia la que tiende el planeta (con el Arca completa).'};
 /* Qué da cada nivel L de una tecnología. */
 const INET={p:L=>`Alcance hasta distancia ${2+2*L}`+(L?`; viajes un ${25*L} % más rápidos.`:'.'),
-c:L=>`Hasta ${1+L} colonia${L?'s':''}. Éxito de cada colonizador: ${40+8*L} % base, ajustado por la dificultad del planeta.`,
+c:L=>`Hasta ${1+L} colonia${L?'s':''}. Éxito de cada colonizador: ${Math.round(100*(LVP.cb+LVP.xs*L))} % base, ajustado por la dificultad del planeta.`,
 m:L=>`Hasta ${1+L} ${L?'misiones simultáneas':'misión simultánea'}.`,
 n:L=>L?'Los planetas con Hangar de transporte pueden unirse a la red de recursos compartidos.':'',
 x:L=>`Comisión de los mercaderes: ${20-3*L} %.`,
@@ -68,15 +68,15 @@ d:L=>`Murallas y Torretas láser pueden llegar al nivel ${2*L}.`,
 l:L=>`Almacén y Fábrica de drones pueden llegar al nivel ${2*L}.`,
 y:L=>L?'Puedes saquear puestos rivales.':'',
 q:L=>`${1+L} hueco${L?'s':''} en las colas de obras y de naves de cada planeta.`,
-e:L=>`+${10*L} % de producción en todas las minas.`,
+e:L=>`+${Math.round(100*LVP.ee*L)} % de producción en todas las minas.`,
 b:L=>`+${25*L} % de capacidad de carga de las naves de saqueo.`,
 a:L=>`+${10*L} % de poder de ataque en saqueos.`,
 f:L=>`−${20*L} % de naves perdidas en un saqueo fallido.`,
-r:L=>`Desgaste del botín por saqueo: ×${infN(.85+.03*L)}.`,
+r:L=>`Desgaste del botín por saqueo: ×${infN(LVP.rt[0]+LVP.rt[1]*L)}.`,
 v:L=>L?'Puedes construir el Acorazado (requiere Astillero de nivel 4).':'',
 i:L=>L?`Cada colonizador puede llevar hasta ${fmt(cvAt(L))} de cada recurso.`:'',
-h:L=>`Reparaciones un ${15*L} % más rápidas.`,
-s:L=>`Éxito de cada explorador: ${50+8*L} % base. Hallazgos al explorar con éxito: ${10+3*L} % (de ellos, ${25-3*L} % son piratas).`};
+h:L=>`Reparaciones un ${Math.round(100*LVP.mt*L)} % más rápidas.`,
+s:L=>`Éxito de cada explorador: ${Math.round(100*(LVP.xb+LVP.xs*L))} % base. Hallazgos al explorar con éxito: ${Math.round(100*(LVP.ev[0]+LVP.ev[1]*L))} % (de ellos, ${25-3*L} % son piratas).`};
 /* Qué desbloquea alcanzar el nivel L de una tecnología ('' si nada). */
 const INUT={p:L=>(L===1?'La sección Colonización del Puerto. ':'')+`Planetas a distancia ${2*L+1}-${2*L+2}.`+(L%2===0&&L<=6?` Junto a Colonización ${L}, Convoyes de colonización nivel ${L/2}.`:''),
 c:L=>L%2===0&&L<=6?`Junto a Propulsión ${L}, Convoyes de colonización nivel ${L/2}.`:'',
@@ -107,8 +107,8 @@ const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;
 function infoS(t){const p=P(SP),d=SH[t];if(!p||!d)return;const hm=S.fleet[t]||0,tt=statsFl(t),a=S.tech.a||0,b=S.tech.b||0,s=lv(p,'s');
 const st=[`En casa: <b>${hm}</b> · en vuelo: <b>${tt-hm}</b> · total: <b>${tt}</b>`];
 if(d.pw)st.push(`Poder ${infN(d.pw*(1+.1*a))} · carga ${fmt(Math.round(d.cg*(1+.25*b)))} (con tus mejoras).`,`Si un saqueo falla, se pierde un ${Math.round(100*rdLost(1,t))} % de las naves de este modelo enviadas (con tu Blindaje).`);
-if(t==='e')st.push(`Éxito por unidad: ${Math.round(100*exPc('x',0,1))} % en un planeta de dificultad 1 (con tu Espionaje); baja 8 puntos por cada punto más de dificultad.`);
-if(t==='c')st.push(`Éxito por unidad: ${Math.round(100*exPc('c',0,1))} % en un planeta de dificultad 1 (con tu Colonización); baja 8 puntos por cada punto más de dificultad.`,cvMax()?`Puede llevar hasta ${fmt(cvMax())} de cada recurso (Convoyes de colonización).`:'Sin Convoyes de colonización no lleva recursos.');
+if(t==='e')st.push(`Éxito por unidad: ${Math.round(100*exPc('x',0,1))} % en un planeta de dificultad 1 (con tu Espionaje); baja ${Math.round(100*LVP.xd)} puntos por cada punto más de dificultad.`);
+if(t==='c')st.push(`Éxito por unidad: ${Math.round(100*exPc('c',0,1))} % en un planeta de dificultad 1 (con tu Colonización); baja ${Math.round(100*LVP.xd)} puntos por cada punto más de dificultad.`,cvMax()?`Puede llevar hasta ${fmt(cvMax())} de cada recurso (Convoyes de colonización).`:'Sin Convoyes de colonización no lleva recursos.');
 if(t==='s')st.push(`Carga ${fmt(SUC)} por nave. Riesgo en ruta: ${Math.round(100*SUR.tot)} % de perder todo y ${Math.round(100*SUR.par)} % de saqueo parcial.`);
 const bd=[`<div class=chs>${chipsS(d.b)}<i class=ch>${gly('clock')} ${fmtT(tS(t,p))}</i></div>`,`Astillero nivel ${d.s} (tienes ${s}).`,shUn(t)?gly('unlock')+' Disponible para construir.':gly('lock')+' '+shUnT(t)];
 infoOpen(sic(t),d.n,`Astillero nivel ${d.s}`,INLS[t]||'',d.d,infoBx('Tu flota',st)+infoBx('Construirla en este planeta',bd))}
