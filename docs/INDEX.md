@@ -307,7 +307,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `gid`
 - `planet(id,sz,unk)` · → rng
 - `orb(id)`
-- `prg(img,end,seg)` · progreso en la imagen de lo que está en curso (estándar, ver CONVENTIONS): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho y con el % en el centro; `end` en ms, `seg` duración total en segundos (`tB`/`tT`/`tS`); lo usa `view` en el edificio en obra (Colonia), la tecnología en curso (Laboratorio; en la colonia que la investiga, aunque no sea la seleccionada) y la nave en construcción (Astillero) · `prgUpd()` · pone `--p` y el texto de todos los `.pg` con `Date.now()` (acotado 0-100 %); la llama `tick` cada segundo
+- `prg(img,end,seg)` · progreso en la imagen de lo que está en curso (estándar, ver CONVENTIONS): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho y con el % en el centro; `end` en ms, `seg` duración total en segundos (`tB`/`tT`/`tS`); lo usa `view` en el edificio en obra (Colonia), la tecnología en curso (Laboratorio; en la colonia que la investiga, aunque no sea la seleccionada) la nave en construcción (Astillero) y el edificio dañado que se repara (Colonia; en curso se pinta sin el gris de dañado, con `bic(k,L,false)`, para que el barrido lo «recupere») · `prgUpd()` · pone `--p` y el texto de todos los `.pg` con `Date.now()` (acotado 0-100 %); la llama `tick` cada segundo
 
 ## ui-core.js
 - `tabVis(k)` · S.tech · solo condiciona m (Propulsión), r (saqueos), x (comercio) y q (laboratorio), que ahora son sub-pestañas; el resto, siempre visible
