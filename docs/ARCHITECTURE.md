@@ -9,7 +9,7 @@ Los scripts se cargan en este orden desde la lista `MODS` de `index.html` (un `<
 |---|--------|--------|---------|
 | 1 | util | helpers puros (`$`, `fmt`, `fmtT`, `afford`, `rng`, `semC`) | depender de S |
 | 2 | state | globales de sesión (`S SP V SUBP SUBE TABMAP code dirty st err LOG`), `P U R mem` | lógica o HTML |
-| 3 | data | tablas: recursos, `B` edificios, `T` tecnologías, `SH` naves, tiempos | lógica de UI/guardado |
+| 3 | data | tablas: recursos, `B` edificios, `T` tecnologías, `SH` naves, tiempos, `LVP` (cifras por nivel que comparten `rules` e `info`) | lógica de UI/guardado |
 | 4 | rules | fórmulas (coste, tiempo, producción, capacidad, rebelión, requisitos) | mutar S, DOM, toast |
 | 5 | engine | `advance(now)`: tiempo, colas, misiones, eventos; `newGame`, `genRU`, `sync` | HTML, localStorage |
 | 6 | events | eventos aleatorios (tormenta, meteorito, hallazgos), preaviso de la estación de vigilancia y eventos de exploración (`exEvt`: anomalía, ruinas, piratas; los llama `done`) | HTML, localStorage, guardado |

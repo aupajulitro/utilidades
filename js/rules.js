@@ -7,11 +7,11 @@ const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+.15*lv(p,'l'))/ef(
 const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+.15*lv(p,'s'))/ef(p)));
 const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L))]));
 const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a));
-const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+.1*S.tech.e+.05*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?.5:1)*(S.bo>Date.now()?1.25:1)*(arkBn(p)?1.1:1)};
+const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+.1*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?.5:1)*(S.bo>Date.now()?1.25:1)*(arkBn(p)?1.1:1)};
 const lv=(p,k)=>p.dm&&p.dm.includes(k)?0:p.b[k];
 const arkDone=()=>'smchwa'.split('').every(k=>((S.ark||{})[k]||0)>=5),arkBn=p=>arkDone()&&(!p.id||lv(p,'r')>0);
 const rbT=p=>Math.max(0,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-4*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?10:0)));
-const defRed=p=>Math.min(.9,.04*lv(p,'w')+.06*lv(p,'t')),rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
+const defRed=p=>Math.min(LVP.dx,LVP.w*lv(p,'w')+LVP.t*lv(p,'t')),rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
 const RQ=(p,k,tL,b=p.b)=>{const o=[],nd=(x,n)=>{if((b[x]||0)<n)o.push(`${B[x].n} ${n}`)};
 if(!'zok'.includes(k))nd('z',tL-2);
 if(k in IDX&&tL>1&&(b.a||0)<10)nd('a',Math.ceil(tL/2));
@@ -52,7 +52,7 @@ const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
 const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
 const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
-const trC=L=>trM('i',L+1),cvMax=()=>[0,500,1500,3000][S.tech.i||0]||0;
+const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
 const SUC=500,SUR={tot:.1,par:.2,lo:[.3,.7],ship:.3},spT=to=>Math.ceil(Math.max(1,U(to).dist)*20/(1+.25*S.tech.p)*1.5),spTx=m=>' ('+m.n+(m.n>1?' naves':' nave')+')';
 const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{const p=Math.max(.1,Math.min(.9,(k==='x'?.5+.08*(S.tech.s||0):.4+.08*(S.tech.c||0))-.08*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
 const exEvP=()=>.1+.03*(S.tech.s||0);

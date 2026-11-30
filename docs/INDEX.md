@@ -22,7 +22,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `B`
 - `T`
 - `SH`
-- `BT` · S.tech
+- `BT` · S.tech · `LVP` cifras por nivel compartidas por las fórmulas y por info.js: `ut` (.08, velocidad de obras, investigaciones y naves por nivel de Universidad y de Fábrica de drones; la usa `ef`), `up` (.05, producción por nivel de ambas; la usa `prod`), `w` (.04) y `t` (.06) (reducción de la victoria rebelde por nivel de Murallas y de Torretas), `dx` (.9, tope; los usa `defRed`) y `cv` (carga de Convoyes por nivel: 0 / 500 / 1.500 / 3.000; la usa `cvAt`)
 
 ## rules.js
 - `tB(k,L,p)`
@@ -34,7 +34,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `lv(p,k)` · p.dm,p.b
 - `rbT(p)` · p.rb0,p.b · −10 si `arkBn(p)`
 - `arkDone()` · S.ark · ¿las 6 partes del Arca al nivel 5? · `arkBn(p)` · p.id,p.b,p.dm · ¿recibe el bonus del Arca (+10 % producción, −10 rebelión)? Hogar (`id` 0) con el Arca completa; colonia con Portal al Arca (`r`, sin dañar) y el Arca completa
-- `defRed(p)` · p.rb,p.b
+- `defRed(p)` · p.rb,p.b · usa `LVP.w`, `LVP.t` y `LVP.dx`
 - `RQ(p,k,tL,b=p.b)` · S.tech · p.b
 - `reqTxt(k)`
 - `repC(p,k)` · p.b
@@ -55,7 +55,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `trq(k,L)` · S.cnt,S.tech · texto del requisito de una tecnología ('' si se cumple; «Requiere A, B»), suma de `trS`, de las dependencias de v (`trN`) e i (`trC`) y, solo con `L===0`, de las de `TDEP` (`trM`); `trN()` · S.tech · lo que falta para Ingeniería naval (`trM('v')`)
 - `rdTy()` modelos de saqueo (los de `SH` con `pw`) · `rdN(fl)` nº de naves · `rdPw(fl)` poder · `rdCg(fl)` carga base · `mFl(m)` flota de una misión (`m.f`, o `{r:m.n}` si es antigua) · `mTx(m)` texto «N corsarios/naves»
 - `shUn(t)` · S.cnt,S.un,S.tech · ¿modelo desbloqueado? · `shUnT(t)` · texto de cómo se desbloquea, con progreso
-- `trC(L)` · S.tech · lo que falta de Colonización y Propulsión para el nivel L+1 de Convoyes ('' si se cumple; es `trM('i',L+1)`; lo usa `trq`) · `cvMax()` · S.tech · carga máxima por recurso de un colonizador (0 / 500 / 1.500 / 3.000 según el nivel de Convoyes)
+- `trC(L)` · S.tech · lo que falta de Colonización y Propulsión para el nivel L+1 de Convoyes ('' si se cumple; es `trM('i',L+1)`; lo usa `trq`) · `cvAt(L)` · carga máxima por recurso de un colonizador con Convoyes a nivel L (`LVP.cv`; la usa también `info.js`) · `cvMax()` · S.tech · `cvAt` con el nivel actual
 - `SUC` carga por nave de suministros (500) · `SUR` riesgo en ruta `{tot .1, par .2, lo [.3,.7], ship .3}` · `spT(to)` · S.tech · segundos de viaje de un envío de suministros (como las demás misiones, con la distancia del destino, mínimo 1, ×1,5) · `spTx(m)` texto «(N naves)» de una misión de suministros
 
 - `cxE(n,id)` · S.tr · contador de saqueos efectivo: `n` menos los olvidados por tributo (mín. 0) · `cxN(id)` · S.rd,S.tr · saqueos que «recuerda» el puesto `id` · `cxPct(n)` probabilidad de que un saqueo con éxito programe un contraataque con `n` saqueos efectivos (0 con n<3; 15 % + 10 % por saqueo extra, máx. 60 %); el riesgo mostrado antes de saquear es `cxPct(cxN(id)+1)` · `dpC(u)` coste de un saqueo olvidado (50 % del botín máximo sin desgaste, con `RDN`) · `dpCost(u,n)` coste de `n`
@@ -285,7 +285,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `cfGo()` · vacía `CFM`, cierra con `closeM` y ejecuta `f` · → closeM
 
 ## info.js
-- `INLB` / `INLT` textos largos de ambientación por edificio y por tecnología (solo texto) · `INEB` / `INET` qué da el nivel L (edificio: `(L,p,q)`, con `q` = copia de la colonia con ese nivel; tecnología: `L`) · `INUT` qué desbloquea el nivel L de una tecnología · `infN` número con coma, `infS` % de reducción de tiempo por nivel, `infQ` copia de la colonia con el edificio a nivel L
+- `INLB` / `INLT` textos largos de ambientación por edificio y por tecnología (solo texto) · `INEB` / `INET` qué da el nivel L (edificio: `(L,p,q)`, con `q` = copia de la colonia con ese nivel; tecnología: `L`) · `INUT` qué desbloquea el nivel L de una tecnología · `infN` número con coma, `infS` % de reducción de tiempo por nivel (Laboratorio y Astillero, cifra aún escrita a mano; las de Universidad, Fábrica de drones, Murallas, Torretas y Convoyes salen de `LVP`/`cvAt` y la de la Estación de vigilancia de `warnP` de events.js), `infQ` copia de la colonia con el edificio a nivel L
 - `infoUnB(p,k,L)` · p.b · qué desbloquea el nivel L de un edificio: recorre `RQ` de los demás edificios (hasta `maxL`) y apunta los requisitos que pasan a cumplirse al subir de L−1 a L; para `z` devuelve '' (su efecto ya sale en «da») · → RQ,maxL
 - `infoBox(t,d,u,r)` · bloque «Nivel …» con lo que da (`d`), lo que desbloquea (`u`) y lo que falta para subirlo (`r`) · `infoOpen(img,name,sub,lore,sum,boxes)` · modal sobre `#md` con botón «Cerrar» (`closeM`)
 - `infoB(k)` · P(SP) · modal de un edificio de la colonia seleccionada: imagen `bic`, nivel actual y siguiente (`RQ` para «para subirlo»; si está dañado avisa) · → bic,maxL,RQ,prod,rbT,capK,reqTxt,U,P · `infoT(k)` · S.tech · modal de una tecnología: imagen `tic`, nivel actual y siguiente (laboratorio y `trq` para «para subirlo»; «Permite empezar: …» con `infoUnD`, que recorre `TDEP`, junto a `INUT`) · → tic,lv,trq,P

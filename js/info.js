@@ -1,6 +1,6 @@
 /* info.js — Modal de información de edificios e investigaciones (la ⓘ de las tarjetas de Colonia y Laboratorio): imagen grande, texto largo, qué da y qué desbloquea el nivel actual y el siguiente. infoB(k) / infoT(k) / infoS(t) (naves del Astillero, sin niveles).
  * Lee: S, P(SP), B, T, SH y las fórmulas de rules (prod, rbT, capK, maxL, RQ, trq, lv). Escribe: nada.
- * NO debe: mutar S, tocar colas, guardado ni fórmulas. Los textos largos (INLB, INLT) son solo ambientación; las cifras salen de rules o de las descripciones de data. Se cierra con closeM(). */
+ * NO debe: mutar S, tocar colas, guardado ni fórmulas. Los textos largos (INLB, INLT) son solo ambientación; las cifras salen de rules (y de `LVP` de data, `cvAt`, `warnP`) o, las que aún no tienen función, de las descripciones de data. Se cierra con closeM(). */
 const INLB={z:'Todo asentamiento empieza con una sala sin ventanas y un puñado de pantallas que nadie se atreve a apagar. Desde el Centro de mando se reparten los turnos, se vigilan los suministros y se decide qué se construye primero. Cuanto más crece, más lejos puede mirar la colonia sin perder el rumbo.',
 m:'Los primeros colonos aprendieron pronto que el cielo no regala nada y que el metal duerme bajo el polvo. Taladros, cintas y turnos sin descanso arrancan al planeta el hierro con el que se levanta todo lo demás. Cada nivel es un pozo más hondo y una cuadrilla más grande.',
 c:'En las vetas profundas el cristal crece en silencio durante millones de años, frío y cargado de luz atrapada. Extraerlo exige paciencia y manos finas: un golpe de más y la veta se hace polvo. De él salen los circuitos, las lentes y casi toda la tecnología que se resiste a ser de metal.',
@@ -50,13 +50,13 @@ const INEB={z:L=>`Los demás edificios (salvo Ocio y Parque) pueden llegar al ni
 a:(L,p,q)=>`Capacidad de la colonia: ${fmt(capK(q,'m'))} de metal, ${fmt(capK(q,'c'))} de cristal y ${fmt(capK(q,'g'))} de gas.`,
 s:L=>`Puede construir: ${Object.keys(SH).filter(t=>SH[t].s<=L).map(t=>SH[t].n).join(', ')}. Naves un ${infS(L)} % más rápidas de construir.`,
 l:L=>`Permite investigar tecnologías hasta el nivel ${L}; investigaciones un ${infS(L)} % más rápidas.`,
-u:L=>`Producción +${5*L} % y tiempos de obras, investigaciones y naves un ${8*L} % más rápidos (se suma a la Fábrica de drones).`,
-d:L=>`Producción +${5*L} % y tiempos de obras, investigaciones y naves un ${8*L} % más rápidos (se suma a la Universidad).`,
+u:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${Math.round(100*LVP.ut*L)} % más rápidos (se suma a la Fábrica de drones).`,
+d:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${Math.round(100*LVP.ut*L)} % más rápidos (se suma a la Universidad).`,
 h:()=>'Puede unirse a la red de recursos compartidos (requiere la tecnología Redes de transporte).',
 o:L=>`−${4*L} de rebelión hacia la que tiende el planeta.`,k:L=>`−${4*L} de rebelión hacia la que tiende el planeta.`,
-w:L=>`−${4*L} % de probabilidad de que los rebeldes ganen un ataque (con las Torretas, máx. 90 %).`,t:L=>`−${6*L} % de probabilidad de que los rebeldes ganen un ataque (con las Murallas, máx. 90 %).`,
+w:L=>`−${Math.round(100*LVP.w*L)} % de probabilidad de que los rebeldes ganen un ataque (con las Torretas, máx. ${Math.round(100*LVP.dx)} %).`,t:L=>`−${Math.round(100*LVP.t*L)} % de probabilidad de que los rebeldes ganen un ataque (con las Murallas, máx. ${Math.round(100*LVP.dx)} %).`,
 p:L=>`Visitas ${15*L} % más frecuentes, ${5*L} % más de lo que dejan los mercaderes y menos refugiados.`,
-v:L=>`Preaviso del ${8*L} % de los eventos de este planeta (la tormenta dura la mitad y el meteorito no hace daño).`,
+v:(L,p,q)=>`Preaviso del ${Math.round(100*warnP(q))} % de los eventos de este planeta (la tormenta dura la mitad y el meteorito no hace daño).`,
 r:()=>'+10 % de producción y −10 de rebelión hacia la que tiende el planeta (con el Arca completa).'};
 /* Qué da cada nivel L de una tecnología. */
 const INET={p:L=>`Alcance hasta distancia ${2+2*L}`+(L?`; viajes un ${25*L} % más rápidos.`:'.'),
@@ -74,7 +74,7 @@ a:L=>`+${10*L} % de poder de ataque en saqueos.`,
 f:L=>`−${20*L} % de naves perdidas en un saqueo fallido.`,
 r:L=>`Desgaste del botín por saqueo: ×${infN(.85+.03*L)}.`,
 v:L=>L?'Puedes construir el Acorazado (requiere Astillero de nivel 4).':'',
-i:L=>L?`Cada colonizador puede llevar hasta ${fmt([0,500,1500,3000][L])} de cada recurso.`:'',
+i:L=>L?`Cada colonizador puede llevar hasta ${fmt(cvAt(L))} de cada recurso.`:'',
 h:L=>`Reparaciones un ${15*L} % más rápidas.`,
 s:L=>`Éxito de cada explorador: ${50+8*L} % base. Hallazgos al explorar con éxito: ${10+3*L} % (de ellos, ${25-3*L} % son piratas).`};
 /* Qué desbloquea alcanzar el nivel L de una tecnología ('' si nada). */
