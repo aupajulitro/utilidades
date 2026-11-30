@@ -95,3 +95,8 @@ html.sc body{padding:0}
 html.sc #app{position:fixed;top:0;bottom:0;left:0;right:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 12px calc(76px + env(safe-area-inset-bottom))}
 html.sc #app::before{content:'';display:block;height:12px}
 html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
+/* Progreso en la imagen (prg, ui-art.js): capa oscura que se abre en sentido horario desde las 12 según --p, con el % en el centro */
+.pg{position:relative;flex:none;display:flex}
+.pg .pgs{position:absolute;inset:0;border-radius:12px;pointer-events:none;background:conic-gradient(transparent var(--p,0%),#070c16d1 0)}
+.pg .pgp{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
+.pg:has(>.ic:not(.sp):not(.im)) .pgp{font-size:11px}

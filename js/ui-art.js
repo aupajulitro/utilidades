@@ -1,4 +1,4 @@
-/* ui-art.js — Dibujo: iconos SVG (BI, TI, SI, icon), imágenes de edificios (BLD, bic), planetas (planet, orb).
+/* ui-art.js — Dibujo: iconos SVG (BI, TI, SI, icon), imágenes de edificios (BLD, bic), planetas (planet, orb), progreso en la imagen de lo que está en curso (prg, prgUpd).
  * Lee: S solo para pintar. Escribe: INV, INVN, NAV, NAVN, BLD, BLDN. Carga img/buildings/<id>.webp, img/research/<id>.webp e img/ships/<id>.webp.
  * NO debe: mutar S ni contener reglas.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
@@ -57,6 +57,9 @@ const sic=k=>NAV.has(k)?`<div class="ic im"><img src="img/ships/${k}.webp" alt="
 /* Imágenes de edificios: img/buildings/<id>.webp = tira horizontal de N variantes cuadradas (128x128 cada una; N = ancho/alto, se lee de la propia imagen). Variante por nivel: 1-4 la primera, 5-7 la segunda, 8 o más la tercera (si hay menos variantes, la última). Si falta o no carga, se usa el SVG de BI. */
 const BLD={};let BLDN=0;
 if(typeof Image!=='undefined'){const ks=Object.keys(BI),fin=()=>{if(++BLDN===ks.length&&S)render()};ks.forEach(k=>{const im=new Image();im.onload=()=>{BLD[k]=Math.max(1,Math.round(im.naturalWidth/im.naturalHeight));fin()};im.onerror=fin;im.src='img/buildings/'+k+'.webp'})}
+/* Progreso en la imagen (estándar para todo lo que tiene imagen y cuenta atrás: obra, investigación, nave). prg(img,end,seg): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho, con el % en el centro; end = fin en ms, seg = duración total en segundos (de tB/tT/tS). prgUpd() la llama tick cada segundo y no repinta la vista. */
+const prg=(img,end,seg)=>`<div class=pg data-pe="${end}" data-pt="${Math.round(seg*1000)}">${img}<i class=pgs></i><b class=pgp></b></div>`;
+function prgUpd(){const n=Date.now();document.querySelectorAll('.pg[data-pe]').forEach(e=>{const t=+e.dataset.pt,x=t>0?Math.min(1,Math.max(0,1-(e.dataset.pe-n)/t)):0;e.style.setProperty('--p',(x*100).toFixed(1)+'%');const b=e.querySelector('.pgp'),q=Math.floor(x*100)+'%';if(b.textContent!==q)b.textContent=q})}
 let gid=0;
 function planet(id,sz,unk){
 if(unk)return `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" style="flex:none"><circle cx="32" cy="32" r="22" fill="#111c31" stroke="#2a3b5e" stroke-width="2" stroke-dasharray="4 4"/><text x="32" y="41" text-anchor="middle" font-size="24" fill="#93a4c4" font-family="Chakra Petch,sans-serif">?</text></svg>`;
