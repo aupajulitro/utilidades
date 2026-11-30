@@ -95,11 +95,11 @@ function infoUnB(p,k,L){if(L<1||k==='z')return'';const pf=B[k].n+' ',b0={...p.b,
 for(const j in B){if(j===k||j==='r')continue;const lim=maxL(p,j),ts=[];for(let t=1;t<=lim;t++)if(RQ(p,j,t,b0).some(x=>x.startsWith(pf))&&!RQ(p,j,t,b1).some(x=>x.startsWith(pf)))ts.push(t);
 if(ts.length){const r=ts.length===lim&&lim>1?'todos los niveles':ts.length>1?`niveles ${ts[0]}-${ts[ts.length-1]}`:`nivel ${ts[0]}`;(g[r]=g[r]||[]).push(B[j].n)}}
 return Object.entries(g).map(([r,a])=>`${a.join(', ')}: ${r}`).join(' · ')}
-const infoBox=(t,d,u,r)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b><p>${d}</p><p>🔓 ${u||'Nada nuevo.'}</p>${r?`<p>🔒 Para subirlo: ${r}</p>`:''}</div>`;
+const infoBox=(t,d,u,r)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b><p>${d}</p><p>${gly('unlock')} ${u||'Nada nuevo.'}</p>${r?`<p>${gly('lock')} Para subirlo: ${r}</p>`:''}</div>`;
 function infoOpen(img,name,sub,lore,sum,boxes){const m=$('#md');m.style.display='flex';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${img}</div><div style="text-align:center"><b style="font-size:18px">${name}</b><div class=st>${sub}</div></div><p style="color:var(--tx);line-height:1.5;margin:10px 0 6px">${lore}</p><p class=st style="margin:0">${sum}</p>${boxes}<button class=go style="margin-top:12px" onclick="closeM()">Cerrar</button></div>`;m.firstChild.scrollTop=0}
 function infoB(k){const p=P(SP);if(!p||!B[k])return;const L=p.b[k],mx=maxL(p,k),dm=p.dm&&p.dm.includes(k),eff=l=>l||'zacmg'.includes(k)?INEB[k](l,p,infQ(p,k,l)):'Aún sin efecto.';
-let h=infoBox(`Nivel actual (${L})`,(dm?'⚠ Dañado: no funciona hasta que lo repares. ':'')+eff(L),infoUnB(p,k,L));
+let h=infoBox(`Nivel actual (${L})`,(dm?gly('warn')+' Dañado: no funciona hasta que lo repares. ':'')+eff(L),infoUnB(p,k,L));
 h+=L<mx?infoBox(`Nivel siguiente (${L+1})`,eff(L+1),infoUnB(p,k,L+1),RQ(p,k,L+1).join(', ')):'<p class=st style="margin-top:10px">Nivel máximo en este planeta.</p>';
 infoOpen(bic(k,L,dm),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h)}
 const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b>${a.filter(Boolean).map(x=>x.startsWith('<div')?x:`<p>${x}</p>`).join('')}</div>`;
@@ -110,7 +110,7 @@ if(d.pw)st.push(`Poder ${infN(d.pw*(1+.1*a))} · carga ${fmt(Math.round(d.cg*(1+
 if(t==='e')st.push(`Éxito por unidad: ${Math.round(100*exPc('x',0,1))} % en un planeta de dificultad 1 (con tu Espionaje); baja 8 puntos por cada punto más de dificultad.`);
 if(t==='c')st.push(`Éxito por unidad: ${Math.round(100*exPc('c',0,1))} % en un planeta de dificultad 1 (con tu Colonización); baja 8 puntos por cada punto más de dificultad.`,cvMax()?`Puede llevar hasta ${fmt(cvMax())} de cada recurso (Convoyes de colonización).`:'Sin Convoyes de colonización no lleva recursos.');
 if(t==='s')st.push(`Carga ${fmt(SUC)} por nave. Riesgo en ruta: ${Math.round(100*SUR.tot)} % de perder todo y ${Math.round(100*SUR.par)} % de saqueo parcial.`);
-const bd=[`<div class=chs>${chipsS(d.b)}<i class=ch>⏱ ${fmtT(tS(t,p))}</i></div>`,`Astillero nivel ${d.s} (tienes ${s}).`,shUn(t)?'🔓 Disponible para construir.':'🔒 '+shUnT(t)];
+const bd=[`<div class=chs>${chipsS(d.b)}<i class=ch>${gly('clock')} ${fmtT(tS(t,p))}</i></div>`,`Astillero nivel ${d.s} (tienes ${s}).`,shUn(t)?gly('unlock')+' Disponible para construir.':gly('lock')+' '+shUnT(t)];
 infoOpen(sic(t),d.n,`Astillero nivel ${d.s}`,INLS[t]||'',d.d,infoBx('Tu flota',st)+infoBx('Construirla en este planeta',bd))}
 function infoT(k){const p=P(SP),L=S.tech[k],mx=T[k].max,eff=l=>l||'pcmqxrs'.includes(k)?INET[k](l)||'Aún sin efecto.':'Aún sin efecto.',un=l=>l<1?'':[INUT[k]?INUT[k](l):'',infoUnD(k,l)].filter(Boolean).join(' ');
 let h=infoBox(`Nivel actual (${L})`,eff(L),un(L));

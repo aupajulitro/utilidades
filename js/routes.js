@@ -12,6 +12,6 @@ if(w){r.on=0;r.w=w;toast(`Ruta de suministros a ${U(r.to).name} pausada: ${w}.`,
 const x=spTake(o,r.n,r.res);if(!x)return;S.fleet.s-=r.n;S.mis.push({k:'s',to:r.to,end:now+spT(r.to)*1000,n:r.n,res:x,o:r.o});ch=true});
 return ch}
 function rtEx(p){return S.rt.filter(r=>r.to===p.id||r.o===p.id).map(r=>{const c=['m','c','g'].filter(k=>r.res[k]).map(k=>`${fmt(r.res[k])} de ${RN[k].toLowerCase()}`).join(', ');
-return `<div class=st style="margin-top:8px">🔁 Ruta ${U(r.o).name} → ${U(r.to).name} · ${r.n} ${r.n>1?'naves':'nave'} · ${c} · <b>${r.on?'activa':'pausada: '+r.w}</b></div><div style="display:flex;gap:8px;margin-top:6px"><button class=go style="background:#26344f;color:var(--tx)" onclick="rtTog(${r.to})">${r.on?'Pausar ruta':'Reanudar ruta'}</button><button class=go style="background:#26344f;color:var(--tx)" onclick="rtDel(${r.to})">Cancelar ruta</button></div>`}).join('')}
+return `<div class=st style="margin-top:8px">${gly('repeat')} Ruta ${U(r.o).name} → ${U(r.to).name} · ${r.n} ${r.n>1?'naves':'nave'} · ${c} · <b>${r.on?'activa':'pausada: '+r.w}</b></div><div style="display:flex;gap:8px;margin-top:6px"><button class=go style="background:#26344f;color:var(--tx)" onclick="rtTog(${r.to})">${r.on?'Pausar ruta':'Reanudar ruta'}</button><button class=go style="background:#26344f;color:var(--tx)" onclick="rtDel(${r.to})">Cancelar ruta</button></div>`}).join('')}
 function rtTog(to){const r=rtOf(to);if(!r)return;r.on=r.on?0:1;r.w=r.on?'':'la pausaste tú';change()}
 function rtDel(to){S.rt=S.rt.filter(r=>r.to!==to);change()}

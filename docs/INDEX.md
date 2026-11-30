@@ -157,7 +157,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rtOf(to)` · S.rt · ruta cuyo destino es `to` · `rtP(id)` · S.cs · colonia por id
 - `rtAdd(to,o,n,res)` · S.rt · crea o sustituye la ruta a `to` (una por destino), activa · → change
 - `rtRun(now)` · S.rt,S.mis,S.fleet,S.tech · la llama `advance` justo después del `filter` de `S.mis` (si se añadiera dentro, se perdería): cancela las rutas cuyo destino ya no existe o entró en la red o cuyo origen ya no existe; para cada ruta activa sin misión `k:'s'` suya en vuelo, la pausa con aviso si faltan naves, hueco de misión o carga completa en el origen, y si no, relanza (como `sendSupply`) · como mucho un relanzamiento por ruta y llamada · → rtP,spTake,spT,toast,R,U
-- `rtEx(p)` · S.rt · líneas «🔁 Ruta A → B · naves · carga · estado» con botones Pausar/Reanudar y Cancelar de las rutas cuyo origen o destino es `p` · → fmt,U
+- `rtEx(p)` · S.rt · líneas «(icono repeat) Ruta A → B · naves · carga · estado» con botones Pausar/Reanudar y Cancelar de las rutas cuyo origen o destino es `p` · → fmt,U
 - `rtTog(to)` · `rtDel(to)` · S.rt · pausan/reanudan y cancelan una ruta · → change
 
 ## recall.js
@@ -292,7 +292,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `INLS` textos largos de ambientación por nave (solo texto) · `infoBx(t,a)` bloque con título y líneas (las que empiezan por `<div` van sin `<p>`) · `infoS(t)` · S.fleet,S.tech · P(SP) · modal de una nave: imagen `sic`, «Tu flota» (`statsFl`; poder y carga con Armamento y Bodegas; `rdLost`; `exPc` con dificultad 1; `cvMax`; `SUC`, `SUR`) y «Construirla en este planeta» (`chipsS`, `tS`, `lv(p,'s')`, `shUn`/`shUnT`) · → sic,statsFl,rdLost,exPc,cvMax,tS,shUn,shUnT,chipsS,fmtT,fmt,lv,infoOpen
 
 ## icons.js
-- `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, pin, clock, refugee, fog
+- `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat
 - `GLC` · color por defecto de los iconos con significado (ark y reward ámbar, net y shield cian, storm, accel y warn amarillo, anomaly lila) · `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el de `GLC` y, si no tiene, el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
 
 ## ui-art.js
