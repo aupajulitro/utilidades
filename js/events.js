@@ -12,8 +12,8 @@ else{const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);S.ev=`Un meteo
 else if(t){S.tech[t]++;S.ev=`Hallazgo en ${n}: unos restos antiguos te dan ${T[t].n} nivel ${S.tech[t]} gratis.`}
 else{const g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(600*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}S.ev=`Hallazgo en ${n}: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
 histAdd('n',p.id,S.ev);toast(S.ev,p.id,'b');return true}
-/* Evento al explorar con éxito (prob. exEvP en rules): piratas (25 % - 3 pts x Espionaje), anomalía o ruinas (40:35). Devuelve el texto ('' si no hay evento); lo anota done en el historial y el aviso. */
+/* Evento al explorar con éxito (prob. exEvP en rules): piratas (25 % - 3 pts x Espionaje; solo en planetas y puestos, to<1000; en zonas no hay), anomalía o ruinas (40:35). Devuelve el texto ('' si no hay evento); lo anota done en el historial y el aviso. */
 function exEvt(to,end){if(Math.random()>=exEvP())return'';const es=S.tech.s||0,p=S.cs[0],n=U(p.id).name;
-if(Math.random()*100<25-3*es){if(S.sh>0)return'Unos piratas rondaban la ruta, pero tu escudo los ha ahuyentado.';const f=Math.max(2,12-2*es)/100,l={};for(const k of['m','c','g']){l[k]=Math.floor(R(p)[k]*f);R(p)[k]-=l[k]}return`Piratas en la ruta: roban ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas de ${n}.`}
+if(to<1000&&Math.random()*100<25-3*es){if(S.sh>0)return'Unos piratas rondaban la ruta, pero tu escudo los ha ahuyentado.';const f=Math.max(2,12-2*es)/100,l={};for(const k of['m','c','g']){l[k]=Math.floor(R(p)[k]*f);R(p)[k]-=l[k]}return`Piratas en la ruta: roban ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas de ${n}.`}
 if(Math.random()<40/75){const d=20+5*es;S.bo=Math.max(S.bo||0,end+d*60000);return`Anomalía detectada: +25 % de producción en todas tus colonias durante ${d} min.`}
 const t=15+5*es,g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(60*t*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}return`Ruinas antiguas: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas en ${n} (${t} min de producción).`}

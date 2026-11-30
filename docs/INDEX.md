@@ -75,7 +75,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## events.js
 - `warnP(p)` · p.b,p.dm
 - `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.b · → warnP,prod,toast,histAdd
-- `exEvt(to,end)` · S.tech,S.bo,S.sh,S.cs · evento al explorar con éxito (si sale `exEvP`): piratas (25 % − 3 pts × Espionaje; roban (12 − 2 × Espionaje) % del Hogar, mín. 2 %; el escudo los anula), anomalía (reparto 40:35 con las ruinas; +25 % de producción en todas las colonias durante 20 + 5 × Espionaje min, `S.bo`) o ruinas (15 + 5 × Espionaje min de producción del Hogar); devuelve el texto ('' si no hay) · → exEvP,prod,R,U
+- `exEvt(to,end)` · S.tech,S.bo,S.sh,S.cs · evento al explorar con éxito (si sale `exEvP`): piratas (solo al explorar un planeta o puesto, `to`<1000; en zonas no salen; 25 % − 3 pts × Espionaje; roban (12 − 2 × Espionaje) % del Hogar, mín. 2 %; el escudo los anula), anomalía (reparto 40:35 con las ruinas; +25 % de producción en todas las colonias durante 20 + 5 × Espionaje min, `S.bo`) o ruinas (15 + 5 × Espionaje min de producción del Hogar); devuelve el texto ('' si no hay) · → exEvP,prod,R,U
 
 ## counter.js
 - `cxPlan(to,n)` · S.cx,S.tr · resta los saqueos olvidados (`cxE`) y, con n efectivo ≥3, probabilidad `cxPct(n)` (15 % +10 % por saqueo extra, máx. 60 %); programa el golpe a 5-10 min con el n efectivo · → cxE,cxPct
@@ -172,7 +172,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## expedition.js
 - `EXM` (estado del modal: destino y nº de exploradores; no se guarda)
-- `exLn(k,to,n)` · línea «Éxito X % · dificultad D/5» y gasto de unidades; la usa también convoy; al explorar añade «Si sale bien, X % de hallazgo» · → exPc,exDf,exEvP
+- `exLn(k,to,n)` · línea «Éxito X % · dificultad D/5» y gasto de unidades; la usa también convoy; al explorar añade «Si sale bien, X % de hallazgo» (en zonas, «anomalía o ruinas»; sin piratas) · → exPc,exDf,exEvP
 - `exUpd()` · → exLn
 - `exOpen(to)` · S.fleet,S.tech · (con `to` ≥ 1000 explora una zona: título «Explorar una zona», «dificultad de la zona» y aviso de que aparecen los planetas de dentro) modal para elegir cuántos exploradores enviar (inicial 1) con % de éxito; avisa de que se gastan todos · → exUpd,exLn
 - `exStep(d)` · `exSl(v)` · S.fleet · → exUpd
