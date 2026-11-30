@@ -298,11 +298,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## ui-art.js
 - `icon(p,c)`
 - `INV` (Set de ids de investigación con imagen cargada) · `INVN` (contador de pruebas terminadas; al llegar a todas y con `S`, hace `render`) · `tic(k)` · icono de investigación: imagen `img/research/<k>.webp` si está en `INV`, si no el SVG de `TI`; lo usa la vista Laboratorio (`view`)
-- `BLD` (objeto `id → nº de variantes` de las tiras `img/buildings/<id>.webp` cargadas) · `BLDN` (pruebas terminadas; con todas y con `S`, hace `render`) · `bic(k,L,dm)` usa la tira si `k in BLD` (variante 1-4 / 5-7 / 8+, acotada a las que haya), si no el sprite (`SPM`) y si no el SVG de `BI`
+- `BLD` (objeto `id → nº de variantes` de las tiras `img/buildings/<id>.webp` cargadas) · `BLDN` (pruebas terminadas; con todas y con `S`, hace `render`) · `bic(k,L,dm)` usa la tira si `k in BLD` (variante 1-4 / 5-7 / 8+, acotada a las que haya), si no el SVG de `BI`
 - `NAV` · `NAVN` · `sic(t)` · igual que `tic` para las naves: imagen `img/ships/<t>.webp` si está en `NAV`, si no el SVG de `SI`; lo usa la vista Astillero (`view`)
-- `SPM`
-- `SPR`
-- (arranque) if(typeof Image!=='undefined'){const spr=new Image();spr.onl
 - `bic(k,L,dm)`
 - `BI`
 - `TI`
