@@ -406,6 +406,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `openGuide()` · localStorage setItem:je_guide · modal sobre `#md` (tarjeta `#gdc` con `#gdb` dentro, para no borrar la ✕ común), quita el puntito `#gdd` · → gdDraw · `gdDraw()` · pinta la página `GD`: título, visual, texto, botón «Ir a…» (deshabilitado «· aún no disponible aquí» si `tabAct` dice que esa sección no está activa en la colonia), Anterior / Siguiente (en la última, «¡A jugar!»), puntos y Cerrar · → tabAct,P
 - `gdTo(i)` · `gdStep(d)` · cambian de página · `gdGo(v,s)` · cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
 
+## scroll.js
+- `SCON` (1; 0 apaga el scroll propio) · si es 1: define `window.scrollY` (devuelve `#app.scrollTop`) y `window.scrollTo(x,y)` (pone `#app.scrollTop`, acepta `{top}`) y añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · lo usan sin saberlo `trade`, `diplomacy`, `dismantle`, `demolish`, `recall` (`const y=window.scrollY;change();window.scrollTo(0,y)`) y `go` de ui-core (`scrollTo(0,0)`); si algo falla al definirlos, no activa la clase y todo queda como antes
+
 ## render.js
 - `render()` · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet

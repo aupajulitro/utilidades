@@ -89,3 +89,9 @@ body:has(#mpo) #toast,body:has(#cio) #toast,body:has(#tro) #toast{z-index:25}
 /* Guía (guide.js): puntito de «nueva» junto al 📖 (hasta que se abre una vez) y negrita clara en el texto */
 .gdd{position:absolute;top:-1px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:1px solid var(--bg);animation:pl 1.4s ease-in-out infinite}
 .gd b{color:var(--tx)}
+/* Scroll propio (scroll.js, SCON=1): #app es lo único que se desplaza; el documento queda fijo y nada se ve bajo la hora. Sin la clase `sc` en <html>, todo queda como antes. */
+html.sc,html.sc body{height:100%;overflow:hidden}
+html.sc body{padding:0}
+html.sc #app{position:fixed;top:0;bottom:0;left:0;right:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 12px calc(76px + env(safe-area-inset-bottom))}
+html.sc #app::before{content:'';display:block;height:12px}
+html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
