@@ -101,3 +101,7 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 .pg .pgp{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
 .pg:has(>.ic:not(.sp):not(.im)) .pgp{font-size:11px}
 #cio .ct .pg{width:100%;height:100%}#cio .ct .pgs{border-radius:10px}#cio .ct .pgp{font-size:12px}
+/* Colas (Imperio): miniatura de lo que se hace (imagen, con prg si está en curso) en lugar del icono */
+.qi{display:flex;flex:none}
+.qi .ic,.qi .ic.sp,.qi .ic.im{width:52px;height:52px}
+.qi .pgp{font-size:12px}
