@@ -76,7 +76,7 @@ r:L=>`Desgaste del botín por saqueo: ×${infN(LVP.rt[0]+LVP.rt[1]*L)}.`,
 v:L=>L?'Puedes construir el Acorazado (requiere Astillero de nivel 4).':'',
 i:L=>L?`Cada colonizador puede llevar hasta ${fmt(cvAt(L))} de cada recurso.`:'',
 h:L=>`Reparaciones un ${Math.round(100*LVP.mt*L)} % más rápidas.`,
-s:L=>`Éxito de cada explorador: ${Math.round(100*(LVP.xb+LVP.xs*L))} % base. Hallazgos al explorar con éxito: ${Math.round(100*(LVP.ev[0]+LVP.ev[1]*L))} % (de ellos, ${25-3*L} % son piratas).`};
+s:L=>`Éxito de cada explorador: ${Math.round(100*(LVP.xb+LVP.xs*L))} % base. Hallazgos al explorar con éxito: ${Math.round(100*(LVP.ev[0]+LVP.ev[1]*L))} % (de ellos, ${LVP.pi[0]-LVP.pi[1]*L} % son piratas).`};
 /* Qué desbloquea alcanzar el nivel L de una tecnología ('' si nada). */
 const INUT={p:L=>(L===1?'La sección Colonización del Puerto. ':'')+`Planetas a distancia ${2*L+1}-${2*L+2}.`+(L%2===0&&L<=6?` Junto a Colonización ${L}, Convoyes de colonización nivel ${L/2}.`:''),
 c:L=>L%2===0&&L<=6?`Junto a Propulsión ${L}, Convoyes de colonización nivel ${L/2}.`:'',

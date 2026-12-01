@@ -1,7 +1,7 @@
 /* events.js — Eventos aleatorios (tormenta solar, meteorito, hallazgo de recursos, tecnología gratis), preaviso de la Estación de vigilancia y eventos de exploración (anomalía, ruinas, piratas).
  * Lee/Escribe: S.ne, S.ev, S.hist (vía histAdd), S.tech, S.bo, S.sh (lee), p.st, p.dm y recursos de la colonia afectada. Lo llama advance (engine); exEvt la llama done (engine).
  * NO debe: construir HTML, leer localStorage ni guardar. */
-const warnP=p=>Math.min(.8,.08*lv(p,'v')),dmTx=(p,k)=>{const c={a:'un ataque rebelde',m:'un meteorito',c:'un contraataque rival'}[(p.dc||{})[k]];return c?'Dañado por '+c:'Dañado'};
+const warnP=p=>Math.min(LVP.vg[1],LVP.vg[0]*lv(p,'v')),dmTx=(p,k)=>{const c={a:'un ataque rebelde',m:'un meteorito',c:'un contraataque rival'}[(p.dc||{})[k]];return c?'Dañado por '+c:'Dañado'};
 function evento(now,dt){if(S.ne>now)return false;S.ne=now+(1200+Math.random()*1200)*1000;if(dt>120)return false;
 const p=S.cs[Math.floor(Math.random()*S.cs.length)],n=U(p.id).name,w=Math.random()<warnP(p),r=Math.random();let t=null;
 if(r>=.95){const c=Object.keys(T).filter(k=>T[k].max>1&&S.tech[k]<T[k].max&&!S.cs.some(q=>q.rq&&q.rq.k===k));if(c.length)t=c[Math.floor(Math.random()*c.length)]}
@@ -12,8 +12,8 @@ else{const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{}
 else if(t){S.tech[t]++;S.ev=`Hallazgo en ${n}: unos restos antiguos te dan ${T[t].n} nivel ${S.tech[t]} gratis.`}
 else{const g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(600*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}S.ev=`Hallazgo en ${n}: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
 histAdd('n',p.id,S.ev);toast(S.ev,p.id,'b');return true}
-/* Evento al explorar con éxito (prob. exEvP en rules): piratas (25 % - 3 pts x Espionaje; solo en planetas y puestos, to<1000; en zonas no hay), anomalía o ruinas (40:35). Devuelve el texto ('' si no hay evento); lo anota done en el historial y el aviso. */
+/* Evento al explorar con éxito (prob. exEvP en rules): piratas (LVP.pi: 25 % - 3 pts x Espionaje; roban LVP.ro; solo en planetas y puestos, to<1000; en zonas no hay), anomalía o ruinas (reparto LVP.ra: 40:35; duraciones LVP.an y LVP.rn; bono LVP.bo). Devuelve el texto ('' si no hay evento); lo anota done en el historial y el aviso. */
 function exEvt(to,end){if(Math.random()>=exEvP())return'';const es=S.tech.s||0,p=S.cs[0],n=U(p.id).name;
-if(to<1000&&Math.random()*100<25-3*es){if(S.sh>0)return'Unos piratas rondaban la ruta, pero tu escudo los ha ahuyentado.';const f=Math.max(2,12-2*es)/100,l={};for(const k of['m','c','g']){l[k]=Math.floor(R(p)[k]*f);R(p)[k]-=l[k]}return`Piratas en la ruta: roban ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas de ${n}.`}
-if(Math.random()<40/75){const d=20+5*es;S.bo=Math.max(S.bo||0,end+d*60000);return`Anomalía detectada: +25 % de producción en todas tus colonias durante ${d} min.`}
-const t=15+5*es,g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(60*t*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}return`Ruinas antiguas: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas en ${n} (${t} min de producción).`}
+if(to<1000&&Math.random()*100<LVP.pi[0]-LVP.pi[1]*es){if(S.sh>0)return'Unos piratas rondaban la ruta, pero tu escudo los ha ahuyentado.';const f=Math.max(LVP.ro[2],LVP.ro[0]-LVP.ro[1]*es)/100,l={};for(const k of['m','c','g']){l[k]=Math.floor(R(p)[k]*f);R(p)[k]-=l[k]}return`Piratas en la ruta: roban ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas de ${n}.`}
+if(Math.random()<LVP.ra[0]/(LVP.ra[0]+LVP.ra[1])){const d=LVP.an[0]+LVP.an[1]*es;S.bo=Math.max(S.bo||0,end+d*60000);return`Anomalía detectada: +${LVT.p(LVP.bo)} % de producción en todas tus colonias durante ${d} min.`}
+const t=LVP.rn[0]+LVP.rn[1]*es,g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(60*t*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}return`Ruinas antiguas: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas en ${n} (${t} min de producción).`}
