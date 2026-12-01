@@ -9,7 +9,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `fmt(n)`
 - `fmtT(s)`
 - `rng(a)`
-- `semC(v,g,y)` · color semántico (verde `#6fcf97` / amarillo `#f2c94c` / rojo `#ff8a8a`): con `g>y` más alto es mejor (≥g verde, ≥y amarillo), con `g<y` más bajo es mejor (<g verde, <y amarillo); lo usan `raidView` (desgaste), `mUpd` (éxito de saqueo), `tick` (rebelión, `semC(rb,40,50)`) y `exLn` (éxito de explorar/colonizar, `semC(pc,70,40)`)
+- `semC(v,g,y)` · color semántico (verde `#6fcf97` / amarillo `#f2c94c` / rojo `#ff8a8a`): con `g>y` más alto es mejor (≥g verde, ≥y amarillo), con `g<y` más bajo es mejor (<g verde, <y amarillo); lo usan `raidView` (desgaste), `mUpd` (éxito de saqueo), `tick` (rebelión, `semC(rb,40,50)`) `exLn` (éxito de explorar/colonizar, `semC(pc,70,40)`), `statsShips` e `infoS` (éxito por unidad de explorador y colonizador, mismos umbrales)
 
 ## state.js
 - `S` · localStorage getItem:je_v,getItem:je_code · también `V` (pestaña: b Colonia · i Laboratorio · f Astillero · p Puerto · e Imperio), `SUBP`/`SUBE` (al arrancar: c y s; sub-pestaña de Puerto: c Colonización, s Saqueos, m Misiones; de Imperio: s Estadísticas, x Comercio, q Colas; no se guardan) y `TABMAP` (ids antiguos m,r,x,q → [pestaña, sub-pestaña]; lo usan state al leer `je_v` y `go`)
