@@ -3,7 +3,7 @@
  * NO debe: mutar S, tocar colas, guardado ni fórmulas; las órdenes reales son exOpen, cvOpen, openRaid, rcEx, dpEx. La posición de cada planeta sale de su id (no se guarda).
  */
 const MPR=34,MPK={x:'#76d6f2',c:'#6fcf97',r:'#e8a86a',s:'#b9a2ff',b:'#93a4c4'};
-let MPH=300,MPM=8,MPV={x:0,y:0,z:1},MPS=null,MPT=0,MPC=null,MPQ='',MPG=null;const MPP=new Map();let MPB=null;
+let MPGS=1,MPH=300,MPM=8,MPV={x:0,y:0,z:1},MPS=null,MPT=0,MPC=null,MPQ='',MPG=null;const MPP=new Map();let MPB=null;
 /* Posición [x,y] de cada planeta (id → [x,y]): anillo = distancia, ángulo desde el id y un pequeño reparto para que no se pisen. Se calcula una vez por nº de planetas. */
 const mpPos=()=>{const us=[...S.u,...S.ru],k=us.length;if(MPC&&MPC.k===k)return MPC.p;const p={},g={};
 us.forEach(u=>{if(!u.id){p[u.id]=[0,0];return}(g[u.dist]=g[u.dist]||[]).push([u.id,rng(u.id*104729+17)()*6.2832])});
@@ -13,7 +13,9 @@ a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
 MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);MPC={k,p};return p};
 const mpDur=m=>m.k==='s'?spT(m.to):m.k==='b'?0:Math.ceil(U(m.to).dist*20/(1+LVP.pv*S.tech.p))*(m.k==='r'?2:1);
 const mpXY=id=>mpPos()[id]||fgC(id);
-const mpDot=(m,now)=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to),d=mpDur(m);if(!a||!b||!d)return null;let f=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+const mpDot=(m,now)=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to),d=mpDur(m);if(!a||!b||!d)return null;const f0=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));let f=f0;if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+(m.k==='r'&&f0>=.5?180:0)]};
+/* Nave de una misión en vuelo: icono `GLY.shipm` (morro a la derecha = ángulo 0) en un grupo que se coloca, gira hacia el destino (en saqueos, a la vuelta, hacia casa) y escala con `mpSh`; trazo oscuro debajo para que se vea sobre cualquier fondo. */
+const mpSh=(e,d)=>{e.dataset.x=d[0].toFixed(1);e.dataset.y=d[1].toFixed(1);e.dataset.a=d[2].toFixed(1);e.setAttribute('transform',`translate(${e.dataset.x} ${e.dataset.y}) rotate(${e.dataset.a}) scale(${MPGS.toFixed(4)})`)};
 /* Fondo por código, sin teselas repetidas: cada estrella es un punto propio (varias capas de tamaño y brillo, algunas de color, dibujadas como trazos redondos de longitud 0 en pocos <path>) y 7 nebulosas de 4 lóbulos con degradados radiales. La semilla sale de los planetas de la partida (S.u), así que cada partida tiene el suyo; no se guarda nada y se cachea por semilla y tamaño. */
 const mpBg=()=>{let h=7;S.u.forEach(u=>{h=(h*31+u.id*13+u.dist*7+u.rich[0]*3+u.rich[1]*5+u.rich[2]*11)|0});const k=h+'_'+MPH;if(MPB&&MPB.k===k)return MPB.s;
 const r=rng(Math.abs(h)+11),q=MPH/300,H=(r()*360)|0,f=v=>Math.round(v*2)/2;
@@ -40,7 +42,7 @@ S.mis.forEach(m=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to);if(a&&b)s+=`<line x
 if(g)g.z.forEach((z,i)=>{if(!rv.has(i))s+=`<g data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.c[1].toFixed(1)}" pointer-events="none">${S.mis.some(m=>m.to===z.id)?'<circle r="16" class="mpb"/>':''}<svg x="-6" y="-26" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7a8db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLY.fog}</svg><text text-anchor="middle" font-size="14" fill="#7a8db3">${z.name}</text><text y="14" text-anchor="middle" font-size="10" fill="#566a92">sin explorar</text></g>`});
 us.forEach(u=>{const q=ps[u.id];if(!q||!fgVis(u.id))return;const rv=u.id>=100,own=!rv&&P(u.id),kn=rv?S.rk.includes(u.id):S.known.includes(u.id),vis=own||kn,far=!vis&&need(u)>S.tech.p;
 s+=`<g data-pid="${u.id}" data-t="1" data-x="${q[0].toFixed(1)}" data-y="${q[1].toFixed(1)}" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})" opacity="${far?.55:1}"><circle r="22" fill="transparent"/>${MPS===u.id?'<circle r="19" fill="none" stroke="#fff" stroke-width="1.5"/>':''}${S.mis.some(m=>m.to===u.id)?'<circle r="16" class="mpb"/>':''}<g transform="translate(-13 -13)">${planet(u.id,26,!vis)}</g>${own?'<circle cx="10" cy="10" r="3.2" fill="#5be3b0" stroke="#0d1523"/>':''}${rv?'<polygon points="10,5.5 14.5,10 10,14.5 5.5,10" fill="#e8a86a" stroke="#0d1523"/>':''}${vis?`<text class="mpt" y="26" text-anchor="middle" font-size="10" fill="${own?'#5be3b0':rv?'#e8a86a':'#cfd9ee'}">${u.name}</text>`:''}${own&&own.nj?mpBd(12,'net','#76d6f2'):''}${own&&arkBn(own)?mpBd(-12,'ark','#e8a86a'):''}</g>`});
-S.mis.forEach(m=>{const d=mpDot(m,now);if(d)s+=`<circle id="mpd${m.to}_${m.end}" data-d="1" cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="4" fill="${MPK[m.k]||MPK.b}" stroke="#fff" stroke-width="1" pointer-events="none"/>`});
+S.mis.forEach(m=>{const d=mpDot(m,now),c=MPK[m.k]||MPK.b;if(d)s+=`<g id="mpd${m.to}_${m.end}" data-d="1" data-x="${d[0].toFixed(1)}" data-y="${d[1].toFixed(1)}" data-a="${d[2].toFixed(1)}" transform="translate(${d[0].toFixed(1)} ${d[1].toFixed(1)}) rotate(${d[2].toFixed(1)}) scale(${MPGS.toFixed(4)})" pointer-events="none"><svg x="-10" y="-10" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d1523" stroke-width="5.5">${GLY.shipm}</g><g stroke="${c}" stroke-width="2.2" fill="${c}" fill-opacity=".55">${GLY.shipm}</g></svg></g>`});
 return s+'</svg>'}
 /* Panel del planeta tocado: mismos botones y motivos que mapView (planetas) y raidView (puestos rivales). */
 function mpPanel(){const u=MPS!==null&&U(MPS);if(!u)return'';
@@ -68,17 +70,17 @@ MPQ=mpSg();mpApply();if(!MPT)MPT=setInterval(mpLive,1000)}
 function mpClose(){const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null}
 /* Repinta mapa, panel y línea de estado sin tocar el zoom. */
 function mpRef(){if(MPS!==null&&MPS>=1000&&fgIs(MPS))MPS=null;const a=$('#mpmap'),b=$('#mpan'),c=$('#mpin');if(!a)return;a.innerHTML=mpSvg();b.innerHTML=mpPanel();c.textContent=mpIn();mpApply()}
-/* Cada segundo mueve los puntos de las misiones en vuelo, pone los tiempos del panel y repinta si han cambiado misiones, flota o planetas (sin modal encima ni gesto en curso); se para solo cuando el mapa se cierra. */
+/* Cada segundo mueve las naves de las misiones en vuelo, pone los tiempos del panel y repinta si han cambiado misiones, flota o planetas (sin modal encima ni gesto en curso); se para solo cuando el mapa se cierra. */
 function mpLive(){if(!$('#mpo')){clearInterval(MPT);MPT=0;return}if(!S){mpClose();return}const n=Date.now();
-S.mis.forEach(m=>{const e=$('#mpd'+m.to+'_'+m.end),d=mpDot(m,n);if(e&&d){e.setAttribute('cx',d[0].toFixed(1));e.setAttribute('cy',d[1].toFixed(1))}});
+S.mis.forEach(m=>{const e=$('#mpd'+m.to+'_'+m.end),d=mpDot(m,n);if(e&&d)mpSh(e,d)});
 document.querySelectorAll('#mpan [data-end]').forEach(e=>{e.textContent=fmtT(Math.max(0,Math.ceil((+e.dataset.end-n)/1000)))});
 const q=mpSg();if(q!==MPQ&&$('#md').style.display==='none'&&!MPP.size){MPQ=q;mpRef()}}
 function mpSel(id){MPS=id===MPS?null:id;mpRef()}
-function mpApply(){const e=$('#mpsvg');if(!e)return;const w=e.clientWidth||innerWidth,hh=e.clientHeight||innerHeight,u=2*MPH/MPV.z/Math.min(w,hh),pr=7+8*Math.min(1,(MPV.z-1)/4),gs=u*pr/9;
+function mpApply(){const e=$('#mpsvg');if(!e)return;const w=e.clientWidth||innerWidth,hh=e.clientHeight||innerHeight,u=2*MPH/MPV.z/Math.min(w,hh),pr=7+8*Math.min(1,(MPV.z-1)/4),gs=u*pr/9;MPGS=gs;
 e.setAttribute('viewBox',`${(MPV.x-w*u/2).toFixed(1)} ${(MPV.y-hh*u/2).toFixed(1)} ${(w*u).toFixed(1)} ${(hh*u).toFixed(1)}`);
 e.querySelectorAll('[data-t]').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${gs.toFixed(4)})`));
 e.querySelectorAll('.mpt').forEach(t=>{t.style.display=MPV.z<1.8?'none':''});
-e.querySelectorAll('[data-d]').forEach(c=>c.setAttribute('r',(5*gs).toFixed(2)))}
+e.querySelectorAll('[data-d]').forEach(c=>mpSh(c,[+c.dataset.x,+c.dataset.y,+c.dataset.a]))}
 const mpCl=()=>{const e=$('#mpsvg'),w=e?e.clientWidth||innerWidth:innerWidth,hh=e?e.clientHeight||innerHeight:innerHeight;MPV.z=Math.max(1,Math.min(5,MPV.z));const u=2*MPH/MPV.z/Math.min(w,hh),lx=Math.max(0,MPH-w*u/2),ly=Math.max(0,MPH-hh*u/2);MPV.x=Math.max(-lx,Math.min(lx,MPV.x));MPV.y=Math.max(-ly,Math.min(ly,MPV.y))};
 function mpZ(f){MPV.z*=f;mpCl();mpApply()}
 function mpCen(){const q=MPS!==null&&mpXY(MPS);if(q){MPV.z=Math.max(MPV.z,2.5);MPV.x=q[0];MPV.y=q[1]}else MPV={x:0,y:0,z:1};mpCl();mpApply()}
