@@ -1,4 +1,4 @@
-/* recall.js — Cancelar misiones en vuelo (explorar, colonizar, saquear): botón en Flota → Misiones en curso + modal de confirmación; la misión pasa a una de vuelta (k:'b') que dura el tiempo ya recorrido y al llegar devuelve naves y recursos.
+/* recall.js — Cancelar misiones en vuelo (explorar, colonizar, saquear): botón en Flota → Misiones en curso + modal de confirmación; la misión pasa a una de vuelta (k:'b') que dura el tiempo ya recorrido y al llegar devuelve naves y recursos; guarda `st` (cuándo empieza a volver) para que el mapa la dibuje.
  * Lee/Escribe: S.mis, S.fleet y recursos del planeta de origen (vía R). Estado propio de sesión, no se guarda: RCM (misión del modal abierto).
  * NO debe: tocar colas, Firebase ni fórmulas de rules. Acoplamientos: toast, change, closeM (como dismantle/convoy); engine→rcDone.
  */
@@ -14,7 +14,7 @@ function rcOpen(to,end){const m=rcFind(to,end);if(!m)return;if(rcOff(m))return t
 md.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Cancelar ${RCK[m.k]} de ${rcNm(m)}</b><p class=st>${m.k==='r'?'Vuelven tus '+mTx(m):m.k==='c'?(m.n>1?'Vuelven los '+m.n+' colonizadores':'Vuelve el colonizador'):(m.n>1?'Vuelven los '+m.n+' exploradores':'Vuelve el explorador')} en <b>${fmtT(Math.round(rcEl(m)))}</b> (el tiempo ya recorrido). No pierdes nada${m.k==='r'?' y el saqueo no se llega a hacer':''}.${o?` Los recursos del convoy vuelven a ${U(o.id).name}.`:''}</p>
 <div class=row style="gap:8px;margin-top:6px"><button class=go style="background:#26344f;color:var(--tx)" onclick="closeM()">Mantener</button><button class=go style="background:#e8a86a" onclick="rcSend()">Cancelar misión</button></div></div>`}
 function rcSend(){const r=RCM;RCM=null;closeM();if(r)recall(r.to,r.end)}
-function recall(to,end){const m=rcFind(to,end);if(!m||rcOff(m))return;const el=Math.round(rcEl(m)),r={k:'b',w:m.k,to:m.to,end:Date.now()+el*1000};for(const x of['n','f','res','o'])if(m[x]!=null)r[x]=m[x];S.mis[S.mis.indexOf(m)]=r;
+function recall(to,end){const m=rcFind(to,end);if(!m||rcOff(m))return;const t=Date.now(),el=Math.round(rcEl(m)),r={k:'b',w:m.k,to:m.to,st:t,end:t+el*1000};for(const x of['n','f','res','o'])if(m[x]!=null)r[x]=m[x];S.mis[S.mis.indexOf(m)]=r;
 toast(`Misión cancelada (${RCK[m.k]} de ${rcNm(m)}): vuelven en ${fmtT(el)}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
 function rcDone(m){const nm=rcNm(m);let t;
 if(m.w==='r'){const fl=mFl(m);rdTy().forEach(x=>{S.fleet[x]=(S.fleet[x]||0)+(fl[x]||0)});t=`La flota de saqueo ha vuelto de ${nm}`}
