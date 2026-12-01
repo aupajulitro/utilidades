@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "juego_espacial": {
+      "$key": {
+        ".read": "$key.length <= 100",
+        ".write": "$key.length <= 100 && newData.exists()",
+        ".validate": "newData.hasChildren(['t','cs']) && newData.child('t').isNumber() && newData.child('cs').hasChildren()"
+      }
+    },
+    "juego_espacial_copias": {
+      "$key": {
+        ".read": "$key.length <= 100",
+        "$slot": {
+          ".write": "$key.length <= 100 && ($slot == 's0' || $slot == 's1' || $slot == 's2' || $slot == 'previa') && newData.exists()",
+          ".validate": "newData.hasChildren(['t','cs']) && newData.child('t').isNumber() && newData.child('cs').hasChildren()"
+        }
+      }
+    },
+    "juego_espacial_sesion": {
+      "$key": {
+        ".read": "$key.length <= 100",
+        ".write": "$key.length <= 100 && newData.exists()",
+        ".validate": "newData.hasChildren(['sid','ts']) && newData.child('sid').isString() && newData.child('sid').val().length <= 64 && newData.child('ts').isNumber()"
+      }
+    }
+  }
+}
