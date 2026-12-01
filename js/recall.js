@@ -4,7 +4,7 @@
  */
 let RCM=null;
 const rcFind=(to,end)=>S.mis.find(m=>m.to===to&&m.end===end&&'xcr'.includes(m.k));
-const rcT=m=>{const t=Math.ceil(U(m.to).dist*20/(1+.25*S.tech.p));return m.k==='r'?2*t:t};
+const rcT=m=>{const t=Math.ceil(U(m.to).dist*20/(1+LVP.pv*S.tech.p));return m.k==='r'?2*t:t};
 const rcEl=(m,now=Date.now())=>Math.max(0,Math.min(rcT(m),rcT(m)-(m.end-now)/1000));
 const rcOff=m=>m.k==='r'&&2*rcEl(m)>rcT(m);
 const rcNm=m=>m.to>=100&&m.to<1000&&!S.rk.includes(m.to)?'un puesto rival':U(m.to).name;

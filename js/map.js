@@ -11,7 +11,7 @@ for(const d in g){const a=g[d].sort((x,y)=>x[1]-y[1]),n=a.length,mg=Math.min(.6,
 for(let it=0;it<8&&n>1;it++)for(let i=0;i<n;i++){const j=(i+1)%n,gp=(a[j][1]-a[i][1]+6.2832)%6.2832;if(gp<mg){const s=(mg-gp)/2;a[i][1]-=s;a[j][1]+=s}}
 a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
 MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);MPC={k,p};return p};
-const mpDur=m=>m.k==='s'?spT(m.to):m.k==='b'?0:Math.ceil(U(m.to).dist*20/(1+.25*S.tech.p))*(m.k==='r'?2:1);
+const mpDur=m=>m.k==='s'?spT(m.to):m.k==='b'?0:Math.ceil(U(m.to).dist*20/(1+LVP.pv*S.tech.p))*(m.k==='r'?2:1);
 const mpXY=id=>mpPos()[id]||fgC(id);
 const mpDot=(m,now)=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to),d=mpDur(m);if(!a||!b||!d)return null;let f=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
 /* Fondo por código, sin teselas repetidas: cada estrella es un punto propio (varias capas de tamaño y brillo, algunas de color, dibujadas como trazos redondos de longitud 0 en pocos <path>) y 7 nebulosas de 4 lóbulos con degradados radiales. La semilla sale de los planetas de la partida (S.u), así que cada partida tiene el suyo; no se guarda nada y se cachea por semilla y tamaño. */
@@ -44,9 +44,9 @@ S.mis.forEach(m=>{const d=mpDot(m,now);if(d)s+=`<circle id="mpd${m.to}_${m.end}"
 return s+'</svg>'}
 /* Panel del planeta tocado: mismos botones y motivos que mapView (planetas) y raidView (puestos rivales). */
 function mpPanel(){const u=MPS!==null&&U(MPS);if(!u)return'';
-if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+.25*S.tech.p)),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:S.fleet.e<1?'Necesitas un explorador':'';
+if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:S.fleet.e<1?'Necesitas un explorador':'';
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">${off?`Explorar zona · ${off}`:`Explorar zona (${fmtT(secs)})`}</button>${bm?rcEx(bm):''}</div></div>`}
-const rv=u.id>=100,bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+.25*S.tech.p)),fr=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:'';let kn,own=null,tit,inf,btn;
+const rv=u.id>=100,bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)),fr=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:'';let kn,own=null,tit,inf,btn;
 if(rv){kn=S.rk.includes(u.id);const wp=wrP(u.id),cp=Math.round(100*cxPct(cxN(u.id)+1));tit=kn?u.name:'Puesto sin explorar';
 inf=`Distancia ${u.dist}`+(kn?` · Defensa ${rdDef(u)} · Desgaste <b style="color:${semC(wp,10,30)}">${wp}%</b> · Contraataque <b style="color:${semC(cp,20,40)}">${cp}%</b>`:'');
 if(bm)btn=`<button class=go disabled>${{x:'Explorando',r:'Saqueando'}[bm.k]||'En misión'} (<span data-end="${bm.end}"></span>)</button>`+rcEx(bm);

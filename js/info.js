@@ -59,7 +59,7 @@ p:L=>`Visitas ${15*L} % más frecuentes, ${5*L} % más de lo que dejan los merca
 v:(L,p,q)=>`Preaviso del ${Math.round(100*warnP(q))} % de los eventos de este planeta (la tormenta dura la mitad y el meteorito no hace daño).`,
 r:()=>'+10 % de producción y −10 de rebelión hacia la que tiende el planeta (con el Arca completa).'};
 /* Qué da cada nivel L de una tecnología. */
-const INET={p:L=>`Alcance hasta distancia ${2+2*L}`+(L?`; viajes un ${25*L} % más rápidos.`:'.'),
+const INET={p:L=>`Alcance hasta distancia ${2+2*L}`+(L?`; viajes un ${Math.round(100*LVP.pv*L)} % más rápidos.`:'.'),
 c:L=>`Hasta ${1+L} colonia${L?'s':''}. Éxito de cada colonizador: ${Math.round(100*(LVP.cb+LVP.xs*L))} % base, ajustado por la dificultad del planeta.`,
 m:L=>`Hasta ${1+L} ${L?'misiones simultáneas':'misión simultánea'}.`,
 n:L=>L?'Los planetas con Hangar de transporte pueden unirse a la red de recursos compartidos.':'',
