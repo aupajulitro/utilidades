@@ -69,7 +69,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `supDone(m)` · S.fleet,S.ev · llegada de una misión de suministros (`m.k==='s'`): 70 % llega todo y las naves vuelven; 20 % saqueo parcial (se pierde 30-70 % de la carga, cada nave 30 %); 10 % pérdida total · suma la carga a `R(destino)` (si el destino ya no existe, al origen o al hogar) · anota el resultado en el historial (`s`) · → toast,P,R,U,histAdd
 - `visitor()` · S.cs,S.rf,S.ev,S.tech · p.b · usa `LVP.pr` (refugiados) y `LVP.pm` (botín) por niveles de Puerto comercial · el botín ignora las tecnologías `i` (Convoyes), `h` (Mantenimiento) y `s` (Espionaje) al sumar niveles de tecnología, y los edificios `v` (Estación de vigilancia) y `r` (Portal al Arca) al sumar niveles de edificios · → toast,histAdd
 - `attack(p)` · S.cnt,S.ev · p.rb,p.b,p.dm,p.dc (causa `a`) · → toast,histAdd
-- `advance(now)` · próxima visita a los 15-30 min (÷ (1 + `LVP.pt` × niveles de Puerto comercial), 0,15) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.rr,p.dm,p.q,p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,startNextR,evento,histRes,cxRun,rtRun
+- `advance(now)` · próxima visita a los 15-30 min (÷ (1 + `LVP.pt` × niveles de Puerto comercial), 0,15) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.rr,p.dm,p.q,p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,startNextR,evento,histRes,cxRun,rtRun,phTake
+- `PHI` (6e5: ms entre muestras del histórico de producción) · `PHN` (144: muestras que se guardan) · `phTake(now)` · S.ph,S.cs · la llama `advance` al final: si han pasado `PHI` desde la última muestra, anota `{t,m,c,g}` (producción por hora del imperio, suma de `prod` de todas las colonias × 3600, redondeada), recorta a `PHN`, descarta muestras con fecha futura (reloj atrasado) y pone `dirty=true` para que se guarde en el siguiente ciclo (único sitio de engine que lo toca) · → prod
 - `genRU()` · → rng
 
 ## events.js
@@ -193,7 +194,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `restFile(inp)` · rechaza archivos de más de 5 MB · → toast
 - `openBk()` · Firebase · solo lista `s0`-`s2` y `previa`; avisa si el código es corto (`cdWeak`) · → fmtT,closeM
 - `setSt()`
-- `prep()` · lo primero es `san(S)` (si corrige algo, `console.warn`) · S.fg (`[]` por defecto) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
+- `prep()` · lo primero es `san(S)` (si corrige algo, `console.warn`) · S.fg (`[]` por defecto) · S.ph (`[]` por defecto; descarta las muestras sin `t`,`m`,`c`,`g` numéricos y recorta a `PHN`) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
 - `load(c)` · si lo que llega no pasa `okS`, error en el login y no toca nada ni reclama sesión · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (login/arranque) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
 - `logout()` · localStorage removeItem:je_code · → render
 
@@ -261,7 +262,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `statsFl(t)` · S.fleet,S.mis · total de naves del modelo `t`: las de casa más las que van en misión (`x` exploradores, `c` colonizadores, `r` saqueo con `mFl`, `s` suministros; en las de vuelta `k:'b'` se usa `w`; sin `n` cuenta 1) · → mFl
 - `statsTmp()` · S.acc,S.sh,S.bo,S.cs · p.st · bloque «Mejoras temporales»: aceleradores, tiempo de escudo restante, tiempo restante de la anomalía de exploración y una línea por colonia con tormenta solar activa (`p.st` > ahora) con su tiempo restante; solo lectura · → fmtT,U
 - `statsShips()` · S.fleet,S.mis,S.tech · tabla «Naves»: una fila por modelo con `shUn(t)` o alguna unidad; Total (y «N en vuelo»), Poder (`pw` × (1+0,1×Armamento)), Carga (`cg` × (1+0,25×Bodegas); colonizador con `cvMax()`, suministros `SUC`) y Pérdidas (`rdLost(1,t)`), solo el valor con mejoras (sin base); nota con el éxito por unidad (`exPc` con dificultad 1, coloreado con `semC(pct,70,40)`) · → statsFl,sn,fmt,shUn,rdLost,cvMax,exPc
-- `statsBody()` · S.cs,S.net · HTML del panel: producción por hora, Mejoras temporales, Naves, almacén de la red y de cada colonia suelta · → statsTmp,statsShips,statsBox,statsTr,prod,arkIc
+- `statsNice(v)` · primer 1, 2, 5 o 10 × 10ⁿ que no baja de `v` (techo del eje) · `statsChart()` · S.ph,S.cs · tarjeta «Producción a lo largo del tiempo»: SVG propio de 320×150 con tres líneas (metal, cristal y gas, con las clases `m`,`c`,`g` y `currentColor`), eje Y compartido de 0 a un techo redondo con 3 marcas, eje X de la primera muestra a ahora, un punto vivo al final con la producción actual (no se guarda), la línea se corta si hay más de 3×`PHI` entre dos muestras (ratos sin sesión) y leyenda con lo actual por hora; con menos de 2 muestras solo un texto; solo lectura · → prod,fmt,fmtT,statsNice,PHI,PHN
+- `statsBody()` · S.cs,S.net · HTML del panel: producción por hora, `statsChart`, Mejoras temporales, Naves, almacén de la red y de cada colonia suelta · → statsTmp,statsShips,statsBox,statsTr,prod,arkIc
 - `statsLive()` · se repinta cada 2 s mientras `V==='e'` y `SUBE==='s'` y se para solo al salir · `statsView()` · devuelve `<div id=stb>` y arranca `statsLive`
 
 ## ark.js
