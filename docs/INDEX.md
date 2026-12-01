@@ -405,7 +405,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `gdTo(i)` · `gdStep(d)` · cambian de página · `gdGo(v,s)` · cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
 
 ## scroll.js
-- `SCON` (1; 0 apaga el scroll propio) · si es 1: define `window.scrollY` (devuelve `#app.scrollTop`) y `window.scrollTo(x,y)` (pone `#app.scrollTop`, acepta `{top}`) y añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · lo usan sin saberlo `trade`, `diplomacy`, `dismantle`, `demolish`, `recall` (`const y=window.scrollY;change();window.scrollTo(0,y)`) y `go` de ui-core (`scrollTo(0,0)`); si algo falla al definirlos, no activa la clase y todo queda como antes
+- (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
 ## render.js
 - `render()` · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc

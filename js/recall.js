@@ -15,7 +15,7 @@ md.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Cancelar ${R
 <div class=row style="gap:8px;margin-top:6px"><button class=go style="background:#26344f;color:var(--tx)" onclick="closeM()">Mantener</button><button class=go style="background:#e8a86a" onclick="rcSend()">Cancelar misión</button></div></div>`}
 function rcSend(){const r=RCM;RCM=null;closeM();if(r)recall(r.to,r.end)}
 function recall(to,end){const m=rcFind(to,end);if(!m||rcOff(m))return;const el=Math.round(rcEl(m)),r={k:'b',w:m.k,to:m.to,end:Date.now()+el*1000};for(const x of['n','f','res','o'])if(m[x]!=null)r[x]=m[x];S.mis[S.mis.indexOf(m)]=r;
-toast(`Misión cancelada (${RCK[m.k]} de ${rcNm(m)}): vuelven en ${fmtT(el)}`);const y=window.scrollY;change();window.scrollTo(0,y)}
+toast(`Misión cancelada (${RCK[m.k]} de ${rcNm(m)}): vuelven en ${fmtT(el)}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
 function rcDone(m){const nm=rcNm(m);let t;
 if(m.w==='r'){const fl=mFl(m);rdTy().forEach(x=>{S.fleet[x]=(S.fleet[x]||0)+(fl[x]||0)});t=`La flota de saqueo ha vuelto de ${nm}`}
 else if(m.w==='x'){S.fleet.e+=m.n||1;t=m.n>1?`Los ${m.n} exploradores han vuelto de ${nm}`:`El explorador ha vuelto de ${nm}`}

@@ -15,4 +15,4 @@ m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Desmantelar u
 <div class=row style="gap:8px;margin-top:6px"><button class=go style="background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="background:#e8a86a" onclick="dbSend()">Desmantelar</button></div></div>`}
 function dbSend(){const k=DBM.k;DBM=null;closeM();demolish(k)}
 function demolish(k){const p=P(SP);if(!p||!(p.b[k]>0)||dbWhy(p,k))return;const L=p.b[k],c=dbRet(p,k);p.b[k]--;for(const x in c)R(p)[x]+=c[x];
-toast(`Desmantelado un nivel de ${B[k].n} (${L} → ${L-1}): +${dbTx(c)} en ${U(p.id).name}`);const y=window.scrollY;change();window.scrollTo(0,y)}
+toast(`Desmantelado un nivel de ${B[k].n} (${L} → ${L-1}): +${dbTx(c)} en ${U(p.id).name}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
