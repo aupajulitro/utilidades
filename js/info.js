@@ -55,7 +55,7 @@ d:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaci
 h:()=>'Puede unirse a la red de recursos compartidos (requiere la tecnología Redes de transporte).',
 o:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,k:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,
 w:L=>`−${Math.round(100*LVP.w*L)} % de probabilidad de que los rebeldes ganen un ataque (con las Torretas, máx. ${Math.round(100*LVP.dx)} %).`,t:L=>`−${Math.round(100*LVP.t*L)} % de probabilidad de que los rebeldes ganen un ataque (con las Murallas, máx. ${Math.round(100*LVP.dx)} %).`,
-p:L=>`Visitas ${15*L} % más frecuentes, ${5*L} % más de lo que dejan los mercaderes y menos refugiados.`,
+p:L=>`Visitas ${Math.round(100*LVP.pt*L)} % más frecuentes, ${Math.round(100*LVP.pm*L)} % más de lo que dejan los mercaderes y menos refugiados.`,
 v:(L,p,q)=>`Preaviso del ${Math.round(100*warnP(q))} % de los eventos de este planeta (la tormenta dura la mitad y el meteorito no hace daño).`,
 r:()=>'+10 % de producción y −10 de rebelión hacia la que tiende el planeta (con el Arca completa).'};
 /* Qué da cada nivel L de una tecnología. */
@@ -63,7 +63,7 @@ const INET={p:L=>`Alcance hasta distancia ${2+2*L}`+(L?`; viajes un ${Math.round
 c:L=>`Hasta ${1+L} colonia${L?'s':''}. Éxito de cada colonizador: ${Math.round(100*(LVP.cb+LVP.xs*L))} % base, ajustado por la dificultad del planeta.`,
 m:L=>`Hasta ${1+L} ${L?'misiones simultáneas':'misión simultánea'}.`,
 n:L=>L?'Los planetas con Hangar de transporte pueden unirse a la red de recursos compartidos.':'',
-x:L=>`Comisión de los mercaderes: ${20-3*L} %.`,
+x:L=>`Comisión de los mercaderes: ${Math.round(100*(LVP.cm[0]-LVP.cm[1]*L))} %.`,
 d:L=>`Murallas y Torretas láser pueden llegar al nivel ${2*L}.`,
 l:L=>`Almacén y Fábrica de drones pueden llegar al nivel ${2*L}.`,
 y:L=>L?'Puedes saquear puestos rivales.':'',

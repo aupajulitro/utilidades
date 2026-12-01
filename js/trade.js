@@ -4,7 +4,7 @@
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 let TF='m',TT='c',TA=100;
 const W={m:1,c:1.7,g:3.4},RS=['m','c','g'];
-const comm=()=>.2-.03*S.tech.x,rate=()=>Math.floor(TA*W[TF]/W[TT]*(1-comm()));
+const comm=()=>LVP.cm[0]-LVP.cm[1]*S.tech.x,rate=()=>Math.floor(TA*W[TF]/W[TT]*(1-comm()));
 function tf(k){TF=k;if(TT===k)TT=RS.find(x=>x!==k);render()}
 function tt(k){TT=k;if(TF===k)TF=RS.find(x=>x!==k);render()}
 function tin(v){TA=Math.max(0,Math.floor(+v||0));tp()}
