@@ -2,15 +2,15 @@
  * Lee/Escribe: S.ne, S.ev, S.hist (vía histAdd), S.tech, S.bo, S.sh (lee), p.st, p.dm y recursos de la colonia afectada. Lo llama advance (engine); exEvt la llama done (engine).
  * NO debe: construir HTML, leer localStorage ni guardar. */
 const warnP=p=>Math.min(LVP.vg[1],LVP.vg[0]*lv(p,'v')),dmTx=(p,k)=>{const c={a:'un ataque rebelde',m:'un meteorito',c:'un contraataque rival'}[(p.dc||{})[k]];return c?'Dañado por '+c:'Dañado'};
-function evento(now,dt){if(S.ne>now)return false;S.ne=now+(1200+Math.random()*1200)*1000;if(dt>120)return false;
+function evento(now,dt){if(S.ne>now)return false;S.ne=now+(LVP.ei[0]+Math.random()*LVP.ei[1])*1000;if(dt>120)return false;
 const p=S.cs[Math.floor(Math.random()*S.cs.length)],n=U(p.id).name,w=Math.random()<warnP(p),r=Math.random();let t=null;
-if(r>=.95){const c=Object.keys(T).filter(k=>T[k].max>1&&S.tech[k]<T[k].max&&!S.cs.some(q=>q.rq&&q.rq.k===k));if(c.length)t=c[Math.floor(Math.random()*c.length)]}
-if(r<.35){p.st=Math.max(p.st||0,now+(w?300:600)*1000);S.ev=w?`Tormenta solar en ${n}: la estación de vigilancia la anticipó y las minas van al 50% solo 5 min.`:`Tormenta solar en ${n}: las minas van al 50% durante 10 min.`}
-else if(r<.65){const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));
+if(r>=LVP.ea[2]){const c=Object.keys(T).filter(k=>T[k].max>1&&S.tech[k]<T[k].max&&!S.cs.some(q=>q.rq&&q.rq.k===k));if(c.length)t=c[Math.floor(Math.random()*c.length)]}
+if(r<LVP.ea[0]){p.st=Math.max(p.st||0,now+(w?LVP.ts[2]:LVP.ts[1])*1000);S.ev=w?`Tormenta solar en ${n}: la estación de vigilancia la anticipó y las minas van al ${LVT.p(LVP.ts[0])}% solo ${LVP.ts[2]/60} min.`:`Tormenta solar en ${n}: las minas van al ${LVT.p(LVP.ts[0])}% durante ${LVP.ts[1]/60} min.`}
+else if(r<LVP.ea[1]){const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));
 if(w||!ok.length)S.ev=`Cae un meteorito cerca de ${n}${w?': la estación de vigilancia lo detectó a tiempo y no causa daños':' sin causar daños'}.`;
 else{const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{})[k]='m';S.ev=`Un meteorito impacta en ${n}: ${B[k].n} dañado.`}}
 else if(t){S.tech[t]++;S.ev=`Hallazgo en ${n}: unos restos antiguos te dan ${T[t].n} nivel ${S.tech[t]} gratis.`}
-else{const g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(600*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}S.ev=`Hallazgo en ${n}: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
+else{const g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(LVP.ei[2]*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}S.ev=`Hallazgo en ${n}: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
 histAdd('n',p.id,S.ev);toast(S.ev,p.id,'b');return true}
 /* Evento al explorar con éxito (prob. exEvP en rules): piratas (LVP.pi: 25 % - 3 pts x Espionaje; roban LVP.ro; solo en planetas y puestos, to<1000; en zonas no hay), anomalía o ruinas (reparto LVP.ra: 40:35; duraciones LVP.an y LVP.rn; bono LVP.bo). Devuelve el texto ('' si no hay evento); lo anota done en el historial y el aviso. */
 function exEvt(to,end){if(Math.random()>=exEvP())return'';const es=S.tech.s||0,p=S.cs[0],n=U(p.id).name;
