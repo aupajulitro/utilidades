@@ -400,8 +400,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
-- `GUIDE` · las 10 páginas `{t,v,b,g?}`: título, visual (función que devuelve HTML con `bic`, `tic`, `sic`, `planet`), texto y botón opcional `g` = `{l,v,s?}` (ir a la pestaña `v`, sub-pestaña `s`) o `{l,f}` (código a ejecutar); textos cualitativos, sin cifras de reglas · → bic,tic,sic,planet,RN
-- `openGuide()` · localStorage setItem:je_guide · modal sobre `#md` (tarjeta `#gdc` con `#gdb` dentro, para no borrar la ✕ común), quita el puntito `#gdd` · → gdDraw · `gdDraw()` · pinta la página `GD`: título, visual, texto, botón «Ir a…» (deshabilitado «· aún no disponible aquí» si `tabAct` dice que esa sección no está activa en la colonia), Anterior / Siguiente (en la última, «¡A jugar!»), puntos y Cerrar · → tabAct,P
+- `GUIDE` · las 10 páginas `{t,v,b,g?}`: título, visual (función que devuelve HTML con `bic`, `tic`, `sic`, `planet`; la página de Colonia lleva una muestra con `prg`), texto y botón opcional `g` = `{l,v,s?}` (ir a la pestaña `v`, sub-pestaña `s`) o `{l,f}` (código a ejecutar); textos cualitativos, sin cifras de reglas · → bic,tic,sic,planet,prg,RN
+- `openGuide()` · localStorage setItem:je_guide · modal sobre `#md` (tarjeta `#gdc` con `#gdb` dentro, para no borrar la ✕ común), quita el puntito `#gdd` · → gdDraw · `gdDraw()` · pinta la página `GD`: título, visual, texto, botón «Ir a…» (deshabilitado «· aún no disponible aquí» si `tabAct` dice que esa sección no está activa en la colonia), Anterior / Siguiente (en la última, «¡A jugar!»), puntos y Cerrar · → tabAct,P,prgUpd
 - `gdTo(i)` · `gdStep(d)` · cambian de página · `gdGo(v,s)` · cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
 
 ## scroll.js
