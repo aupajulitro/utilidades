@@ -43,7 +43,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `tot()` · S.cs,S.net · p.nj,p.r
 - `slots()` · S.tech · p.q,p.bq,p.sq,p.sqq
 - `RQN` (3) · `rqUsed(p)` · p.rq,p.rqq · ocupadas de la cola de investigaciones (en curso + en cola) · `rqL(p,k)` · S.tech · p.rq,p.rqq · nivel que tendrá la tecnología `k` contando lo en curso y encolado en esa colonia · `rqLab(k,L)` Laboratorio que exige el nivel L+1 (Mantenimiento: al menos 3) · `rqOt(p,k)` · S.cs · ¿se investiga o está encolada en otra colonia?
-- `vb(p)` · p.b,p.q,p.bq
+- `vb(p)` · p.b,p.q,p.bq · niveles que tendrá cada edificio contando obras en curso y en cola (las entradas de reparación `rep` no suben nivel)
 - `need(u)`
 - `avT(p,c)` · S.net · p.nj,p.r · segundos hasta poder pagar el coste `c` (máximo de los recursos que faltan; con red usa `R`, `capN`, `prodN`); 0 si ya se puede, -1 si `c` supera la capacidad del almacén, -2 si falta un recurso sin producción
 - `rdDef(u)` · poder del puesto rival, `⌈dist²/2⌉+2` más el crecimiento `rdGr(u.id)` (v152; sin crecimiento: 3, 4, 7, 10, 15, 20, 27, 34 para dist 1-8); lo usan `rdPct` y la etiqueta «Defensa» de Saqueos
@@ -71,7 +71,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `supDone(m)` · S.fleet,S.ev · llegada de una misión de suministros (`m.k==='s'`): 70 % llega todo y las naves vuelven; 20 % saqueo parcial (se pierde 30-70 % de la carga, cada nave 30 %); 10 % pérdida total · suma la carga a `R(destino)` (si el destino ya no existe, al origen o al hogar) · anota el resultado en el historial (`s`) · → toast,P,R,U,histAdd
 - `visitor()` · S.cs,S.rf,S.ev,S.tech · p.b · usa `LVP.pr` (refugiados) y `LVP.pm` (botín) por niveles de Puerto comercial · el botín ignora las tecnologías `i` (Convoyes), `h` (Mantenimiento) y `s` (Espionaje) al sumar niveles de tecnología, y los edificios `v` (Estación de vigilancia) y `r` (Portal al Arca) al sumar niveles de edificios · → toast,histAdd
 - `attack(p)` · S.cnt,S.ev · p.rb,p.b,p.dm,p.dc (causa `a`) · → toast,histAdd
-- `advance(now)` · próxima visita a los 15-30 min (÷ (1 + `LVP.pt` × niveles de Puerto comercial), 0,15) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.rr,p.dm,p.q,p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,startNextR,evento,histRes,cxRun,rtRun,phTake
+- `advance(now)` · próxima visita a los 15-30 min (÷ (1 + `LVP.pt` × niveles de Puerto comercial), 0,15) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.dm,p.q (obra o reparación `rep`; al acabar una reparación quita el edificio de `p.dm` y suma `S.cnt.rp`),p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,startNextR,evento,histRes,cxRun,rtRun,phTake
 - `PHI` (6e5: ms entre muestras del histórico de producción) · `PHN` (144: muestras que se guardan) · `phTake(now)` · S.ph,S.cs · la llama `advance` al final: si han pasado `PHI` desde la última muestra, anota `{t,m,c,g}` (producción por hora del imperio, suma de `prod` de todas las colonias × 3600, redondeada), recorta a `PHN`, descarta muestras con fecha futura (reloj atrasado) y pone `dirty=true` para que se guarde en el siguiente ciclo (único sitio de engine que lo toca) · → prod
 - `genRU()` · → rng
 
@@ -87,8 +87,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## actions.js
 - `change()` · → render
-- `reval(p)` · p.b,p.q,p.bq · → maxL,toast
-- `startNext(p,t)` · p.q,p.bq
+- `reval(p)` · p.b,p.q,p.bq · → maxL,toast · las reparaciones en cola (`rep`) se mantienen mientras el edificio siga dañado
+- `startNext(p,t)` · p.q,p.bq · una entrada `rep` arranca con `repT` en vez de `tB`
 - `nextShip(p,t)` · p.sq,p.sqq
 - `build(k)` · p.dm,p.q,p.bq · → cost,afford,maxL,slots
 - `cancelQ(i)` · p.bq
@@ -96,9 +96,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `research(k)` · S.tech,S.cs · p.rq,p.rqq · investiga o, con una en curso, encola (hasta `RQN` por colonia; coste pagado al momento; nivel `rqL`) · → rqL,rqUsed,rqOt,rqLab,cost,afford,trq
 - `revalR(p)` · p.rq,p.rqq · cancela (con aviso y materiales devueltos) las investigaciones en cola que ya no se pueden hacer (nivel que no encaja, Laboratorio, `trq`) · `startNextR(p,t)` · p.rq,p.rqq · `revalR` y arranca la primera de la cola en `t` (la llama `advance` al terminar una y `cancelR`) · `cancelRQ(i)` · p.rqq · quita la i-ésima de la cola, devuelve su coste y llama a `revalR`
 - `ship(t)` · p.sq,p.sqq · → afford,slots,shUn
-- `repair(k)` · p.rr,p.dm · → afford,repC
-- `accel()` · p.rr · → afford,repC
-- `cancelRR()` · p.rr
+- `repair(k)` · p.dm,p.q,p.bq · la reparación es una entrada más de la cola de obras: exige hueco (`used` < `slots`), paga `repC` y entra en `p.q` o en `p.bq` como `{k,c,rep:1}` (en serie con las obras; no se puede encolar dos veces el mismo edificio) · → afford,repC,used,slots
+- `accel()` · p.q · acelerador de pago de la reparación en curso (`p.q.rep`): paga otra vez `repC`, mitad del tiempo restante, una vez (`acc`) · → afford,repC
+- `cancelRR(k)` · p.q,p.bq · cancela la reparación de `k` (en curso con `cancelB`, en cola con `cancelQ`; devuelve todo)
 - `refugee(a)` · S.rf,S.cnt,S.ev · p.rb,p.rb0 (acoger quita `LVP.rg[0]` y `LVP.rg[1]`) · → toast,histRes
 - `cancelB()` · p.q
 - `cancelR()` · p.rq · devuelve el coste y arranca la siguiente con `startNextR`
@@ -183,7 +183,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## storage.js
 - `DB`
-- `norm(p)` · p.bq,p.sqq,p.rqq,p.b,p.rb0,p.rb,p.dm,p.dc,p.q,p.rr,p.st
+- `norm(p)` · p.bq,p.sqq,p.rqq,p.b,p.rb0,p.rb,p.dm,p.dc,p.q,p.rr,p.st · migra una reparación `p.rr` antigua a la cola (`p.q` o, si hay obra, delante de `p.bq` con el tiempo completo) y borra `p.rr` (v153)
 - `key()`
 - `escH(s)` escapa `& < > " ' `` para pintar texto en HTML · `san(o)` · S · sanea recursivamente lo que llega de fuera (quita `< > " ' ``, acota números a ±1e15, recorta arrays y textos de más de 2.000, descarta claves `__proto__`/`constructor`/`prototype`, anidado máx. 24); cuenta lo corregido en `SAN` (global de módulo) · `okS(d)` · ¿tiene `d` la forma mínima de una partida? (`t`, `u`, `tech`, `fleet`, `cs` con `id`, `b` y `r`) · `cdWeak(c)` ¿código de menos de 10 caracteres? · `cdHint()` pinta el aviso de código corto bajo el campo del login · `cdGen()` rellena el campo con un código largo aleatorio (`crypto.getRandomValues`, 16 caracteres en grupos de 4) y avisa
 - `ET` (ETag de la última carga/guardado; global de módulo, no va en S), `SV` (guardando), `CK` (comprobando)
@@ -329,14 +329,14 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `QO`
 - `qBlock(h,sm,inner)`
 - `qToggle()`
-- `bqList(p)` · p.bq · → cancelQ
+- `bqList(p)` · p.bq · «En cola: Reparar X» para las entradas `rep` · → cancelQ
 - `sqList(p)` · p.sqq · → cancelSQ
 - `rqList(p)` · p.rqq · tarjetas «En cola: tecnología → nivel N» con «Quitar de la cola» · → cancelRQ
-- `rrCard(p)` · p.rr · → repC,accel,cancelRR
+- `rpAcc(p)` · p.q · botón «Acelerar: mitad del tiempo restante» de la reparación en curso (`data-cost`, «Ya acelerada» si `acc`); lo pinta `view` en la tarjeta del edificio dañado · → repC,accel
 - `rfCard()` · S.rf · los puntos de rebelión del texto salen de `LVP.rg` · → refugee
 - `qe(t)`
 - `qc(t,e,f)` · S.acc · → cancelB,cancelR,cancelS,useAcc
-- `strip()` · S.mis,S.cs · p.q,p.rr,p.rq,p.sq
+- `strip()` · S.mis,S.cs · p.q (con «Reparando» si `rep`),p.rq,p.sq
 - `goTo(pid,v)` · localStorage setItem:je_sp
 - `tabGo(v)` · entrada desde el menú de secciones: pone `SUBP` (primera visible: c, s o m según `tabVis`) o `SUBE='s'` y llama a `go`; las redirecciones usan `go` directamente (respetan su sub-pestaña) · → tabVis,go
 - `go(v)` · localStorage setItem:je_v · traduce ids antiguos con `TABMAP` (fija `SUBP`/`SUBE`) · → render
@@ -367,7 +367,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)
 - `ciBic(k,L,dm)` · tira `img/city/<k>.webp` si está en `CIT` (variante 1-4 / 5-7 / 8+); si no, `bic` · → bic
 - `ciSvg(p)` · p.b,p.dm · terreno (tono según el id del planeta), anillo de murallas (grosor 3 + 1,1 × nivel; discontinuo y apagado a nivel 0; amarillo si están dañadas) y una torrecilla por nivel de torretas; solo adorno (no se tocan; Murallas y Torretas se tocan en su tarjeta)
-- `ciTile(p,k)` · p.b,p.dm,p.q,p.rr · edificio en su hueco: mismo tamaño siempre, apagado a nivel 0, nivel, ⚠️ solo si está dañado y sin reparar; con obra o reparación en curso envuelve la imagen con `prg` y no lleva icono de obra ni de reparación (a color aunque sea nivel 0; la reparación, sin el gris de dañado); tocarlo abre `infoB` · → ciBic,infoB,prg,tB,repT
+- `ciTile(p,k)` · p.b,p.dm,p.q (`q.rep` = reparación) · edificio en su hueco: mismo tamaño siempre, apagado a nivel 0, nivel, ⚠️ solo si está dañado y sin reparar; con obra o reparación en curso envuelve la imagen con `prg` y no lleva icono de obra ni de reparación (a color aunque sea nivel 0; la reparación, sin el gris de dañado); tocarlo abre `infoB` · → ciBic,infoB,prg,tB,repT
 - `ciHtml(p)` · HTML de la capa (el Portal al Arca solo en colonias con el Arca completa) · → ciSvg,ciTile,arkDone,U
 - `ciSg(p)` firma de lo pintado (incluye el fin de la obra y de la reparación, por si se aceleran) · `ciRef()` repinta la capa con la colonia `P(SP)` y llama a `prgUpd` · `ciOpen()` crea `#cio` y arranca `ciLive` · `ciClose()` · `ciLive()` · cada segundo repinta solo si cambia la firma (otra colonia, niveles, daños, obras, Arca); se para solo al cerrar · → P,ciSg,ciRef
 
@@ -400,10 +400,10 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
-- `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rr,p.rq,p.rqq,p.sq,p.bq,p.sqq · obras, reparaciones, investigaciones, naves y misiones llevan su imagen (`bic`, `tic`, `sic`, en `.qi` de 52 px) en lugar del icono: en curso con `prg` (`tB`/`tT`/`tS`, `repT`, `mpDur` en misiones), en cola oscurecida y sin progreso; las misiones usan la imagen de una tecnología (explorar → Espionaje `s`, colonizar → Colonización `c`, saquear → Rutas de saqueo `r`) o de la nave de suministros (`sic('s')`); las de vuelta (`k:'b'`) usan la de su tipo original (`m.w`) sin progreso, porque no se conoce su duración total · → goTo,mTx,spTx,exTx,prg,bic,tic,sic,tB,tT,tS,repT,mpDur
+- `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rq,p.rqq,p.sq,p.bq,p.sqq · obras, reparaciones, investigaciones, naves y misiones llevan su imagen (`bic`, `tic`, `sic`, en `.qi` de 52 px) en lugar del icono: en curso con `prg` (`tB`/`tT`/`tS`, `repT`, `mpDur` en misiones), en cola oscurecida y sin progreso; las misiones usan la imagen de una tecnología (explorar → Espionaje `s`, colonizar → Colonización `c`, saquear → Rutas de saqueo `r`) o de la nave de suministros (`sic('s')`); las de vuelta (`k:'b'`) usan la de su tipo original (`m.w`) sin progreso, porque no se conoce su duración total · → goTo,mTx,spTx,exTx,prg,bic,tic,sic,tB,tT,tS,repT,mpDur
 - `raidView()` · solo puestos rivales de zonas desveladas (`fgVis`) y, si faltan, «Sin descubrir: N puestos rivales» (`fgNote`) · S.fleet,S.mis,S.tech,S.ru,S.rk,S.wr,S.rd,S.tr · «Contraataque X %» por puesto con `semC(cp,20,40)`, «Defensa N» con el crecimiento `(+G)` en `semC(gr,1,2)` si G > 0 (`rdGr`) y botón `dpEx` · desgaste del planeta con color (`semC(wp,10,30)`: verde <10 %, amarillo <30 %, rojo) · → fmtT,planet,need,exOpen,openRaid,rdTy,rdN,wrP,rdDef,semC,cxPct,cxN,dpEx
 - `portView(p)` · sub-pestañas Colonización (`mapView`, lista), Saqueos (`raidView`, lista) y, encima de las sub-pestañas, el botón «🗺️ Abrir mapa» (`mpOpen` de map.js), Saqueos (`raidView`) y Misiones en curso (`missionsView`); cada una solo si `tabVis` lo permite (Misiones, siempre) · `empireView(p)` · sub-pestañas Estadísticas (`statsView`), Eventos (`histView`), Comercio (`tradeView`) y Colas (`queueView`) · → tabVis,subTabs,histView,rcEx
-- `view(p)` · pestañas Colonia (botón «🏙️ Ver colonia» al principio, `ciOpen` de city.js; Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba, y justo después la cola de construcción y la reparación en curso, antes de la primera ficha de edificio), Laboratorio (botón «🌳 Árbol de tecnologías» al principio, `trOpen` de tree.js, desde donde también se puede investigar; bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rr,p.rq,p.sq,p.dm · → infoB,infoT,infoS,lvBar,rsBar,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rrCard,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen,trOpen,prg · la tarjeta de tormenta solar de Colonia lee `LVP.ts`
+- `view(p)` · pestañas Colonia (botón «🏙️ Ver colonia» al principio, `ciOpen` de city.js; Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba, y justo después la cola de construcción, que también lleva las reparaciones (`p.q`/`p.bq` con `rep`; el edificio dañado muestra Reparar / Reparándose / En cola de reparación), antes de la primera ficha de edificio), Laboratorio (botón «🌳 Árbol de tecnologías» al principio, `trOpen` de tree.js, desde donde también se puede investigar; bloque colapsable «Investigaciones»), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rq,p.sq,p.dm · → infoB,infoT,infoS,lvBar,rsBar,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rpAcc,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen,trOpen,prg · la tarjeta de tormenta solar de Colonia lee `LVP.ts`
 
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`

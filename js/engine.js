@@ -43,8 +43,7 @@ function advance(now){const dt=Math.min((now-S.t)/1000,172800);S.t=now;if(dt<=0)
 S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dt)}});
 if(S.cs.some(p=>p.nj)){const m=mem();for(let i=0;i<3;i++){const k='mcg'[i],c=m.reduce((a,p)=>a+capK(p,k),0);if(S.net[k]<c)S.net[k]=Math.min(c,S.net[k]+m.reduce((a,p)=>a+prod(p,i),0)*dt)}}
 let ch=false;
-S.cs.forEach(p=>{if(p.rr&&p.rr.end<=now){p.dm=p.dm.filter(x=>x!==p.rr.k);S.cnt.rp=(S.cnt.rp||0)+1;toast(`${B[p.rr.k].n} de ${U(p.id).name} reparado`,p.id,'b');delete p.rr;ch=true}
-while(p.q&&p.q.end<=now){const e=p.q.end;p.b[p.q.k]++;toast(`${B[p.q.k].n} de ${U(p.id).name} mejorado`,p.id,'b');delete p.q;startNext(p,e);ch=true}
+S.cs.forEach(p=>{while(p.q&&p.q.end<=now){const e=p.q.end,k=p.q.k;if(p.q.rep){p.dm=p.dm.filter(x=>x!==k);S.cnt.rp=(S.cnt.rp||0)+1;toast(`${B[k].n} de ${U(p.id).name} reparado`,p.id,'b')}else{p.b[k]++;toast(`${B[k].n} de ${U(p.id).name} mejorado`,p.id,'b')}delete p.q;startNext(p,e);ch=true}
 p.rb+=(rbT(p)-p.rb)*Math.min(1,dt/600);if(dt<=120&&!(S.sh>0)&&p.rb>50&&Math.random()<1-Math.exp(-dt*(p.rb-50)/45000)){attack(p);ch=true}});
 S.cs.forEach(p=>{while(p.rq&&p.rq.end<=now){const e=p.rq.end;S.tech[p.rq.k]++;toast('Investigación completada: '+T[p.rq.k].n,p.id,'i');delete p.rq;startNextR(p,e);ch=true}while(p.sq&&p.sq.end<=now){const e=p.sq.end;S.fleet[p.sq.t]++;if(p.sq.t==='r')S.cnt.cor++;toast(SH[p.sq.t].n+(SH[p.sq.t].fm?' construida':' construido'),p.id,'f');delete p.sq;nextShip(p,e);ch=true}});
 S.mis=S.mis.filter(m=>{if(m.end>now)return true;ch=true;done(m);return false});if(S.rf&&S.rf.exp<=now){histRes('Los refugiados se marcharon sin que decidieras.');delete S.rf;ch=true}if(S.nv<=now){visitor();S.nv=now+(900+Math.random()*900)*1000/(1+LVP.pt*S.cs.reduce((a,p)=>a+lv(p,'p'),0));ch=true}if(evento(now,dt))ch=true;if(cxRun(now,dt))ch=true;if(rtRun(now))ch=true;phTake(now);sync();return ch}

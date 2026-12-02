@@ -14,7 +14,7 @@ Los scripts se cargan en este orden desde la lista `MODS` de `index.html` (un `<
 | 5 | engine | `advance(now)`: tiempo, colas, misiones, eventos; `newGame`, `genRU`, `sync`; `phTake` anota cada 10 min la producción por hora del imperio en `S.ph` (histórico para la gráfica de Estadísticas; es lo único que toca `dirty`) | HTML, localStorage |
 | 6 | events | eventos aleatorios (tormenta, meteorito, hallazgos), preaviso de la estación de vigilancia y eventos de exploración (`exEvt`: anomalía, ruinas, piratas; los llama `done`) | HTML, localStorage, guardado |
 | 7 | counter | contraataques rivales tras saquear mucho un puesto (`cxPlan`, `cxHit`, `cxRun`); se resuelven solos con escudo y defensas | HTML, localStorage, guardado, fórmulas (usa `defRed`) |
-| 8 | actions | órdenes del jugador; casi todas acaban en `change()` | fórmulas, Firebase |
+| 8 | actions | órdenes del jugador; casi todas acaban en `change()`; la reparación es una entrada más de la cola de obras (`p.q`/`p.bq` con `rep:1`, en serie con las obras y ocupando hueco; v153) | fórmulas, Firebase |
 | 9 | dismantle | desmantelar naves: botón + modal con slider; devuelve el 50 % del coste al planeta hogar (`dismantle`, `ds*`) | tocar colas, guardado, fórmulas |
 | 10 | demolish | desmantelar edificios: botón en la tarjeta del edificio + modal de confirmación; baja un nivel y devuelve el 50 % del coste de ese nivel a la propia colonia (`demolish`, `db*`) | tocar colas, guardado, fórmulas |
 | 11 | convoy | convoyes de colonización: botón de colonizar + modal para elegir los recursos que viajan con el colonizador (`cvOpen`, `cvTake`, `cv*`); salen del planeta de origen | tocar colas, guardado, fórmulas |
