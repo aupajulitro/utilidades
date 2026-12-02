@@ -25,7 +25,7 @@ td.n{text-align:right}code{background:#16213a;padding:1px 4px;border-radius:4px}
 <script type="text/plain" id="bot">
 var SIM=(function(){
 const MS=6e4,PD=1440;
-const ORD='mcgahzlsudopkwtvr'.split('').filter(k=>k in B),TORD='lpsexcnyqdbafrmihv'.split('').filter(k=>k in T);
+const ORD='mcgahzlsudopkwtvr'.split('').filter(k=>k in B),TORD='wozlpsexcnyqdbafrmihv'.split('').filter(k=>k in T);
 let clock=0,t0=0,steps=0,dead=0,sa=0,dI=0,dA=0,lab={},labD={},NB={},acts={},errs={},H={},hl=[],rows=[],TN=0,W=null;
 const mkR=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const ER=(w,e)=>{const k=w+': '+((e&&e.message)||e);errs[k]=(errs[k]||0)+1};
@@ -60,7 +60,7 @@ else if(W==='raid'){let bv=-1;for(const x of rdTy()){if(!shUn(x)||lv(p,'s')<SH[x
 if(!t||!shUn(t)||lv(p,'s')<SH[t].s)return;
 SP=p.id;ship(t);if(p.sq)A('nave '+t)}
 function colony(p){SP=p.id;
-Z('reparar',()=>{if(!p.rr&&p.dm.length){repair(p.dm[0]);if(p.rr)A('reparar')}});
+Z('reparar',()=>{const qd=k=>(p.rr&&p.rr.k===k)||(p.q&&p.q.rep&&p.q.k===k)||(p.bq||[]).some(i=>i.rep&&i.k===k),k=p.dm.find(x=>!qd(x)),n=()=>(p.q?1:0)+(p.bq||[]).length;if(k&&!p.rr){const n0=n();repair(k);if(p.rr||n()>n0)A('reparar')}});
 Z('construir',()=>{if(!p.q)pBuild(p)});
 Z('investigar',()=>{if(!p.rq&&lv(p,'l')>=1)pRes(p)});
 Z('naves',()=>{if(!p.sq&&lv(p,'s')>=1)pShip(p)})}
