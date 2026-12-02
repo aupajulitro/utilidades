@@ -403,7 +403,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## techgroups.js
 - (al cargarse) añade a `GLY` los iconos `tgw` (Militar), `tgo` (Economía) y `tgz` (Expansión); se pintan con `gly('tg'+g.k,tamaño,g.c)` (tree.js y guide.js también)
 - `LBA` · acordeones de Laboratorio abiertos `{clave:true}`; no se guarda; `view` lo vacía al pintar cualquier pestaña que no sea Laboratorio, así se entra siempre con todos cerrados
-- `lbAcc(g,tc)` · TGR,S.tech · bloque `g`: cabecera tocable (icono, nombre, «N tecnologías» y «· bloqueado» si su acceso no está investigado) y sus tarjetas con `tc(k)`; cerrado el bloque, solo la tecnología de acceso; abierto, las del bloque · → tgOn,gly
+- `lbAcc(g,tc)` · TGR,S.tech · bloque `g`: cabecera (icono, nombre, «N tecnologías» y «· bloqueado» si su acceso no está investigado) y debajo: bloqueado → la tarjeta grande de su tecnología de acceso (`tgBig`, siempre visible, cabecera sin pliegue); desbloqueado → acordeón tocable con sus tarjetas `tc(k)` · → tgOn,gly,tgBig,lbCs,P
+- `tgSt(k,p)` · p.rq,p.rqq · estado de la tecnología de acceso `k` en la colonia `p`: `cur` en curso aquí, `qd` en cola, `go` se puede (`rsWhy` vacío), `no` · `tgBtn(k,p,f)` · botón «Desbloquear» (verde / amarillo lleno con cuenta atrás `data-end` / borde amarillo «En cola» / gris), `f` = onclick · `tgBig(k,p,f,cf)` · S.cs,S.tech · interior de la tarjeta grande de una tecnología de acceso bloqueada: imagen (`prg` si se investiga en alguna colonia), nombre, descripción `T[k].d`, qué tecnologías abre, costes (`cf()`, no salen en curso ni en cola), `rsReq` y `tgBtn`; solo lectura; la usan `lbAcc` y `trBig` de tree.js · `lbCs(k,p)` · costes de la tarjeta grande en Laboratorio (`chips` y tiempo)
 - `lbTog(k)` · abre o cierra el acordeón en sitio (sin repintar la vista)
 
 ## ui-views.js
