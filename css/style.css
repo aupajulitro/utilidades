@@ -66,14 +66,14 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 .mpb{stroke:#f2c94c;stroke-width:2;fill:none;animation:mpp 1.2s ease-in-out infinite}@keyframes mpp{50%{opacity:.25}}
 #mpo .mpx{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
 #mpo .mpi{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 70px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
-/* Arriba a la izquierda: la línea de estado y, debajo, la fila de pastillas (filtros del mapa; se desplaza de lado si no cabe). El contenedor no recoge toques (el mapa se arrastra por debajo); la línea y la fila, sí. */
+/* Arriba a la izquierda: la línea de estado y, debajo, la fila de pastillas (filtros del mapa: dos botones de grupo que despliegan sus pastillas, que saltan de línea si no caben). El contenedor no recoge toques (el mapa se arrastra por debajo); la línea y la fila, sí. */
 #mpo .mph{position:absolute;top:calc(var(--sat) + 8px);left:10px;right:60px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:2;pointer-events:none}
 #mpo .mph .mpi{position:static;max-width:100%;pointer-events:auto}
-#mpo .mpf{display:flex;gap:6px;max-width:100%;overflow-x:auto;touch-action:pan-x;pointer-events:auto;scrollbar-width:none}#mpo .mpf::-webkit-scrollbar{display:none}
-#mpo .mpf button{flex:none;display:flex;align-items:center;gap:6px;width:auto;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);border-radius:16px;padding:6px 11px;font-size:12px;line-height:1.2}
+#mpo .mpf{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:100%}#mpo .mpf .mpr{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+#mpo .mpf button{flex:none;display:flex;align-items:center;gap:6px;width:auto;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);border-radius:16px;padding:6px 11px;font-size:12px;line-height:1.2;pointer-events:auto}
+#mpo .mpf button.mpg{gap:4px}#mpo .mpf button.mpg.on{border-color:var(--ok)}
 #mpo .mpf button i{width:9px;height:9px;border-radius:50%;border:1.5px solid;box-sizing:border-box}
 #mpo .mpf button.off{color:var(--mu);border-style:dashed;opacity:.7}#mpo .mpf button.off i{background:transparent!important}
-#mpo .mpf .mps{flex:none;width:1px;background:var(--ln);margin:2px}
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
 #mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
