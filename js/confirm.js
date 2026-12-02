@@ -1,4 +1,4 @@
-/* confirm.js — Modal de confirmación propia (sustituye a confirm() nativo): cfOpen({t,i,g,f,c?,x?}), cfGo.
+/* confirm.js — Modal de confirmación propia (sustituye al diálogo nativo de confirmación): cfOpen({t,i,g,f,c?,x?}), cfGo.
  * Estado propio: CFM (confirmación pendiente; no se guarda). No lee ni escribe S.
  * NO debe: decidir qué se confirma ni ejecutar la acción por sí misma (la pasa quien llama en `f`), tocar colas ni guardado. */
 let CFM=null;

@@ -45,7 +45,7 @@ async function run(){
   await new Promise(r=>fr.onload=r);await sleep(400);
   const w=fr.contentWindow,errs=[];
   /* ev(c) ejecuta c en el iframe; ev(c,1) además devuelve su valor (c = expresión). Sin eval: la CSP de index.html lo prohíbe, así que se inyecta una etiqueta script en línea */
-  const ev=(c,v)=>{w.__e=null;const s=w.document.createElement('script');s.textContent='try{'+(v?'window.__r=('+c+')':c)+'}catch(x){window.__e=x}';w.document.head.append(s);s.remove();if(w.__e)throw w.__e;return w.__r};
+  const ev=(c,v)=>{w.__e=null;const s=w.document.createElement('script');s.textContent='try{'+(v?'window.__r=('+c+')':c)+'}catch(x){window.__e=x}';w.document.head.append(s);s.remove();if(w.__e)throw w.__e;return v?w.__r:undefined};
   w.addEventListener('error',e=>errs.push(e.message));
   w.addEventListener('unhandledrejection',e=>errs.push('promesa: '+(e.reason&&e.reason.message||e.reason)));
   const ce=w.console.error;w.console.error=(...a)=>{errs.push('console.error: '+a.join(' '));ce.apply(w.console,a)};
