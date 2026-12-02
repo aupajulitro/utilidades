@@ -43,7 +43,7 @@ w:{n:'Mando militar',d:'Abre el bloque Militar: Tácticas de combate, Bodegas de
 o:{n:'Gestión económica',d:'Abre el bloque Economía: Logística, Planificación, Eficiencia, Tácticas comerciales, Redes de transporte e Ingeniería defensiva. Al investigarla desaparece y aparecen todas ellas.',b:{m:100,c:80},f:1,max:1},
 z:{n:'Programa de expansión',d:'Abre el bloque Expansión: Propulsión, Colonización, Espionaje, Flotas coordinadas y Convoyes de colonización. Al investigarla desaparece y aparecen todas ellas.',b:{c:100,g:60},f:1,max:1}};
 /* Bloques de tecnología independientes (techgroups.js, tree.js, rules.js): k = tecnología de acceso (hasta que se investiga, es lo único que se ve del bloque; después desaparece y salen las de `t`), n = nombre, c = color de la interfaz, t = tecnologías del bloque. Ninguna tecnología de un bloque puede exigir otra de un bloque distinto (ver TDEP en rules.js). Cambiar aquí = cambio de regla. */
-const TGR=[{k:'w',n:'Militar',c:'#e8a86a',t:['y','b','a','f','h','r','v']},{k:'o',n:'Economía',c:'#76d6f2',t:['l','q','e','x','n','d']},{k:'z',n:'Expansión',c:'#b07cff',t:['p','c','m','s','i']}];
+const TGR=[{k:'w',n:'Militar',c:'#e8a86a',t:['y','b','a','f','h','r','v']},{k:'o',n:'Economía',c:'#4f93ff',t:['l','q','e','x','n','d']},{k:'z',n:'Expansión',c:'#b07cff',t:['p','c','m','s','i']}];
 const SH={e:{n:'Explorador',d:'Revela los recursos de un planeta. Se gasta siempre al llegar, tenga éxito o no.',b:{m:150,c:100,g:40},s:1},
 c:{n:'Colonizador',d:'Funda una colonia en un planeta explorado. Se gasta siempre al llegar, tenga éxito o no.',b:{m:600,c:400,g:250},s:2},
 r:{n:'Corsario',d:'Nave de combate: saquea planetas explorados y trae botín a tu primera colonia. {s}',b:{m:300,c:200,g:100},s:2,pw:1,cg:300,ls:50},

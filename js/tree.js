@@ -2,8 +2,8 @@
  * Lee: S.tech, S.cs (rq, rqq), SP, T, TGR, tgOn, tgSt, tgBig, tT, prg, tic, gly, trDe, trS, rqL, rqLab, rqOt, rqUsed, RQN, rsWhy, rsBar, rsTap, cost, R, prodN, capN, lv, INV, RN, IDX. Escribe: nada de S ni de localStorage; investiga y cancela solo vía `rsTap`/`rsAsk` (levels.js → `research`, `cancelR`, `cancelRQ`). Crea y borra su propio `#tro` (no usa `#md`, para que la ⓘ y la confirmación se abran encima y al cerrarlas el árbol siga ahí). Estado propio (no se guarda): TRB, TRS (nodo tocado), TRL, TRQ, TRZ (zoom), TRW, TRH, TRM, TRP (punteros).
  * NO debe: mutar S directamente, tocar colas, guardado ni fórmulas.
  */
-/* Medidas (separación de columnas y filas, diámetro del nodo, margen) y color de cada recurso */
-const TRX=104,TRY=140,TRD=88,TRG=16,TRK={m:'#e8a86a',c:'#76d6f2',g:'#b9a2ff'};let TRL=0,TRQ='',TRZ=.85,TRW=0,TRH=0,TRM=0,TRS=null;const TRP=new Map();
+/* Medidas (separación de columnas y filas, diámetro del nodo, margen, distancia del centro a la que acaba cada línea: el aro llega a 42, así que quedan unos píxeles de aire) y color de cada recurso */
+const TRX=104,TRY=140,TRD=88,TRG=16,TRO=48,TRK={m:'#e8a86a',c:'#76d6f2',g:'#b9a2ff'};let TRL=0,TRQ='',TRZ=.85,TRW=0,TRH=0,TRM=0,TRS=null;const TRP=new Map();
 /* Posición [columna, fila] de cada nodo (puede ser media: 0,5), a mano; la raíz de cada bloque va con la clave de su tecnología de acceso (w, o, z). Una tecnología nueva se coloca aquí además de en `T` y `TGR`; si falta, sale en una fila extra debajo */
 const TRN={w:[2,0],y:[2,1],b:[.5,2],a:[3.5,2],f:[2,3],r:[4,3],h:[.5,4],v:[2,4.5],o:[2,0],l:[2,1],q:[0,2],e:[1,2],x:[3,2],d:[4,2],n:[2,3],z:[2,0],p:[2,1],s:[0,1],m:[4,1],c:[1,2],i:[2,3]};
 /* Bloque que se ve (índice de TGR; no se guarda) y tecnologías que se pintan: las del bloque si su acceso está investigado; si no, solo la de acceso */
@@ -17,9 +17,9 @@ return{cols,root:g.k,X:k=>TRG+TRX/2+(ps[k][0]-x0)*TRX,Y:k=>TRG+TRD/2+ps[k][1]*TR
 const trFit=()=>{const w=trLay().W;return w?Math.max(.6,Math.min(1,(innerWidth-8)/w)):TRZ};
 /* Dependencias entre tecnologías del bloque `[exigida, que la pide, nivel de la exigida en el primer nivel que la pide]`, sacadas de `trDe` (una por pareja) */
 function trEd(g){const ed={};g.cols.forEach(k=>{for(let n=0;n<T[k].max;n++)trDe(k,n).forEach(([j,x])=>{if(T[j]&&x<=T[j].max&&g.cols.includes(j)&&!ed[j+k])ed[j+k]=[j,k,x]})});return Object.values(ed)}
-/* Líneas en SVG, rectas de centro a centro: la raíz con las tecnologías que no exigen nada y cada tecnología con las que exige; encendidas (color del bloque) si se cumple ese requisito, apagadas si no */
+/* Líneas en SVG, rectas entre nodos (de borde a borde, sin tocar el aro): la raíz con las tecnologías que no exigen nada y cada tecnología con las que exige; encendidas (color del bloque) si se cumple ese requisito, apagadas si no */
 function trLines(g){const ed=trEd(g),hs={},a=[],b=[],c=TGR[TRB].c;ed.forEach(e=>{hs[e[1]]=1});g.cols.forEach(k=>{if(!hs[k])ed.push([g.root,k,0])});
-ed.forEach(([j,k,x])=>{const ok=j===g.root||(S.tech[j]||0)>=x;(ok?b:a).push(`<line x1="${g.X(j)}" y1="${g.Y(j)}" x2="${g.X(k)}" y2="${g.Y(k)}" stroke="${ok?c:'#2b3a5c'}" stroke-width="${ok?4:3}" stroke-linecap="round"/>`)});return a.join('')+b.join('')}
+ed.forEach(([j,k,x])=>{const ok=j===g.root||(S.tech[j]||0)>=x,dx=g.X(k)-g.X(j),dy=g.Y(k)-g.Y(j),u=TRO/(Math.hypot(dx,dy)||1);(ok?b:a).push(`<line x1="${g.X(j)+dx*u}" y1="${g.Y(j)+dy*u}" x2="${g.X(k)-dx*u}" y2="${g.Y(k)-dy*u}" stroke=""${ok?c:'#2b3a5c'}" stroke-width="${ok?4:3}" stroke-linecap="round"/>`)});return a.join('')+b.join('')}
 /* Lo que falta para el nivel L+1 de k en la colonia p (textos para ponerlos en amarillo): mismas condiciones que `rsReq`; `q` = es el siguiente nivel a investigar (solo entonces cuentan otra colonia y la cola llena); lo usa `trSg` para saber cuándo repintar */
 function trRq(p,k,L,q){const lb=p?lv(p,'l'):0,n=rqLab(k,L),c=[];trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(`${T[j].n} ${x} (tienes ${h})`)});if(lb<n)c.push(`Laboratorio ${n} (tienes ${lb})`);trS(k,L).forEach(x=>c.push(x));if(q&&p&&rqOt(p,k))c.push('Ya se investiga en otro planeta');if(q&&p&&rqUsed(p)>=RQN)c.push(`Hueco en la cola (${rqUsed(p)}/${RQN})`);return c}
 /* Coste de un recurso en texto; si no se paga con `R(p)`: «en (tiempo)», «sin producción» o «mejora el almacén» */
