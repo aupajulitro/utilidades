@@ -5,6 +5,7 @@
 <!-- Smoke test: abre ../index.html en un iframe, le inyecta una partida exportada (JSON),
      recorre colonias × 5 pestañas (10 vistas con sus sub-pestañas) + modal de Objetivos y avisa de errores de JS, pestañas vacías y textos con undefined/NaN.
      También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis.
+     Sin eval (CSP de index.html): ejecuta código en el iframe inyectando una etiqueta script en línea.
      Lee/escribe: solo el iframe y localStorage (je_code/je_v/je_sp, que restaura al acabar). No entra en MODS.
      No debe: guardar en Firebase (red, save y sesión quedan anulados en el iframe). Requiere http(s), no file://. -->
 <style>
@@ -42,7 +43,9 @@ async function run(){
   saved={};LS.forEach(k=>saved[k]=localStorage.getItem(k));LS.forEach(k=>localStorage.removeItem(k));
   const fr=document.createElement('iframe');fr.src='../index.html?smoke='+Date.now();document.getElementById('fr').append(fr);
   await new Promise(r=>fr.onload=r);await sleep(400);
-  const w=fr.contentWindow,ev=c=>w.eval(c),errs=[];
+  const w=fr.contentWindow,errs=[];
+  /* ev(c) ejecuta c en el iframe; ev(c,1) además devuelve su valor (c = expresión). Sin eval: la CSP de index.html lo prohíbe, así que se inyecta una etiqueta script en línea */
+  const ev=(c,v)=>{w.__e=null;const s=w.document.createElement('script');s.textContent='try{'+(v?'window.__r=('+c+')':c)+'}catch(x){window.__e=x}';w.document.head.append(s);s.remove();if(w.__e)throw w.__e;return w.__r};
   w.addEventListener('error',e=>errs.push(e.message));
   w.addEventListener('unhandledrejection',e=>errs.push('promesa: '+(e.reason&&e.reason.message||e.reason)));
   const ce=w.console.error;w.console.error=(...a)=>{errs.push('console.error: '+a.join(' '));ce.apply(w.console,a)};
@@ -57,9 +60,9 @@ async function run(){
   step('prep',()=>{ev('dirty=false');ev('prep()')});
   step('norm',()=>ev('S.cs.forEach(p=>norm(p))'));
   step('advance',()=>ev('advance(Date.now())'));
-  const n=ev('S.cs.length');
+  const n=ev('S.cs.length',1);
   for(let i=0;i<n;i++){
-    const id=ev('S.cs['+i+'].id');
+    const id=ev('S.cs['+i+'].id',1);
     step('colonia '+id,()=>ev('selPlanet('+JSON.stringify(id)+')'));
     for(const [k,nm] of TABS)step(nm+' (colonia '+id+')',()=>{
       ev(k);ev('tick()');
@@ -70,7 +73,7 @@ async function run(){
   }
   for(const [nm,c] of [['Objetivos','openObj()']])
     step('modal '+nm,()=>{ev(c);const t=w.document.getElementById('md');ev('closeM()')});
-  const mods=ev('typeof MODS!=="undefined"?MODS:null');
+  const mods=ev('typeof MODS!=="undefined"?MODS:null',1);
   if(!Array.isArray(mods)){rows.push(['Búsquedas de CONVENTIONS','ko','no encuentro la lista MODS en index.html']);bad++}
   else for(const r of await scan(mods)){if(r[1]==='ko')bad++;rows.push(r)}
   fr.remove();lsOut();

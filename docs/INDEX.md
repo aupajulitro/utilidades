@@ -197,7 +197,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `restFile(inp)` · rechaza archivos de más de 5 MB · → toast
 - `openBk()` · Firebase · solo lista `s0`-`s2` y `previa`; avisa si el código es corto (`cdWeak`) · → fmtT,closeM
 - `setSt()`
-- `prep()` · lo primero es `san(S)` (si corrige algo, `console.warn`) · S.fg (`[]` por defecto) · tras poner a 0 las tecnologías, pone a 1 la tecnología de acceso de cada bloque de `TGR` si el jugador ya tiene, investiga o encola alguna del bloque (v157) · S.ph (`[]` por defecto; descarta las muestras sin `t`,`m`,`c`,`g` numéricos y recorta a `PHN`) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr,S.tb,S.rv (`{}` por defecto; `S.rv` pone la hora actual a cada puesto de `S.ru` que no la tenga) · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
+- `prep()` · lo primero es `san(S)` (si corrige algo, `console.warn`) · S.fg (`[]` por defecto) · tras poner a 0 las tecnologías, pone a 1 la tecnología de acceso de cada bloque de `TGR` si el jugador ya tiene, investiga o encola alguna del bloque (v157) · S.ph (`[]` por defecto; descarta las muestras sin `t`,`m`,`c`,`g` numéricos y recorta a `PHN`) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr,S.tb,S.rl,S.rv (`{}` por defecto; `S.rv` pone la hora actual a cada puesto de `S.ru` que no la tenga) · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
 - `load(c)` · anota las entradas de `S.hist` previas a `advance` (`h0`) y pasa las nuevas a `showAway` · si lo que llega no pasa `okS`, error en el login y no toca nada ni reclama sesión · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (login/arranque) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
 - `logout()` · localStorage removeItem:je_code · → render
 
@@ -214,10 +214,11 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `MR`
 - `pctN(fl,u)` · → rdPct
 - `mUpd()` · → rdLoot,pctN,fmt,semC · pinta el % de éxito con `semC(pc,70,40)`
-- `openRaid(id)` · S.fleet,S.tech · (en «Defensa» añade « (+N por crecimiento)» si `rdGr` > 0) · modal sobre el componente `qtyOpen` de ui-core: una fila −/+ y un slider por modelo en casa · → qtyOpen,fmtT,rdTy
+- `openRaid(id)` · S.fleet,S.tech,S.rl · (cantidades iniciales = última flota enviada a ese puesto, `S.rl`, acotada a lo que hay en casa; si da 0 naves, el máximo; con memoria aplicada, añade « · cantidad del último envío» al contexto) · (en «Defensa» añade « (+N por crecimiento)» si `rdGr` > 0) · modal sobre el componente `qtyOpen` de ui-core: una fila −/+ y un slider por modelo en casa · → qtyOpen,fmtT,rdTy
 - `mFix(t)` · deja al menos 1 nave en el envío
+- `mAll()` · S.fleet · botón «Todos los disponibles» del modal: pone en `MR.f` todas las naves de cada modelo en casa y repinta · → rdTy,qtyUpd
 - `closeM()`
-- `sendRaid()`
+- `sendRaid()` · S.rl · anota en `S.rl['p'+id]` la flota enviada (solo modelos con cantidad > 0) antes de llamar a `raid` · → closeM,raid,rdTy
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -435,7 +436,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - (arranque) if(code)load(code);
 
 ## test/smoke.html (herramienta aparte; no es un módulo ni entra en `MODS`)
-- (script inline) `run()` · abre `../index.html` en un iframe, anula `fetch`/`save`/`seClaim`/`seCheck`/`checkNew`/`autoBackup` dentro de él, inyecta el JSON elegido en `S` (`prep`, `norm` por colonia, `advance`) y recorre colonias × pestañas (`selPlanet`, `go`, `tick`) y el modal `openObj` · localStorage: guarda, borra y restaura `je_code`,`je_v`,`je_sp` · informa de errores de JS, pestañas vacías y textos con undefined/NaN · `scan(mods)` (async, solo lectura): con `fetch` lee `../js/<m>.js` de cada módulo de `MODS` del iframe y busca por línea `confirm(`/`alert(`/`prompt(` y los emojis (mismo rango que CONVENTIONS); cada búsqueda es un paso más, en ✗ con `archivo.js:línea` y fragmento si hay coincidencias o no se puede leer un archivo · `esc(s)` escapa HTML para los fragmentos
+- (script inline) `run()` · abre `../index.html` en un iframe (el código se ejecuta dentro con `ev(c,v)`, que inyecta una etiqueta `script` en línea; no usa `eval`, que la CSP prohíbe), anula `fetch`/`save`/`seClaim`/`seCheck`/`checkNew`/`autoBackup` dentro de él, inyecta el JSON elegido en `S` (`prep`, `norm` por colonia, `advance`) y recorre colonias × pestañas (`selPlanet`, `go`, `tick`) y el modal `openObj` · localStorage: guarda, borra y restaura `je_code`,`je_v`,`je_sp` · informa de errores de JS, pestañas vacías y textos con undefined/NaN · `scan(mods)` (async, solo lectura): con `fetch` lee `../js/<m>.js` de cada módulo de `MODS` del iframe y busca por línea `confirm(`/`alert(`/`prompt(` y los emojis (mismo rango que CONVENTIONS); cada búsqueda es un paso más, en ✗ con `archivo.js:línea` y fragmento si hay coincidencias o no se puede leer un archivo · `esc(s)` escapa HTML para los fragmentos
 
 ## tools/strips.html, strips2.html, convert.html y sim.html (herramientas aparte; no son módulos ni entran en `MODS`)
 - `strips.html` · arrastras las variantes (1.png, 2.png…) de UN edificio y descarga la tira `<id>.webp` (cada variante recortada al centro a 128×128, en orden alfabético del nombre) · no toca el juego ni localStorage
