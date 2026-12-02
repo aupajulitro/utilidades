@@ -32,7 +32,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 async function scan(mods){
   const R=[['Búsqueda: sin confirm/alert/prompt',/confirm\(|alert\(|prompt\(/],['Búsqueda: sin emojis',/[\u{1F300}-\u{1FAFF}\u{2600}-\u{2712}\u{2718}-\u{27BF}]/u]],H=R.map(()=>[]);let fail='';
   for(const m of mods){let t;
-    try{const r=await fetch('../js/'+m+'.js');if(!r.ok)throw new Error(r.status);t=await r.text()}catch(e){fail+=' '+m+'.js ('+e.message+')';continue}
+    try{const r=await fetch('../js/'+m+'.js?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);t=await r.text()}catch(e){fail+=' '+m+'.js ('+e.message+')';continue}
     t.split('\n').forEach((l,i)=>R.forEach((q,j)=>{if(q[1].test(l))H[j].push(m+'.js:'+(i+1)+' <code>'+esc(l.trim().slice(0,90))+'</code>')}))}
   return R.map((q,j)=>fail?[q[0],'ko','no se pudo leer:'+esc(fail)]:H[j].length?[q[0],'ko',H[j].length+' coincidencia(s):<br>'+H[j].slice(0,15).join('<br>')+(H[j].length>15?'<br>…y '+(H[j].length-15)+' más':'')]:[q[0],'ok','']);
 }
