@@ -309,7 +309,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `NAV` · `NAVN` · `sic(t)` · igual que `tic` para las naves: imagen `img/ships/<t>.webp` si está en `NAV`, si no el SVG de `SI`; lo usa la vista Astillero (`view`)
 - `bic(k,L,dm)`
 - `BI`
-- `TI`
+- `TI` · SVG de respaldo de cada tecnología, incluidas las tres de acceso `w`, `o`, `z` (v157) hasta que existan sus imágenes en `img/research/`
 - `SI`
 - `gid`
 - `planet(id,sz,unk)` · → rng
