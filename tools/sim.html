@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de ritmo · Colonias Estelares</title>
+<!-- Simulador de ritmo: abre ../index.html en un iframe oculto, sustituye Date.now y Math.random por un reloj simulado y una semilla,
+     anula red, guardado, sesión, render y tick, y avanza la partida con advance() en pasos de 60 s mientras un bot voraz juega
+     (construye, investiga, naves, explora, coloniza, saquea, paga tributo y sube el Arca usando solo funciones globales del juego).
+     Saca los hitos con su hora simulada, una tabla por día (recursos, producción, colonias, tecnologías, flota, Arca) y dónde se atasca el ritmo.
+     Lee/escribe: solo el iframe y localStorage (je_code/je_v/je_sp, que quita para que el juego no cargue nada y restaura al acabar). No entra en MODS.
+     No debe: guardar en Firebase (red, save y sesión quedan anulados en el iframe), cambiar reglas ni tocar archivos del juego. Requiere http(s), no file://. -->
+<style>
+body{font:14px/1.4 system-ui,sans-serif;background:#0b1220;color:#dbe4f3;max-width:980px;margin:20px auto;padding:0 12px}
+h1{font-size:18px}h2{font-size:15px;margin:18px 0 6px}.b{background:#e8a86a;color:#111;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.b:disabled{opacity:.5}input[type=number]{width:70px;background:#16213a;color:#dbe4f3;border:1px solid #26344f;border-radius:6px;padding:4px}
+#sum{font-size:16px;font-weight:700;margin:14px 0}.ok{color:#6fd48a}.ko{color:#ff7b7b}.wa{color:#e8c46a}.mu{color:#8fa3c8;font-size:12px}
+.w{overflow:auto;max-height:440px;border:1px solid #26344f;border-radius:8px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #26344f;padding:3px 6px;text-align:left;font-size:12px;white-space:nowrap}th{position:sticky;top:0;background:#16213a}
+td.n{text-align:right}code{background:#16213a;padding:1px 4px;border-radius:4px}
+</style>
+<h1>Simulador de ritmo · Colonias Estelares</h1>
+<p>Simula partidas con un bot voraz y mide cuánto tarda cada hito y dónde se atasca. No guarda nada en Firebase. Si no eliges archivo, empieza una partida nueva; también puedes partir de una copia exportada (JSON).</p>
+<p>Días <input type="number" id="dd" value="30" min="1" max="365"> · Semilla <input type="number" id="sd" value="1" min="1"> · <input type="file" id="f" accept=".json,application/json"> <button class="b" id="go">Ejecutar</button></p>
+<div id="msg" class="mu"></div><div id="sum"></div><div id="out"></div>
+
+<script type="text/plain" id="bot">
+var SIM=(function(){
+const MS=6e4,PD=1440;
+const ORD='mcgahzlsudopkwtvr'.split('').filter(k=>k in B),TORD='lpsexcnyqdbafrmihv'.split('').filter(k=>k in T);
+let clock=0,t0=0,steps=0,dead=0,sa=0,dI=0,dA=0,lab={},labD={},NB={},acts={},errs={},H={},hl=[],rows=[],TN=0,W=null;
+const mkR=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ER=(w,e)=>{const k=w+': '+((e&&e.message)||e);errs[k]=(errs[k]||0)+1};
+const A=n=>{acts[n]=(acts[n]||0)+1;dA++;sa++};
+const nb=n=>{NB[n]=(NB[n]||0)+1};
+const Z=(w,f)=>{try{f()}catch(e){ER(w,e)}};
+const mk=n=>{if(!(n in H)){H[n]=clock-t0;hl.push(n)}};
+const homeRdy=()=>arkReq().every(x=>x[1]>=x[2]);
+const mt=m=>m.k==='b'?m.w:m.k;
+function tot(t){let n=S.fleet[t]||0;for(const m of S.mis){const k=mt(m);if(k==='x'&&t==='e')n+=m.n==null?1:m.n;else if(k==='c'&&t==='c')n+=m.n==null?1:m.n;else if(k==='r')n+=(mFl(m)[t]||0)}return n}
+function exT(){const o=[];
+Z('zonas',()=>fgGeo().z.forEach(z=>{if(!fgIs(z.id))o.push(z.id)}));
+S.u.forEach(u=>{if(u.id>0&&fgVis(u.id)&&!S.known.includes(u.id))o.push(u.id)});
+S.ru.forEach(u=>{if(fgVis(u.id)&&!S.rk.includes(u.id))o.push(u.id)});
+return o.filter(id=>!S.mis.some(m=>m.to===id&&m.k!=='b')).sort((a,b)=>U(a).dist-U(b).dist)}
+const colC=()=>S.known.filter(id=>id>0&&id<100&&!S.cs.some(c=>c.id===id)&&!S.mis.some(m=>m.to===id&&m.k!=='b'));
+function want(){
+if(exT().length&&tot('e')<3)return'e';
+if(colC().length&&tot('c')<1&&S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c)return'c';
+if(S.rk.length){const fl={};rdTy().forEach(t=>fl[t]=tot(t));const n=rdN(fl);if(n<6)return'raid';if(n<60){let ok=0;for(const u of S.ru)if(S.rk.includes(u.id)&&rdPct(fl,u)>=70)ok=1;if(!ok)return'raid'}}
+return null}
+function pBuild(p){const am=arkN()>0||homeRdy(),home=p.id===S.cs[0].id,vv=vb(p);let bk=null,bs=1e9;
+for(const k of ORD){if(am&&!'amcg'.includes(k))continue;if(k==='r'&&!arkDone())continue;if(lvWhy(p,k))continue;
+if(!afford(R(p),cost(B[k].b,B[k].f,vv[k])))continue;let s=vv[k];if(home&&'ahlzs'.includes(k))s-=3;if(s<bs){bs=s;bk=k}}
+if(bk){SP=p.id;build(bk);if(p.q||(p.bq&&p.bq.length))A('construir')}}
+function pRes(p){if(arkN()>0||homeRdy())return;let bk=null,bs=1e9;
+for(const k of TORD){if(rsWhy(p,k))continue;const L=rqL(p,k);if(!afford(R(p),cost(T[k].b,T[k].f,L)))continue;if(L<bs){bs=L;bk=k}}
+if(bk){SP=p.id;research(bk);if(p.rq)A('investigar')}}
+function pShip(p){let t=null;
+if(W==='e'||W==='c')t=W;
+else if(W==='raid'){let bv=-1;for(const x of rdTy()){if(!shUn(x)||lv(p,'s')<SH[x].s)continue;const b=SH[x].b,v=SH[x].pw/(b.m+b.c+b.g);if(v>bv){bv=v;t=x}}}
+if(!t||!shUn(t)||lv(p,'s')<SH[t].s)return;
+SP=p.id;ship(t);if(p.sq)A('nave '+t)}
+function colony(p){SP=p.id;
+Z('reparar',()=>{if(!p.rr&&p.dm.length){repair(p.dm[0]);if(p.rr)A('reparar')}});
+Z('construir',()=>{if(!p.q)pBuild(p)});
+Z('investigar',()=>{if(!p.rq&&lv(p,'l')>=1)pRes(p)});
+Z('naves',()=>{if(!p.sq&&lv(p,'s')>=1)pShip(p)})}
+function expl(){
+while(S.mis.length<1+S.tech.m&&S.fleet.e>0){let done=0,blk=0;
+for(const id of exT()){const u=U(id);if(S.tech.p<need(u)){if(!blk)blk=2;continue}
+let n=0;for(let i=1;i<=S.fleet.e;i++)if(exPc('x',id,i)>=70){n=i;break}
+if(!n&&exPc('x',id,S.fleet.e)>=45)n=S.fleet.e;
+if(!n){blk=1;continue}
+const l=S.mis.length;send('x',id,null,n);if(S.mis.length>l){A('explorar');done=1;break}}
+if(!done){if(blk===1)nb('Explorar: éxito bajo con los exploradores que hay (falta Espionaje o más exploradores)');else if(blk===2)nb('Explorar: falta Propulsión para llegar a lo que queda');break}}
+if(S.mis.length>=1+S.tech.m&&S.fleet.e>0&&exT().length)nb('Explorar: sin hueco de misión (falta Flotas coordinadas)')}
+function colo(){const c=colC();if(!c.length||S.fleet.c<1||S.mis.length>=1+S.tech.m)return;
+if(S.cs.length+S.mis.filter(m=>m.k==='c').length>=1+S.tech.c){nb('Colonizar: tope de colonias (falta Colonización)');return}
+const f=id=>{const r=U(id).rich;return(r[0]+r[1]+r[2])/U(id).dist};c.sort((a,b)=>f(b)-f(a));
+for(const id of c){if(S.tech.p<need(U(id)))continue;let n=0;for(let i=1;i<=S.fleet.c;i++)if(exPc('c',id,i)>=70){n=i;break}
+if(!n&&exPc('c',id,S.fleet.c)>=45)n=S.fleet.c;if(!n)continue;
+SP=S.cs[0].id;const m=cvMax(),l=S.mis.length;send('c',id,{m:m,c:m,g:m},n);if(S.mis.length>l){A('colonizar');return}}}
+function raidB(){if(S.mis.length>=1+S.tech.m)return;
+try{if(!tabVis('r'))return}catch(e){}
+SP=S.cs[0].id;const fl={};rdTy().forEach(t=>{if(S.fleet[t]>0)fl[t]=S.fleet[t]});if(!rdN(fl))return;
+let bi=null,bv=0,any=0;
+for(const u of S.ru){const id=u.id;if(!S.rk.includes(id)||S.mis.some(m=>m.to===id&&m.k!=='b'))continue;if(S.tech.p<need(U(id)))continue;any=1;
+const pc=rdPct(fl,u);if(pc<70)continue;const lo=rdLoot(fl,u).real,v=(lo.m+lo.c+lo.g)*pc;if(v>bv){bv=v;bi=id}}
+if(bi===null){if(any)nb('Saquear: ningún puesto explorado con éxito ≥70 % con la flota que hay en casa');return}
+const l=S.mis.length;raid(bi,fl);if(S.mis.length>l)A('saquear')}
+function trib(){SP=S.cs[0].id;
+for(const u of S.ru){const id=u.id,n=cxN(id);if(n<2||cxPct(n+1)<30)continue;if(!afford(R(P(SP)),dpCost(u,n)))continue;
+const b=S.tr['p'+id]||0;dpPay(id,n);if((S.tr['p'+id]||0)>b)A('tributo')}}
+function arkB(){SP=S.cs[0].id;
+for(let i=0;i<AK.length;i++){if(arkWhy(i)!=='')continue;const b=arkN();arkBuy(AK[i].k);try{closeM()}catch(e){}if(arkN()>b)A('Arca')}}
+function bot(){W=null;
+Z('refugiados',()=>{if(S.rf){refugee(1);A('refugiados')}});
+Z('querer',()=>{W=want()});
+for(const p of S.cs.slice())colony(p);
+Z('explorar',expl);Z('colonizar',colo);Z('saquear',raidB);Z('tributo',trib);Z('Arca',arkB);
+SP=S.cs[0].id}
+function why(){SP=S.cs[0].id;const h=S.cs[0];
+if(arkN()>0||homeRdy()){let w='';for(let i=0;i<AK.length;i++){const x=arkWhy(i);if(x!=='Nivel máximo'){w=x;break}}return w?'Arca: '+w.replace(/ ?\(tienes \d+\)/g,''):'Arca completa'}
+let seen=0,ok=0,al=0;
+for(const k of ORD){if(lvWhy(h,k))continue;seen++;const t=avT(h,cost(B[k].b,B[k].f,vb(h)[k]));if(t>=0)ok=1;else if(t===-1)al=1}
+if(!seen)return'Hogar: nada construible (requisitos)';
+return ok?'Esperando recursos (construir)':al?'Almacén pequeño para el siguiente edificio':'Sin producción de un recurso'}
+function hits(){const h=S.cs[0];
+if(S.cs.some(p=>p.nj))mk('Primera colonia unida a la red');
+for(const k in S.tech){if(!T[k])continue;const L=S.tech[k];if(L>=1)mk(T[k].n+' 1');if('pcsr'.includes(k))for(const x of[3,5,8,12])if(L>=x)mk(T[k].n+' '+x)}
+for(const k of'ahlzs'){const L=h.b[k]||0,mx=maxL(h,k);for(const x of[1,5,10])if(L>=x)mk(B[k].n+' '+x+' (Hogar)');if(mx>0&&L>=mx)mk(B[k].n+' al máximo (Hogar)')}
+if(homeRdy())mk('Requisitos del Arca cumplidos (Hogar)');
+for(let n=2;n<=S.cs.length;n++)mk('Colonia nº '+n);
+for(const x of[3,6,10,14])if(S.known.length>=x)mk('Planetas conocidos: '+x);
+for(const x of[1,4,8])if(S.rk.length>=x)mk('Puestos rivales explorados: '+x);
+for(const x of[1,3,6])if(S.fg.length>=x)mk('Zonas desveladas: '+x);
+for(const x of[1,5,10,25,50])if((S.cnt.sac||0)>=x)mk('Saqueos con éxito: '+x);
+if(acts.tributo)mk('Primer tributo');
+for(const x of AK){const L=arkLv(x.k);if(L>=1)mk('Arca · '+x.n+' 1');if(L>=5)mk('Arca · '+x.n+' 5')}
+for(const x of[25,50,75])if(arkPct()>=x)mk('Arca al '+x+' %');
+if(arkDone())mk('ARCA COMPLETA')}
+function row(){const t={m:S.net.m,c:S.net.c,g:S.net.g},pr=[0,0,0];
+S.cs.forEach(p=>{if(!p.nj)for(const k in t)t[k]+=p.r[k];for(let i=0;i<3;i++)pr[i]+=prod(p,i)*3600});
+let top='',tv=0;for(const k in labD)if(labD[k]>tv){tv=labD[k];top=k}
+rows.push({d:steps/PD,m:t.m,c:t.c,g:t.g,pm:pr[0],pc:pr[1],pg:pr[2],cs:S.cs.length,tp:S.tech.p||0,ts:S.tech.s||0,tc:S.tech.c||0,tr:S.tech.r||0,tl:S.tech.l||0,fe:S.fleet.e||0,fc:S.fleet.c||0,fr:S.fleet.r||0,sac:S.cnt.sac||0,kn:S.known.length,ark:arkPct(),act:dA,idle:Math.round(100*dI/PD),top:top?top+' ('+Math.round(100*tv/PD)+' %)':''});
+dA=0;dI=0;labD={}}
+function step(){clock+=MS;
+try{advance(clock)}catch(e){ER('advance',e);dead=1;return}
+steps++;sa=0;bot();
+if(!sa&&S.cs.every(p=>!p.q&&!p.rq&&!p.sq)){dI++;let l='?';try{l=why()}catch(e){ER('why',e)}lab[l]=(lab[l]||0)+1;labD[l]=(labD[l]||0)+1}
+if(steps%5===0)Z('hitos',hits);
+if(steps%PD===0)Z('fila',row)}
+return{
+init(json,seed){Math.random=mkR(seed||1);clock=Date.UTC(2026,0,1);
+if(json)clock=JSON.parse(json).t||clock;
+Date.now=()=>clock;
+for(const n of['save','seClaim','seCheck','checkNew','autoBackup'])try{self[n]=function(){}}catch(e){}
+try{toast=function(){TN++}}catch(e){}
+try{render=function(){}}catch(e){}
+try{tick=function(){}}catch(e){}
+if(json)S=JSON.parse(json);else S=newGame();
+prep();S.cs.forEach(p=>norm(p));SP=S.cs[0].id;t0=clock;mk('Inicio')},
+run(n){for(let i=0;i<n&&!dead;i++)step();return{dead:dead}},
+report(){return JSON.stringify({hitos:hl.map(n=>[n,H[n]]),rows,acts,errs,nb:NB,lab,steps,dead,toasts:TN,
+ end:{ark:arkPct(),done:arkDone()?1:0,cs:S.cs.length,sac:S.cnt.sac||0}})}}
+})();
+</script>
+
+<script>
+const $=s=>document.getElementById(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fh=s=>{s=Math.round(s);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'};
+const fn=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n)+'';
+const LS=['je_code','je_v','je_sp'];let saved=null,txt='';
+const lsOut=()=>{if(saved)LS.forEach(k=>saved[k]==null?localStorage.removeItem(k):localStorage.setItem(k,saved[k]));saved=null};
+addEventListener('pagehide',lsOut);
+$('f').onchange=()=>{const f=$('f').files[0];if(!f){txt='';return}const r=new FileReader();r.onload=()=>{txt=r.result};r.readAsText(f)};
+$('go').onclick=()=>run().catch(e=>{$('sum').innerHTML='<span class=ko>Fallo del simulador: '+esc(e.message)+'</span>';$('msg').textContent='';$('go').disabled=false;lsOut()});
+const tbl=(h,r,cl)=>'<div class=w><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map((c,i)=>'<td'+(cl&&cl[i]?' class=n':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+async function run(){
+  $('go').disabled=true;$('out').innerHTML='';$('sum').textContent='';$('msg').textContent='Cargando el juego…';
+  let json=null;
+  if(txt){let o=JSON.parse(txt);if(o&&o.S&&!o.cs)o=o.S;if(!o||!Array.isArray(o.cs))throw new Error('el JSON no parece una partida (falta «cs»)');json=JSON.stringify(o)}
+  const days=Math.max(1,Math.min(365,+$('dd').value||30)),seed=+$('sd').value||1;
+  saved={};LS.forEach(k=>saved[k]=localStorage.getItem(k));LS.forEach(k=>localStorage.removeItem(k));
+  const fr=document.createElement('iframe');fr.src='../index.html?sim='+Date.now();
+  fr.style.cssText='position:absolute;left:-9999px;width:420px;height:520px;border:0';document.body.append(fr);
+  let res;
+  try{
+    await new Promise(r=>fr.onload=r);await sleep(500);
+    const w=fr.contentWindow;w.eval($('bot').textContent);w.SIM.init(json,seed);
+    const total=days*1440;
+    for(let d=0;d<total;){const n=Math.min(1440,total-d);const st=w.SIM.run(n);d+=n;$('msg').textContent='Simulando… día '+Math.floor(d/1440)+' de '+days;await sleep(0);if(st.dead)break}
+    res=JSON.parse(w.SIM.report());
+  }finally{fr.remove();lsOut()}
+  $('msg').textContent='';show(res,days);$('go').disabled=false;
+}
+function show(r,days){
+  const done=r.hitos.find(h=>h[0]==='ARCA COMPLETA'),nerr=Object.keys(r.errs).length;
+  $('sum').innerHTML=(r.dead?'<span class=ko>✗ Se detuvo: advance dio error (ver fallos)</span>':'<span class=ok>✓ '+Math.round(r.steps/1440*10)/10+' días simulados</span>')+' <span style="font-weight:400">· '+(done?'Arca completa a los '+fh(done[1]):'Arca al '+r.end.ark+' % tras '+days+' días')+' · '+r.end.cs+' colonia(s) · '+r.end.sac+' saqueos'+(nerr?' · <span class=wa>'+nerr+' tipo(s) de fallo del bot</span>':'')+'</span>';
+  let h='<h2>Hitos (hora simulada desde el inicio)</h2>'+tbl(['Hito','Cuándo'],r.hitos.map(x=>[esc(x[0]),fh(x[1])]));
+  h+='<h2>Por día</h2>'+tbl(['Día','Metal','Cristal','Gas','Prod/h m·c·g','Col','Inv p·s·c·r·l','Naves e·c·r','Saq','Conoc','Arca','Acc','Ocio','Bloqueo principal'],r.rows.map(x=>[x.d,fn(x.m),fn(x.c),fn(x.g),fn(x.pm)+'·'+fn(x.pc)+'·'+fn(x.pg),x.cs,[x.tp,x.ts,x.tc,x.tr,x.tl].join('·'),[x.fe,x.fc,x.fr].join('·'),x.sac,x.kn,x.ark+' %',x.act,x.idle+' %',esc(x.top)]),[1,1,1,1,0,1,0,0,1,1,1,1,1,0]);
+  const lb=Object.entries(r.lab).sort((a,b)=>b[1]-a[1]).slice(0,10),tl=Object.values(r.lab).reduce((a,b)=>a+b,0);
+  h+='<h2>Dónde se atasca</h2><p class=mu>Pasos de 60 s en los que el bot no pudo hacer nada y no había nada en marcha: '+tl+' de '+r.steps+' ('+Math.round(100*tl/Math.max(1,r.steps))+' %), por motivo.</p>'+(lb.length?tbl(['Motivo','Pasos','%'],lb.map(x=>[esc(x[0]),x[1],Math.round(100*x[1]/Math.max(1,r.steps))+' %']),[0,1,1]):'<p class=mu>Ninguno.</p>');
+  const nb=Object.entries(r.nb).sort((a,b)=>b[1]-a[1]);
+  h+='<h2>Acciones bloqueadas (aunque el bot hiciera otras cosas)</h2>'+(nb.length?tbl(['Qué','Pasos'],nb.map(x=>[esc(x[0]),x[1]]),[0,1]):'<p class=mu>Ninguna.</p>');
+  h+='<h2>Acciones del bot</h2><p class=mu>'+(Object.entries(r.acts).sort((a,b)=>b[1]-a[1]).map(x=>esc(x[0])+' '+x[1]).join(' · ')||'ninguna')+' · avisos del juego: '+r.toasts+'</p>';
+  const er=Object.entries(r.errs).sort((a,b)=>b[1]-a[1]);
+  h+='<h2>Fallos del bot</h2>'+(er.length?'<p class=mu>Llamadas que dieron error al ejecutarse (suelen ser suposiciones del bot, no atascos del juego):</p>'+tbl(['Fallo','Veces'],er.map(x=>[esc(x[0]),x[1]]),[0,1]):'<p class=mu>Ninguno.</p>');
+  h+='<h2>Qué es y qué no es</h2><p class=mu>El bot es una estrategia voraz, no un jugador real: construye y investiga lo más barato primero, no encola, manda toda la flota de saqueo junta, no usa aceleradores, objetivos, comercio, suministros ni escudo y no reacciona a eventos salvo refugiados y reparaciones. Los tiempos son orientativos; sirven para comparar fases y ver qué recurso o requisito frena. Misma semilla y mismos ajustes = mismo resultado.</p>';
+  $('out').innerHTML=h;
+}
+</script>
+</html>

@@ -425,7 +425,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - (arranque) if(code)load(code);
 
 ## test/smoke.html (herramienta aparte; no es un módulo ni entra en `MODS`)
-- (script inline) `run()` · abre `../index.html` en un iframe, anula `fetch`/`save`/`seClaim`/`seCheck`/`checkNew`/`autoBackup` dentro de él, inyecta el JSON elegido en `S` (`prep`, `norm` por colonia, `advance`) y recorre colonias × pestañas (`selPlanet`, `go`, `tick`) y el modal `openObj` · localStorage: guarda, borra y restaura `je_code`,`je_v`,`je_sp` · informa de errores de JS, pestañas vacías y textos con undefined/NaN
+- (script inline) `run()` · abre `../index.html` en un iframe, anula `fetch`/`save`/`seClaim`/`seCheck`/`checkNew`/`autoBackup` dentro de él, inyecta el JSON elegido en `S` (`prep`, `norm` por colonia, `advance`) y recorre colonias × pestañas (`selPlanet`, `go`, `tick`) y el modal `openObj` · localStorage: guarda, borra y restaura `je_code`,`je_v`,`je_sp` · informa de errores de JS, pestañas vacías y textos con undefined/NaN · `scan(mods)` (async, solo lectura): con `fetch` lee `../js/<m>.js` de cada módulo de `MODS` del iframe y busca por línea `confirm(`/`alert(`/`prompt(` y los emojis (mismo rango que CONVENTIONS); cada búsqueda es un paso más, en ✗ con `archivo.js:línea` y fragmento si hay coincidencias o no se puede leer un archivo · `esc(s)` escapa HTML para los fragmentos
 
 ## tools/strips.html, strips2.html y convert.html (herramientas aparte; no son módulos ni entran en `MODS`)
 - `strips.html` · arrastras las variantes (1.png, 2.png…) de UN edificio y descarga la tira `<id>.webp` (cada variante recortada al centro a 128×128, en orden alfabético del nombre) · no toca el juego ni localStorage

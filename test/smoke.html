@@ -4,6 +4,7 @@
 <title>Smoke test · Colonias Estelares</title>
 <!-- Smoke test: abre ../index.html en un iframe, le inyecta una partida exportada (JSON),
      recorre colonias × 5 pestañas (10 vistas con sus sub-pestañas) + modal de Objetivos y avisa de errores de JS, pestañas vacías y textos con undefined/NaN.
+     También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis.
      Lee/escribe: solo el iframe y localStorage (je_code/je_v/je_sp, que restaura al acabar). No entra en MODS.
      No debe: guardar en Firebase (red, save y sesión quedan anulados en el iframe). Requiere http(s), no file://. -->
 <style>
@@ -26,6 +27,14 @@ addEventListener('pagehide',lsOut);
 f.onchange=()=>{const r=new FileReader();r.onload=()=>{txt=r.result;go.disabled=false};r.readAsText(f.files[0])};
 go.onclick=()=>run().catch(e=>{sum.innerHTML='<span class=ko>Fallo del test: '+e.message+'</span>';lsOut()});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function scan(mods){
+  const R=[['Búsqueda: sin confirm/alert/prompt',/confirm\(|alert\(|prompt\(/],['Búsqueda: sin emojis',/[\u{1F300}-\u{1FAFF}\u{2600}-\u{2712}\u{2718}-\u{27BF}]/u]],H=R.map(()=>[]);let fail='';
+  for(const m of mods){let t;
+    try{const r=await fetch('../js/'+m+'.js');if(!r.ok)throw new Error(r.status);t=await r.text()}catch(e){fail+=' '+m+'.js ('+e.message+')';continue}
+    t.split('\n').forEach((l,i)=>R.forEach((q,j)=>{if(q[1].test(l))H[j].push(m+'.js:'+(i+1)+' <code>'+esc(l.trim().slice(0,90))+'</code>')}))}
+  return R.map((q,j)=>fail?[q[0],'ko','no se pudo leer:'+esc(fail)]:H[j].length?[q[0],'ko',H[j].length+' coincidencia(s):<br>'+H[j].slice(0,15).join('<br>')+(H[j].length>15?'<br>…y '+(H[j].length-15)+' más':'')]:[q[0],'ok','']);
+}
 async function run(){
   go.disabled=true;out.innerHTML='';sum.textContent='Ejecutando…';
   let o=JSON.parse(txt);if(o&&o.S&&!o.cs)o=o.S;
@@ -61,9 +70,12 @@ async function run(){
   }
   for(const [nm,c] of [['Objetivos','openObj()']])
     step('modal '+nm,()=>{ev(c);const t=w.document.getElementById('md');ev('closeM()')});
+  const mods=ev('typeof MODS!=="undefined"?MODS:null');
+  if(!Array.isArray(mods)){rows.push(['Búsquedas de CONVENTIONS','ko','no encuentro la lista MODS en index.html']);bad++}
+  else for(const r of await scan(mods)){if(r[1]==='ko')bad++;rows.push(r)}
   fr.remove();lsOut();
   const wa=rows.filter(r=>r[1]==='wa').length;
-  sum.innerHTML=bad?'<span class=ko>✗ '+bad+' fallo(s)</span>':'<span class=ok>✓ Todo bien</span>'+(wa?' <span class=wa>· '+wa+' aviso(s)</span>':'')+' <span style="font-weight:400">· '+n+' colonia(s) × 10 vistas + 1 modal</span>';
+  sum.innerHTML=bad?'<span class=ko>✗ '+bad+' fallo(s)</span>':'<span class=ok>✓ Todo bien</span>'+(wa?' <span class=wa>· '+wa+' aviso(s)</span>':'')+' <span style="font-weight:400">· '+n+' colonia(s) × 10 vistas + 1 modal + 2 búsquedas</span>';
   const show=rows.filter(r=>r[1]!=='ok');
   out.innerHTML=show.length?'<table><tr><th>Paso</th><th>Resultado</th></tr>'+show.map(r=>'<tr><td>'+r[0]+'</td><td class='+r[1]+'>'+(r[1]==='ko'?'✗ ':'⚠ ')+r[2]+'</td></tr>').join('')+'</table>':'';
   go.disabled=false;
