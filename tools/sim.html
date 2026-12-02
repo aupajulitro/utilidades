@@ -167,7 +167,9 @@ async function run(){
   let res;
   try{
     await new Promise(r=>fr.onload=r);await sleep(500);
-    const w=fr.contentWindow;w.eval($('bot').textContent);w.SIM.init(json,seed);
+    const w=fr.contentWindow,sc=w.document.createElement('script');sc.textContent=$('bot').textContent;w.document.head.append(sc);
+    if(!w.SIM)throw new Error('el bot no se cargó en el juego (revisa la consola del iframe)');
+    w.SIM.init(json,seed);
     const total=days*1440;
     for(let d=0;d<total;){const n=Math.min(1440,total-d);const st=w.SIM.run(n);d+=n;$('msg').textContent='Simulando… día '+Math.floor(d/1440)+' de '+days;await sleep(0);if(st.dead)break}
     res=JSON.parse(w.SIM.report());
