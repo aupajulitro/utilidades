@@ -329,7 +329,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `qtyOpen(c)` · modal de cantidad común sobre `#md` (raids, dismantle, convoy, supply, expedition): `c.t` título · `c.i` contexto · `c.pre`/`c.post` HTML · `c.rows` filas −/N/+ con range `{mn,mx(),get(),set(v),st,fm(n),h,x}` · `c.gt`/`c.go` texto y onclick de la acción (`c.gid`, `c.gm`, `c.sc`) · `c.u()` refresca líneas propias · el estado vive en el módulo que abre, nunca en S · → qtyUpd
 - `qtyUpd()` · repinta números y ranges y llama a `c.u()` · `qtyStep(i,d)` · `qtySl(i,v)` · → qtyUpd
 - `QO`
-- `qBlock(h,sm,inner)`
+- `qBlock(h,nm,end,inner)` · cabecera plegable de una cola, siempre en una línea (v170): `h` título, `nm` nombre de lo que está en curso (o «vacía»; se recorta con «…» si no cabe), `end` ms de fin (0 = sin tiempo; el tiempo y el ▾ no se recortan) e `inner` lo que se despliega; clases `.qh`/`.qs`/`.qn` de style.css · `card` pinta su botón principal con la clase `nw` (una línea con «…»; también `dbEx` y «Encolar otro» de Astillero)
 - `qToggle()`
 - `bqList(p)` · p.bq · «En cola: Reparar X» para las entradas `rep` · → cancelQ
 - `sqList(p)` · p.sqq · → cancelSQ
@@ -401,7 +401,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `lvAsk(k,n)` · confirmación (`cfOpen`) con aviso de niveles posteriores en cola y de dependientes · → cfOpen,lvCancel · `lvCancel(k,n)` · p.q,p.bq · cancela con `cancelB()` (obra en curso) o `cancelQ(i)` (en cola); `reval` cancela solo lo que deja de ser posible · → cancelB,cancelQ
 
 - `rsWhy(p,k)` · S.tech,p.rq,p.rqq · motivo por el que no se puede investigar o encolar el siguiente nivel ('' si se puede; sin recursos): nivel máximo, sin Laboratorio, `trq`, Laboratorio, otra colonia o cola llena; lo usa también `trWhy` del árbol · → rqL,rqLab,rqOt,rqUsed,trq,lv
-- `rsReq(p,k)` · bloque «Nivel N exige:» con solo lo que falta (`trDe` con «tienes N», Laboratorio, `trS`, otra colonia, «Hueco en la cola») · → lvCp,trDe,trS
+- `rsReq(p,k)` · bloque «Nivel N exige:» con solo lo que falta (`trDe` con «tienes N», Laboratorio, `trS`, otra colonia; desde v170 ya no sale «Hueco en la cola», la cola llena la dice `rsWhy`) · → lvCp,trDe,trS
 - `rsBar(p,k)` · p.rq,p.rqq · casillas (hecho, en curso, en cola, siguiente posible, gris), «Investigando nivel N · tiempo» (`data-end`) y `rsReq`; lo pasa `view` como `extra` de `card` (con `nb`) en Laboratorio · → rsWhy,rsReq,rqL
 - `rsTap(k,n)` · casilla tocada: amarilla → `rsAsk`; la siguiente → `toast` con el motivo, `toast` si faltan recursos o `research(k)` · `rsAsk(k,n)` · confirmación (`cfOpen`) · `rsCancel(k,n)` · `cancelR()` o `cancelRQ(i)`; `revalR` cancela solo lo que deja de ser posible
 
@@ -430,6 +430,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## render.js
 - `render()` · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · cabecera: `v${BUILD}` junto al estado de guardado (v155) · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
+- `anchorGet()` · DOM · ancla de scroll (v170): la primera ficha visible de `#app` (título del primer `<b>`, nº entre las del mismo título y distancia al borde); null con el scroll arriba del todo · `anchorSet(r)` · DOM · tras repintar recoloca esa ficha (suma la diferencia a `#app.scrollTop`); si no la encuentra, no toca nada · las llama `render` antes y después de pintar `#app`
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
 - `avTx(s)` · texto corto de un tiempo (45 s, 3 min, 2 h) · `avSet(b,c,p)` · añade « · en X» / «Sube el Almacén» / «Sin producción» al botón deshabilitado por recursos (solo `build`, `research`, `ship`, sin hijos); guarda el texto original en `data-t0` y lo restaura al poder pagar · → avT,avTx
 

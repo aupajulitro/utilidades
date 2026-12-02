@@ -112,3 +112,8 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 .qi{display:flex;flex:none}
 .qi .ic,.qi .ic.sp,.qi .ic.im{width:52px;height:52px}
 .qi .pgp{font-size:12px}
+/* Cabecera de las colas (qBlock, ui-core.js): siempre una línea; el nombre se recorta con «…» y el tiempo y el ▾ se quedan. Botones con motivo (.nw): una línea con «…» para que no cambien de alto */
+.qh b{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qh .qs{flex:1 1 0;min-width:0;display:flex;justify-content:flex-end;gap:4px;white-space:nowrap;overflow:hidden}
+.qh .qs>*{flex:none}.qh .qs>.qn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.card button.nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

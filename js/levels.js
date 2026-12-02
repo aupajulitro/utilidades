@@ -1,4 +1,4 @@
-/* levels.js — Casillas de nivel en las tarjetas de edificios de Colonia (lvBar) y de investigaciones de Laboratorio (rsBar, y `rsWhy` para el árbol): una casilla por nivel; verde lleno = hecho; amarillo lleno = en obra; borde amarillo = en cola; borde verde = se puede subir (tocarla llama a `build`); gris = no se puede (tocar la siguiente dice por qué). Tocar una casilla amarilla pide confirmación (`cfOpen`) y cancela como los botones de cancelar de las colas. Debajo, solo los requisitos de edificios y tecnologías que NO se cumplen, en amarillo con «(tienes N)», y «Hueco en la cola» si la cola está llena.
+/* levels.js — Casillas de nivel en las tarjetas de edificios de Colonia (lvBar) y de investigaciones de Laboratorio (rsBar, y `rsWhy` para el árbol): una casilla por nivel; verde lleno = hecho; amarillo lleno = en obra; borde amarillo = en cola; borde verde = se puede subir (tocarla llama a `build`); gris = no se puede (tocar la siguiente dice por qué). Tocar una casilla amarilla pide confirmación (`cfOpen`) y cancela como los botones de cancelar de las colas. Debajo, solo los requisitos de edificios y tecnologías que NO se cumplen, en amarillo con «(tienes N)» (la cola llena ya no sale aquí: la dice el motivo de la casilla, y así no cambia el alto de todas las fichas a la vez).
  * Lee: P(SP), p.b, p.q, p.bq, B, T, S.tech, RQ, vb, maxL, used, slots, cost, afford, R. Escribe: nada directo; construye con `build(k)` y cancela con `cancelB()` / `cancelQ(i)`; investiga con `research(k)` y cancela con `cancelR()` / `cancelRQ(i)` (actions.js) tras confirmar.
  * NO debe: mutar S, tocar colas por su cuenta, guardado ni fórmulas. Sin estado propio.
  */
@@ -6,8 +6,8 @@
 function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
 const lvCp=(t,h)=>`<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c">✗ ${t}${h==null?'':` (tienes ${h})`}</span>`;
 /* Requisitos que faltan para el siguiente nivel; `RQ` da «Almacén 5», y el «(tienes N)» se saca de los niveles (edificios, con lo encolado) o de las tecnologías */
-function lvReq(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'';const q=RQ(p,k,L+1,b),fu=used(p)>=slots();if(!q.length&&!fu)return'';
-return`<div style="margin-top:8px"><div class=st>Nivel ${L+1} exige:</div>${fu?lvCp(`Hueco en la cola (${used(p)}/${slots()})`):''}${q.map(x=>{const m=/^(.*) (\d+)$/.exec(x);let h=null;if(m){const e=Object.keys(B).find(j=>B[j].n===m[1]);if(e)h=b[e]||0;else{const j=Object.keys(T).find(j=>T[j].n===m[1]);if(j)h=S.tech[j]||0}}return lvCp(x,h)}).join('')}</div>`}
+function lvReq(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'';const q=RQ(p,k,L+1,b);if(!q.length)return'';
+return`<div style="margin-top:8px"><div class=st>Nivel ${L+1} exige:</div>${q.map(x=>{const m=/^(.*) (\d+)$/.exec(x);let h=null;if(m){const e=Object.keys(B).find(j=>B[j].n===m[1]);if(e)h=b[e]||0;else{const j=Object.keys(T).find(j=>T[j].n===m[1]);if(j)h=S.tech[j]||0}}return lvCp(x,h)}).join('')}</div>`}
 /* Casillas, tiempo de la obra en curso y requisitos que faltan (HTML para el parámetro `extra` de `card`) */
 function lvBar(p,k){const L=p.b[k],Lq=vb(p)[k],mx=maxL(p,k),w=lvWhy(p,k),cur=p.q&&p.q.k===k,qi={},
 bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
@@ -39,7 +39,6 @@ trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} $
 if(lb<n)c.push(lvCp(`Laboratorio ${n}`,lb));
 trS(k,L).forEach(x=>c.push(lvCp(x)));
 if(rqOt(p,k))c.push(lvCp('Ya se investiga en otro planeta'));
-if(rqUsed(p)>=RQN)c.push(lvCp(`Hueco en la cola (${rqUsed(p)}/${RQN})`));
 return c.length?`<div style="margin-top:8px"><div class=st>Nivel ${L+1} exige:</div>${c.join('')}</div>`:''}
 /* Casillas, tiempo de la investigación en curso y requisitos que faltan (parámetro `extra` de `card`) */
 function rsBar(p,k){const L=S.tech[k]||0,Lr=rqL(p,k),mx=T[k].max,w=rsWhy(p,k),cur=p.rq&&p.rq.k===k,qi={},
