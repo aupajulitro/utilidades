@@ -40,14 +40,15 @@ const rdPct=(fl,u)=>Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+LVP.ar*(S.tech
 const RDN=10,wrW=(id,now=Date.now())=>{const e=S.wr&&S.wr['p'+id];return e?e.w*Math.max(0,Math.min(1,1-(now-e.t)/864e5)):0},wrP=id=>Math.round(100*(1-Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(id))));
 const rdLoot=(fl,u)=>{const f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id)),mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+LVP.bc*(S.tech.b||0))),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
 const mtL=()=>Math.max(...S.cs.map(p=>'zaslu'.concat('hokwtpdv').split('').reduce((a,k)=>a+(p.b[k]||0),0)));
-/* Dependencias entre tecnologías (TDEP, tabla única): {tecnología:[[requisito,nivel],…]}. Se piden solo para EMPEZAR (nivel 1; trq con L===0) y tree.js las usa para dibujar las líneas. Convoyes (i) escala con su nivel (trC: el nivel L+1 pide el doble de L+1); Mantenimiento (h) y los saqueos (f, r) suman además sus propios requisitos. */
-const TDEP={s:[['p',1]],m:[['p',2]],n:[['l',2]],q:[['l',1]],x:[['l',1]],e:[['l',1]],d:[['l',1]],c:[['p',1]],h:[['d',1]],b:[['y',1]],a:[['y',1]],f:[['a',1]],r:[['p',2]],i:[['c',2],['p',2]],v:[['b',5],['a',5],['f',3],['r',3]]};
-const trM=(k,m=1)=>(TDEP[k]||[]).filter(([j,n])=>(S.tech[j]||0)<n*m).map(([j,n])=>`${T[j].n} ${n*m} (tienes ${S.tech[j]||0})`).join(', ');
-/* Requisitos propios de una tecnología para su nivel L+1, sin las dependencias de TDEP (array de textos sin «Requiere»): saqueos (f, r) y niveles de edificios (h). trDe(k,L): dependencias [[tecnología,nivel]] que exige el nivel L+1 (Convoyes escala con su nivel; las demás solo para empezar). */
+/* Dependencias entre tecnologías (TDEP, tabla única): {tecnología:[[requisito, n=>nivel exigido],…]}; la función recibe el nivel N que se va a investigar (N = nivel actual + 1) y devuelve el nivel que hay que tener del requisito (0 = nada). Así las ramas suben a la par (escalera: N; mitad: ⌈N/2⌉; cruce: varios requisitos). tree.js las usa para dibujar las líneas; trq las muestra con «(tienes N)». Mantenimiento (h) y los saqueos (f, r) suman además sus propios requisitos en trS. */
+const tdH=n=>Math.ceil(n/2),TDEP={s:[['p',n=>n]],c:[['p',tdH]],m:[['p',n=>1+tdH(n)]],r:[['p',n=>n+1]],q:[['l',n=>n]],e:[['l',tdH]],x:[['l',tdH]],d:[['l',tdH]],n:[['l',()=>2],['x',()=>1]],h:[['d',n=>n]],b:[['y',()=>1],['l',tdH]],a:[['y',()=>1],['e',tdH]],f:[['a',n=>n],['d',n=>n]],i:[['c',n=>2*n],['p',n=>2*n]],v:[['b',()=>5],['a',()=>5],['f',()=>3],['r',()=>3]]};
+/* trDe(k,L): dependencias [[tecnología,nivel]] que exige el nivel L+1 de k. trM(k,n): lo que falta de ellas para el nivel n de k, en texto («Propulsión 2 (tienes 1)»; '' si se cumple). */
+const trDe=(k,L)=>(TDEP[k]||[]).map(([j,f])=>[j,f(L+1)]).filter(([,x])=>x>0);
+const trM=(k,n)=>trDe(k,n-1).filter(([j,x])=>(S.tech[j]||0)<x).map(([j,x])=>`${T[j].n} ${x} (tienes ${S.tech[j]||0})`).join(', ');
+/* Requisitos propios de una tecnología para su nivel L+1, sin las dependencias de TDEP (array de textos sin «Requiere»): saqueos (f, r) y niveles de edificios (h). */
 const trS=(k,L)=>{const o=[];if(k==='f'&&S.cnt.sac<3*(L+1))o.push(`${3*(L+1)} saqueos exitosos (llevas ${S.cnt.sac})`);if(k==='r'&&S.cnt.sacT.length<L+2)o.push(`haber saqueado con éxito ${L+2} planetas rivales distintos (llevas ${S.cnt.sacT.length})`);if(k==='h'&&mtL()<[30,60,90,110][L])o.push(`${[30,60,90,110][L]} niveles de edificios en una colonia, sin contar las minas (llevas ${mtL()})`);return o};
-const trDe=(k,L)=>k==='i'?TDEP.i.map(([j,n])=>[j,n*(L+1)]):L===0?TDEP[k]||[]:[];
-const trq=(k,L)=>{const o=trS(k,L);if(k==='v'&&trN())o.push(trN());if(k==='i'&&trC(L))o.push(trC(L));if(L===0&&'iv'.indexOf(k)<0&&trM(k))o.push(trM(k));return o.length?'Requiere '+o.join(', '):''};
-const trN=()=>trM('v');
+const trq=(k,L)=>{const o=trS(k,L),m=trM(k,L+1);if(m)o.push(m);return o.length?'Requiere '+o.join(', '):''};
+const trN=()=>trM('v',1);
 const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0),0),rdPw=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].pw,0),rdCg=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].cg,0);
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
 const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;

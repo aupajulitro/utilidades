@@ -2,16 +2,16 @@
  * Lee: S.tech, S.cs (rq, rqq), SP, T, tT, prg, trDe, trS, rqL, rqLab, rqOt, rqUsed, RQN, rsWhy, cost, R, prodN, capN, lv, tic, INV, RN, IDX. Escribe: nada de S ni de localStorage; investiga y cancela solo vía `rsTap`/`rsAsk` (levels.js → `research`, `cancelR`, `cancelRQ`). Crea y borra su propio `#tro` (no usa `#md`, para que la ⓘ y la confirmación se abran encima y al cerrarlas el árbol siga ahí). Estado propio (no se guarda): TRL, TRQ, TRZ (zoom), TRW, TRH, TRM, TRP (punteros).
  * NO debe: mutar S directamente, tocar colas, guardado ni fórmulas.
  */
-/* Orden de las columnas (propio; hay que añadir aquí una tecnología nueva) y medidas de la ficha */
-const TRC=['n','l','q','x','e','d','h','c','i','p','s','m','r','v','f','a','b','y'],TCW=116,TCH=212,TGX=56,TGY=24,TPD=12,TRK={m:'#e8a86a',c:'#76d6f2',g:'#b9a2ff'};let TRL=0,TRQ='',TRZ=.85,TRW=0,TRH=0,TRM=0;const TRP=new Map();
+/* Orden de las columnas (propio, por ramas: Logística a la izquierda, combate en medio, Propulsión a la derecha; hay que añadir aquí una tecnología nueva) y medidas de la ficha */
+const TRC=['n','x','q','l','e','d','h','f','a','y','b','v','r','s','p','m','c','i'],TCW=116,TCH=212,TGX=56,TGY=24,TPD=12,TRK={m:'#e8a86a',c:'#76d6f2',g:'#b9a2ff'};let TRL=0,TRQ='',TRZ=.85,TRW=0,TRH=0,TRM=0;const TRP=new Map();
 const trWhy=(k,p)=>rsWhy(p,k);
 /* Posiciones: cada tecnología empieza en la fila que dejan libre sus requisitos (el nivel n de k va por debajo de lo que exige) */
 function trLay(){const st={},f=k=>{if(k in st)return st[k];let s=0;for(let n=1;n<=T[k].max;n++)trDe(k,n-1).forEach(([j,x])=>{if(T[j]&&x<=T[j].max)s=Math.max(s,f(j)+x-n+1)});return st[k]=s};let rows=0;TRC.forEach(k=>{rows=Math.max(rows,f(k)+T[k].max)});
 return{X:k=>TPD+TRC.indexOf(k)*(TCW+TGX),Y:(k,n)=>TPD+(st[k]+n-1)*(TCH+TGY),W:TPD*2+TRC.length*(TCW+TGX)-TGX,H:TPD*2+rows*(TCH+TGY)-TGY}}
-/* Líneas en SVG: recta entre niveles de una tecnología y, de la ficha exigida a la que la pide, una curva que sale del lado de la ficha exigida y entra por el lado de la que la pide (con flecha); si una ficha tiene varias entradas o salidas, se reparten en vertical para no solaparse; verdes si se cumplen */
+/* Líneas en SVG (de las dependencias, solo donde el requisito sube de nivel respecto al nivel anterior, para no llenar el árbol de flechas): recta entre niveles de una tecnología y, de la ficha exigida a la que la pide, una curva que sale del lado de la ficha exigida y entra por el lado de la que la pide (con flecha); si una ficha tiene varias entradas o salidas, se reparten en vertical para no solaparse; verdes si se cumplen */
 function trLines(g){const a=[],b=[],E=[],o={},inc={},so={},ti={};
 TRC.forEach(k=>{for(let n=1;n<=T[k].max;n++){if(n>1){const ok=(S.tech[k]||0)>=n-1;(ok?b:a).push(`<path d="M${g.X(k)+TCW/2} ${g.Y(k,n-1)+TCH}V${g.Y(k,n)}" stroke="${ok?'#6fcf97':'#33466f'}" stroke-width="2" fill="none"/>`)}
-trDe(k,n-1).forEach(([j,x])=>{if(T[j]&&x<=T[j].max)E.push([j,x,k,n])})}});
+trDe(k,n-1).forEach(([j,x])=>{const pv=n>1&&trDe(k,n-2).find(([jj])=>jj===j);if(T[j]&&x<=T[j].max&&(!pv||pv[1]!==x))E.push([j,x,k,n])})}});
 E.forEach(([j,x,k,n])=>{o[j+x]=(o[j+x]||0)+1;inc[k+'|'+n]=(inc[k+'|'+n]||0)+1});
 E.forEach(([j,x,k,n])=>{const s=j+x,t=k+'|'+n,si=so[s]=(so[s]||0)+1,ii=ti[t]=(ti[t]||0)+1,ok=(S.tech[j]||0)>=x,rt=g.X(k)>g.X(j),
 sx=g.X(j)+(rt?TCW:0),sy=g.Y(j,x)+TCH/2+(si-1-(o[s]-1)/2)*10,tx=g.X(k)+(rt?0:TCW),ty=g.Y(k,n)+TCH/2+(ii-1-(inc[t]-1)/2)*10,dx=Math.max(TGX,Math.abs(tx-sx)*.35)*(rt?1:-1);

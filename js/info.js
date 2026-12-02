@@ -88,8 +88,8 @@ y:L=>L===1?'La sección Saqueos del Puerto.':'',
 v:L=>L===1?'El Acorazado (con Astillero de nivel 4).':'',
 b:L=>L===5?'Cuenta para Ingeniería naval.':'',a:L=>L===5?'Cuenta para Ingeniería naval.':'',
 f:L=>L===3?'Cuenta para Ingeniería naval.':'',r:L=>L===3?'Cuenta para Ingeniería naval.':''};
-/* Tecnologías que pasan a poder empezarse al llegar a L en la tecnología k (sale de TDEP de rules.js; Convoyes e Ingeniería naval ya tienen su texto en INUT). */
-const infoUnD=(k,L)=>{const a=Object.entries(TDEP).filter(([j,r])=>'iv'.indexOf(j)<0&&r.some(([x,n])=>x===k&&n===L)).map(([j])=>T[j].n);return a.length?'Permite empezar: '+a.join(', ')+'.':''};
+/* Tecnologías (y niveles) que pasan a poder subirse al llegar a L en la tecnología k (sale de TDEP de rules.js; Convoyes e Ingeniería naval ya tienen su texto en INUT). */
+const infoUnD=(k,L)=>{const a=[];for(const j in TDEP){if('iv'.indexOf(j)>=0)continue;const r=TDEP[j].find(([x])=>x===k);if(!r)continue;const ns=[];for(let n=1;n<=T[j].max;n++)if(r[1](n)===L)ns.push(n);if(ns.length)a.push(T[j].n+(ns.length>1?` niveles ${ns[0]}-${ns[ns.length-1]}`:` nivel ${ns[0]}`))}return a.length?'Permite subir: '+a.join(', ')+'.':''};
 /* Qué desbloquea el nivel L de un edificio: recorre los requisitos (RQ) del resto de edificios y apunta los que pasan de no cumplirse a cumplirse al subir de L-1 a L. */
 function infoUnB(p,k,L){if(L<1||k==='z')return'';const pf=B[k].n+' ',b0={...p.b,[k]:L-1},b1={...p.b,[k]:L},g={};
 for(const j in B){if(j===k||j==='r')continue;const lim=maxL(p,j),ts=[];for(let t=1;t<=lim;t++)if(RQ(p,j,t,b0).some(x=>x.startsWith(pf))&&!RQ(p,j,t,b1).some(x=>x.startsWith(pf)))ts.push(t);
