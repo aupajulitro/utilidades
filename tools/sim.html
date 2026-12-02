@@ -32,7 +32,7 @@ const ER=(w,e)=>{const k=w+': '+((e&&e.message)||e);errs[k]=(errs[k]||0)+1};
 const A=n=>{acts[n]=(acts[n]||0)+1;dA++;sa++};
 const nb=n=>{NB[n]=(NB[n]||0)+1};
 const Z=(w,f)=>{try{f()}catch(e){ER(w,e)}};
-const mk=n=>{if(!(n in H)){H[n]=clock-t0;hl.push(n)}};
+const mk=n=>{if(!(n in H)){H[n]=(clock-t0)/1000;hl.push(n)}};
 const homeRdy=()=>arkReq().every(x=>x[1]>=x[2]);
 const mt=m=>m.k==='b'?m.w:m.k;
 function tot(t){let n=S.fleet[t]||0;for(const m of S.mis){const k=mt(m);if(k==='x'&&t==='e')n+=m.n==null?1:m.n;else if(k==='c'&&t==='c')n+=m.n==null?1:m.n;else if(k==='r')n+=(mFl(m)[t]||0)}return n}
