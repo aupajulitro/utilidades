@@ -322,7 +322,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `warn(p)` · p.rb,p.dm
 - `chips(c)` · → fmt
 - `chipsS(c)` · → fmt
-- `card()` · → fmtT · 13.º parámetro opcional `inf` (onclick de la ⓘ; si viene, abre el modal de info en vez de desplegar la descripción; lo pasan `view` con `infoB`/`infoT`/`infoS`) y 14.º `nb` (si es verdadero, no pinta el botón principal; `extra` sigue saliendo; lo usa `view` en los edificios)
+- `card()` · → fmtT · 13.º parámetro opcional `inf` (onclick de la ⓘ; si viene, abre el modal de info en vez de desplegar la descripción; lo pasan `view` con `infoB`/`infoT`/`infoS`) y 14.º `nb` (si es verdadero, no pinta el botón principal; `extra` sigue saliendo; lo usa `view` en los edificios) y 15.º `rv` (si es verdadero y no hay coste ni tiempo, reserva una fila de chips vacía de 23 px para que la ficha no encoja a nivel máximo; lo pasa `view` en edificios y en investigaciones, v181)
 - `showAway(ms,t0,ev,hn)` · S.rf · aviso al volver tras más de 15 min: recursos ganados, «Novedades» (textos de `LOG`, hasta 20), «Sucesos» (`hn` = entradas de `S.hist` nuevas desde la carga, sin repetir `ev`, últimas 10, con `HLBL`) y «Sigue en marcha» (`stripL`, las 6 que acaban antes, tiempo fijo al abrir) · → fmt,fmtT,tot,closeM,stripL,HLBL,U,gly
 - `toast(t,pid,v)` · localStorage setItem:je_sp · → render
 - `QTY` (modal de cantidad abierta; no se guarda)

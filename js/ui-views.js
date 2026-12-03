@@ -43,9 +43,9 @@ let d=B[k].d+(i!==undefined?` Ahora: ${prod(p,i).toFixed(1)}/s. Este planeta lim
 if(k==='v')d+=` Ahora: ${Math.round(warnP(p)*100)}% de preaviso.`;
 d+=reqTxt(k);
 const cq=Lq<mx?cost(B[k].b,B[k].f,Lq):null;
-h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,cq,'','','',p.q&&p.q.k===k?prg(bic(k,Math.max(L,1),false),p.q.end,tB(k,L,p)):bic(k,L,false),Lq<mx?tB(k,Lq,p):0,undefined,undefined,lvBar(p,k)+dbEx(p,k),`infoB('${k}')`,1)}
+h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,cq,'','','',p.q&&p.q.k===k?prg(bic(k,Math.max(L,1),false),p.q.end,tB(k,L,p)):bic(k,L,false),Lq<mx?tB(k,Lq,p):0,undefined,undefined,lvBar(p,k)+dbEx(p,k),`infoB('${k}')`,1,1)}
 else if(V==='i'){const tc=k=>{const L=S.tech[k],Lr=rqL(p,k),mx=T[k].max;
-return card(T[k].n,`Nivel ${L}/${mx}${Lr>L?` (→${Lr})`:''}`,T[k].d,Lr<mx?cost(T[k].b,T[k].f,Lr):null,'','','',(c=>c?prg(tic(k),c.rq.end,tT(k,L,c)):tic(k))(S.cs.find(c=>c.rq&&c.rq.k===k)),Lr<mx?tT(k,Lr,p):0,undefined,undefined,rsBar(p,k,1),TGR.some(g=>g.k===k)?undefined:`infoT('${k}')`,1)};h+=TGR.map(g=>lbAcc(g,tc)).join('')}
+return card(T[k].n,`Nivel ${L}/${mx}${Lr>L?` (→${Lr})`:''}`,T[k].d,Lr<mx?cost(T[k].b,T[k].f,Lr):null,'','','',(c=>c?prg(tic(k),c.rq.end,tT(k,L,c)):tic(k))(S.cs.find(c=>c.rq&&c.rq.k===k)),Lr<mx?tT(k,Lr,p):0,undefined,undefined,rsBar(p,k,1),TGR.some(g=>g.k===k)?undefined:`infoT('${k}')`,1,1)};h+=TGR.map(g=>lbAcc(g,tc)).join('')}
 else if(V==='f'){for(const t in SH){const d=SH[t],nf=x=>String(+x.toFixed(2)).replace('.',','),ds=d.d+(d.pw?` Con tus mejoras: poder ${nf(d.pw*(1+LVP.ar*(S.tech.a||0)))}, carga ${Math.round(d.cg*(1+LVP.bc*(S.tech.b||0)))}.`:'');
 h+=card(d.n,`Disponibles: ${S.fleet[t]}`,ds,d.b,'','','',p.sq&&p.sq.t===t?prg(sic(t),p.sq.end,tS(t,p)):sic(t),tS(t,p),undefined,undefined,sqBar(p,t)+dsEx(t),`infoS('${t}')`,1)}
 }
