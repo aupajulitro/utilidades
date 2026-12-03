@@ -434,6 +434,12 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rbLn(id)` · línea de estado de altura fija: «Explorando/Saqueando/Volviendo · tiempo» o «Tributo disponible en tiempo» (`data-end`, lo repinta `tick`) · → tbW
 - `rbCard(u)` · S.rk,S.mis · ficha del puesto `u`: planeta (con `prg`/`mpDur` si explora o saquea), Defensa (+crecimiento `semC(gr,1,2)`), Desgaste (`semC(wp,10,30)`), Contraataque (`semC(cp,20,40)`), casillas y línea de estado; «—» en los datos si no está explorado; la llama `raidView` · → planet,prg,mpDur,ztTg,rdDef,rdGr,wrP,cxPct,cxN,semC,gly
 
+## colbar.js
+- `cbAct(id,k)` · S.known,S.cs,S.mis,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/colonizar, g ir a la colonia, c cancelar): mismas condiciones y motivos que los botones anteriores de `mapView` · → rbM,need,rcOff
+- `cbSq(ic,s,k,id,lb)` · casilla de 44 px (estilos `RBS` de raidbar.js) · `cbTap(k,id)` · casilla tocada: verde → `exOpen`/`cvOpen` o `selPlanet`+`go('b')`; roja → `rcOpen`; amarilla o gris → `toast` con el motivo
+- `cbLn(id)` · línea de estado de altura fija: «Colonizado» o «Explorando/Colonizando/Volviendo · tiempo» (`data-end`, lo repinta `tick`)
+- `cbCard(u)` · S.known,S.cs,S.mis · ficha del planeta `u`: planeta (con `prg`/`mpDur` si explora o colonizan), máximo de minas de metal, cristal y gas (`u.rich`; «—» si no está explorado), casillas y línea de estado; la llama `mapView` · → planet,prg,mpDur,ztTg,rbM,gly
+
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
 - `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rq,p.rqq,p.sq,p.bq,p.sqq · obras, reparaciones, investigaciones, naves y misiones llevan su imagen (`bic`, `tic`, `sic`, en `.qi` de 52 px) en lugar del icono: en curso con `prg` (`tB`/`tT`/`tS`, `repT`, `mpDur` en misiones), en cola oscurecida y sin progreso; las misiones usan la imagen de una tecnología (explorar → Espionaje `s`, colonizar → Colonización `c`, saquear → Rutas de saqueo `r`) o de la nave de suministros (`sic('s')`); las de vuelta (`k:'b'`) usan la de su tipo original (`m.w`) sin progreso, porque no se conoce su duración total · → goTo,mTx,spTx,exTx,prg,bic,tic,sic,tB,tT,tS,repT,mpDur
