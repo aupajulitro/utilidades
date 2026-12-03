@@ -21,10 +21,10 @@ else if(m.k==='s')supDone(m);
 else if(m.n!=null&&Math.random()>=m.pr){let w='';if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}const tx='Colonización fallida en '+u.name+': se pierde '+(m.n>1?m.n+' colonizadores':'el colonizador')+w;histAdd('x',m.to,tx);toast(tx,null,'m')}
 else if(S.cs.length<1+S.tech.c){S.cs.push({id:m.to,b:{m:0,c:0,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:150,c:80,g:0}});norm(S.cs[S.cs.length-1]);if(m.res)for(const k in m.res)S.cs[S.cs.length-1].r[k]+=m.res[k];histAdd('x',m.to,'Nueva colonia: '+u.name);toast('Nueva colonia: '+u.name,m.to,'b')}
 else{S.fleet.c+=m.n||1;let w='';if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}const tx='No hay capacidad para colonizar '+u.name+w;histAdd('x',m.to,tx);toast(tx,null,'m')}}
-function supDone(m){const d=P(m.to)||P(m.o)||S.cs[0],n=m.n,rs=m.res||{},x=Math.random(),g={},t=o=>`${o.m||0} de metal, ${o.c||0} de cristal y ${o.g||0} de gas`;let q=1,lost=0,w=0;
-if(x<SUR.tot){q=0;lost=n;w=2}else if(x<SUR.tot+SUR.par){q=1-SUR.lo[0]-Math.random()*(SUR.lo[1]-SUR.lo[0]);for(let i=0;i<n;i++)if(Math.random()<SUR.ship)lost++;w=1}
+function supDone(m){const d=P(m.to)||P(m.o)||S.cs[0],n=m.n,rs=m.res||{},x=Math.random(),g={},t=o=>`${o.m||0} de metal, ${o.c||0} de cristal y ${o.g||0} de gas`;let q=1,lost=0,w=0;const rk=supRk(m.es),es=m.es||{},ne=ESM.reduce((a,t)=>a+Math.max(0,Math.floor(+es[t]||0)),0);ESM.forEach(t=>{S.fleet[t]=(S.fleet[t]||0)+Math.max(0,Math.floor(+es[t]||0))});
+if(x<rk.tot){q=0;lost=n;w=2}else if(x<rk.tot+rk.par){q=1-SUR.lo[0]-Math.random()*(SUR.lo[1]-SUR.lo[0]);for(let i=0;i<n;i++)if(Math.random()<SUR.ship)lost++;w=1}
 for(const k of['m','c','g']){g[k]=Math.floor((rs[k]||0)*q);R(d)[k]+=g[k]}S.fleet.s+=n-lost;
-const nm=U(d.id).name,nv=lost?(lost>1?`Se pierden ${lost} naves`:'Se pierde 1 nave')+' de suministros.':(n>1?'Las naves vuelven':'La nave vuelve')+' a tu flota.';
+const nm=U(d.id).name,nv=(lost?(lost>1?`Se pierden ${lost} naves`:'Se pierde 1 nave')+' de suministros.':(n>1?'Las naves vuelven':'La nave vuelve')+' a tu flota.')+(ne?` La escolta (${ne} ${ne>1?'naves':'nave'}) vuelve a tu flota.`:'');
 S.ev=w===2?`Convoy de suministros perdido en ruta a ${nm}: se pierde toda la carga. ${nv}`:w===1?`Convoy de suministros saqueado en ruta a ${nm}: llegan ${t(g)} (de ${t(rs)}). ${nv}`:`Suministros llegados a ${nm}: ${t(g)}. ${nv}`;histAdd('s',d.id,S.ev);toast(S.ev,d.id,'f')}
 function visitor(){const lvl=S.cs.reduce((a,p)=>a+lv(p,'p'),0);
 if(!S.rf&&Math.random()<.3/(1+LVP.pr*lvl)){const q=S.cs[Math.floor(Math.random()*S.cs.length)],pool=R(q),c={};for(const k of['m','c','g'])c[k]=Math.floor(pool[k]*.15);
