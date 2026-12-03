@@ -140,7 +140,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `cvLim()` · S.tech,S.cs · máximo por recurso: carga máxima del nivel y lo disponible en el planeta seleccionado · → cvMax
 - `cvTake(res)` · S.cs · descuenta `res` (acotado) del planeta seleccionado y lo devuelve; null si no queda nada · → cvLim
 - `cvUpd()` · → fmt,exLn
-- `cvOpen(to)` · S.tech,S.cs · cantidad de colonizadores (−/+ y slider, inicial 1) con % de éxito y, si hay Convoyes, una fila −/+ y un slider por recurso, inicial 0 · → cvLim,cvMax,exLn,fmt,U,P
+- `cvOpen(to)` · S.tech,S.cs · cantidad de colonizadores (fila «Colonizadores N / M» con −/+ y slider, inicial 1; la línea de éxito va arriba, en `c.pre`) con % de éxito y, si hay Convoyes, una fila −/+ y un slider por recurso, inicial 0 · → cvLim,cvMax,exLn,fmt,U,P
 - `cvStep(k,d)` · → cvLim,cvUpd
 - `cvSl(k,v)` · → cvLim,cvUpd
 - `cvQ(d)` · `cvQs(v)` · cantidad de colonizadores
@@ -176,7 +176,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## expedition.js
 - `EXM` (estado del modal: destino y nº de exploradores; no se guarda)
-- `exLn(k,to,n)` · línea «Éxito X % · dificultad D/5» y gasto de unidades; la usa también convoy; al explorar añade «Si sale bien, X % de hallazgo» (en zonas, «anomalía o ruinas»; sin piratas) · → exPc,exDf,exEvP
+- `exLn(k,to,n)` · línea «Éxito X % · dificultad D/5» y «Se gastan los exploradores/colonizadores al llegar» (v192; la pasan a `c.pre` de `qtyOpen` `exOpen` y `cvOpen`); la usa también convoy; al explorar añade «Si sale bien, X % de hallazgo» (en zonas, «anomalía o ruinas»; sin piratas) · → exPc,exDf,exEvP
 - `exUpd()` · → exLn
 - `exOpen(to)` · S.fleet,S.tech · (con `to` ≥ 1000 explora una zona: título «Explorar una zona», «dificultad de la zona» y aviso de que aparecen los planetas de dentro) modal para elegir cuántos exploradores enviar (inicial 1) con % de éxito; avisa de que se gastan todos · → exUpd,exLn
 - `exStep(d)` · `exSl(v)` · S.fleet · → exUpd
@@ -326,7 +326,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `showAway(ms,t0,ev,hn)` · S.rf · aviso al volver tras más de 15 min: recursos ganados, «Novedades» (textos de `LOG`, hasta 20), «Sucesos» (`hn` = entradas de `S.hist` nuevas desde la carga, sin repetir `ev`, últimas 10, con `HLBL`) y «Sigue en marcha» (`stripL`, las 6 que acaban antes, tiempo fijo al abrir) · → fmt,fmtT,tot,closeM,stripL,HLBL,U,gly
 - `toast(t,pid,v)` · localStorage setItem:je_sp · → render
 - `QTY` (modal de cantidad abierta; no se guarda)
-- `qtyOpen(c)` · modal de cantidad común sobre `#md` (raids, dismantle, convoy, supply, expedition): `c.t` título · `c.i` contexto · `c.pre`/`c.post` HTML · `c.rows` filas con el nombre (`h`) y N a la derecha y, debajo, −, range y + en una sola línea (v190); con `mt:1` en la fila, N va seguida de « / máximo» (`mx()`), solo en las filas de naves (v191: ya en suministros) `{mn,mx(),get(),set(v),st,fm(n),h,x}` · `c.gt`/`c.go` texto y onclick de la acción (`c.gid`, `c.gm`, `c.sc`) · `c.u()` refresca líneas propias · el estado vive en el módulo que abre, nunca en S · → qtyUpd
+- `qtyOpen(c)` · modal de cantidad común sobre `#md` (raids, dismantle, convoy, supply, expedition): `c.t` título · `c.i` contexto · `c.pre`/`c.post` HTML · `c.rows` filas con el nombre (`h`) y N a la derecha y, debajo, −, range y + en una sola línea (v190); con `mt:1` en la fila, N va seguida de « / máximo» (`mx()`), solo en las filas de naves (v191: suministros; v192: también explorar y colonizar) `{mn,mx(),get(),set(v),st,fm(n),h,x}` · `c.gt`/`c.go` texto y onclick de la acción (`c.gid`, `c.gm`, `c.sc`) · `c.u()` refresca líneas propias · el estado vive en el módulo que abre, nunca en S · → qtyUpd
 - `qtyUpd()` · repinta números y ranges y llama a `c.u()` · `qtyStep(i,d)` · `qtySl(i,v)` · → qtyUpd
 - `QO`
 - `qBlock(h,nm,end,inner)` · cabecera plegable de una cola, siempre en una línea (v170): `h` título, `nm` nombre de lo que está en curso (o «vacía»; se recorta con «…» si no cabe), `end` ms de fin (0 = sin tiempo; el tiempo y el ▾ no se recortan) e `inner` lo que se despliega; clases `.qh`/`.qs`/`.qn` de style.css · con `inner` vacío (cola vacía, v178) la cabecera no se despliega (sin ▾, sin clic, sin `#qb`) y pone `QO=false`, así que una cola que se vacía se pliega sola; `view` ya no pinta `qe` (la tarjeta «Nada en…» con el Cancelar gris), que queda definida sin uso · `card` pinta su botón principal con la clase `nw` (una línea con «…»; también `dbEx` y «Encolar otro» de Astillero)
