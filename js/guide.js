@@ -40,7 +40,7 @@ b:`<p><b>Estadísticas</b>: producción por hora de cada colonia, una <b>gráfic
 g:{l:'Ir a Imperio',v:'e'}},
 {t:'Red y suministros',
 v:()=>gdRow(gdIc(gly('net',40),'Red')+gdIc(gdSf(()=>sic('s')),'Suministros')),
-b:`<p>Las colonias unidas a la <b>red ${gly('net')}</b> comparten metal, cristal y gas: lo que produce una lo puede gastar cualquiera. Se activa con la tecnología de redes de transporte y el Hangar; la ⓘ de cada uno dice qué te falta.</p><p>Una colonia que no está en la red puede <b>pedir suministros</b>: naves de suministros llevan recursos desde otra colonia (el viaje tiene su riesgo). Marcando «repetir envío» se crea una <b>ruta</b> automática.</p>`,
+b:`<p>Las colonias unidas a la <b>red ${gly('net')}</b> comparten metal, cristal y gas: lo que produce una lo puede gastar cualquiera. Se activa con la tecnología de redes de transporte y el Hangar; la ⓘ de cada uno dice qué te falta.</p><p>Una colonia que no está en la red puede <b>pedir suministros</b>: naves de suministros llevan recursos desde otra colonia (el viaje tiene su riesgo). Puedes añadir una <b>escolta</b> con corsarios, fragatas o acorazados que tengas en casa: baja el riesgo del viaje según su poder y siempre vuelve a tu flota. Marcando «repetir envío» se crea una <b>ruta</b> automática, que repite también la escolta.</p>`,
 g:{l:'Ir a Colonia',v:'b'}},
 {t:'Rebelión y sucesos',
 v:()=>gdRow(gdIc(gly('warn',40),'Rebelión')+gdIc(gly('storm',40),'Tormenta')+gdIc(gly('shield',40),'Escudo')),
