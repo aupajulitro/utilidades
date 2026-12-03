@@ -445,7 +445,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## render.js
 - `render()` · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · cabecera: `v${BUILD}` junto al estado de guardado (v155) · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,rfCard,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
-- `anchorGet()` · DOM · ancla de scroll (v170): la primera ficha visible de `#app` (título del primer `<b>`, nº entre las del mismo título y distancia al borde); null con el scroll arriba del todo · `anchorSet(r)` · DOM · tras repintar recoloca esa ficha (suma la diferencia a `#app.scrollTop`); si no la encuentra, no toca nada · las llama `render` antes y después de pintar `#app`
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
 - `avTx(s)` · texto corto de un tiempo (45 s, 3 min, 2 h) · `avSet(b,c,p)` · añade « · en X» / «Sube el Almacén» / «Sin producción» al botón deshabilitado por recursos (solo `build`, `research`, `ship`, sin hijos); guarda el texto original en `data-t0` y lo restaura al poder pagar · → avT,avTx
 
