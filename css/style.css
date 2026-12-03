@@ -117,3 +117,5 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 .qh .qs{flex:1 1 0;min-width:0;display:flex;justify-content:flex-end;gap:4px;white-space:nowrap;overflow:hidden}
 .qh .qs>*{flex:none}.qh .qs>.qn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .card button.nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Sin anclaje de scroll del navegador: render() repinta #app entero y guarda/restaura su scrollTop; el anclaje automático (Chrome/Android) movía la vista a otra ficha */
+#app{overflow-anchor:none}
