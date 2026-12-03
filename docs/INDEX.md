@@ -438,7 +438,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `cbAct(id,k)` · S.known,S.cs,S.mis,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/colonizar, g ir a la colonia, c cancelar): mismas condiciones y motivos que los botones anteriores de `mapView` · → rbM,need,rcOff
 - `cbSq(ic,s,k,id,lb)` · casilla de 44 px (estilos `RBS` de raidbar.js) · `cbTap(k,id)` · casilla tocada: verde → `exOpen`/`cvOpen` o `selPlanet`+`go('b')`; roja → `rcOpen`; amarilla o gris → `toast` con el motivo
 - `cbLn(id)` · línea de estado de altura fija: «Colonizado» o «Explorando/Colonizando/Volviendo · tiempo» (`data-end`, lo repinta `tick`)
-- `cbCard(u)` · S.known,S.cs,S.mis · ficha del planeta `u`: planeta (con `prg`/`mpDur` si explora o colonizan), máximo de minas de metal, cristal y gas (`u.rich`; «—» si no está explorado), casillas y línea de estado; la llama `mapView` · → planet,prg,mpDur,ztTg,rbM,gly
+- `CBD` (3 listas de 8 frases: cielo, rareza, cierre) · `cbH(id,k)` hash entero del id · `cbDs(id)` · descripción literaria de un planeta: una frase de cada lista elegida por `cbH`; no se guarda nada
+- `cbCard(u)` · S.known,S.cs,S.mis · ficha del planeta `u`: planeta (con `prg`/`mpDur` si explora o colonizan), máximos de minas de metal, cristal y gas (`u.rich`; «—» si no está explorado) en tres líneas a la derecha del nombre y la distancia, fila fija con el rasgo (`ztTg` sin su «·» inicial, o «Sin rasgo de zona»), descripción literaria de 4 líneas (`cbDs`), casillas y línea de estado; la llama `mapView` · → planet,prg,mpDur,ztTg,rbM,gly
 
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
