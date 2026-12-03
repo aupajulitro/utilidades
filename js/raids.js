@@ -10,10 +10,10 @@ const pctN=(f,u)=>Math.round(100*rdPct(f,u));
 const mFix=t=>{if(rdN(MR.f)<1)MR.f[t]=1};
 function mUpd(){const u=U(MR.id),r=rdLoot(MR.f,u);const pc=pctN(MR.f,u);$('#mp').textContent=pc+'%';$('#mp').style.color=semC(pc,70,40);$('#mxm').textContent=fmt(r.t);$('#mxc').textContent=fmt(r.cap);$('#mxr').textContent=`${fmt(r.real.m)} metal · ${fmt(r.real.c)} cristal · ${fmt(r.real.g)} gas${r.cap<r.t?' (limitado por la carga)':''}`}
 function openRaid(id){const u=U(id),h={};rdTy().forEach(t=>{if(S.fleet[t]>0)h[t]=S.fleet[t]});const ts=Object.keys(h);if(!ts.length)return;const rl=S.rl['p'+id]||{},lf={};ts.forEach(t=>lf[t]=Math.min(h[t],+rl[t]||0));const rm=rdN(lf)>0;MR={id,f:rm?lf:{...h}};
-qtyOpen({t:`Saquear ${u.name}`,i:`Defensa ${rdDef(u)}${rdGr(u.id)?` (+${rdGr(u.id)} por crecimiento)`:''} · ida y vuelta ${fmtT(2*Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)))}${rm?' · cantidad del último envío':''}`,
-rows:ts.map(t=>({h:ts.length>1?`<div class=st style="margin-top:8px">${SH[t].n} · poder ${SH[t].pw} · carga ${SH[t].cg} · disponibles ${h[t]}</div>`:'',mn:ts.length>1?0:1,mx:()=>S.fleet[t],get:()=>MR.f[t],set:v=>{MR.f[t]=Math.max(0,Math.min(S.fleet[t],Math.floor(+v||0)));mFix(t)},fm:n=>n+' '+SH[t].n.toLowerCase()+'s'})),
-post:`<button class=go style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="mAll()">Todos los disponibles</button><div class=st style="margin-top:8px">Probabilidad de éxito: <b id=mp></b></div>
-<div class=st>Robo máximo del planeta: <b id=mxm></b></div><div class=st>Capacidad de carga: <b id=mxc></b></div><div class=st>Robo real: <b id=mxr></b></div>`,gt:'Enviar',go:'sendRaid()',u:mUpd})}
+qtyOpen({t:`Saquear ${u.name}`,i:`Envía varias naves para aumentar la probabilidad de éxito.<br>Defensa ${rdDef(u)}${rdGr(u.id)?` (+${rdGr(u.id)} por crecimiento)`:''} · ida y vuelta ${fmtT(2*Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)))}${rm?' · cantidad del último envío':''}`,
+pre:`<div class=st style="margin-bottom:8px">Probabilidad de éxito: <b id=mp></b><br>Robo máximo del planeta: <b id=mxm></b><br>Capacidad de carga: <b id=mxc></b><br>Robo real: <b id=mxr></b></div>`,
+rows:ts.map(t=>({h:`<div class=st>${SH[t].pl||SH[t].n+'s'} · poder ${SH[t].pw} · carga ${SH[t].cg}</div>`,mt:1,mn:ts.length>1?0:1,mx:()=>S.fleet[t],get:()=>MR.f[t],set:v=>{MR.f[t]=Math.max(0,Math.min(S.fleet[t],Math.floor(+v||0)));mFix(t)}})),
+post:`<button class=go style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="mAll()">Todos los disponibles</button>`,gt:'Enviar',go:'sendRaid()',u:mUpd})}
 function mAll(){if(!MR)return;rdTy().forEach(t=>{if(S.fleet[t]>0)MR.f[t]=S.fleet[t]});qtyUpd()}
 function closeM(){$('#md').style.display='none';MR=null}
 function sendRaid(){const f={...MR.f},id=MR.id,rl={};rdTy().forEach(t=>{if(f[t]>0)rl[t]=f[t]});S.rl['p'+id]=rl;closeM();raid(id,f)}

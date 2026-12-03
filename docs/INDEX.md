@@ -214,7 +214,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `MR`
 - `pctN(fl,u)` · → rdPct
 - `mUpd()` · → rdLoot,pctN,fmt,semC · pinta el % de éxito con `semC(pc,70,40)`
-- `openRaid(id)` · S.fleet,S.tech,S.rl · (cantidades iniciales = última flota enviada a ese puesto, `S.rl`, acotada a lo que hay en casa; si da 0 naves, el máximo; con memoria aplicada, añade « · cantidad del último envío» al contexto) · (en «Defensa» añade « (+N por crecimiento)» si `rdGr` > 0) · modal sobre el componente `qtyOpen` de ui-core: una fila −/+ y un slider por modelo en casa · → qtyOpen,fmtT,rdTy
+- `openRaid(id)` · S.fleet,S.tech,S.rl · (cantidades iniciales = última flota enviada a ese puesto, `S.rl`, acotada a lo que hay en casa; si da 0 naves, el máximo; con memoria aplicada, añade « · cantidad del último envío» al contexto) · (en «Defensa» añade « (+N por crecimiento)» si `rdGr` > 0) · modal sobre el componente `qtyOpen` de ui-core (v193: el bloque de éxito y robo va en `c.pre`; una fila «modelo · poder · carga N / máximo» con `mt:1`, −/+ y slider por cada modelo en casa; «Todos los disponibles» en `c.post`) · → qtyOpen,fmtT,rdTy
 - `mFix(t)` · deja al menos 1 nave en el envío
 - `mAll()` · S.fleet · botón «Todos los disponibles» del modal: pone en `MR.f` todas las naves de cada modelo en casa y repinta · → rdTy,qtyUpd
 - `closeM()`
