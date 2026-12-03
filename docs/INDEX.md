@@ -139,7 +139,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `CVM` (estado del modal: destino, nº de colonizadores `n` y recursos; no se guarda)
 - `cvLim()` · S.tech,S.cs · máximo por recurso: carga máxima del nivel y lo disponible en el planeta seleccionado · → cvMax
 - `cvTake(res)` · S.cs · descuenta `res` (acotado) del planeta seleccionado y lo devuelve; null si no queda nada · → cvLim
-- `cvUpd()` · → fmt,exLn
+- `cvUpd()` · → exLn
 - `cvOpen(to)` · S.tech,S.cs · cantidad de colonizadores (fila «Colonizadores N / M» con −/+ y slider, inicial 1; la línea de éxito va arriba, en `c.pre`) con % de éxito y, si hay Convoyes, una fila −/+ y un slider por recurso, inicial 0 · → cvLim,cvMax,exLn,fmt,U,P
 - `cvStep(k,d)` · → cvLim,cvUpd
 - `cvSl(k,v)` · → cvLim,cvUpd
@@ -214,7 +214,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `MR`
 - `pctN(fl,u)` · → rdPct
 - `mUpd()` · → rdLoot,pctN,fmt,semC · pinta el % de éxito con `semC(pc,70,40)`
-- `openRaid(id)` · S.fleet,S.tech,S.rl · (cantidades iniciales = última flota enviada a ese puesto, `S.rl`, acotada a lo que hay en casa; si da 0 naves, el máximo; con memoria aplicada, añade « · cantidad del último envío» al contexto) · (en «Defensa» añade « (+N por crecimiento)» si `rdGr` > 0) · modal sobre el componente `qtyOpen` de ui-core (v193: el bloque de éxito y robo va en `c.pre`; una fila «modelo · poder · carga N / máximo» con `mt:1`, −/+ y slider por cada modelo en casa; «Todos los disponibles» en `c.post`) · → qtyOpen,fmtT,rdTy
+- `openRaid(id)` · S.fleet,S.tech,S.rl · (cantidades iniciales = última flota enviada a ese puesto, `S.rl`, acotada a lo que hay en casa; si da 0 naves, el máximo) · contexto (v194): frase común + «Ida y vuelta X.» (sin Defensa ni aviso de último envío) · modal sobre el componente `qtyOpen` de ui-core (v193: el bloque de éxito y robo va en `c.pre`; una fila «modelo · poder · carga N / máximo» con `mt:1`, −/+ y slider por cada modelo en casa; «Todos los disponibles» en `c.post`) · → qtyOpen,fmtT,rdTy
 - `mFix(t)` · deja al menos 1 nave en el envío
 - `mAll()` · S.fleet · botón «Todos los disponibles» del modal: pone en `MR.f` todas las naves de cada modelo en casa y repinta · → rdTy,qtyUpd
 - `closeM()`
