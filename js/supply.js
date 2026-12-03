@@ -15,9 +15,9 @@ spOs().forEach(c=>{$('#spo'+c.id).className='tab'+(c.id===SUM.o?' on':'')})}
 function spOpen(to){const d=P(to),o=S.cs.find(c=>c.id!==to);if(!d||d.nj||!o||!(S.fleet.s>0))return;SUM={to,o:o.id,n:1,r:{m:0,c:0,g:0},es:{r:0,f:0,a:0},rp:false};
 qtyOpen({sc:1,t:`Pedir suministros para ${U(to).name}`,i:`Disponibles ${S.fleet.s} · carga ${fmt(SUC)} por nave · viaje de ${fmtT(spT(to))}. La escolta es opcional.`,
 pre:`<div class=st>Enviar desde</div><div class=tabs>${spOs().map(c=>`<button class=tab id=spo${c.id} onclick="spPick(${c.id})">${U(c.id).name}${c.nj?' · red':''}</button>`).join('')}</div><p class=st id=spw></p>`,
-rows:[{h:'<div class=st style="margin-top:8px">Naves</div>',mn:1,mx:()=>S.fleet.s,get:()=>SUM.n,set:v=>spSet('n',v)},
-...['m','c','g'].map(k=>({h:`<div class=st style="margin-top:8px">${RN[k]} · en el origen <span id=spa${k}></span></div>`,mn:0,mx:()=>spLim(k),get:()=>SUM.r[k],set:v=>spSet(k,v),st:10})),
-...ESM.filter(t=>S.fleet[t]>0).map(t=>({h:`<div class=st style="margin-top:8px">Escolta · ${SH[t].n} · en casa ${S.fleet[t]}</div>`,mn:0,mx:()=>S.fleet[t]||0,get:()=>SUM.es[t],set:v=>spEs(t,v)}))],
+rows:[{h:'<div class=st style="margin-top:8px">Naves de suministros</div>',mn:1,mx:()=>S.fleet.s,get:()=>SUM.n,set:v=>spSet('n',v)},
+...ESM.filter(t=>S.fleet[t]>0).map(t=>({h:`<div class=st style="margin-top:8px">Escolta · ${SH[t].n} · en casa ${S.fleet[t]}</div>`,mn:0,mx:()=>S.fleet[t]||0,get:()=>SUM.es[t],set:v=>spEs(t,v)})),
+...['m','c','g'].map(k=>({h:`<div class=st style="margin-top:8px">${RN[k]} · en el origen <span id=spa${k}></span></div>`,mn:0,mx:()=>spLim(k),get:()=>SUM.r[k],set:v=>spSet(k,v),st:10}))],
 post:'<div class=st style="margin-top:8px">Carga: <b id=spt></b></div><div class=st style="margin-top:8px">Riesgo en ruta: <span id=spk></span></div><div class=st>Escolta (opcional): corsarios, fragatas o acorazados que tengas en casa. Bajan el riesgo según su poder y siempre vuelven a tu flota.</div><label class=st style="display:block;margin-top:8px"><input type=checkbox onchange="spRp(this.checked)"> Repetir el envío automáticamente</label><div class=st>Al llegar, se relanza solo con la misma carga si hay naves, recursos y una misión libre; si falta algo, la ruta se pausa y te avisa.'+(rtOf(to)?' Sustituye la ruta actual a este destino.':'')+'</div>',gid:'spgo',gt:'Enviar',go:'spSend()',u:spUpd})}
 function spPick(o){SUM.o=o;spFix();qtyUpd()}
 function spSet(k,v){v=Math.floor(+v||0);if(k==='n'){SUM.n=Math.max(1,Math.min(S.fleet.s,v));spFix()}else SUM.r[k]=Math.max(0,Math.min(spLim(k),v))}

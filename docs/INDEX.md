@@ -151,7 +151,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `spOs()` colonias que pueden ser origen (todas menos el destino) · `spLim(k)` · S.fleet,S.cs · máximo de un recurso: lo que tenga el origen (`R`: la red si está conectado) y el hueco de carga (500 × naves)
 - `spTake(p,n,res)` · descuenta `res` (acotado a lo disponible y a 500 × n) de `R(p)` y lo devuelve; null si no queda nada
 - `spFix()` recorta la carga al cambiar origen o naves · `spUpd()` · repinta también el riesgo en ruta con la escolta (`supRk`; `semC(x,10,20)` para perderlo todo y `semC(x,20,40)` para saqueo parcial) · `spEs(t,v)` fija la escolta del modelo `t` (0 a lo que hay en casa) · → fmt,spLim,supRk,supPw
-- `spOpen(to)` · S.fleet,S.cs · modal con origen (botones), naves, una fila −/+ y un slider por recurso (−/+ de 10 en 10) y una más por cada modelo de `ESM` que haya en casa (escolta opcional, `SUM.es`; v187) · → spT,fmtT,fmt,U,P,ESM
+- `spOpen(to)` · S.fleet,S.cs · modal con origen (botones) y, por este orden (v189), una fila −/+ y un slider para las naves de suministros, otra por cada modelo de `ESM` que haya en casa (escolta opcional, `SUM.es`; v187) y una por recurso (−/+ de 10 en 10) · → spT,fmtT,fmt,U,P,ESM
 - `spPick(o)` · `spSet(k,v)` · `spStep(k,d)` · `spSl(k,v)`
 - `spRp(v)` · casilla «Repetir el envío automáticamente» del modal (`SUM.rp`)
 - `spSend()` · → closeM,sendSupply,rtAdd · si la casilla está marcada y el envío salió, crea la ruta recurrente con la carga y la escolta reales de la misión
