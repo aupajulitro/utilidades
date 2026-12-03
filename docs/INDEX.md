@@ -41,7 +41,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `CM()` · p.nj
 - `maxL(p,k)`
 - `tot()` · S.cs,S.net · p.nj,p.r
-- `slots()` · S.tech · p.q,p.bq,p.sq,p.sqq
+- `slots()` · S.tech · huecos de cola por colonia: solo `1+S.tech.q` (no lee colas); `used(p)` cuenta obras y `sUsed(p)` naves, `(p.sq?1:0)+(p.sqq||[]).length`: la cola de naves es una sola por astillero y la comparten todos los modelos
 - `RQN` (3) · `rqUsed(p)` · p.rq,p.rqq · ocupadas de la cola de investigaciones (en curso + en cola) · `rqL(p,k)` · S.tech · p.rq,p.rqq · nivel que tendrá la tecnología `k` contando lo en curso y encolado en esa colonia · `rqLab(k,L)` Laboratorio que exige el nivel L+1 (Mantenimiento: al menos 3) · `rqOt(p,k)` · S.cs · ¿se investiga o está encolada en otra colonia?
 - `vb(p)` · p.b,p.q,p.bq · niveles que tendrá cada edificio contando obras en curso y en cola (las entradas de reparación `rep` no suben nivel)
 - `need(u)` · propulsión que exige un destino: `⌈(dist + ztD(id) − 2)/2⌉`, con `ztD` = `LVP.zt[2]` si el planeta o puesto está en una nebulosa (zones.js, v171), 0 si no
@@ -93,7 +93,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `nextShip(p,t)` · p.sq,p.sqq
 - `build(k)` · p.dm,p.q,p.bq · → cost,afford,maxL,slots
 - `cancelQ(i)` · p.bq
-- `cancelSQ(i)` · p.sqq
+- `cancelSQ(i)` · p.sqq · `i` = índice global en `p.sqq` (no por modelo)
 - `research(k)` · S.tech,S.cs · p.rq,p.rqq · investiga o, con una en curso, encola (hasta `RQN` por colonia; coste pagado al momento; nivel `rqL`) · → rqL,rqUsed,rqOt,rqLab,cost,afford,trq
 - `revalR(p)` · p.rq,p.rqq · cancela (con aviso y materiales devueltos) las investigaciones en cola que ya no se pueden hacer (nivel que no encaja, Laboratorio, `trq`) · `startNextR(p,t)` · p.rq,p.rqq · `revalR` y arranca la primera de la cola en `t` (la llama `advance` al terminar una y `cancelR`) · `cancelRQ(i)` · p.rqq · quita la i-ésima de la cola, devuelve su coste y llama a `revalR`
 - `ship(t)` · p.sq,p.sqq · → afford,slots,shUn
@@ -103,7 +103,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `refugee(a)` · S.rf,S.cnt,S.ev · p.rb,p.rb0 (acoger quita `LVP.rg[0]` y `LVP.rg[1]`) · → toast,histRes
 - `cancelB()` · p.q
 - `cancelR()` · p.rq · devuelve el coste y arranca la siguiente con `startNextR`
-- `cancelS()` · p.sq
+- `cancelS()` · p.sq · devuelve `p.sq.c`, borra `p.sq` y `nextShip` arranca al momento la primera de `p.sqq`
 - `send(k,to,res,n)` · S.tech,S.mis,S.fleet,S.cs · `res` {m,c,g} opcional, solo al colonizar: se descuenta del planeta seleccionado y la misión guarda `res` y `o` (origen) · `n` unidades (1 por defecto) se descuentan de golpe y la misión guarda `n` y `pr` (con `exPc`) · → need,cvTake,exPc
 - `sendSupply(to,o,n,res)` · S.fleet,S.mis · lanza una misión `{k:'s',to,end,n,res,o}`; valida destino sin red, origen distinto y hueco de misión; la carga se descuenta del origen con `spTake` y las naves de `S.fleet.s` · → spTake,spT,change
 - `refundOf(p)` · p.b,p.q,p.rq,p.rqq,p.sq,p.rr · → cost
@@ -117,7 +117,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `dsPl(t,n)` · SH · plural; usa `SH[t].pl` si existe
 - `dsTxt(t,n)` · → dsRet,fmt
 - `dsUpd()` · → dsTxt
-- `dsEx(t)` · S.fleet
+- `dsEx(t)` · S.fleet · botón «Desmantelar» del Astillero; siempre se pinta (gris y deshabilitado si hay 0 naves del modelo, desde v172)
 - `dsOpen(t)` · S.fleet,S.cs · → dsUpd
 - `dsStep(d)` · S.fleet · → dsUpd
 - `dsSl(v)` · S.fleet · → dsUpd
@@ -421,12 +421,18 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `tgSt(k,p)` · p.rq,p.rqq · estado de la tecnología de acceso `k` en la colonia `p`: `cur` en curso aquí, `qd` en cola, `go` se puede (`rsWhy` vacío), `no` · `tgBtn(k,p,f)` · botón «Desbloquear» (verde / amarillo lleno con cuenta atrás `data-end` / borde amarillo «En cola» / gris), `f` = onclick · `tgBig(k,p,f,cf)` · S.cs,S.tech · interior de la tarjeta grande de una tecnología de acceso bloqueada: imagen (`prg` si se investiga en alguna colonia), nombre, texto de ambientación `INLT[k]` (si falta, `T[k].d`), costes (`cf()`, no salen en curso ni en cola), `rsReq` y `tgBtn`; solo lectura; la usan `lbAcc` y `trBig` de tree.js · `lbCs(k,p)` · costes de la tarjeta grande en Laboratorio (`chips` y tiempo)
 - `lbTog(k)` · abre o cierra el acordeón en sitio (sin repintar la vista)
 
+## shipq.js
+- `sqWhy(p,t)` · p.sq,p.sqq,S.tech · motivo por el que no se puede encolar la nave `t` ('' si se puede; sin los recursos): modelo bloqueado (`shUnT`), cola llena (`sUsed`/`slots`) o astillero bajo; mismas condiciones y orden que `ship` · → shUn,shUnT,sUsed,slots,lv
+- `sqBar(p,t)` · p.sq,p.sqq · HTML (parámetro `extra` de `card`, con `nb`) de la fila de casillas de 30 px de un modelo: amarilla llena = la que se construye, borde amarillo = en cola (una por unidad de ESE modelo, cada una con su índice real en `p.sqq`), «+» a la derecha (verde si `sqWhy` está vacío, gris si no), y debajo una línea de altura fija «Construyendo · tiempo» (`data-end`; vacía si no se construye ese modelo) · → sqWhy,gly
+- `sqAdd(t)` · «+»: `toast` con el motivo (`sqWhy`) o con «Faltan recursos…» (`afford`), o `ship(t)` (empieza a construir o encola) · → sqWhy,afford,R,toast,ship
+- `sqTap(t,i)` · casilla tocada (`i` = -1 la que se construye, `i` ≥ 0 índice de `p.sqq`; no hace nada si esa casilla ya no es de ese modelo) · → sqAsk · `sqAsk(t,i)` · confirmación con `cfOpen` · → cfOpen,sqCancel · `sqCancel(t,i)` · acción real: `cancelS()` o `cancelSQ(i)` · → cancelS,cancelSQ
+
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
 - `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rq,p.rqq,p.sq,p.bq,p.sqq · obras, reparaciones, investigaciones, naves y misiones llevan su imagen (`bic`, `tic`, `sic`, en `.qi` de 52 px) en lugar del icono: en curso con `prg` (`tB`/`tT`/`tS`, `repT`, `mpDur` en misiones), en cola oscurecida y sin progreso; las misiones usan la imagen de una tecnología (explorar → Espionaje `s`, colonizar → Colonización `c`, saquear → Rutas de saqueo `r`) o de la nave de suministros (`sic('s')`); las de vuelta (`k:'b'`) usan la de su tipo original (`m.w`) sin progreso, porque no se conoce su duración total · → goTo,mTx,spTx,exTx,prg,bic,tic,sic,tB,tT,tS,repT,mpDur
 - `raidView()` · (la línea de distancia lleva la etiqueta del rasgo de zona, `ztTg`, v171; igual en la lista de Colonización) · solo puestos rivales de zonas desveladas (`fgVis`) y, si faltan, «Sin descubrir: N puestos rivales» (`fgNote`) · S.fleet,S.mis,S.tech,S.ru,S.rk,S.wr,S.rd,S.tr · «Contraataque X %» por puesto con `semC(cp,20,40)`, «Defensa N» con el crecimiento `(+G)` en `semC(gr,1,2)` si G > 0 (`rdGr`) y botón `dpEx` · desgaste del planeta con color (`semC(wp,10,30)`: verde <10 %, amarillo <30 %, rojo) · → fmtT,planet,need,exOpen,openRaid,rdTy,rdN,wrP,rdDef,semC,cxPct,cxN,dpEx
 - `portView(p)` · sub-pestañas Colonización (`mapView`, lista), Saqueos (`raidView`, lista) y, encima de las sub-pestañas, el botón «🗺️ Abrir mapa» (`mpOpen` de map.js), Saqueos (`raidView`) y Misiones en curso (`missionsView`); cada una solo si `tabVis` lo permite (Misiones, siempre) · `empireView(p)` · sub-pestañas Estadísticas (`statsView`), Eventos (`histView`), Comercio (`tradeView`) y Colas (`queueView`) · → tabVis,subTabs,histView,rcEx
-- `view(p)` · pestañas Colonia (con `ztLn` bajo «Ver colonia» si la zona de la colonia tiene rasgo, v171; botón «🏙️ Ver colonia» al principio, `ciOpen` de city.js; Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba, y justo después la cola de construcción, que también lleva las reparaciones (`p.q`/`p.bq` con `rep`; el edificio dañado muestra Reparar / Reparándose / En cola de reparación), antes de la primera ficha de edificio), Laboratorio (botón «🌳 Árbol de tecnologías» al principio, `trOpen` de tree.js, desde donde también se puede investigar; tres acordeones por bloque con `lbAcc` de techgroups.js, cerrados al entrar), Astillero, Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rq,p.sq,p.dm · → infoB,infoT,infoS,lvBar,rsBar,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rpAcc,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen,trOpen,prg · la tarjeta de tormenta solar de Colonia lee `LVP.ts`
+- `view(p)` · pestañas Colonia (con `ztLn` bajo «Ver colonia» si la zona de la colonia tiene rasgo, v171; botón «🏙️ Ver colonia» al principio, `ciOpen` de city.js; Arca solo en el Hogar; «Pedir suministros»/rutas y «Abandonar colonia» arriba, y justo después la cola de construcción, que también lleva las reparaciones (`p.q`/`p.bq` con `rep`; el edificio dañado muestra Reparar / Reparándose / En cola de reparación), antes de la primera ficha de edificio), Laboratorio (botón «🌳 Árbol de tecnologías» al principio, `trOpen` de tree.js, desde donde también se puede investigar; tres acordeones por bloque con `lbAcc` de techgroups.js, cerrados al entrar), Astillero (cada nave con `sqBar` y `dsEx`, sin botones de construir ni encolar, v172), Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rq,p.sq,p.dm · → infoB,infoT,infoS,lvBar,rsBar,sqBar,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rpAcc,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen,trOpen,prg · la tarjeta de tormenta solar de Colonia lee `LVP.ts`
 
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`

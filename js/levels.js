@@ -18,7 +18,7 @@ else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b12
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(n===Lq+1&&!w)s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer">${n}</div>`;
 else s+=`<div${n===Lq+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lq+1?';cursor:pointer':''}">${n}</div>`}
-return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur?`<div class=st style="margin-top:6px">Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span></div>`:''}${lvReq(p,k)}`}
+return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${cur?`Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span>`:''}</div>${lvReq(p,k)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → construir (o motivo / falta de recursos) */
 function lvTap(k,n){const p=P(SP),b=vb(p),cur=p.q&&p.q.k===k&&n===p.b[k]+1;
 if(cur||(p.bq||[]).some(it=>it.k===k&&it.L+1===n)){lvAsk(k,n);return}
@@ -40,8 +40,8 @@ if(lb<n)c.push(lvCp(`Laboratorio ${n}`,lb));
 trS(k,L).forEach(x=>c.push(lvCp(x)));
 if(rqOt(p,k))c.push(lvCp('Ya se investiga en otro planeta'));
 return c.length?`<div style="margin-top:8px"><div class=st>Nivel ${L+1} exige:</div>${c.join('')}</div>`:''}
-/* Casillas, tiempo de la investigación en curso y requisitos que faltan (parámetro `extra` de `card`) */
-function rsBar(p,k){const L=S.tech[k]||0,Lr=rqL(p,k),mx=T[k].max,w=rsWhy(p,k),cur=p.rq&&p.rq.k===k,qi={},
+/* Casillas, tiempo de la investigación en curso y requisitos que faltan (parámetro `extra` de `card`); con `rs` verdadero (solo Laboratorio) la línea del tiempo se reserva siempre, con altura fija; el panel del árbol no lo pasa */
+function rsBar(p,k,rs){const L=S.tech[k]||0,Lr=rqL(p,k),mx=T[k].max,w=rsWhy(p,k),cur=p.rq&&p.rq.k===k,qi={},
 bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
 oc=n=>` onclick="rsTap('${k}',${n})"`;(p.rqq||[]).forEach(it=>{if(it.k===k)qi[it.L+1]=1});let s='';
 for(let n=1;n<=mx;n++){
@@ -50,7 +50,7 @@ else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b12
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(n===Lr+1&&!w)s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer">${n}</div>`;
 else s+=`<div${n===Lr+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lr+1?';cursor:pointer':''}">${n}</div>`}
-return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur?`<div class=st style="margin-top:6px">Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span></div>`:''}${rsReq(p,k)}`}
+return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur||rs?`<div class=st style="margin-top:6px${rs?';height:17px;overflow:hidden;white-space:nowrap':''}">${cur?`Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span>`:''}</div>`:''}${rsReq(p,k)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → investigar o encolar (o motivo / falta de recursos) */
 function rsTap(k,n){const p=P(SP),cur=p.rq&&p.rq.k===k&&n===(S.tech[k]||0)+1;
 if(cur||(p.rqq||[]).some(it=>it.k===k&&it.L+1===n)){rsAsk(k,n);return}
