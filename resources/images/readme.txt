@@ -107,8 +107,10 @@ a	Armamento	1	SVG	two small defense turrets on a hull
 a	Armamento	2	SVG	missile pods and a railgun on a hull
 a	Armamento	3	SVG	large laser cannon array with amber glow and a full defense grid
 
-Dónde van los archivos
-img/ark/fase1.webp … fase6.webp (apaisadas, sin pasar por convert.html, que recorta a cuadrado)
-img/ark/s.webp, m.webp, c.webp, h.webp, w.webp, a.webp (tiras de 3 variantes de 128×128, 384×128)
 
+MAP ZONES
+Id	zona	Motivo (prompt)
+ast Cinturón de asteroides  A dense ring of grey-brown rocky asteroids with glinting metallic ore veins, small bright metal fragments catching amber light, a distant star glowing on the horizon
+gas Nube de gas  A swirling cloud of luminous green-teal gas drifting in space, wispy tendrils and faint sparks of energy, a few stars visible through the haze
+neb Nebulosa  A thick violet and magenta nebula with dark dust lanes that obscure the view, dim stars barely visible inside, an ominous foggy mood suggesting difficult navigation
 
