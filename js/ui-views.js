@@ -34,7 +34,7 @@ if(k==='v')d+=` Ahora: ${Math.round(warnP(p)*100)}% de preaviso.`;
 d+=reqTxt(k);
 if(p.dm.includes(k)){const ra=p.q&&p.q.rep&&p.q.k===k,rqi=(p.bq||[]).find(it=>it.rep&&it.k===k),cr=repC(p,k),fl=used(p)>=slots(),
 bt=ra?`<div class=row style="gap:8px;margin-top:8px"><button class=go style="background:#ff8a8a" onclick="cancelRR('${k}')">Cancelar</button>${rpAcc(p)}</div>`:rqi?`<button class="go nw" style="margin-top:8px;background:#ff8a8a" onclick="cancelRR('${k}')">Cancelar</button>`:`<button class="go nw" style="margin-top:8px" ${fl?'disabled data-off=1':`data-cost='${JSON.stringify(cr)}'`} onclick="repair('${k}')">${fl?aR('Reparar',`Cola llena (${used(p)}/${slots()})`):'Reparar'}</button>`;
-h+=DW(card(gly('warn',0,'#f2c94c')+' '+B[k].n,`Nivel ${L}/${mx} · Dañado`,d,ra?(p.q.acc?null:cr):rqi?rqi.c:cr,'','','',ra?prg(bic(k,L,false),p.q.end,repT(p,k)):bic(k,L,true),repT(p,k),undefined,!!rqi,lvBar(p,k)+bt,`infoB('${k}')`,1,1));continue}
+h+=DW(card(gly('warn',0,'#f2c94c')+' '+B[k].n,`Nivel ${L}/${mx}`,d,ra?(p.q.acc?null:cr):rqi?rqi.c:cr,'','','',ra?prg(bic(k,L,false),p.q.end,repT(p,k)):bic(k,L,true),repT(p,k),undefined,!!rqi,lvBar(p,k)+bt,`infoB('${k}')`,1,1));continue}
 const cq=Lq<mx?cost(B[k].b,B[k].f,Lq):null;
 h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,cq,'','','',p.q&&p.q.k===k?prg(bic(k,Math.max(L,1),false),p.q.end,tB(k,L,p)):bic(k,L,false),Lq<mx?tB(k,Lq,p):0,undefined,undefined,lvBar(p,k)+dbEx(p,k),`infoB('${k}')`,1,1)}
 else if(V==='i'){const tc=k=>{const L=S.tech[k],Lr=rqL(p,k),mx=T[k].max;
