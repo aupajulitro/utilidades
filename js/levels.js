@@ -1,13 +1,16 @@
-/* levels.js — Casillas de nivel en las tarjetas de edificios de Colonia (lvBar) y de investigaciones de Laboratorio (rsBar, y `rsWhy` para el árbol): una casilla por nivel; verde lleno = hecho; amarillo lleno = en obra; borde amarillo = en cola; borde verde = se puede subir (tocarla llama a `build`); gris = no se puede (tocar la siguiente dice por qué). Tocar una casilla amarilla pide confirmación (`cfOpen`) y cancela como los botones de cancelar de las colas. Debajo, solo los requisitos de edificios y tecnologías que NO se cumplen, en amarillo con «(tienes N)» (la cola llena ya no sale aquí: la dice el motivo de la casilla, y así no cambia el alto de todas las fichas a la vez).
+/* levels.js — Casillas de nivel en las tarjetas de edificios de Colonia (lvBar) y de investigaciones de Laboratorio (rsBar, y `rsWhy` para el árbol): una casilla por nivel; verde lleno = hecho; amarillo lleno = en obra; borde amarillo = en cola; borde verde = se puede subir (tocarla llama a `build`); gris = no se puede (tocar la siguiente dice por qué). Tocar una casilla amarilla pide confirmación (`cfOpen`) y cancela como los botones de cancelar de las colas. Debajo, en un hueco de altura fija (v179; en el panel del árbol, sin hueco), solo los requisitos de edificios y tecnologías que NO se cumplen o, si no falta ninguno, un recuadro verde «Cumple todos los requisitos»; en amarillo con «(tienes N)» (la cola llena ya no sale aquí: la dice el motivo de la casilla, y así no cambia el alto de todas las fichas a la vez).
  * Lee: P(SP), p.b, p.q, p.bq, B, T, S.tech, RQ, vb, maxL, used, slots, cost, afford, R. Escribe: nada directo; construye con `build(k)` y cancela con `cancelB()` / `cancelQ(i)`; investiga con `research(k)` y cancela con `cancelR()` / `cancelRQ(i)` (actions.js) tras confirmar.
  * NO debe: mutar S, tocar colas por su cuenta, guardado ni fórmulas. Sin estado propio.
  */
 /* Por qué no se puede subir el siguiente nivel de k ('' si se puede): mismas condiciones que `build`, menos los recursos */
 function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
 const lvCp=(t,h)=>`<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c">✗ ${t}${h==null?'':` (tienes ${h})`}</span>`;
+/* Hueco del bloque «Nivel N exige:» (v179): con `rs` se reserva siempre una altura fija (título + una línea de chips) para que la ficha no crezca al cambiar los requisitos; sin `rs`, solo se pinta si hay algo. `LVOK` = recuadro verde cuando no falta nada */
+const lvSl=(h,rs)=>rs?`<div style="margin-top:8px;min-height:44px">${h}</div>`:h?`<div style="margin-top:8px">${h}</div>`:'';
+const LVOK='<div style="box-sizing:border-box;min-height:44px;border:1px solid #6fcf97;border-radius:10px;padding:0 10px;display:flex;align-items:center;font-size:12px;color:#6fcf97">✓ Cumple todos los requisitos</div>';
 /* Requisitos que faltan para el siguiente nivel; `RQ` da «Almacén 5», y el «(tienes N)» se saca de los niveles (edificios, con lo encolado) o de las tecnologías */
-function lvReq(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'';const q=RQ(p,k,L+1,b);if(!q.length)return'';
-return`<div style="margin-top:8px"><div class=st>Nivel ${L+1} exige:</div>${q.map(x=>{const m=/^(.*) (\d+)$/.exec(x);let h=null;if(m){const e=Object.keys(B).find(j=>B[j].n===m[1]);if(e)h=b[e]||0;else{const j=Object.keys(T).find(j=>T[j].n===m[1]);if(j)h=S.tech[j]||0}}return lvCp(x,h)}).join('')}</div>`}
+function lvReq(p,k,rs){const b=vb(p),L=b[k];if(L>=maxL(p,k))return lvSl('',rs);const q=RQ(p,k,L+1,b);if(!q.length)return lvSl(rs?LVOK:'',rs);
+return lvSl(`<div class=st>Nivel ${L+1} exige:</div>${q.map(x=>{const m=/^(.*) (\d+)$/.exec(x);let h=null;if(m){const e=Object.keys(B).find(j=>B[j].n===m[1]);if(e)h=b[e]||0;else{const j=Object.keys(T).find(j=>T[j].n===m[1]);if(j)h=S.tech[j]||0}}return lvCp(x,h)}).join('')}`,rs)}
 /* Casillas, tiempo de la obra en curso y requisitos que faltan (HTML para el parámetro `extra` de `card`) */
 function lvBar(p,k){const L=p.b[k],Lq=vb(p)[k],mx=maxL(p,k),w=lvWhy(p,k),cur=p.q&&p.q.k===k,qi={},
 bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
@@ -18,7 +21,7 @@ else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b12
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(n===Lq+1&&!w)s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer">${n}</div>`;
 else s+=`<div${n===Lq+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lq+1?';cursor:pointer':''}">${n}</div>`}
-return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${cur?`Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span>`:''}</div>${lvReq(p,k)}`}
+return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${cur?`Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span>`:''}</div>${lvReq(p,k,1)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → construir (o motivo / falta de recursos) */
 function lvTap(k,n){const p=P(SP),b=vb(p),cur=p.q&&p.q.k===k&&n===p.b[k]+1;
 if(cur||(p.bq||[]).some(it=>it.k===k&&it.L+1===n)){lvAsk(k,n);return}
@@ -34,12 +37,12 @@ function lvCancel(k,n){const p=P(SP);if(p.q&&p.q.k===k&&n===p.b[k]+1){cancelB();
 /* Por qué no se puede investigar el siguiente nivel de k en la colonia p ('' si se puede; sin los recursos): mismas condiciones y orden que `research` y el árbol */
 function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=RQN)return`Cola llena (${rqUsed(p)}/${RQN})`;return''}
 /* Requisitos que faltan para el siguiente nivel, en amarillo: tecnologías (con «tienes»), Laboratorio, requisitos propios (saqueos, niveles de edificios), otra colonia y cola llena */
-function rsReq(p,k){const L=rqL(p,k);if(L>=T[k].max)return'';const lb=lv(p,'l'),n=rqLab(k,L),c=[];
+function rsReq(p,k,rs){const L=rqL(p,k);if(L>=T[k].max)return lvSl('',rs);const lb=lv(p,'l'),n=rqLab(k,L),c=[];
 trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} ${x}`,h))});
 if(lb<n)c.push(lvCp(`Laboratorio ${n}`,lb));
 trS(k,L).forEach(x=>c.push(lvCp(x)));
 if(rqOt(p,k))c.push(lvCp('Ya se investiga en otro planeta'));
-return c.length?`<div style="margin-top:8px"><div class=st>Nivel ${L+1} exige:</div>${c.join('')}</div>`:''}
+return c.length?lvSl(`<div class=st>Nivel ${L+1} exige:</div>${c.join('')}`,rs):lvSl(rs?LVOK:'',rs)}
 /* Casillas, tiempo de la investigación en curso y requisitos que faltan (parámetro `extra` de `card`); con `rs` verdadero (solo Laboratorio) la línea del tiempo se reserva siempre, con altura fija; el panel del árbol no lo pasa */
 function rsBar(p,k,rs){const L=S.tech[k]||0,Lr=rqL(p,k),mx=T[k].max,w=rsWhy(p,k),cur=p.rq&&p.rq.k===k,qi={},
 bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
@@ -50,7 +53,7 @@ else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b12
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(n===Lr+1&&!w)s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer">${n}</div>`;
 else s+=`<div${n===Lr+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lr+1?';cursor:pointer':''}">${n}</div>`}
-return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur||rs?`<div class=st style="margin-top:6px${rs?';height:17px;overflow:hidden;white-space:nowrap':''}">${cur?`Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span>`:''}</div>`:''}${rsReq(p,k)}`}
+return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur||rs?`<div class=st style="margin-top:6px${rs?';height:17px;overflow:hidden;white-space:nowrap':''}">${cur?`Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span>`:''}</div>`:''}${rsReq(p,k,rs)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → investigar o encolar (o motivo / falta de recursos) */
 function rsTap(k,n){const p=P(SP),cur=p.rq&&p.rq.k===k&&n===(S.tech[k]||0)+1;
 if(cur||(p.rqq||[]).some(it=>it.k===k&&it.L+1===n)){rsAsk(k,n);return}
