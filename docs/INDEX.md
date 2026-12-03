@@ -459,6 +459,10 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
+## swipe.js
+- `SWT` (gesto en curso `{x,y,t}`; no se guarda) · `swBusy()` · ¿hay una modal `#md` visible o una capa `#mpo`, `#cio` o `#tro`? · `swHScroll(el)` · ¿`el` o un ascendiente hasta `#app` tiene scroll horizontal propio?
+- `swDn(e)` · `touchstart`: anota inicio solo si `V` es `p` o `e`, un solo dedo, sin modal ni capa, fuera de los 24 px del borde, no sobre input/textarea/select ni zona con scroll horizontal · `swUp(e)` · `touchend`: con movimiento horizontal ≥ 60 px, ≥ 2× el vertical y < 700 ms, pulsa el botón `subGo` anterior o siguiente al marcado `.on` de `subTabs` (sin dar la vuelta); nada de S ni localStorage · (arranque) registra `touchstart`, `touchend` y `touchcancel` en `document` (pasivos)
+
 ## render.js
 - `render()` · guarda `#app.scrollTop` antes de repintar y lo restaura al final (v174; el scroll no se mueve solo) · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · cabecera: `v${BUILD}` junto al estado de guardado (v155) · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
