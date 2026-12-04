@@ -105,7 +105,7 @@ e.setAttribute('viewBox',`${(MPV.x-w*u/2).toFixed(1)} ${(MPV.y-hh*u/2).toFixed(1
 e.querySelectorAll('[data-t]').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${gs.toFixed(4)})`));
 e.querySelectorAll('.mpt').forEach(t=>{t.style.display=MPV.z<1.8?'none':''});
 e.querySelectorAll('[data-d]').forEach(c=>mpSh(c,[+c.dataset.x,+c.dataset.y,+c.dataset.a]))}
-const mpCl=()=>{const e=$('#mpsvg'),w=e?e.clientWidth||innerWidth:innerWidth,hh=e?e.clientHeight||innerHeight:innerHeight;MPV.z=Math.max(1,Math.min(5,MPV.z));const u=2*MPH/MPV.z/Math.min(w,hh),lx=Math.max(0,MPH-w*u/2),ly=Math.max(0,MPH-hh*u/2);MPV.x=Math.max(-lx,Math.min(lx,MPV.x));MPV.y=Math.max(-ly,Math.min(ly,MPV.y))};
+const mpCl=()=>{const e=$('#mpsvg'),w=e?e.clientWidth||innerWidth:innerWidth,hh=e?e.clientHeight||innerHeight:innerHeight;MPV.z=Math.max(1,Math.min(5,MPV.z));const u=2*MPH/MPV.z/Math.min(w,hh),f=Math.min(1,MPV.z-1),bx=Math.max(0,MPH-w*u/2),by=Math.max(0,MPH-hh*u/2),lx=bx+(MPH-bx)*f,ly=by+(MPH-by)*f;MPV.x=Math.max(-lx,Math.min(lx,MPV.x));MPV.y=Math.max(-ly,Math.min(ly,MPV.y))};
 function mpZ(f){MPV.z*=f;mpCl();mpApply()}
 function mpCen(){const q=MPS!==null&&mpXY(MPS);if(q){MPV.z=Math.max(MPV.z,2.5);MPV.x=q[0];MPV.y=q[1]}else MPV={x:0,y:0,z:1};mpCl();mpApply()}
 /* Punteros: un dedo arrastra, dos dedos hacen zoom, un toque sin mover selecciona el planeta o la nave de debajo. */
