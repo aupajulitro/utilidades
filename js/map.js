@@ -21,7 +21,7 @@ for(let it=0;it<8&&n>1;it++)for(let i=0;i<n;i++){const j=(i+1)%n,gp=(a[j][1]-a[i
 a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
 MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);MPC={k,p};return p};
 const mpDur=m=>m.k==='s'?spT(m.to):m.k==='b'?0:Math.ceil(U(m.to).dist*20/(1+LVP.pv*S.tech.p))*(m.k==='r'?2:1);
-const mpXY=id=>mpPos()[id]||fgC(id>=2000?id-1000:id);
+const mpXY=id=>mpPos()[id]||(id>=3000?poXY(id):fgC(id>=2000?id-1000:id));
 /* Nave de una misión de vuelta (`k:'b'`): sale del objetivo y llega a casa en `end`. `st` (cuándo empieza a volver; lo pone `recall`) da la duración de la vuelta; la distancia ya recorrida al cancelar sale de ella y del tiempo de ida (misma fórmula que `rcT`), así que la nave va a la misma velocidad que a la ida. Las antiguas sin `st` no se dibujan. */
 const mpBk=(m,a,b,now)=>{const d=(m.end-m.st)/1000,t=Math.ceil(U(m.to).dist*20/(1+LVP.pv*S.tech.p));if(!(d>0)||!(t>0))return null;const f=Math.min(1,d/t)*Math.max(0,Math.min(1,(m.end-now)/(d*1000)));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+180]};
 const mpDot=(m,now)=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to),d=mpDur(m);if(!a||!b)return null;if(m.k==='b')return mpBk(m,a,b,now);if(!d)return null;const f0=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));let f=f0;if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+(m.k==='r'&&f0>=.5?180:0)]};

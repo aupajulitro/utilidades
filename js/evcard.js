@@ -14,11 +14,14 @@ pir:{g:'ship',t:'Piratas',l:'Siluetas sin bandera acechan en la ruta de explorac
 ano:{g:'anomaly',t:'Anomalía detectada',l:'Los instrumentos enloquecen: algo extraño late en el espacio profundo y tus colonias lo notan.'},
 rui:{g:'scout',t:'Ruinas antiguas',l:'Entre columnas rotas y metal olvidado, tus exploradores dan con los restos de una civilización desaparecida.'},
 inv:{g:'alien',t:'Incursión alienígena',l:'De la oscuridad entre galaxias llegan formas que ningún mapa conoce. No piden ni negocian: se instalan en las zonas que ya conoces y apagan todo lo que encuentran a su paso.'},
+res:{g:'warn',t:'Restos de batalla',l:'Cascos partidos y chatarra a la deriva: lo que quedó de una batalla que nadie recuerda. Aún se puede rapiñar algo.'},
+aba:{g:'pin',t:'Puesto abandonado',l:'Una instalación sin luces ni respuesta por radio. Sus antiguos habitantes se fueron con prisa, y quizá no se lo llevaron todo.'},
 /* Solo para las miniaturas del historial (v208); nunca se abren en modal */
 exp:{g:'scout',t:'Exploración',l:''},col:{g:'planet',t:'Colonización',l:''},rai:{g:'raid',t:'Saqueo',l:''},sup:{g:'cargo',t:'Suministros',l:''},ivp:{g:'alien',t:'Punto de incursión',l:''}};
 const EVQ=[],EVI=new Set();let EVK='';
 Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='img/events/'+k+'.webp'});
 function evRet(k,pid,x){EVK=k;evShow(k,pid,x);return x}
+function evInn(k){const e=EVT[k];return EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}
 function evIm(k){const e=EVT[k];return `<div class=qi>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div>`}
 function evShow(k,pid,x){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x});evNext()}
 const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));

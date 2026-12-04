@@ -3,9 +3,9 @@
  * NO debe: tocar colas ni guardado, ni definir fórmulas (exPc/exDf están en rules).
  */
 let EXM=null;
-const exLn=(k,to,n)=>{const u=k==='x'?'exploradores':'colonizadores',pc=Math.round(100*exPc(k,to,n));return`Éxito: <b style="color:${semC(pc,70,40)}">${pc} %</b> · dificultad ${to>=1000?'de la zona':'del planeta'} <b>${exDf(to)}/5</b><br>Se gastan los ${u} al llegar.${k==='x'?`<br>Si sale bien, <b>${Math.round(100*exEvP())} %</b> de hallazgo (${to>=1000?'anomalía o ruinas':'anomalía, ruinas o piratas'}).`:''}`};
+const exLn=(k,to,n)=>{const u=k==='x'?'exploradores':'colonizadores',pc=Math.round(100*exPc(k,to,n));return`Éxito: <b style="color:${semC(pc,70,40)}">${pc} %</b> · dificultad ${to>=3000?'del lugar':to>=1000?'de la zona':'del planeta'} <b>${exDf(to)}/5</b><br>Se gastan los ${u} al llegar.${k==='x'&&to<3000?`<br>Si sale bien, <b>${Math.round(100*exEvP())} %</b> de hallazgo (${to>=1000?'anomalía o ruinas':'anomalía, ruinas o piratas'}).`:''}`};
 function exUpd(){$('#exl').innerHTML=exLn('x',EXM.to,EXM.n)}
 function exOpen(to){const mx=S.fleet.e,u=U(to),tv=fmtT(Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)));if(mx<1)return;EXM={to,n:1};
-qtyOpen({t:`Explorar ${to>=1000?'una zona':to>=100?'un puesto rival':'un planeta'}`,i:`Envía varias naves para aumentar la probabilidad de éxito. Tiempo de viaje ${tv}.${to>=1000?' Al explorarla, aparecen los planetas y puestos rivales que haya dentro.':''}`,
+qtyOpen({t:`Explorar ${to>=3000?'un lugar de interés':to>=1000?'una zona':to>=100?'un puesto rival':'un planeta'}`,i:`Envía varias naves para aumentar la probabilidad de éxito. Tiempo de viaje ${tv}.${to>=1000&&to<2000?' Al explorarla, aparecen los planetas y puestos rivales que haya dentro.':''}`,
 pre:'<div class=st id=exl style="margin-bottom:8px"></div>',rows:[{h:'<div class=st>Exploradores</div>',mt:1,mn:1,mx:()=>S.fleet.e,get:()=>EXM.n,set:v=>{EXM.n=Math.max(1,Math.min(S.fleet.e,Math.floor(+v||1)))}}],gt:'Explorar',go:'exSend()',gm:10,u:exUpd})}
 function exSend(){const t=EXM.to,n=EXM.n;EXM=null;closeM();send('x',t,null,n)}

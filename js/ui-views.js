@@ -20,7 +20,7 @@ function tradeView(p){const ch=(f,cur)=>RS.map(k=>`<button class="tab ${k===cur?
 return `<div class=card><b>Comercio en ${U(p.id).name}</b><p>Los mercaderes cambian recursos con una comisión del ${Math.round(comm()*100)}%. Los valores relativos son: 1 metal, 1,7 cristal y 3,4 gas.</p><div class=st>Dar</div><div class=tabs>${ch('tf',TF)}</div><div class=st>Recibir</div><div class=tabs>${ch('tt',TT)}</div><div class=st>Cantidad (tienes ${fmt(R(p)[TF])})</div><input id=ta type=number inputmode=numeric min=0 value="${TA}" oninput="tin(this.value)"><button class="tab" type=button onclick="tmax()">Todo</button><p id=tp style="margin-top:10px"></p><button class=go onclick="trade()">Cambiar</button></div>`}
 function mapView(){let h='';const tt2={m:0,c:0,g:0},pp=[0,0,0];S.cs.forEach(q=>{for(let i=0;i<3;i++){if(!q.nj)tt2['mcg'[i]]+=R(q)['mcg'[i]];pp[i]+=prod(q,i)}});if(S.cs.some(q=>q.nj))for(const k in tt2)tt2[k]+=S.net[k];
 h+=`<p class=st>Alcance actual: distancia ${2+2*S.tech.p}. Misiones: ${S.mis.length}/${1+S.tech.m}. Colonias: ${S.cs.length}/${1+S.tech.c}.${fgNote(0,' ')}</p>`;
-S.u.filter(u=>u.id&&fgVis(u.id)).forEach(u=>{h+=cbCard(u)});return h}
+S.u.filter(u=>u.id&&fgVis(u.id)).forEach(u=>{h+=cbCard(u)});return h+poView()}
 function portView(p,ev){const ss=[];if(tabVis('m'))ss.push(['c','Colonización']);if(tabVis('r'))ss.push(['s','Saqueos']);ss.push(['m','Misiones en curso']);
 if(!ss.some(([k])=>k===SUBP))SUBP=ss[0][0];
 return `<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="mpOpen()">${gly('map')}Abrir mapa</button>`+(ev||'')+subTabs('p',ss,SUBP)+(SUBP==='c'?mapView():SUBP==='s'?raidView():missionsView())}
