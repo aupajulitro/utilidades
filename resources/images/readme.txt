@@ -114,3 +114,27 @@ ast Cinturón de asteroides  A dense ring of grey-brown rocky asteroids with gli
 gas Nube de gas  A swirling cloud of luminous green-teal gas drifting in space, wispy tendrils and faint sparks of energy, a few stars visible through the haze
 neb Nebulosa  A thick violet and magenta nebula with dark dust lanes that obscure the view, dim stars barely visible inside, an ominous foggy mood suggesting difficult navigation
 
+
+
+EVENTOS  img/events (128×128 .webp, nombre = id)
+
+Prompt común (añade el Motivo al final):
+
+Flat vector game icon, single centered object, bold simple shapes, soft rim light from top-left, subtle glow, limited palette of deep navy, steel blue and warm amber (#e8a86a) with small cyan accents, dark navy background (#111c31), no text, no border, no extra objects, readable at 34 px, square 1:1
+
+Id	Evento	Motivo
+storm	Tormenta solar	a blazing sun flaring with a curved plasma arc and scattered sparks
+met	Meteorito	a glowing rock streaking down with a fiery amber tail
+find	Hallazgo	an open metal crate spilling glowing amber crystals and ore
+tech	Hallazgo de tecnología	an ancient data tablet with cyan circuit lines glowing on it
+vis	Visita	a small trader spaceship approaching with landing lights on
+rf	Llegan refugiados	a battered small shuttle with a glowing window, one wing damaged
+reb	Ataque separatista	a cracked defensive shield with a raised fist silhouette above it
+cx	Contraataque rival	an enemy warship with amber thrusters firing a beam from the side
+pir	Piratas	a dark spaceship with a skull-and-crossbones sail emblem
+ano	Anomalía detectada	a swirling purple-cyan energy vortex with a bright core
+rui	Ruinas antiguas	broken stone columns half buried, with a faint cyan glow inside
+exp (nueva)	Exploración	a small scout probe with a cyan scanner beam sweeping a planet
+col (nueva)	Colonización	a colony ship landing on a planet with a small flag and dome
+rai (nueva)	Saqueo	an attack ship carrying a glowing cargo crate in its claw
+sup (nueva)	Suministros	a cargo freighter with stacked containers flying between two planets
