@@ -27,20 +27,20 @@ if(x<rk.tot){q=0;lost=n;w=2}else if(x<rk.tot+rk.par){q=1-SUR.lo[0]-Math.random()
 for(const k of['m','c','g']){g[k]=Math.floor((rs[k]||0)*q);R(d)[k]+=g[k]}S.fleet.s+=n-lost;
 const nm=U(d.id).name,nv=(lost?(lost>1?`Se pierden ${lost} naves`:'Se pierde 1 nave')+' de suministros.':(n>1?'Las naves vuelven':'La nave vuelve')+' a tu flota.')+(ne?` La escolta (${ne} ${ne>1?'naves':'nave'}) vuelve a tu flota.`:'');
 S.ev=w===2?`Convoy de suministros perdido en ruta a ${nm}: se pierde toda la carga. ${nv}`:w===1?`Convoy de suministros saqueado en ruta a ${nm}: llegan ${t(g)} (de ${t(rs)}). ${nv}`:`Suministros llegados a ${nm}: ${t(g)}. ${nv}`;histAdd('s',d.id,S.ev,0,'sup');toast(S.ev,d.id,'f')}
-function visitor(){const lvl=S.cs.reduce((a,p)=>a+lv(p,'p'),0);
-if(!S.rf&&Math.random()<.3/(1+LVP.pr*lvl)){const q=S.cs[Math.floor(Math.random()*S.cs.length)],pool=R(q),c={};for(const k of['m','c','g'])c[k]=Math.floor(pool[k]*.15);
+function visitor(fk){const lvl=S.cs.reduce((a,p)=>a+lv(p,'p'),0);
+if(!S.rf&&(fk==='rf'||!fk&&Math.random()<.3/(1+LVP.pr*lvl))){const q=S.cs[Math.floor(Math.random()*S.cs.length)],pool=R(q),c={};for(const k of['m','c','g'])c[k]=Math.floor(pool[k]*.15);
 S.rf={pid:q.id,c,exp:Date.now()+600000};S.ev=`Llegan refugiados a ${U(q.id).name}: decide si los aceptas.`;histAdd('v',q.id,S.ev,1,'rf');evShow('rf',q.id,S.ev);return}
 let pw=0;S.cs.forEach(p=>{for(const k in p.b)if(k!=='v'&&k!=='r')pw+=p.b[k]});for(const k in S.tech)if(k!=='i'&&k!=='h'&&k!=='s'&&!TGR.some(g=>g.k===k))pw+=2*S.tech[k];
 const f=(.6+Math.random()*.8)*(1+LVP.pm*lvl),g={m:Math.round((40+pw*14)*f),c:Math.round((30+pw*10)*f),g:Math.round((12+pw*4)*f)};
 const p=S.cs[Math.floor(Math.random()*S.cs.length)],who=['Unos mercaderes','Unos peregrinos','Una nave a la deriva'][Math.floor(Math.random()*3)];
 for(const k in g)R(p)[k]+=g[k];
 S.ev=`${who} han visitado ${U(p.id).name} y dejan ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;histAdd('v',p.id,S.ev,0,'vis');evShow('vis',p.id,S.ev)}
-function attack(p){const n=U(p.id).name;
-if(Math.random()>=rebWin(p)){p.rb=Math.max(0,p.rb-3);S.cnt.rep++;S.ev=`Ataque separatista repelido en ${n}.`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev);return}
+function attack(p,w){const n=U(p.id).name;
+if(w===0||w!==1&&Math.random()>=rebWin(p)){p.rb=Math.max(0,p.rb-3);S.cnt.rep++;S.ev=`Ataque separatista repelido en ${n}.`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev);return}
 const pool=R(p),st={};for(const k of['m','c','g']){st[k]=Math.floor(pool[k]*.2);pool[k]-=st[k]}
 const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));let d='';if(ok.length){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{})[k]='a';d=` ${B[k].n} dañado.`}
 S.ev=`Ataque separatista en ${n}: roban ${st.m} de metal, ${st.c} de cristal y ${st.g} de gas.${d}`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev)}
-function advance(now){const dt=Math.min((now-S.t)/1000,172800);S.t=now;if(dt<=0)return false;if(S.sh>0&&dt<=120)S.sh=Math.max(0,S.sh-dt*1000);
+function advance(now){const dt=Math.min((now-S.t)/1000,172800);S.t=now;if(dt<=0)return false;gmRush(now);if(S.sh>0&&dt<=120)S.sh=Math.max(0,S.sh-dt*1000);
 S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dt)}});
 if(S.cs.some(p=>p.nj)){const m=mem();for(let i=0;i<3;i++){const k='mcg'[i],c=m.reduce((a,p)=>a+capK(p,k),0);if(S.net[k]<c)S.net[k]=Math.min(c,S.net[k]+m.reduce((a,p)=>a+prod(p,i),0)*dt)}}
 let ch=false;
