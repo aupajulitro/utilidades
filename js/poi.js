@@ -4,8 +4,8 @@
 const PKS=['ano','rui','res','aba'],PN={ano:'Anomalía',rui:'Ruinas',res:'Restos de batalla',aba:'Puesto abandonado'};
 const PD={ano:'Los instrumentos captan una señal que no encaja con nada conocido.',rui:'Estructuras rotas asoman entre el polvo. Alguien vivió aquí hace mucho.',res:'Cascos partidos y chatarra a la deriva: los restos de una batalla antigua.',aba:'Una instalación sin luces ni respuesta por radio. Parece vacía.',pir:'Naves sin bandera han hecho de este lugar su guarida y defienden su botín.'};
 /* Punto como «planeta» para U: si ya no existe (caducó o se resolvió) devuelve un marcador inofensivo, por si el historial lo menciona */
-function poU(id){const p=(S.po||[]).find(x=>x.id===id);return p?{id,name:(p.pir?'Puesto pirata':PN[p.k])+' '+(id-2999),dist:p.dist,rich:p.rich,dp:p.pir?LVP.po.dp:0,po:1,k:p.k,pir:p.pir?1:0,z:p.z,t:p.t}:{id,name:'Lugar de interés',dist:1,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1}}
-const poXY=id=>{const p=S.po.find(x=>x.id===id);return p?[p.x,p.y]:undefined};
+function poU(id){const p=(S.po||[]).find(x=>x.id===id),g=p?null:S.mis.find(m=>m.to===id&&m.rs&&m.rs.d);if(g)return{id,name:g.rs.nm,dist:g.rs.d,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1};return p?{id,name:(p.pir?'Puesto pirata':PN[p.k])+' '+(id-2999),dist:p.dist,rich:p.rich,dp:p.pir?LVP.po.dp:0,po:1,k:p.k,pir:p.pir?1:0,z:p.z,t:p.t}:{id,name:'Lugar de interés',dist:1,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1}}
+const poXY=id=>{const p=S.po.find(x=>x.id===id),g=p?null:S.mis.find(m=>m.to===id&&m.rs&&m.rs.d);return p?[p.x,p.y]:g?[g.rs.x,g.rs.y]:undefined};
 function poClean(){for(const k in S.rl){const i=+k.slice(1);if(i>=3000&&!S.po.some(p=>p.id===i))delete S.rl[k]}}
 /* Cada llamada de advance (con `f`, desde el modo dios, crea uno ya sin mirar S.pn ni las caducidades y sin tocar S.pn; sigue respetando el máximo por zona y devuelve false si no cabe): caducan los que nadie ha tocado (no los que tienen una misión en camino) y, cuando toca, aparece uno nuevo en una zona descubierta con hueco; con una ausencia larga solo sale uno */
 function poTick(now,f){let ch=false;S.po=S.po||[];
@@ -28,9 +28,16 @@ if(k==='ano'){const mn=LVP.an[0]+LVP.an[1]*e;S.bo=Math.max(S.bo||0,Date.now()+mn
 else{const mn=k==='rui'?LVP.rn[0]+LVP.rn[1]*e:LVP.po.mn[0]+LVP.po.mn[1]*e,w=LVP.po.rw[k],g={};for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(Ho,i)*60*mn*w[i],capN(Ho,c)-R(Ho)[c])));R(Ho)[c]+=g[c]}tx=`Exploración de ${u.name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
 rm();histAdd('x',m.to,tx,0,k);evShow(k,null,tx);return}
 const fl=mFl(m);
+if(m.rs){back(fl);const l=m.rs;if((l.m||0)+(l.c||0)+(l.g||0)>0){for(const c of 'mcg')R(Ho)[c]+=l[c]||0;toast(`Tu flota vuelve a casa con el botín: ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`,null,'r')}return}
 if(!p){back(fl);toast('El puesto pirata ya no está: tu flota vuelve',null,'f');return}
 if(Math.random()<rdPct(fl,u)){const l=rdLoot(fl,u).real;for(const c in l)R(Ho)[c]+=l[c];back(fl);rm();S.ev=`${u.name} derrotado: botín de ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`;histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r');return}
 const lo={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));S.fleet[x]=(S.fleet[x]||0)+n-lo[x]});
+const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);S.ev=`Ataque fallido a ${u.name.toLowerCase()}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.');histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r')}
+/* Llegada de la flota a un puesto pirata (v222; la llama advance al pasar la mitad del viaje): se tira el resultado ya. Éxito: el punto desaparece, el botín se guarda en `m.rs` (con una copia de su posición, distancia y nombre para dibujar y nombrar la vuelta) y se cobra al volver la flota (`poDone`); fallo: el punto sigue y las supervivientes vuelven. `m.rs` nunca va vacío (Firebase descartaría `{}`) */
+function poArr(m){const p=S.po.find(x=>x.id===m.to),u=poU(m.to),fl=mFl(m);m.rs={m:0,c:0,g:0};
+if(!p){toast('El puesto pirata ya no está: tu flota vuelve',null,'f');return}
+if(Math.random()<rdPct(fl,u)){const l=rdLoot(fl,u).real;m.rs={m:l.m||0,c:l.c||0,g:l.g||0,x:p.x,y:p.y,d:p.dist,nm:u.name};S.po=S.po.filter(x=>x!==p);poClean();S.ev=`${u.name} derrotado: la flota vuelve con un botín de ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`;histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r');return}
+const lo={},nf={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));nf[x]=n-lo[x]});m.f=nf;m.n=rdN(nf);
 const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);S.ev=`Ataque fallido a ${u.name.toLowerCase()}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.');histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r')}
 /* Mapa (v219): `poHas` ¿existe el punto?; `PIK` icono de GLY y color por tipo (el puesto pirata, `pir`, rojo); `poBd(u,sel)` insignia tocable del punto en el mapa (`data-pid` = su id, como un planeta; la pinta `mpSvg`); `poPn(u)` panel inferior del mapa con los mismos botones y motivos que la ficha de Colonización (`poAct`, `poTap`, `poLn`, `rcEx`). Solo lectura. */
 const poHas=id=>(S.po||[]).some(p=>p.id===id),PIK={ano:['anomaly','#b9a2ff'],rui:['city','#e8a86a'],res:['ship','#8fa3c8'],aba:['cargo','#76d6f2'],pir:['raid','#ff8a8a']};
