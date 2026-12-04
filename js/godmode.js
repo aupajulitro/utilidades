@@ -1,0 +1,54 @@
+/* godmode.js — Modo dios (solo pruebas, v212): se abre manteniendo pulsada la pastilla del Hogar; contraseña global (hash en Firebase), interruptores (materiales infinitos, obras/investigaciones/naves y viajes instantáneos), forzar sucesos y sumar materiales a la red.
+ * Lee/Escribe: S (recursos, S.net, y lo que escriban evento/visitor/attack al forzarlos); Firebase juego_espacial_modo (solo la contraseña, nunca S). Los interruptores viven en variables de módulo: no se guardan.
+ * NO debe: guardar nada en S ni en localStorage, definir reglas o fórmulas, ni aparecer en la guía. */
+const GMS={inf:0,ins:0,trv:0},GMB=1e12,GMI=2e5,GMG='background:#26344f;color:var(--tx)';
+const GMO=[['inf','Materiales infinitos'],['ins','Obras, investigaciones y naves instantáneas'],['trv','Viajes instantáneos']];
+const GME=[['storm','Tormenta solar'],['met','Meteorito'],['find','Hallazgo de recursos'],['tech','Hallazgo de tecnología'],['vis','Visitantes'],['rf','Refugiados'],['re0','Ataque rebelde repelido'],['re1','Ataque rebelde con daños'],['cx0','Contraataque rival repelido'],['cx1','Contraataque rival con daños'],['inv','Incursión alienígena']];
+let GMU=0,GMH=null,GMT=0,GMF=0,GMX=[0,0];
+const gmOn=()=>GMS.inf||GMS.ins||GMS.trv;
+const gmBd=()=>gmOn()?`<span style="color:#f2c94c">${gly('warn')} Modo dios</span> `:'';
+const gmB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),gmUn=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function gmDer(pw,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return gmB64(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,256))}
+const gmBody=h=>{const b=$('#gmb');if(b)b.innerHTML=h};
+const gmMsg=t=>{const e=$('#gme');if(e)e.textContent=t},gmNote=t=>{const e=$('#gmn');if(e)e.textContent=t};
+const gmBt=(a,b)=>`<div class=btr><button style="${GMG}" onclick="closeM()">Cancelar</button><button class=go style="background:#e8a86a" onclick="${a}">${b}</button></div>`;
+/* Ventana: tarjeta #gmc con #gmb dentro (se repinta solo #gmb, para no borrar la ✕ común) */
+function gmOpen(){if(!S)return;const m=$('#md');if(m.style.display==='flex')return;m.style.display='flex';m.innerHTML='<div class=card id=gmc style="width:100%;max-width:420px;max-height:80vh;overflow:auto"><div id=gmb></div></div>';GMU?gmDraw():gmAuth()}
+async function gmAuth(){gmBody('<b>Modo dios</b><p class=st>Comprobando…</p>');
+try{if(!(window.crypto&&crypto.subtle))throw 'c';const r=await fetch(`${DB}/juego_espacial_modo.json`);if(!r.ok)throw r.status;const j=await r.json();if(j==null)return gmNew();
+const d=san(j),ok=/^[A-Za-z0-9+\/]{20,100}={0,2}$/;
+if(!d||typeof d!=='object'||!ok.test(d.s)||!ok.test(d.h)||!Number.isInteger(d.i)||d.i<1e5||d.i>2e6)throw 'v';GMH=d;gmAsk()}
+catch(e){gmBody(`<b>Modo dios</b><p class=st style="color:#ff8a8a">${e==='c'?'Este navegador no permite el cifrado (hace falta https).':e==='v'?'La contraseña guardada no es válida.':e===401||e===403?'Firebase no deja acceder al nodo juego_espacial_modo: hay que añadir su regla (Realtime Database, Reglas), igual que la de juego_espacial_sesion.':'No se pudo leer la contraseña ('+(typeof e==='number'?'error '+e:'sin conexión o bloqueado')+').'}</p><button class=go style="${GMG}" onclick="closeM()">Cerrar</button>`)}}
+function gmNew(){gmBody(`<b>Crear la contraseña del modo dios</b><p class=st>Aún no hay ninguna. Será la misma para todas las partidas. Mínimo 8 caracteres.</p><input id=gmp1 type=password placeholder="Contraseña" autocomplete=off><input id=gmp2 type=password placeholder="Repite la contraseña" autocomplete=off onkeydown="if(event.key==='Enter')gmMake()"><p class=st id=gme style="color:#ff8a8a;min-height:16px"></p>${gmBt('gmMake()','Crear')}`)}
+async function gmMake(){const a=$('#gmp1'),b=$('#gmp2');if(!a||!b)return;if(a.value.length<8)return gmMsg('Mínimo 8 caracteres');if(a.value!==b.value)return gmMsg('Las contraseñas no coinciden');
+try{const s=crypto.getRandomValues(new Uint8Array(16)),h=await gmDer(a.value,s,GMI);
+const r=await fetch(`${DB}/juego_espacial_modo.json`,{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({s:gmB64(s),h,i:GMI,t:Date.now()})});
+if(r.status===412)return gmAuth();if(!r.ok)throw r.status;GMU=1;gmDraw()}catch(e){gmMsg(e===401||e===403?'Firebase no deja acceder al nodo juego_espacial_modo: hay que añadir su regla (Realtime Database, Reglas), igual que la de juego_espacial_sesion.':'No se pudo guardar la contraseña ('+(typeof e==='number'?'error '+e:'sin conexión o bloqueado')+')')}}
+function gmAsk(){gmBody(`<b>Modo dios</b><p class=st>Escribe la contraseña.</p><input id=gmp1 type=password placeholder="Contraseña" autocomplete=off onkeydown="if(event.key==='Enter')gmEnter()"><p class=st id=gme style="color:#ff8a8a;min-height:16px"></p>${gmBt('gmEnter()','Entrar')}`)}
+async function gmEnter(){const a=$('#gmp1');if(!a||!GMH||!a.value)return;
+try{const h=await gmDer(a.value,gmUn(GMH.s),GMH.i);if(h!==GMH.h){a.value='';return gmMsg('Contraseña incorrecta')}GMU=1;GMH=null;gmDraw()}catch(e){gmMsg('No se pudo comprobar la contraseña')}}
+function gmDraw(){if(!S)return;const net=S.cs.some(p=>p.nj);
+gmBody(`<b>Modo dios</b><p class=st>Solo para pruebas: lo que hagas se guarda en la partida. Los interruptores se apagan al recargar.</p>${GMO.map(([k,n])=>`<div class=row style="margin:8px 0"><span>${n}</span><button class="tab${GMS[k]?' on':''}" onclick="gmTog('${k}')">${GMS[k]?'Activado':'Desactivado'}</button></div>`).join('')}
+<p class=st style="margin-top:12px">Forzar un suceso (en la colonia seleccionada; salen al cerrar esta ventana)</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${GME.map(([k,n])=>`<button style="${GMG}" onclick="gmEv('${k}')">${n}</button>`).join('')}</div>
+${net?`<p class=st style="margin-top:12px">Sumar a la red (metal, cristal y gas, cada uno)</p><div class=btr>${[[1e5,'+100 k'],[1e6,'+1 M'],[1e7,'+10 M']].map(([n,t])=>`<button style="${GMG}" onclick="gmNet(${n})">${t}</button>`).join('')}</div>`:'<p class=st style="margin-top:12px">Esta partida no tiene colonias en red.</p>'}
+<p class=st id=gmn style="min-height:16px;color:#6fcf97"></p><div class=btr><button style="${GMG}" onclick="gmOff()">Apagar todo</button><button class=go style="background:#e8a86a" onclick="closeM()">Cerrar</button></div>`)}
+/* Materiales infinitos: se mantienen los recursos en GMB; al apagar, lo inflado se recorta a la capacidad */
+function gmTop(){S.cs.forEach(p=>{const r=R(p);for(const k of'mcg')if(r[k]<GMB)r[k]=GMB})}
+function gmClamp(){S.cs.forEach(p=>{const r=R(p);for(const k of'mcg')if(r[k]>=GMB/2)r[k]=Math.min(r[k],capN(p,k))})}
+function gmTog(k){if(!GMU||!S||!(k in GMS))return;GMS[k]=GMS[k]?0:1;if(k==='inf'){if(GMS.inf)gmTop();else gmClamp()}gmDraw();change()}
+function gmOff(){if(!GMU||!S)return;const i=GMS.inf;GMS.inf=GMS.ins=GMS.trv=0;if(i)gmClamp();gmDraw();change()}
+function gmEv(k){if(!GMU||!S||!GME.some(e=>e[0]===k))return;if(k==='rf'&&S.rf)return gmNote('Ya hay refugiados pendientes');
+if(k==='vis'||k==='rf')visitor(k);else if(k==='re0'||k==='re1')attack(P(SP),+k[2]);else if(k==='cx0'||k==='cx1')cxHit({from:S.ru[Math.floor(Math.random()*S.ru.length)].id,n:3},+k[2]);
+ else if(k==='inv'){if(!ivRun(Date.now(),0,1))return gmNote('No se puede: ya hay una incursión o faltan zonas descubiertas')}else evento(Date.now(),0,k);
+gmNote('Lanzado: '+GME.find(e=>e[0]===k)[1]);change()}
+function gmNet(n){if(!GMU||!S||!S.cs.some(p=>p.nj)||!(n>0))return;for(const k of'mcg')S.net[k]+=n;gmNote('Red: +'+fmt(n)+' de metal, cristal y gas');change()}
+/* Ganchos: advance llama a gmRush (adelanta el fin de lo que está en curso; un elemento de cola por segundo) y tick a gmTick; sin sesión se apaga todo */
+function gmRush(now){if(GMS.ins)S.cs.forEach(p=>{for(const q of[p.q,p.rq,p.sq])if(q&&q.end>now)q.end=now});if(GMS.trv)S.mis.forEach(m=>{if(m.end>now)m.end=now})}
+function gmTick(){if(!S){if(GMU||gmOn()){GMU=0;GMS.inf=GMS.ins=GMS.trv=0}return}if(GMS.inf)gmTop()}
+/* Pulsación larga (1,5 s) sobre la pastilla del Hogar (data-pid="0"); un movimiento de más de 10 px la cancela y el clic que sigue a la pulsación larga se descarta */
+const gmCl=()=>{clearTimeout(GMT);GMT=0},gmHm=e=>e.target.closest&&e.target.closest('.tab[data-pid="0"]');
+document.addEventListener('pointerdown',e=>{if(!gmHm(e)||!S||e.button>0)return;gmCl();GMX=[e.clientX,e.clientY];GMT=setTimeout(()=>{GMT=0;GMF=1;gmOpen()},1500)});
+document.addEventListener('pointermove',e=>{if(GMT&&Math.hypot(e.clientX-GMX[0],e.clientY-GMX[1])>10)gmCl()});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{gmCl();if(GMF)setTimeout(()=>{GMF=0},300)}));
+document.addEventListener('click',e=>{if(GMF){GMF=0;e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(gmHm(e))e.preventDefault()});
