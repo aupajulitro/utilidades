@@ -16,11 +16,13 @@ const n=Math.min(zs.length,Math.max(LVP.iv[3][0],Math.min(LVP.iv[3][1],Math.floo
 while(pts.length<n)pts.push(zs.splice(Math.floor(Math.random()*zs.length),1)[0]);pts.sort((a,b)=>a-b);v.pts=pts;
 const x=`Hay ${n} puntos de incursión en ${pts.map(ivNm).join(', ')}. Mientras sigan activos, las colonias de esas zonas producen un ${Math.round(100*LVP.iv[4])} % menos. Destrúyelos con tu flota de saqueo desde el mapa.`;
 S.ev=x;histAdd('i',2000+pts[0],x,0,'inv');evShow('inv',2000+pts[0],x);return true}
+/* Fin de la incursión (v219): anota el historial (subtipo ivw) y abre la modal de victoria; la llaman ivDone al caer el último punto y gmEv (modo dios) */
+function ivEnd(x,pid){S.ev=x;histAdd('i',pid,x,0,'ivw');evShow('ivw',pid,x)}
 /* Llegada de una misión de ataque a un punto: éxito con rdPct (sin botín ni contraataque); si falla, se pierden naves como en un saqueo */
 function ivDone(m){const u=U(m.to),fl=mFl(m),z=m.to-2000,back=()=>rdTy().forEach(x=>{S.fleet[x]=(S.fleet[x]||0)+(fl[x]||0)});
 if(!ivHas(m.to)){back();toast('El punto de incursión de '+ivNm(z)+' ya no existe: tu flota vuelve',null,'r');return}
 if(Math.random()<rdPct(fl,u)){back();S.iv.pts=S.iv.pts.filter(x=>x!==z);const q=S.iv.pts.length,tx=`Punto de incursión destruido en ${ivNm(z)}: esa zona recupera su producción. `+(q?`Quedan ${q}.`:'Era el último: la incursión alienígena ha terminado.');
-if(!q)S.iv.ne=m.end+LVP.iv[0]*1000;histAdd('i',m.to,tx,0,q?'ivp':'inv');S.ev=tx;toast(tx,null,'r');return}
+if(!q){S.iv.ne=m.end+LVP.iv[0]*1000;ivEnd(tx,m.to);return}histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r');return}
 const lo={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));S.fleet[x]=(S.fleet[x]||0)+n-lo[x]});
 const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`),tx=`Ataque fallido al punto de incursión de ${ivNm(z)}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.');
 histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r')}
