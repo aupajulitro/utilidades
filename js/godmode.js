@@ -3,7 +3,7 @@
  * NO debe: guardar nada en S ni en localStorage, definir reglas o fórmulas, ni aparecer en la guía. */
 const GMS={inf:0,ins:0,trv:0},GMB=1e12,GMI=2e5,GMG='background:#26344f;color:var(--tx)';
 const GMO=[['inf','Materiales infinitos'],['ins','Obras, investigaciones y naves instantáneas'],['trv','Viajes instantáneos']];
-const GME=[['storm','Tormenta solar'],['met','Meteorito'],['find','Hallazgo de recursos'],['tech','Hallazgo de tecnología'],['vis','Visitantes'],['rf','Refugiados'],['re0','Ataque rebelde repelido'],['re1','Ataque rebelde con daños']];
+const GME=[['storm','Tormenta solar'],['met','Meteorito'],['find','Hallazgo de recursos'],['tech','Hallazgo de tecnología'],['vis','Visitantes'],['rf','Refugiados'],['re0','Ataque rebelde repelido'],['re1','Ataque rebelde con daños'],['cx0','Contraataque rival repelido'],['cx1','Contraataque rival con daños'],['inv','Incursión alienígena']];
 let GMU=0,GMH=null,GMT=0,GMF=0,GMX=[0,0];
 const gmOn=()=>GMS.inf||GMS.ins||GMS.trv;
 const gmBd=()=>gmOn()?`<span style="color:#f2c94c">${gly('warn')} Modo dios</span> `:'';
@@ -38,7 +38,8 @@ function gmClamp(){S.cs.forEach(p=>{const r=R(p);for(const k of'mcg')if(r[k]>=GM
 function gmTog(k){if(!GMU||!S||!(k in GMS))return;GMS[k]=GMS[k]?0:1;if(k==='inf'){if(GMS.inf)gmTop();else gmClamp()}gmDraw();change()}
 function gmOff(){if(!GMU||!S)return;const i=GMS.inf;GMS.inf=GMS.ins=GMS.trv=0;if(i)gmClamp();gmDraw();change()}
 function gmEv(k){if(!GMU||!S||!GME.some(e=>e[0]===k))return;if(k==='rf'&&S.rf)return gmNote('Ya hay refugiados pendientes');
-if(k==='vis'||k==='rf')visitor(k);else if(k==='re0'||k==='re1')attack(P(SP),+k[2]);else evento(Date.now(),0,k);
+if(k==='vis'||k==='rf')visitor(k);else if(k==='re0'||k==='re1')attack(P(SP),+k[2]);else if(k==='cx0'||k==='cx1')cxHit({from:S.ru[Math.floor(Math.random()*S.ru.length)].id,n:3},+k[2]);
+ else if(k==='inv'){if(!ivRun(Date.now(),0,1))return gmNote('No se puede: ya hay una incursión o faltan zonas descubiertas')}else evento(Date.now(),0,k);
 gmNote('Lanzado: '+GME.find(e=>e[0]===k)[1]);change()}
 function gmNet(n){if(!GMU||!S||!S.cs.some(p=>p.nj)||!(n>0))return;for(const k of'mcg')S.net[k]+=n;gmNote('Red: +'+fmt(n)+' de metal, cristal y gas');change()}
 /* Ganchos: advance llama a gmRush (adelanta el fin de lo que está en curso; un elemento de cola por segundo) y tick a gmTick; sin sesión se apaga todo */

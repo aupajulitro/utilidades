@@ -9,8 +9,8 @@ const ivB=(id,i)=>{if(!FGON||!ivOn())return 1;const z=fgGeo().of[id];return S.iv
 const ivIc=p=>ivB(p.id,0)<1?gly('alien',14,'#ff8a8a'):'';
 const ivTop=()=>ivOn()?`<span onclick="histOpen()" style="cursor:pointer;color:#ff8a8a;margin-right:6px" aria-label="Incursión alienígena">${gly('alien',20,'#ff8a8a')} ${S.iv.pts.length}</span>`:'';
 /* Lanzamiento: cada LVP.iv[0] s, con probabilidad LVP.iv[1], si no hay otra activa y hay al menos LVP.iv[3][0] zonas descubiertas aparte de la central; no durante una ausencia larga (dt>120) */
-function ivRun(now,dt){const v=S.iv;if(!FGON||!v||v.pts.length||v.ne>now||dt>120)return false;
-v.ne=now+LVP.iv[0]*1000;dirty=true;if(Math.random()>=LVP.iv[1])return false;
+function ivRun(now,dt,f){const v=S.iv;if(!FGON||!v||v.pts.length||!f&&(v.ne>now||dt>120))return false;
+if(!f){v.ne=now+LVP.iv[0]*1000;dirty=true;if(Math.random()>=LVP.iv[1])return false}
 const zs=Array.from(fgRv()).filter(i=>i>0);if(zs.length<LVP.iv[3][0])return false;
 const n=Math.min(zs.length,Math.max(LVP.iv[3][0],Math.min(LVP.iv[3][1],Math.floor(zs.length/LVP.iv[2])))),pts=[];
 while(pts.length<n)pts.push(zs.splice(Math.floor(Math.random()*zs.length),1)[0]);pts.sort((a,b)=>a-b);v.pts=pts;
