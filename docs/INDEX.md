@@ -81,12 +81,16 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v207: `visitor` y `attack` usan `evShow` (rf, vis, reb) en lugar de `toast`
 - v210: `done(m)` · una misión `k:'r'` con `m.to` ≥ 2000 es un ataque a un punto de incursión y la resuelve `ivDone` (invasion.js) en vez del saqueo · `advance` llama a `ivRun(now,dt)` justo antes de `phTake`
 
+- v212: `advance` llama a `gmRush(now)` (godmode.js) justo después de fijar `S.t` · `visitor(fk)`: con `'rf'` fuerza los refugiados (solo si no hay otros pendientes) y con `'vis'` fuerza la visita; sin argumento, igual que antes · `attack(p,w)`: `w` = 0 fuerza ataque repelido, 1 fuerza ataque con robo y daño; sin `w`, tirada normal
+
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
 - `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.dc,p.b · el meteorito anota la causa `m` · el hallazgo de tecnología solo elige tecnologías de bloques abiertos (`tgOf`/`tgOn`, v158) · usa `LVP.ts` (tormenta: factor, duración y duración con preaviso), `LVP.ea` (umbrales del tipo de evento) y `LVP.ei` (intervalo y hallazgo de recursos) · → warnP,prod,toast,histAdd
 - `exEvt(to,end)` · S.tech,S.bo,S.sh,S.cs · evento al explorar con éxito (si sale `exEvP`; las cifras de piratas, robo, anomalía y ruinas salen de `LVP`: `pi`, `ro`, `ra`, `an`, `rn`, `bo`): piratas (solo al explorar un planeta o puesto, `to`<1000; en zonas no salen; 25 % − 3 pts × Espionaje; roban (12 − 2 × Espionaje) % del Hogar, mín. 2 %; el escudo los anula), anomalía (reparto 40:35 con las ruinas; +25 % de producción en todas las colonias durante 20 + 5 × Espionaje min, `S.bo`) o ruinas (15 + 5 × Espionaje min de producción del Hogar); devuelve el texto ('' si no hay) · → exEvP,prod,R,U
 
 - v207: `evento` y `exEvt` muestran el suceso con `evShow`/`evRet` (evcard.js) en lugar de `toast` (tipos storm, met, tech, find; pir, ano, rui); `exEvt` sigue devolviendo el texto
+
+- v212: `evento(now,dt,fk)` · con `fk` (`storm`, `met`, `find`, `tech`) lo lanza ya, sobre la colonia seleccionada y sin tocar `S.ne` ni mirar `dt`; sin `fk`, igual que antes (con `tech` y sin tecnologías posibles sale un hallazgo de recursos)
 
 ## counter.js
 - `cxPlan(to,n)` · S.cx,S.tr · resta los saqueos olvidados (`cxE`) y, con n efectivo ≥3, probabilidad `cxPct(n)` (15 % +10 % por saqueo extra, máx. 60 %); programa el golpe a 5-10 min con el n efectivo · → cxE,cxPct
@@ -218,6 +222,16 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `seOk()` · ¿se puede guardar? usa la última comprobación si tiene <10 s o la pestaña está oculta · → seCheck
 - `seKick()` / `seDrop()` · S,dirty,err · expulsa: espera a que acabe un guardado en curso (`SV`), descarta lo pendiente y vuelve al login con aviso · → render
 - `seBack()` · al volver a primer plano: comprueba la sesión y luego `checkNew` · → seCheck,checkNew
+
+## godmode.js
+- `GMS` (interruptores `{inf,ins,trv}`; no se guardan) · `GMB` (1e12, nivel de los materiales infinitos) · `GMI` (2e5, iteraciones PBKDF2) · `GMO`/`GME` (listas de interruptores y de sucesos forzables: storm, met, find, tech, vis, rf, re0, re1) · `GMU` (desbloqueado hasta recargar o salir; no se guarda) · `GMH` (nodo leído de Firebase, solo mientras se pide la contraseña) · `GMT`/`GMF`/`GMX` (pulsación larga)
+- `gmOn()` · ¿algún interruptor activo? · `gmBd()` · aviso «Modo dios» de la cabecera (lo pinta `render`), '' si no hay ninguno · `gmDer(pw,salt,it)` · PBKDF2-SHA-256 de 256 bits en base64 (`crypto.subtle`) · `gmB64`, `gmUn` · base64 ⇄ bytes
+- `gmOpen()` · S · ventana sobre `#md` (`#gmc` con `#gmb`, para no borrar la ✕ común); no abre si ya hay una modal; pide la contraseña (`gmAuth`) o, ya desbloqueado, pinta el panel (`gmDraw`) · `gmAuth()` · Firebase GET `juego_espacial_modo`: si no existe → `gmNew`; si existe, lo pasa por `san` y valida (sal y hash en base64, iteraciones 1e5-2e6) → `gmAsk`; sin `crypto.subtle` o sin red, aviso y Cerrar
+- `gmNew()` · formulario de creación (contraseña y repetición) · `gmMake()` · valida (mín. 8, iguales), genera sal, calcula el hash y lo guarda con PUT `if-match: null_etag` (si ya existe, 412 → `gmAuth`) · `gmAsk()` · `gmEnter()` · compara el hash con el guardado y desbloquea (`GMU`)
+- `gmDraw()` · S · panel: interruptores, sucesos forzables, sumar a la red (solo si hay colonias con `nj`), Apagar todo y Cerrar · `gmTog(k)` · `gmOff()` · activan, desactivan y apagan todo; al apagar los infinitos recortan con `gmClamp` · `gmTop()` · S · R(p) · pone a `GMB` los recursos de colonias y red que estén por debajo · `gmClamp()` · lo que esté por encima de `GMB`/2 pasa a `min(valor, capN)`
+- `gmEv(k)` · S · lanza `visitor('vis'|'rf')`, `attack(P(SP),0|1)` o `evento(ahora,0,k)` y anota el resultado en la ventana (los sucesos salen al cerrarla) · `gmNet(n)` · S.net · suma `n` de metal, cristal y gas a la red (sin tope de capacidad)
+- `gmRush(now)` · S.mis,p.q,p.rq,p.sq · la llama `advance`: con «instantáneas» pone `end = now` en la obra o reparación, investigación y nave en curso de cada colonia; con «viajes», en todas las misiones (un elemento de cola por segundo, porque `startNext` programa el siguiente en el futuro) · `gmTick()` · la llama `tick` cada segundo: con infinitos, `gmTop`; sin sesión (`S` nulo) apaga todo y bloquea
+- (arranque) listeners de documento: `pointerdown` sobre `.tab[data-pid="0"]` arranca 1,5 s hasta `gmOpen` (`pointermove` de más de 10 px, `pointerup` y `pointercancel` lo cancelan), `click` en captura descarta el clic que sigue a la pulsación larga y `contextmenu` se anula sobre esa pastilla
 
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
@@ -494,6 +508,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
 - `avTx(s)` · texto corto de un tiempo (45 s, 3 min, 2 h) · `avSet(b,c,p)` · añade « · en X» / «Sube el Almacén» / «Sin producción» al botón deshabilitado por recursos (solo `build`, `research`, `ship`, sin hijos); guarda el texto original en `data-t0` y lo restaura al poder pagar · → avT,avTx
 - v210: `render()` pone o quita la clase `inv` de `<html>` según `ivOn()` y pinta `ivTop()` en la fila del Arca y la red
+
+- v212: `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`
 
 ## main.js
 - (arranque) setInterval(()=>tick(),1000);
