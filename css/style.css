@@ -127,3 +127,6 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 .hv{display:flex;gap:10px;align-items:flex-start}.hv>div:last-child{min-width:0}
 /* Fichas de puesto rival (raidbar.js): el progreso del planeta es redondo */
 .rbp .pgs{border-radius:50%}
+/* Incursión alienígena (invasion.js, v210): con ella activa, render pone la clase `inv` en <html> y el fondo y los paneles se tiñen de un rojizo suave */
+html.inv{--bg:#1b0e15;--pn:#291621;--ln:#4b2a3b}
+html.inv nav{background:#12080d}

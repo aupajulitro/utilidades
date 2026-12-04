@@ -16,6 +16,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `P(id)` · S.cs,S.u,S.ru · `U(id)` también resuelve ids ≥ 1000 como zona con `fgZ` (fog.js)
 - `R(p)` · S.net,S.cs · p.nj,p.r
 - `LOG`
+- v210: `ivU(id)` (invasion.js) · `U` resuelve los ids ≥ 2000 como puntos de incursión (`ivU`: la zona `id−1000` con `name` «Incursión · Zona N», `iv:1`, `zn:0`) antes que como zona (`fgZ`)
 
 ## data.js
 - `RN`
@@ -64,6 +65,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `RGR` ([864e5, 3]: ms por punto de crecimiento y tope) · `rdGr(id,now)` · S.rv,S.wr · crecimiento del puesto rival `id` (0-3): +1 por cada 24 h desde el más reciente entre `S.rv['p'+id]` (hora de carga, de un tributo pagado o de un tributo cobrado con éxito) y la hora del último saqueo (`S.wr['p'+id].t`); se calcula al leer, no se guarda; sin `S.rv` da 0
 
 - `exDf(id)` dificultad 1-5 de un planeta (sale de su id; no se guarda) · `exPc(k,id,n)` · S.tech · probabilidad de éxito de explorar (`x`: 50 % + 8 pts × Espionaje) o colonizar (`c`: 40 % + 8 pts × Colonización) con `n` unidades: por unidad, menos 8 pts por punto de dificultad sobre 1 (10 %-90 %); total 1−(1−p)ⁿ, máx. 95 % · `exTx(m)` texto « (N)» de una misión de exploración o colonización con varias unidades · `exAv(L)` dificultad máxima de lo que queda ya explorado al desvelar una zona con Espionaje `L` (L − 1; 0 = nada; la usa `info.js`) · `exAu()` · S.tech · `exAv` con el nivel actual (la usa `fgAu`) · `exEvP()` · S.tech · probabilidad de evento al explorar con éxito: 10 % + 3 pts × Espionaje (10-25 %)
+- v210: `LVP.iv` (data.js, cifras de la incursión alienígena) = [segundos entre comprobaciones 21600, probabilidad .08, zonas descubiertas por punto 2, [mín 2, máx 5] de puntos, penalización de producción .3, defensa extra 4] · `prod` × `ivB(p.id,i)` (invasion.js) · `need(u)` usa `ztD(u.id−1000)` si `u.iv` · `rdDef(u)` = `⌈dist²/2⌉ + LVP.iv[5]` si `u.iv` (sin `rdGr`)
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
@@ -77,6 +79,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `genRU()` · → rng
 
 - v207: `visitor` y `attack` usan `evShow` (rf, vis, reb) en lugar de `toast`
+- v210: `done(m)` · una misión `k:'r'` con `m.to` ≥ 2000 es un ataque a un punto de incursión y la resuelve `ivDone` (invasion.js) en vez del saqueo · `advance` llama a `ivRun(now,dt)` justo antes de `phTake`
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -206,6 +209,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `prep()` · lo primero es `san(S)` (si corrige algo, `console.warn`) · S.fg (`[]` por defecto) · tras poner a 0 las tecnologías, pone a 1 la tecnología de acceso de cada bloque de `TGR` si el jugador ya tiene, investiga o encola alguna del bloque (v157) · S.ph (`[]` por defecto; descarta las muestras sin `t`,`m`,`c`,`g` numéricos y recorta a `PHN`) · S.mis,S.known,S.fleet,S.rd,S.ru,S.rk,S.tech,S.cs,S.net,S.rq,S.sq,S.nv,S.cnt,S.acc,S.sh,S.ob,S.ne,S.hist,S.cx,S.rt,S.un,S.wr,S.tr,S.tb,S.rl,S.rv (`{}` por defecto; `S.rv` pone la hora actual a cada puesto de `S.ru` que no la tenga) · p.b · localStorage getItem:je_sp · pone a 0 en `S.ob` las categorías de `OB` que falten y en `S.ark` las seis partes del Arca · S.ark · → genRU,obOk
 - `load(c)` · anota las entradas de `S.hist` previas a `advance` (`h0`) y pasa las nuevas a `showAway` · si lo que llega no pasa `okS`, error en el login y no toca nada ni reclama sesión · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (login/arranque) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
 - `logout()` · localStorage removeItem:je_code · → render
+- v210: `prep` pone `S.iv` (`{pts:[],ne:ahora+LVP.iv[0] s}`; `pts` filtrado a enteros > 0)
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -225,6 +229,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `mAll()` · S.fleet · botón «Todos los disponibles» del modal: pone en `MR.f` todas las naves de cada modelo en casa y repinta · → rdTy,qtyUpd
 - `closeM()`
 - `sendRaid()` · S.rl · anota en `S.rl['p'+id]` la flota enviada (solo modelos con cantidad > 0) antes de llamar a `raid` · → closeM,raid,rdTy
+- v210: `raid(to,f)` ignora los ids ≥ 2000 cuyo punto ya no existe (`ivHas`) · `mUpd` y `openRaid` con `u.iv`: título «Atacar», sin líneas de botín, solo el % de éxito
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -263,6 +268,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `histAdd(k,pid,x,f,e)` · S.hist · guarda una entrada (`k` n/v/a/c/r/x/s) y deja las 5 últimas de ese tipo; `f` marca refugiados sin decidir; `e` (v208, opcional) = subtipo = clave de imagen de `EVT` (storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui, exp, col, rai, sup); lo pasan `evento` (`kd`), `visitor`, `attack`, `cxHit` y `done`/`supDone` de engine (en una exploración con evento, `EVK`) · `HK` (imagen genérica por `k` para entradas antiguas sin `e`) y `hk(e)` (clave de imagen de una entrada; solo acepta claves propias de `EVT`)
 - `histRes(x)` · S.hist · pone el resultado en la última entrada con `f`
 - `histView()` · S.hist · HTML de la lista (5 últimos por tipo: n, v, a, c, r saqueos, x exploración y colonización, s suministros) para la sub-pestaña Eventos de Imperio, cada entrada con su miniatura (`evIm(hk(e))`, clase `.hv` de style.css, v208) · → U,fmtT,evIm,EVT · `histOpen()` · pone `SUBE='h'` y va a Imperio · → go
+- v210: `HLBL.i` «Incursión alienígena», `HK.i` = `inv`; `histAdd` guarda hasta 10 entradas del tipo `'i'` (5 el resto); `histView` pone `ivSt()` y `blk('i')` al principio (sección especial)
 
 ## stats.js
 - `SK` (['m','c','g']) · `statsTm` (intervalo de repintado; global de módulo, no va en S)
@@ -276,6 +282,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `statsNice(v)` · primer 1, 2, 5 o 10 × 10ⁿ que no baja de `v` (techo del eje) · `statsChart()` · S.ph,S.cs · tarjeta «Producción a lo largo del tiempo»: SVG propio de 320×150 con tres líneas (metal, cristal y gas, con las clases `m`,`c`,`g` y `currentColor`), eje Y compartido de 0 a un techo redondo con 3 marcas, eje X de la primera muestra a ahora, un punto vivo al final con la producción actual (no se guarda), si hay más de 3×`PHI` entre dos muestras (ratos sin sesión) las une con una línea discontinua (estimada, sin guardar nada) y leyenda con lo actual por hora; con menos de 2 muestras solo un texto; solo lectura · → prod,fmt,fmtT,statsNice,PHI,PHN
 - `statsBody()` · S.cs,S.net · HTML del panel: producción por hora, `statsChart`, Mejoras temporales, Naves, almacén de la red y de cada colonia suelta · → statsTmp,statsShips,statsBox,statsTr,prod,arkIc
 - `statsLive()` · se repinta cada 2 s mientras `V==='e'` y `SUBE==='s'` y se para solo al salir · `statsView()` · devuelve `<div id=stb>` y arranca `statsLive`
+- v210: `statsBody` añade `ivIc(p)` junto al nombre de las colonias afectadas por la incursión y una línea en la nota de la tabla
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -307,6 +314,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
 - `GLC` · color por defecto de los iconos con significado (ark y reward ámbar, net y shield cian, storm, accel y warn amarillo, anomaly lila) · `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el de `GLC` y, si no tiene, el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
+- v210: `GLY.alien` (cabeza de alienígena) y `GLC.alien` rojo `#ff8a8a`
 
 ## ui-art.js
 - `icon(p,c)`
@@ -356,6 +364,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `evShow(k,pid,x)` · con `LOG` activo solo anota `x`; si no, encola (salvo `rf`) y llama a `evNext` · `evRet(k,pid,x)` · igual, anota `EVK=k` y devuelve `x` (lo usa `exEvt`)
 - `evNext()` · S.rf · cada segundo (`setInterval` propio): si hay una modal de evento, repinta la cuenta atrás de los refugiados o la cierra si caducaron; si hay otra modal, espera; si no, abre los refugiados pendientes (`S.rf`, con su texto de coste y efecto) o el siguiente de `EVQ` · → evOpen,closeM,P,fmtT
 - `evOpen(k,pid,x)` · modal sobre `#md` (`#evc`, `data-k`): imagen o icono, título, planeta, ambientación y texto; «Entendido» (`evOk`) o, en refugiados, Aceptar / Rechazar (`evRf`) y la clase `evx` que oculta la ✕ · `evOk()` · cierra y pasa al siguiente · `evRf(a)` · cierra y llama a `refugee(a)`
+- v210: `EVT` añade `inv` (modal de lanzamiento, con texto de ambientación nuevo, a aprobar) e `ivp` (solo miniatura del historial)
 
 ## fog.js
 - `FGON` (1; 0 apaga la niebla) · `FGG` (zonas; caché por `MPM` y nº de planetas) · `FGV` (zonas desveladas; caché por contenido de `S.fg`, `S.known`, `S.rk` y colonias); no se guardan
@@ -372,6 +381,14 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `ztIm(k,s)` · imagen del rasgo o, si falta, su icono, en un recuadro de `s` px · `ztTg(id)` · etiqueta tocable « · icono Nombre» (abre `ztInfo`) si la zona del planeta o puesto está desvelada y tiene rasgo, si no ''; la usan `mapView`, `raidView` y `mpPanel` · `ztLn(id)` · línea compacta de Colonia «icono + nombre del rasgo + ⓘ» (v183; el efecto sale al tocarla, en `ztInfo`) si la zona de la colonia tiene rasgo, si no '' (la pinta `view`)
 - `ztBd(z,i)` · insignia SVG tocable (`data-pid` = id de la zona, `data-t` para que `mpApply` la escale) en el centro de una zona desvelada con rasgo: círculo con el icono y el nombre; la pinta `mpSvg` · `ztPn(zid)` · panel inferior del mapa de esa zona: nombre, efecto y botón «Ver rasgo»; lo devuelve `mpPanel`
 - `ztInfo(k)` · tarjeta del rasgo sobre `infoOpen` de info.js: imagen o icono, nombre, texto, «Efecto» y «Zonas descubiertas con este rasgo» (nombres de las zonas desveladas con él) · → fgGeo,fgRv,infoOpen,infoBx,ztIm
+## invasion.js
+- `ivOn()` · S.iv · ¿hay incursión activa? · `ivHas(id)` · ¿existe el punto de incursión con ese id (2000 + zona)? · `ivNm(z)` nombre de la zona `z` (`fgZ(1000+z)`) · `ivU(id)` · punto de incursión como «planeta» para `U` (`{…fgZ, id, name:'Incursión · Zona N', zn:0, iv:1}`)
+- `ivB(id,i)` · S.iv · multiplicador de producción de la colonia `id`: `1 − LVP.iv[4]` si su zona (`fgGeo().of[id]`) tiene un punto activo, 1 si no; lo usa `prod` de rules · `ivIc(p)` icono `alien` si `ivB(p.id,0)<1` (lo usa `statsBody`) · `ivTop()` icono con el nº de puntos en la cabecera, tocable (`histOpen`; lo pinta `render`)
+- `ivRun(now,dt)` · S.iv,S.ev,S.hist · la llama `advance`: cada `LVP.iv[0]` s, con probabilidad `LVP.iv[1]`, si no hay incursión, `FGON` y al menos `LVP.iv[3][0]` zonas descubiertas aparte de la central (`fgRv`); no si `dt>120`; elige `n` zonas distintas (zonas ÷ `LVP.iv[2]`, entre `LVP.iv[3]`), las pone en `S.iv.pts`, anota `histAdd('i',…,'inv')`, abre `evShow('inv',…)` y pone `dirty` · → fgRv,histAdd,evShow
+- `ivDone(m)` · S.iv,S.fleet,S.ev,S.hist · llegada de una misión `k:'r'` a un punto: si ya no existe, la flota vuelve; con éxito (`rdPct`) la flota vuelve, quita el punto y, si era el último, termina la incursión (`S.iv.ne` = llegada + `LVP.iv[0]` s); si falla, pérdidas como en un saqueo (`rdLost`) y el punto sigue; anota `histAdd('i',…,'ivp' o 'inv')` y `toast`; sin botín ni contraataque · → mFl,rdTy,rdPct,rdLost,histAdd,toast,U
+- `ivSt()` · tarjeta de la sección especial de Eventos con los puntos que quedan (la pone `histView`) · `ivBd(z,i,d)` · resalte rojo de la zona `i` (trazado `d`) e insignia tocable `data-pid` = 2000 + zona, desplazada si la zona tiene rasgo (`ztZ`) (la pinta `mpSvg`) · `ivPn(u)` · panel del mapa del punto tocado: Defensa (`rdDef`), penalización, botón «Atacar» (`openRaid`) o la misión en curso con `rcEx`; motivos: sin misiones libres, Propulsión (`need`), sin corsarios
+
+
 
 ## map.js
 - `MPR` (34, unidades por anillo) · `MPGS` (escala actual de los elementos que crecen con el zoom; la fija `mpApply` y la usa `mpSh`) · `MPH` (medio lado del viewBox, 300 como mínimo; crece con el planeta más lejano) · `MPM` (distancia máxima de todos los planetas, mínimo 8: nº de anillos) · `MPK` colores por tipo de misión · `MPV` (vista `{x,y,z}`, zoom 1-5) · `MPS` (planeta tocado) · `MPN` (nave en vuelo tocada: clave `to_end` de su misión; elegir una quita el planeta y al revés) · `MPF` (pastillas de filtro: 1 se dibuja, 0 oculto; `col` colonias, `pla` planetas no colonizados, `riv` puestos rivales, `x`/`c`/`r`/`s` tipos de misión) y `MPFL` (los dos grupos, `v` Lugares y `m` Misiones, cada uno con sus pastillas: clave, texto y color) · `MPFO` (grupo desplegado: `v`, `m` o null) · `MPT` (intervalo) · `MPC` (caché de posiciones) · `MPQ` (firma de lo pintado) · `MPG`/`MPP` (gesto y punteros activos) · `MPB` (caché del fondo, por semilla y `MPH`); ninguno se guarda
@@ -384,6 +401,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `mpPanel()` · S.fleet,S.mis,S.cs,S.tech,S.known,S.rk · tarjeta del planeta o zona tocados ('' si no hay; zona con niebla: «Explorar zona (tiempo)» con `exOpen` y cancelar si hay misión) con los mismos botones y motivos que `mapView` (planetas: Ir a la colonia —cierra el mapa—, Explorar, Colonizar, cancelar) y `raidView` (puestos: Explorar, Saquear, Diplomacia, cancelar), más dificultad (`exDf`); la lógica de botones está duplicada de esas dos vistas · → U,P,need,wrP,cxPct,cxN,rdDef,rdN,exDf,rcEx,dpEx,planet,semC,fmtT · una zona desvelada con rasgo muestra `ztPn` (zones.js) en vez del panel de niebla; las desveladas sin rasgo no se seleccionan · → ztPn,ztTg
 - `mpOpen()` · crea `#mpo` (capa a pantalla completa: mapa, arriba a la izquierda `.mph` con la línea de alcance/misiones/colonias `mpIn` y los botones de grupo `#mpf` (`mpPills`), ✕, botones ＋ － (solo con ratón: en táctiles se omiten, `matchMedia('(pointer:coarse)')`) y 🎯, y panel inferior `#mpan`) y arranca `mpLive` · `mpClose()` · quita `#mpo` · `mpRef()` · repinta mapa, panel y línea sin tocar el zoom (quita `MPN` si su misión ya no está o está oculta, y `MPS` si una pastilla lo oculta o si es una zona desvelada sin rasgo, `ztZ`) · `mpSg()` · firma de misiones, flota y planetas · → mpSvg,mpPanel,mpApply
 - `mpLive()` · cada segundo mueve y orienta las naves de las misiones en vuelo (`mpSh`), pone los tiempos de `[data-end]` del panel y repinta (`mpRef`) si cambia la firma, sin modal encima ni gesto en curso; se para solo cuando `#mpo` ya no está (como `statsLive`) · `mpSel(id)` · tocar otra vez el mismo planeta, o el vacío, quita la selección (también la de la nave) · `mpSelN(k)` · selecciona o quita la nave de la misión `k` y quita el planeta · `mpApply()` · pone el viewBox según el tamaño de la capa y guarda la escala en `MPGS` y hace que los planetas, nombres, insignias y naves crezcan con el zoom (7 px de radio en pantalla con zoom ×1, 15 px con ×5) · `mpCl()` `mpZ(f)` `mpCen()` · zoom, límites y centrar (en el planeta tocado, o vista completa) · `mpDn` `mpMv` `mpUp` `mpWh` `mpD` · punteros: un dedo arrastra, dos dedos hacen zoom, un toque sin mover selecciona el planeta o la nave (`data-mn`) de debajo
+- v210: `mpXY(id)` usa `fgC(id−1000)` para ids ≥ 2000 · `mpSvg` añade `ivBd(z,i,d)` tras `ztBd` en las zonas desveladas · `mpPanel` devuelve `ivPn(u)` si `u.iv` · `mpRef` no quita `MPS` ≥ 2000 mientras el punto exista · `mpSg` incluye `S.iv.pts` · `mpIn` añade « · Incursión N» · `mpShip` dice «Atacando» en misiones a puntos (`m.to` ≥ 2000)
 
 ## city.js
 - `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
@@ -475,6 +493,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `render()` · guarda `#app.scrollTop` antes de repintar y lo restaura al final (v174; el scroll no se mueve solo) · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · cabecera: `v${BUILD}` junto al estado de guardado (v155) · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
 - `avTx(s)` · texto corto de un tiempo (45 s, 3 min, 2 h) · `avSet(b,c,p)` · añade « · en X» / «Sube el Almacén» / «Sin producción» al botón deshabilitado por recursos (solo `build`, `research`, `ship`, sin hijos); guarda el texto original en `data-t0` y lo restaura al poder pagar · → avT,avTx
+- v210: `render()` pone o quita la clase `inv` de `<html>` según `ivOn()` y pinta `ivTop()` en la fila del Arca y la red
 
 ## main.js
 - (arranque) setInterval(()=>tick(),1000);

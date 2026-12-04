@@ -21,7 +21,7 @@ for(let it=0;it<8&&n>1;it++)for(let i=0;i<n;i++){const j=(i+1)%n,gp=(a[j][1]-a[i
 a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
 MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);MPC={k,p};return p};
 const mpDur=m=>m.k==='s'?spT(m.to):m.k==='b'?0:Math.ceil(U(m.to).dist*20/(1+LVP.pv*S.tech.p))*(m.k==='r'?2:1);
-const mpXY=id=>mpPos()[id]||fgC(id);
+const mpXY=id=>mpPos()[id]||fgC(id>=2000?id-1000:id);
 /* Nave de una misión de vuelta (`k:'b'`): sale del objetivo y llega a casa en `end`. `st` (cuándo empieza a volver; lo pone `recall`) da la duración de la vuelta; la distancia ya recorrida al cancelar sale de ella y del tiempo de ida (misma fórmula que `rcT`), así que la nave va a la misma velocidad que a la ida. Las antiguas sin `st` no se dibujan. */
 const mpBk=(m,a,b,now)=>{const d=(m.end-m.st)/1000,t=Math.ceil(U(m.to).dist*20/(1+LVP.pv*S.tech.p));if(!(d>0)||!(t>0))return null;const f=Math.min(1,d/t)*Math.max(0,Math.min(1,(m.end-now)/(d*1000)));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+180]};
 const mpDot=(m,now)=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to),d=mpDur(m);if(!a||!b)return null;if(m.k==='b')return mpBk(m,a,b,now);if(!d)return null;const f0=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));let f=f0;if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+(m.k==='r'&&f0>=.5?180:0)]};
@@ -46,7 +46,7 @@ let s=`<svg id=mpsvg viewBox="${-MPH} ${-MPH} ${2*MPH} ${2*MPH}" onpointerdown="
 s+=mpBg();const g=FGON?fgGeo():null,rv=g?fgRv():null;
 if(g){s+=`<defs><pattern id="fgp" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="14" height="14" fill="#070c18"/><rect width="5" height="14" fill="#0d1628"/></pattern></defs>`;
 g.z.forEach((z,i)=>{const d='M'+z.po.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z',sl=MPS===z.id;
-s+=rv.has(i)?`<path d="${d}" fill="#13233f" fill-opacity=".35" stroke="#4a6aa3" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>`+ztBd(z,i):`<path data-pid="${z.id}" d="${d}" fill="url(#fgp)" stroke="${sl?'#fff':'#4a5d85'}" stroke-width="${sl?2.5:1.5}" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`})}
+s+=rv.has(i)?`<path d="${d}" fill="#13233f" fill-opacity=".35" stroke="#4a6aa3" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>`+ztBd(z,i)+ivBd(z,i,d):`<path data-pid="${z.id}" d="${d}" fill="url(#fgp)" stroke="${sl?'#fff':'#4a5d85'}" stroke-width="${sl?2.5:1.5}" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`})}
 for(let d=1;d<=MPM;d++)s+=`<circle r="${d*MPR}" fill="none" stroke="#2a3b5e" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><text data-t="1" data-x="3" data-y="${-d*MPR-3}" font-size="12" fill="#5b6d92">${d}</text>`;
 s+=`<path fill-rule="evenodd" fill="#05080f" fill-opacity=".55" pointer-events="none" d="M-2000-2000H2000V2000H-2000Z M${rg} 0A${rg} ${rg} 0 1 0 ${-rg} 0A${rg} ${rg} 0 1 0 ${rg} 0Z"/><circle r="${rg}" fill="none" stroke="#5be3b0" stroke-opacity=".4" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
 S.mis.forEach(m=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to);if(a&&b&&mpSm(m))s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${MPK[m.k]||MPK.b}" stroke-opacity=".6" stroke-dasharray="${m.k==='b'?'2 4':'5 4'}" vector-effect="non-scaling-stroke" pointer-events="none"/>`});
@@ -58,11 +58,12 @@ return s+'</svg>'}
 /* Misión de cualquier tipo por su clave `to_end` (también las de vuelta `k:'b'`). */
 const mpMis=k=>S.mis.find(m=>m.to+'_'+m.end===k&&mpSm(m));
 /* Panel de la nave tocada: tipo de misión, objetivo, unidades, tiempo restante (lo cuenta mpLive con `data-end`) y el botón de cancelar de siempre (rcEx; los suministros y las de vuelta no se cancelan). */
-function mpShip(m){const b=m.k==='b',y=b?m.w:m.k,L={x:'Explorando',c:'Colonizando',r:'Saqueando',s:'Suministros'},n=m.n||1,tg=m.k==='s'?`${U(m.o!=null?m.o:0).name} → ${U(m.to).name}`:rcNm(m),
+function mpShip(m){const b=m.k==='b',y=b?m.w:m.k,L={x:'Explorando',c:'Colonizando',r:m.to>=2000?'Atacando':'Saqueando',s:'Suministros'},n=m.n||1,tg=m.k==='s'?`${U(m.o!=null?m.o:0).name} → ${U(m.to).name}`:rcNm(m),
 tx=y==='r'?mTx(m):y==='x'?`${n} explorador${n>1?'es':''}`:y==='c'?`${n} colonizador${n>1?'es':''}`:`${n} nave${n>1?'s':''} de suministros`,t=Math.max(0,Math.ceil((m.end-Date.now())/1000));
 return`<div class=card><div class=pl>${gly('shipm',34,MPK[m.k])}<div><b>${b?'Volviendo de '+tg:(L[m.k]||'En misión')+' · '+tg}</b><div class=st>${tx} · ${b?'Llega a casa':m.k==='r'?'Vuelve':'Llega'} en <span data-end="${m.end}">${fmtT(t)}</span></div></div></div>${m.k==='s'||b?'':`<div style="margin-top:8px">${rcEx(m)}</div>`}</div>`}
 /* Panel del planeta tocado: mismos botones y motivos que mapView (planetas) y raidView (puestos rivales); si hay una nave tocada, el de la nave. */
 function mpPanel(){if(MPN!==null){const m=mpMis(MPN);if(m)return mpShip(m)}const u=MPS!==null&&U(MPS);if(!u)return'';
+if(u.iv)return ivPn(u);
 if(u.zn&&fgIs(u.id))return ztPn(u.id);
 if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:S.fleet.e<1?'Necesitas un explorador':'';
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">${off?`Explorar zona · ${off}`:`Explorar zona (${fmtT(secs)})`}</button>${bm?rcEx(bm):''}</div></div>`}
@@ -79,15 +80,15 @@ else{const k=kn?'c':'x',lab=kn?'Colonizar':'Explorar',have=kn?S.fleet.c:S.fleet.
 const off=bm?`En camino (<span data-end="${bm.end}"></span>)`:fr||(have<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'');
 btn=`<button class=go ${off?'disabled':''} onclick="${k==='c'?`cvOpen(${u.id})`:`exOpen(${u.id})`}">${off?`${lab} · ${off}`:lab+' ('+fmtT(secs)+')'}</button>`+(bm?rcEx(bm):'')}}
 return`<div class=card><div class=pl>${planet(u.id,60,!(own||kn))}<div><b>${tit}</b><div class=st>${inf}</div></div></div>${own?'<div class=tag>Colonizado</div>':''}<div style="margin-top:8px">${btn}</div></div>`}
-const mpIn=()=>{const n=fgZN();return`Alcance ${2+2*S.tech.p} · Misiones ${S.mis.length}/${1+S.tech.m} · Colonias ${S.cs.length}/${1+S.tech.c}${n?` · Zonas con niebla ${n}`:''}`};
-const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.length,(S.fg||[]).length,S.cs.map(c=>c.id+(c.nj?'n':'')),S.fleet.e,S.fleet.c,rdN(S.fleet),S.tech.p,S.tech.m,S.tech.c]);
+const mpIn=()=>{const n=fgZN();return`Alcance ${2+2*S.tech.p} · Misiones ${S.mis.length}/${1+S.tech.m} · Colonias ${S.cs.length}/${1+S.tech.c}${n?` · Zonas con niebla ${n}`:''}${ivOn()?` · Incursión ${S.iv.pts.length}`:''}`};
+const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.length,(S.fg||[]).length,S.cs.map(c=>c.id+(c.nj?'n':'')),S.fleet.e,S.fleet.c,rdN(S.fleet),S.tech.p,S.tech.m,S.tech.c,S.iv&&S.iv.pts.join()]);
 /* Abre el mapa a pantalla completa en su propia capa #mpo (bajo #md, para que las modales de las órdenes se abran encima). */
 function mpOpen(){if(!S)return;let o=$('#mpo');if(!o){o=document.createElement('div');o.id='mpo';document.body.appendChild(o)}
 o.innerHTML=`<div id=mpmap>${mpSvg()}</div><div class=mph><div class=mpi id=mpin>${mpIn()}</div><div class=mpf id=mpf>${mpPills()}</div></div><button class=mpx type=button aria-label=Cerrar onclick="mpClose()">✕</button><div class=mpz>${matchMedia('(pointer:coarse)').matches?'':'<button type=button onclick="mpZ(1.4)">＋</button><button type=button onclick="mpZ(1/1.4)">－</button>'}<button type=button aria-label="Centrar" onclick="mpCen()">${MPIC}</button></div><div id=mpan>${mpPanel()}</div>`;
 MPQ=mpSg();mpApply();if(!MPT)MPT=setInterval(mpLive,1000)}
 function mpClose(){const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null}
 /* Repinta mapa, panel y línea de estado sin tocar el zoom. */
-function mpRef(){if(MPS!==null&&MPS>=1000&&fgIs(MPS)&&!ztZ(MPS))MPS=null;if(MPN!==null&&!mpMis(MPN))MPN=null;if(MPS!==null&&mpPh(MPS))MPS=null;const a=$('#mpmap'),b=$('#mpan'),c=$('#mpin');if(!a)return;a.innerHTML=mpSvg();b.innerHTML=mpPanel();c.textContent=mpIn();mpApply()}
+function mpRef(){if(MPS!==null&&MPS>=1000&&MPS<2000&&fgIs(MPS)&&!ztZ(MPS))MPS=null;if(MPS!==null&&MPS>=2000&&!ivHas(MPS))MPS=null;if(MPN!==null&&!mpMis(MPN))MPN=null;if(MPS!==null&&mpPh(MPS))MPS=null;const a=$('#mpmap'),b=$('#mpan'),c=$('#mpin');if(!a)return;a.innerHTML=mpSvg();b.innerHTML=mpPanel();c.textContent=mpIn();mpApply()}
 /* Cada segundo mueve las naves de las misiones en vuelo, pone los tiempos del panel y repinta si han cambiado misiones, flota o planetas (sin modal encima ni gesto en curso); se para solo cuando el mapa se cierra. */
 function mpLive(){if(!$('#mpo')){clearInterval(MPT);MPT=0;return}if(!S){mpClose();return}const n=Date.now();
 S.mis.forEach(m=>{const e=$('#mpd'+m.to+'_'+m.end),d=mpDot(m,n);if(e&&d)mpSh(e,d)});

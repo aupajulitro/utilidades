@@ -7,7 +7,7 @@ const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/
 const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)));
 const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L))]));
 const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a));
-const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?LVP.ts[0]:1)*(S.bo>Date.now()?1+LVP.bo:1)*(arkBn(p)?1+LVP.ak[0]:1)*ztB(p.id,i)};
+const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?LVP.ts[0]:1)*(S.bo>Date.now()?1+LVP.bo:1)*(arkBn(p)?1+LVP.ak[0]:1)*ztB(p.id,i)*ivB(p.id,i)};
 const lv=(p,k)=>p.dm&&p.dm.includes(k)?0:p.b[k];
 const arkDone=()=>'smchwa'.split('').every(k=>((S.ark||{})[k]||0)>=5),arkBn=p=>arkDone()&&(!p.id||lv(p,'r')>0);
 const rbT=p=>Math.max(0,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-LVP.oc*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?LVP.ak[1]:0)));
@@ -34,11 +34,11 @@ const slots=()=>1+(S.tech.q||0),used=p=>(p.q?1:0)+(p.bq||[]).length,sUsed=p=>(p.
 /* Cola de investigaciones por colonia: `RQN` (3 en total: 1 en curso + 2 en cola), `rqUsed(p)` ocupadas, `rqL(p,k)` nivel que tendrá la tecnología k en esa colonia contando lo en curso y encolado, `rqLab(k,L)` Laboratorio que exige investigar el nivel L+1 (Mantenimiento, al menos 3), `rqOt(p,k)` ¿se investiga o está encolada en otra colonia? */
 const RQN=3,rqUsed=p=>(p.rq?1:0)+(p.rqq||[]).length,rqL=(p,k)=>(S.tech[k]||0)+(p.rq&&p.rq.k===k?1:0)+(p.rqq||[]).filter(i=>i.k===k).length,rqLab=(k,L)=>k==='h'?Math.max(3,L+1):L+1,rqOt=(p,k)=>S.cs.some(c=>c!==p&&(c.rq&&c.rq.k===k||(c.rqq||[]).some(i=>i.k===k)));
 const vb=p=>{const b={...p.b};if(p.q&&!p.q.rep)b[p.q.k]++;(p.bq||[]).forEach(it=>{if(!it.rep)b[it.k]++});return b};
-const need=u=>Math.max(0,Math.ceil((u.dist+ztD(u.id)-2)/2));
+const need=u=>Math.max(0,Math.ceil((u.dist+ztD(u.iv?u.id-1000:u.id)-2)/2));
 /* Rasgos de zona (zones.js, solo en ejecución): ztB(id,i) multiplica la producción de metal (cinturón de asteroides) o de gas (nube de gas) de la colonia `id`; ztD(id) suma distancia a los planetas y puestos de una nebulosa para el alcance (`need`). */
 /* Crecimiento de los puestos rivales: +1 de poder por cada RGR[0] ms (24 h) desde S.rv['p'+id] (o desde el último saqueo, S.wr[..].t, si es más reciente), con tope RGR[1]; se calcula al leer, no se guarda. */
 const RGR=[864e5,3],rdGr=(id,now=Date.now())=>Math.max(0,Math.min(RGR[1],Math.floor((now-Math.max((S.rv||{})['p'+id]||now,((S.wr||{})['p'+id]||{}).t||0))/RGR[0])));
-const rdDef=u=>Math.ceil(u.dist*u.dist/2)+2+rdGr(u.id);
+const rdDef=u=>Math.ceil(u.dist*u.dist/2)+(u.iv?LVP.iv[5]:2+rdGr(u.id));
 const rdPct=(fl,u)=>Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+LVP.ar*(S.tech.a||0))-rdDef(u)))),rdLost=(n,t)=>n*SH[t].ls*(100-Math.round(100*LVP.bf)*(S.tech.f||0))/10000;
 const RDN=10,wrW=(id,now=Date.now())=>{const e=S.wr&&S.wr['p'+id];return e?e.w*Math.max(0,Math.min(1,1-(now-e.t)/864e5)):0},wrP=id=>Math.round(100*(1-Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(id))));
 const rdLoot=(fl,u)=>{const f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id)),mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+LVP.bc*(S.tech.b||0))),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};

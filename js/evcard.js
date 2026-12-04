@@ -13,8 +13,9 @@ cx:{g:'raid',t:'Contraataque rival',l:'Un puesto rival ha decidido que el saqueo
 pir:{g:'ship',t:'Piratas',l:'Siluetas sin bandera acechan en la ruta de exploración. Los piratas no preguntan antes de abordar.'},
 ano:{g:'anomaly',t:'Anomalía detectada',l:'Los instrumentos enloquecen: algo extraño late en el espacio profundo y tus colonias lo notan.'},
 rui:{g:'scout',t:'Ruinas antiguas',l:'Entre columnas rotas y metal olvidado, tus exploradores dan con los restos de una civilización desaparecida.'},
+inv:{g:'alien',t:'Incursión alienígena',l:'De la oscuridad entre galaxias llegan formas que ningún mapa conoce. No piden ni negocian: se instalan en las zonas que ya conoces y apagan todo lo que encuentran a su paso.'},
 /* Solo para las miniaturas del historial (v208); nunca se abren en modal */
-exp:{g:'scout',t:'Exploración',l:''},col:{g:'planet',t:'Colonización',l:''},rai:{g:'raid',t:'Saqueo',l:''},sup:{g:'cargo',t:'Suministros',l:''}};
+exp:{g:'scout',t:'Exploración',l:''},col:{g:'planet',t:'Colonización',l:''},rai:{g:'raid',t:'Saqueo',l:''},sup:{g:'cargo',t:'Suministros',l:''},ivp:{g:'alien',t:'Punto de incursión',l:''}};
 const EVQ=[],EVI=new Set();let EVK='';
 Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='img/events/'+k+'.webp'});
 function evRet(k,pid,x){EVK=k;evShow(k,pid,x);return x}

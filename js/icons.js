@@ -32,7 +32,8 @@ shipm:'<path d="M22 12L10 6 4 4l2 8-2 8 6-2z"/>',
 repeat:'<path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 013-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 01-3 3H4"/>',
 dipl:'<path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M15 9h5v8h-2v3l-3-3h-4v-2"/>',
 tribute:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
-recall:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>'};
+recall:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
+alien:'<path d="M12 3C7 3 4 6.5 4 10.5c0 4.5 3.5 8 6 10h4c2.5-2 6-5.5 6-10C20 6.5 17 3 12 3z"/><path d="M7 10.5c2 .2 3.4 1.4 4 3.2M17 10.5c-2 .2-3.4 1.4-4 3.2"/>'};
 /* Color por defecto de los iconos con significado (el color pasado a gly lo sustituye; el resto hereda el del texto) */
-const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff'};
+const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a'};
 const gly=(k,s,c)=>(c=c||GLC[k],`<svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s||c?` style="${s?`width:${s}px;height:${s}px;`:''}${c?`color:${c}`:''}"`:''}>${GLY[k]||''}</svg>`);

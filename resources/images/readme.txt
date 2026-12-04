@@ -130,7 +130,7 @@ tech	Hallazgo de tecnología	an ancient data tablet with cyan circuit lines glow
 vis	Visita	a small trader spaceship approaching with landing lights on
 rf	Llegan refugiados	a battered small shuttle with a glowing window, one wing damaged
 reb	Ataque separatista	a cracked defensive shield with a raised fist silhouette above it
-cx	Contraataque rival	an enemy warship with amber thrusters firing a beam from the side
+cx	Contraataque rival	an enemy spacewarship with amber thrusters firing a beam from the side
 pir	Piratas	a dark spaceship with a skull-and-crossbones sail emblem
 ano	Anomalía detectada	a swirling purple-cyan energy vortex with a bright core
 rui	Ruinas antiguas	broken stone columns half buried, with a faint cyan glow inside
@@ -138,3 +138,6 @@ exp (nueva)	Exploración	a small scout probe with a cyan scanner beam sweeping a
 col (nueva)	Colonización	a colony ship landing on a planet with a small flag and dome
 rai (nueva)	Saqueo	an attack ship carrying a glowing cargo crate in its claw
 sup (nueva)	Suministros	a cargo freighter with stacked containers flying between two planets
+
+inv (nueva)	Incursión alienígena	a small dark alien scout craft with glowing red lights emerging from a tear of red light in space
+ivp (nueva)	Punto de incursión	a spiky alien beacon crystal pulsing with red light, floating above a planet horizon
