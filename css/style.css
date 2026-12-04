@@ -130,3 +130,4 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 /* Incursión alienígena (invasion.js, v210): con ella activa, render pone la clase `inv` en <html> y el fondo y los paneles se tiñen de un rojizo suave */
 html.inv{--bg:#1b0e15;--pn:#291621;--ln:#4b2a3b}
 html.inv nav{background:#12080d}
+.tab[data-pid="0"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
