@@ -1,5 +1,5 @@
-/* godmode.js — Modo dios (solo pruebas, v212): se abre manteniendo pulsada la pastilla del Hogar; contraseña global (hash en Firebase), interruptores (materiales infinitos, obras/investigaciones/naves y viajes instantáneos), forzar sucesos y sumar materiales a la red.
- * Lee/Escribe: S (recursos, S.net, y lo que escriban evento/visitor/attack al forzarlos); Firebase juego_espacial_modo (solo la contraseña, nunca S). Los interruptores viven en variables de módulo: no se guardan.
+/* godmode.js — Modo dios (solo pruebas, v212): se abre manteniendo pulsada la pastilla del Hogar; contraseña global (hash en Firebase), interruptores (materiales infinitos, obras/investigaciones/naves y viajes instantáneos), forzar sucesos, sumar materiales a la red y volver a ocultar zonas sin colonia (v218).
+ * Lee/Escribe: S (recursos, S.net, y lo que escriban evento/visitor/attack al forzarlos; con «Ocultar zonas», una sola vez y tras confirmar: S.fg, S.known, S.rk, S.po, S.iv); Firebase juego_espacial_modo (solo la contraseña, nunca S). Los interruptores viven en variables de módulo: no se guardan.
  * NO debe: guardar nada en S ni en localStorage, definir reglas o fórmulas, ni aparecer en la guía. */
 const GMS={inf:0,ins:0,trv:0},GMB=1e12,GMI=2e5,GMG='background:#26344f;color:var(--tx)';
 const GMO=[['inf','Materiales infinitos'],['ins','Obras, investigaciones y naves instantáneas'],['trv','Viajes instantáneos']];
@@ -31,6 +31,7 @@ function gmDraw(){if(!S)return;const net=S.cs.some(p=>p.nj);
 gmBody(`<b>Modo dios</b><p class=st>Solo para pruebas: lo que hagas se guarda en la partida. Los interruptores se apagan al recargar.</p>${GMO.map(([k,n])=>`<div class=row style="margin:8px 0"><span>${n}</span><button class="tab${GMS[k]?' on':''}" onclick="gmTog('${k}')">${GMS[k]?'Activado':'Desactivado'}</button></div>`).join('')}
 <p class=st style="margin-top:12px">Forzar un suceso (en la colonia seleccionada; salen al cerrar esta ventana)</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${GME.map(([k,n])=>`<button style="${GMG}" onclick="gmEv('${k}')">${n}</button>`).join('')}</div>
 ${net?`<p class=st style="margin-top:12px">Sumar a la red (metal, cristal y gas, cada uno)</p><div class=btr>${[[1e5,'+100 k'],[1e6,'+1 M'],[1e7,'+10 M']].map(([n,t])=>`<button style="${GMG}" onclick="gmNet(${n})">${t}</button>`).join('')}</div>`:'<p class=st style="margin-top:12px">Esta partida no tiene colonias en red.</p>'}
+<p class=st style="margin-top:12px">Zonas descubiertas</p><button style="${GMG};width:100%" onclick="gmHideAsk()">Ocultar zonas sin colonia</button>
 <p class=st id=gmn style="min-height:16px;color:#6fcf97"></p><div class=btr><button style="${GMG}" onclick="gmOff()">Apagar todo</button><button class=go style="background:#e8a86a" onclick="closeM()">Cerrar</button></div>`)}
 /* Materiales infinitos: se mantienen los recursos en GMB; al apagar, lo inflado se recorta a la capacidad */
 function gmTop(){S.cs.forEach(p=>{const r=R(p);for(const k of'mcg')if(r[k]<GMB)r[k]=GMB})}
@@ -41,6 +42,16 @@ function gmEv(k){if(!GMU||!S||!GME.some(e=>e[0]===k))return;if(k==='rf'&&S.rf)re
 if(k==='vis'||k==='rf')visitor(k);else if(k==='re0'||k==='re1')attack(P(SP),+k[2]);else if(k==='cx0'||k==='cx1')cxHit({from:S.ru[Math.floor(Math.random()*S.ru.length)].id,n:3},+k[2]);
  else if(k==='inv'){if(!ivRun(Date.now(),0,1))return gmNote('No se puede: ya hay una incursión o faltan zonas descubiertas')}else if(k==='po'){if(!poTick(Date.now(),1))return gmNote('No se puede: no hay zonas descubiertas con hueco')}else if(k==='pa'){if(!poAmb(Date.now()))return gmNote('No hay ningún lugar de interés libre: lanza antes una señal')}else evento(Date.now(),0,k);
 gmNote('Lanzado: '+GME.find(e=>e[0]===k)[1]);change()}
+/* Ocultar zonas sin colonia (acción única, no interruptor): devuelve la niebla a las zonas descubiertas que no tienen colonia, como si nunca se hubieran explorado. Se saltan las que tienen una misión en camino hacia ellas, hacia un planeta o hacia un punto de su interior. */
+function gmZ(){const g=fgGeo(),col=new Set(S.cs.map(c=>g.of[c.id])),h=[],b=[];fgRv().forEach(i=>{if(i<1||col.has(i)||!g.z[i])return;
+(S.mis.some(m=>m.to===1000+i||m.to===2000+i||g.of[m.to]===i||(S.po||[]).some(p=>p.id===m.to&&p.z===i))?b:h).push(i)});return{g,h,b}}
+function gmHideAsk(){if(!GMU||!S)return;const{h,b}=gmZ();if(!h.length)return gmNote(b.length?'Nada que ocultar: las zonas sin colonia tienen misiones en camino':'No hay zonas descubiertas sin colonia');
+cfOpen({t:'Ocultar zonas sin colonia',i:`Vuelven a la niebla <b>${h.length}</b> zona${h.length>1?'s':''} sin colonia, con sus planetas y puestos rivales explorados, sus lugares de interés y sus puntos de incursión.${b.length?` Se saltan ${b.length} con misiones en camino.`:''} <b>No se puede deshacer.</b>`,g:'Ocultar',f:gmHide,c:'#ff8a8a'})}
+function gmHide(){if(!GMU||!S)return;const{g,h,b}=gmZ();if(!h.length)return;const hs=new Set(h),inZ=id=>hs.has(g.of[id]);
+S.fg=(S.fg||[]).filter(id=>!hs.has(id-1000));S.known=S.known.filter(id=>!inZ(id));S.rk=S.rk.filter(id=>!inZ(id));
+S.po=(S.po||[]).filter(p=>!hs.has(p.z));poClean();
+if(S.iv&&S.iv.pts.length){const n=S.iv.pts.length;S.iv.pts=S.iv.pts.filter(z=>!hs.has(z));if(!S.iv.pts.length&&n)S.iv.ne=Date.now()+LVP.iv[0]*1000}
+toast('Zonas ocultas: '+h.length+(b.length?' (se saltan '+b.length+' con misiones en camino)':''));change()}
 function gmNet(n){if(!GMU||!S||!S.cs.some(p=>p.nj)||!(n>0))return;for(const k of'mcg')S.net[k]+=n;gmNote('Red: +'+fmt(n)+' de metal, cristal y gas');change()}
 /* Ganchos: advance llama a gmRush (adelanta el fin de lo que está en curso; un elemento de cola por segundo) y tick a gmTick; sin sesión se apaga todo */
 function gmRush(now){if(GMS.ins)S.cs.forEach(p=>{for(const q of[p.q,p.rq,p.sq])if(q&&q.end>now)q.end=now});if(GMS.trv)S.mis.forEach(m=>{if(m.end>now)m.end=now})}
