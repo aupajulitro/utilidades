@@ -260,9 +260,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## history.js
 - `HLBL`
-- `histAdd(k,pid,x,f)` · S.hist · guarda una entrada (`k` n/v/a/c/r/x/s) y deja las 5 últimas de ese tipo; `f` marca refugiados sin decidir
+- `histAdd(k,pid,x,f,e)` · S.hist · guarda una entrada (`k` n/v/a/c/r/x/s) y deja las 5 últimas de ese tipo; `f` marca refugiados sin decidir; `e` (v208, opcional) = subtipo = clave de imagen de `EVT` (storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui, exp, col, rai, sup); lo pasan `evento` (`kd`), `visitor`, `attack`, `cxHit` y `done`/`supDone` de engine (en una exploración con evento, `EVK`) · `HK` (imagen genérica por `k` para entradas antiguas sin `e`) y `hk(e)` (clave de imagen de una entrada; solo acepta claves propias de `EVT`)
 - `histRes(x)` · S.hist · pone el resultado en la última entrada con `f`
-- `histView()` · S.hist · HTML de la lista (5 últimos por tipo: n, v, a, c, r saqueos, x exploración y colonización, s suministros) para la sub-pestaña Eventos de Imperio · → U,fmtT · `histOpen()` · pone `SUBE='h'` y va a Imperio · → go
+- `histView()` · S.hist · HTML de la lista (5 últimos por tipo: n, v, a, c, r saqueos, x exploración y colonización, s suministros) para la sub-pestaña Eventos de Imperio, cada entrada con su miniatura (`evIm(hk(e))`, clase `.hv` de style.css, v208) · → U,fmtT,evIm,EVT · `histOpen()` · pone `SUBE='h'` y va a Imperio · → go
 
 ## stats.js
 - `SK` (['m','c','g']) · `statsTm` (intervalo de repintado; global de módulo, no va en S)
@@ -352,8 +352,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `selPlanet(id)` · localStorage setItem:je_sp · → render
 
 ## evcard.js
-- `EVT` · 11 tipos de evento `{g icono GLY, t título, l texto de ambientación (a aprobar)}`: storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui · `EVQ` (cola, máx. 8) · `EVI` (Set de tipos con imagen `img/events/<tipo>.webp` cargada; se prueba al arrancar); nada se guarda
-- `evShow(k,pid,x)` · con `LOG` activo solo anota `x`; si no, encola (salvo `rf`) y llama a `evNext` · `evRet(k,pid,x)` · igual y devuelve `x` (lo usa `exEvt`)
+- `EVT` · 11 tipos de evento `{g icono GLY, t título, l texto de ambientación (a aprobar)}`: storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui, más exp, col, rai y sup (v208, solo miniaturas del historial: nunca abren modal, sin texto `l`) · `EVK` (último tipo que pasó por `evRet`; lo pone `evRet` y lo lee `done` de engine; no se guarda) · `evIm(k)` · miniatura de 52 px (`.qi`) del tipo `k`: `img/events/<k>.webp` si está en `EVI`, si no su icono `GLY`; la usa `histView` · `EVQ` (cola, máx. 8) · `EVI` (Set de tipos con imagen `img/events/<tipo>.webp` cargada; se prueba al arrancar); nada se guarda
+- `evShow(k,pid,x)` · con `LOG` activo solo anota `x`; si no, encola (salvo `rf`) y llama a `evNext` · `evRet(k,pid,x)` · igual, anota `EVK=k` y devuelve `x` (lo usa `exEvt`)
 - `evNext()` · S.rf · cada segundo (`setInterval` propio): si hay una modal de evento, repinta la cuenta atrás de los refugiados o la cierra si caducaron; si hay otra modal, espera; si no, abre los refugiados pendientes (`S.rf`, con su texto de coste y efecto) o el siguiente de `EVQ` · → evOpen,closeM,P,fmtT
 - `evOpen(k,pid,x)` · modal sobre `#md` (`#evc`, `data-k`): imagen o icono, título, planeta, ambientación y texto; «Entendido» (`evOk`) o, en refugiados, Aceptar / Rechazar (`evRf`) y la clase `evx` que oculta la ✕ · `evOk()` · cierra y pasa al siguiente · `evRf(a)` · cierra y llama a `refugee(a)`
 

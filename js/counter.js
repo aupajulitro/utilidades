@@ -8,7 +8,7 @@ else if(Math.random()>=Math.min(.85,.3+.05*(c.n-2))*(1-defRed(p)))x=`Contraataqu
 else{const pool=R(p),lo={};for(const k of['m','c','g']){lo[k]=Math.floor(pool[k]*.2);pool[k]-=lo[k]}
 const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));let d='';if(ok.length){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{})[k]='c';d=` ${B[k].n} dañado.`}
 x=`Contraataque de ${r} en ${z}: roban ${lo.m} de metal, ${lo.c} de cristal y ${lo.g} de gas.${d}`}
-S.ev=x;histAdd('c',p.id,x);evShow('cx',p.id,x)}
+S.ev=x;histAdd('c',p.id,x,0,'cx');evShow('cx',p.id,x)}
 function cxRun(now,dt){if(!S.cx.length)return false;
 if(dt>120){S.cx.forEach(c=>{if(c.end<=now)c.end=now+120000});return false}
 let ch=false;S.cx=S.cx.filter(c=>{if(c.end>now)return true;ch=true;cxHit(c);return false});return ch}

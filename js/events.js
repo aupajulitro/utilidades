@@ -11,7 +11,7 @@ if(w||!ok.length)S.ev=`Cae un meteorito cerca de ${n}${w?': la estación de vigi
 else{const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{})[k]='m';S.ev=`Un meteorito impacta en ${n}: ${B[k].n} dañado.`}}
 else if(t){kd='tech';S.tech[t]++;S.ev=`Hallazgo en ${n}: unos restos antiguos te dan ${T[t].n} nivel ${S.tech[t]} gratis.`}
 else{kd='find';const g={};for(let i=0;i<3;i++){g['mcg'[i]]=Math.round(LVP.ei[2]*prod(p,i));R(p)['mcg'[i]]+=g['mcg'[i]]}S.ev=`Hallazgo en ${n}: encuentras ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
-histAdd('n',p.id,S.ev);evShow(kd,p.id,S.ev);return true}
+histAdd('n',p.id,S.ev,0,kd);evShow(kd,p.id,S.ev);return true}
 /* Evento al explorar con éxito (prob. exEvP en rules): piratas (LVP.pi: 25 % - 3 pts x Espionaje; roban LVP.ro; solo en planetas y puestos, to<1000; en zonas no hay), anomalía o ruinas (reparto LVP.ra: 40:35; duraciones LVP.an y LVP.rn; bono LVP.bo). Devuelve el texto ('' si no hay evento); lo anota done en el historial y el aviso. */
 function exEvt(to,end){if(Math.random()>=exEvP())return'';const es=S.tech.s||0,p=S.cs[0],n=U(p.id).name;
 if(to<1000&&Math.random()*100<LVP.pi[0]-LVP.pi[1]*es){if(S.sh>0)return evRet('pir',p.id,'Unos piratas rondaban la ruta, pero tu escudo los ha ahuyentado.');const f=Math.max(LVP.ro[2],LVP.ro[0]-LVP.ro[1]*es)/100,l={};for(const k of['m','c','g']){l[k]=Math.floor(R(p)[k]*f);R(p)[k]-=l[k]}return evRet('pir',p.id,`Piratas en la ruta: roban ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas de ${n}.`)}

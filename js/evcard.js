@@ -1,6 +1,6 @@
 /* evcard.js — Modal de evento (v207): cada evento que llega (natural, visita, refugiados, ataque rebelde, contraataque, hallazgo de exploración) se ve en una modal sobre #md con imagen, título, texto de ambientación y el texto real del suceso; salta sola al llegar o, si había otra modal abierta, en cuanto se cierre.
  * Lee: S.rf (refugiados pendientes), P, U. Estado propio (cola EVQ, imágenes EVI): nada se guarda. Los refugiados los resuelve refugee (actions) y se reabren solos al entrar si siguen pendientes.
- * NO debe: tocar S, colas, reglas, guardado ni localStorage. Los textos de EVT (t y l) son nuevos, a aprobar. */
+ * NO debe: tocar S, colas, reglas, guardado ni localStorage. Los textos de EVT (t y l) son nuevos, a aprobar. Desde v208 evIm(k) pinta la miniatura de un tipo (la usa history.js) y EVK anota el último tipo que pasó por evRet (lo lee done de engine para el historial). */
 const EVT={
 storm:{g:'storm',t:'Tormenta solar',l:'Una marea de partículas barre el cielo y los sensores aúllan. Hasta que amaine, las minas trabajarán a ritmo lento.'},
 met:{g:'warn',t:'Meteorito',l:'Una roca errante cruza la órbita sin avisar. Los centinelas apenas tienen tiempo de mirar hacia arriba.'},
@@ -12,10 +12,13 @@ reb:{g:'shield',t:'Ataque separatista',l:'Se oyen gritos en las calles de la col
 cx:{g:'raid',t:'Contraataque rival',l:'Un puesto rival ha decidido que el saqueo no quedará sin respuesta. Sus naves llegan con las luces apagadas.'},
 pir:{g:'ship',t:'Piratas',l:'Siluetas sin bandera acechan en la ruta de exploración. Los piratas no preguntan antes de abordar.'},
 ano:{g:'anomaly',t:'Anomalía detectada',l:'Los instrumentos enloquecen: algo extraño late en el espacio profundo y tus colonias lo notan.'},
-rui:{g:'scout',t:'Ruinas antiguas',l:'Entre columnas rotas y metal olvidado, tus exploradores dan con los restos de una civilización desaparecida.'}};
-const EVQ=[],EVI=new Set();
+rui:{g:'scout',t:'Ruinas antiguas',l:'Entre columnas rotas y metal olvidado, tus exploradores dan con los restos de una civilización desaparecida.'},
+/* Solo para las miniaturas del historial (v208); nunca se abren en modal */
+exp:{g:'scout',t:'Exploración',l:''},col:{g:'planet',t:'Colonización',l:''},rai:{g:'raid',t:'Saqueo',l:''},sup:{g:'cargo',t:'Suministros',l:''}};
+const EVQ=[],EVI=new Set();let EVK='';
 Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='img/events/'+k+'.webp'});
-function evRet(k,pid,x){evShow(k,pid,x);return x}
+function evRet(k,pid,x){EVK=k;evShow(k,pid,x);return x}
+function evIm(k){const e=EVT[k];return `<div class=qi>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div>`}
 function evShow(k,pid,x){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x});evNext()}
 const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));
 function evNext(){if(!S||LOG)return;const md=$('#md'),open=md.style.display==='flex',c=open&&$('#evc');
