@@ -7,14 +7,16 @@ const PD={ano:'Los instrumentos captan una señal que no encaja con nada conocid
 function poU(id){const p=(S.po||[]).find(x=>x.id===id);return p?{id,name:(p.pir?'Puesto pirata':PN[p.k])+' '+(id-2999),dist:p.dist,rich:p.rich,dp:p.pir?LVP.po.dp:0,po:1,k:p.k,pir:p.pir?1:0,z:p.z,t:p.t}:{id,name:'Lugar de interés',dist:1,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1}}
 const poXY=id=>{const p=S.po.find(x=>x.id===id);return p?[p.x,p.y]:undefined};
 function poClean(){for(const k in S.rl){const i=+k.slice(1);if(i>=3000&&!S.po.some(p=>p.id===i))delete S.rl[k]}}
-/* Cada llamada de advance: caducan los que nadie ha tocado (no los que tienen una misión en camino) y, cuando toca, aparece uno nuevo en una zona descubierta con hueco; con una ausencia larga solo sale uno */
-function poTick(now){let ch=false;S.po=S.po||[];const n0=S.po.length;
-S.po=S.po.filter(p=>p.t>now||p.t+LVP.po.cd*36e5>now||S.mis.some(m=>m.to===p.id));if(S.po.length!==n0){poClean();ch=true}
-if(now<S.pn)return ch;S.pn=now+(LVP.po.pn[0]+Math.random()*LVP.po.pn[1])*1000;
+/* Cada llamada de advance (con `f`, desde el modo dios, crea uno ya sin mirar S.pn ni las caducidades y sin tocar S.pn; sigue respetando el máximo por zona y devuelve false si no cabe): caducan los que nadie ha tocado (no los que tienen una misión en camino) y, cuando toca, aparece uno nuevo en una zona descubierta con hueco; con una ausencia larga solo sale uno */
+function poTick(now,f){let ch=false;S.po=S.po||[];
+if(!f){const n0=S.po.length;S.po=S.po.filter(p=>p.t>now||p.t+LVP.po.cd*36e5>now||S.mis.some(m=>m.to===p.id));if(S.po.length!==n0){poClean();ch=true}
+if(now<S.pn)return ch;S.pn=now+(LVP.po.pn[0]+Math.random()*LVP.po.pn[1])*1000}
 const g=fgGeo(),zs=Array.from(fgRv()).filter(i=>g.z[i]&&S.po.filter(p=>p.z===i).length<LVP.po.mx);if(!zs.length)return ch;
 const i=zs[Math.floor(Math.random()*zs.length)],z=g.z[i],id=S.pi++,r=rng(id*7919+5),v=z.po[Math.floor(r()*z.po.length)],t=.15+.4*r(),x=z.c[0]+t*(v[0]-z.c[0]),y=z.c[1]+t*(v[1]-z.c[1]),dist=Math.max(1,Math.round(Math.hypot(x,y)/MPR));
 S.po.push({id,z:i,k:PKS[Math.floor(Math.random()*PKS.length)],t:now,x:+x.toFixed(1),y:+y.toFixed(1),dist,rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+dist*.35))))});
 toast('Nueva señal detectada en '+z.name,null,'m');return true}
+/* Modo dios: convierte en puesto pirata el primer punto que no lo sea ni tenga una misión en camino (false si no hay ninguno) */
+function poAmb(now){const p=S.po.find(x=>!x.pir&&!S.mis.some(m=>m.to===x.id));if(!p)return false;p.pir=1;p.t=now;return true}
 /* Llegada de una misión a un punto de interés (engine.done la deriva aquí) */
 function poDone(m){const p=S.po.find(x=>x.id===m.to),u=poU(m.to),Ho=S.cs[0],back=fl=>rdTy().forEach(x=>{S.fleet[x]=(S.fleet[x]||0)+(fl[x]||0)}),rm=()=>{S.po=S.po.filter(x=>x!==p);poClean()};
 if(m.k==='x'){const n=m.n||1;
