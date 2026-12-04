@@ -121,5 +121,7 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 #app{overflow-anchor:none}
 /* Fila de dos botones al principio de Colonia (view): Ver colonia + Arca (Hogar) o Ver colonia + Abandonar colonia (resto), 50 % cada uno, una línea con «…» */
 .btr{display:flex;gap:8px;margin-bottom:8px}.btr>*{flex:1 1 0;min-width:0;margin:0!important}.btr button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Modal de refugiados (evcard.js): sin ✕, hay que decidir */
+#md .evx>.mxw{display:none}
 /* Fichas de puesto rival (raidbar.js): el progreso del planeta es redondo */
 .rbp .pgs{border-radius:50%}

@@ -1,0 +1,30 @@
+/* evcard.js — Modal de evento (v207): cada evento que llega (natural, visita, refugiados, ataque rebelde, contraataque, hallazgo de exploración) se ve en una modal sobre #md con imagen, título, texto de ambientación y el texto real del suceso; salta sola al llegar o, si había otra modal abierta, en cuanto se cierre.
+ * Lee: S.rf (refugiados pendientes), P, U. Estado propio (cola EVQ, imágenes EVI): nada se guarda. Los refugiados los resuelve refugee (actions) y se reabren solos al entrar si siguen pendientes.
+ * NO debe: tocar S, colas, reglas, guardado ni localStorage. Los textos de EVT (t y l) son nuevos, a aprobar. */
+const EVT={
+storm:{g:'storm',t:'Tormenta solar',l:'Una marea de partículas barre el cielo y los sensores aúllan. Hasta que amaine, las minas trabajarán a ritmo lento.'},
+met:{g:'warn',t:'Meteorito',l:'Una roca errante cruza la órbita sin avisar. Los centinelas apenas tienen tiempo de mirar hacia arriba.'},
+find:{g:'reward',t:'Hallazgo',l:'Entre los escombros de un viejo convoy, tus prospectores dan con un alijo olvidado.'},
+tech:{g:'research',t:'Hallazgo de tecnología',l:'Bajo el polvo de unos restos antiguos, tus ingenieros descubren planos que nadie había leído en siglos.'},
+vis:{g:'cargo',t:'Visita',l:'Una luz aparece en la órbita y pide permiso para aterrizar. Vienen de lejos y no llegan con las manos vacías.'},
+rf:{g:'refugee',t:'Llegan refugiados',l:'Una nave maltrecha pide asilo. Sus pasajeros lo han perdido todo y esperan tu palabra. Tienes que decidir.'},
+reb:{g:'shield',t:'Ataque separatista',l:'Se oyen gritos en las calles de la colonia. Los separatistas han pasado a la acción.'},
+cx:{g:'raid',t:'Contraataque rival',l:'Un puesto rival ha decidido que el saqueo no quedará sin respuesta. Sus naves llegan con las luces apagadas.'},
+pir:{g:'ship',t:'Piratas',l:'Siluetas sin bandera acechan en la ruta de exploración. Los piratas no preguntan antes de abordar.'},
+ano:{g:'anomaly',t:'Anomalía detectada',l:'Los instrumentos enloquecen: algo extraño late en el espacio profundo y tus colonias lo notan.'},
+rui:{g:'scout',t:'Ruinas antiguas',l:'Entre columnas rotas y metal olvidado, tus exploradores dan con los restos de una civilización desaparecida.'}};
+const EVQ=[],EVI=new Set();
+Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='img/events/'+k+'.webp'});
+function evRet(k,pid,x){evShow(k,pid,x);return x}
+function evShow(k,pid,x){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x});evNext()}
+const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));
+function evNext(){if(!S||LOG)return;const md=$('#md'),open=md.style.display==='flex',c=open&&$('#evc');
+if(c){if(c.dataset.k==='rf'){const t=$('#evt');if(!S.rf)closeM();else if(t)t.textContent=evLeft()}return}
+if(open)return;
+const f=S.rf;if(f&&f.exp>Date.now()&&P(f.pid)){const r=P(f.pid);evOpen('rf',f.pid,`Aceptarlos cuesta ${f.c.m} de metal, ${f.c.c} de cristal y ${f.c.g} de gas, pero reduce la rebelión del planeta (−${LVP.rg[0]}% ahora${r.rb0>0?' y −'+LVP.rg[1]+'% de forma permanente en su base':''}). Si no respondes, se marchan: <span id=evt>${evLeft()}</span>.`);return}
+const e=EVQ.shift();if(e)evOpen(e.k,e.pid,e.x)}
+function evOpen(k,pid,x){const e=EVT[k],rf=k==='rf',m=$('#md');m.style.display='flex';
+m.innerHTML=`<div class="card${rf?' evx':''}" id=evc data-k=${k} style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div><b style="font-size:18px">${e.t}</b>${pid!=null&&U(pid)?`<div class=st>${U(pid).name}</div>`:''}<p style="font-style:italic">${e.l}</p><p style="color:var(--tx)">${x}</p>${rf?`<div class=row><button class=go onclick="evRf(1)">Aceptar</button><button class=go style="background:#ff8a8a" onclick="evRf(0)">Rechazar</button></div>`:`<button class=go onclick="evOk()">Entendido</button>`}</div>`}
+function evOk(){closeM();evNext()}
+function evRf(a){closeM();refugee(a)}
+setInterval(evNext,1000);
