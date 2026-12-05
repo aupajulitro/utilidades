@@ -1,11 +1,11 @@
 /* raidbar.js — Fichas de puesto rival de Saqueos por casillas cuadradas (`rbCard`, lo pinta `raidView`): altura fija: cabecera con Defensa, Desgaste y Contraataque a la derecha, rasgo de zona (o «Sin rasgo de zona»), descripción literaria de alto fijo (`rbDs`, sale del id) y solo iconos (explorar/saquear, diplomacia, tributo, cancelar misión) con una línea de estado con cuenta atrás; tocar una casilla verde abre la modal de siempre, una gris dice el motivo con `toast`.
- * Lee: S.ru, S.rk, S.mis, S.fleet, S.tech (vía need, rdN, cxPct, cxN, rdDef, rdGr, wrP, tbW, tbWhy, rcOff). Escribe: nada; las acciones las hacen `openRaid`, `exOpen`, `dpOpen`, `tbOpen`, `rcOpen`. Sin estado propio.
+ * Lee: S.ru, S.rk, S.mis, p.fl, S.tech (vía need, rdN, cxPct, cxN, rdDef, rdGr, wrP, tbW, tbWhy, rcOff). Escribe: nada; las acciones las hacen `openRaid`, `exOpen`, `dpOpen`, `tbOpen`, `rcOpen`. Sin estado propio.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas. `rbCard(u,1)` (v224) la usa `mpPanel` del mapa, sin la descripción con «Saqueable» (amarillo) junto a la distancia si está explorado y con el rombo ámbar en la esquina inferior derecha del planeta, como en el mapa; `dpEx`, `tbEx` y `rcEx` siguen existiendo (`dpEx` y `tbEx` ya sin uso; `rcEx` lo usan los paneles de nave y de zona del mapa). */
 const RBS={ok:'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788',off:'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58',run:'background:#f2c94c;color:#0b1220;border:2px solid #f2c94c',red:'background:#2a1418;color:#ff8a8a;border:2px solid #ff8a8a'};
 const rbM=id=>S.mis.find(m=>m.to===id);
 /* Estado de la casilla k del puesto id: [ok|off|run|red, motivo]; k: r = explorar o saquear, d = diplomacia, t = tributo, c = cancelar misión */
 function rbAct(id,k){const u=U(id),kn=S.rk.includes(id),bm=rbM(id);
-if(k==='r'){if(bm)return['run','Misión en curso'];const o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<need(u)?`Fuera de alcance: Propulsión ${need(u)}`:kn?(rdN(S.fleet)<1?'Necesitas corsarios':''):(S.fleet.e<1?'Necesitas un explorador':'');return o?['off',o]:['ok','']}
+if(k==='r'){if(bm)return['run','Misión en curso'];const o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<need(u)?`Fuera de alcance: Propulsión ${need(u)}`:kn?(rdN(selFl())<1?'Necesitas corsarios':''):(selFl().e<1?'Necesitas un explorador':'');return o?['off',o]:['ok','']}
 if(k==='d'){return cxPct(cxN(id)+1)>0?['ok','']:['off','Sin riesgo de contraataque']}
 if(k==='t'){const w=tbWhy(id);return w?['off',w]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}

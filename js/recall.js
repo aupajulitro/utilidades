@@ -1,5 +1,5 @@
 /* recall.js — Cancelar misiones en vuelo (explorar, colonizar, saquear): botón en Flota → Misiones en curso + modal de confirmación; la misión pasa a una de vuelta (k:'b') que dura el tiempo ya recorrido y al llegar devuelve naves y recursos; guarda `st` (cuándo empieza a volver) para que el mapa la dibuje.
- * Lee/Escribe: S.mis, S.fleet y recursos del planeta de origen (vía R). Estado propio de sesión, no se guarda: RCM (misión del modal abierto).
+ * Lee/Escribe: S.mis, la flota (p.fl) y los recursos del planeta de origen (vía R). Estado propio de sesión, no se guarda: RCM (misión del modal abierto).
  * NO debe: tocar colas, Firebase ni fórmulas de rules. Acoplamientos: toast, change, closeM (como dismantle/convoy); engine→rcDone.
  */
 let RCM=null;
@@ -17,7 +17,7 @@ function rcSend(){const r=RCM;RCM=null;closeM();if(r)recall(r.to,r.end)}
 function recall(to,end){const m=rcFind(to,end);if(!m||rcOff(m))return;const t=Date.now(),el=Math.round(rcEl(m)),r={k:'b',w:m.k,to:m.to,st:t,end:t+el*1000};for(const x of['n','f','res','o'])if(m[x]!=null)r[x]=m[x];S.mis[S.mis.indexOf(m)]=r;
 toast(`Misión cancelada (${RCK[m.k]} de ${rcNm(m)}): vuelven en ${fmtT(el)}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
 function rcDone(m){const nm=rcNm(m);let t;
-if(m.w==='r'){const fl=mFl(m);rdTy().forEach(x=>{S.fleet[x]=(S.fleet[x]||0)+(fl[x]||0)});t=`La flota de saqueo ha vuelto de ${nm}`}
-else if(m.w==='x'){S.fleet.e+=m.n||1;t=m.n>1?`Los ${m.n} exploradores han vuelto de ${nm}`:`El explorador ha vuelto de ${nm}`}
-else{S.fleet.c+=m.n||1;t=m.n>1?`Los ${m.n} colonizadores han vuelto de ${nm}`:`El colonizador ha vuelto de ${nm}`;if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];t+=`; los recursos vuelven a ${U(o.id).name}`}}
+if(m.w==='r'){const fl=mFl(m),f=mOr(m).fl;rdTy().forEach(x=>{f[x]=(f[x]||0)+(fl[x]||0)});t=`La flota de saqueo ha vuelto de ${nm}`}
+else if(m.w==='x'){mOr(m).fl.e+=m.n||1;t=m.n>1?`Los ${m.n} exploradores han vuelto de ${nm}`:`El explorador ha vuelto de ${nm}`}
+else{mOr(m).fl.c+=m.n||1;t=m.n>1?`Los ${m.n} colonizadores han vuelto de ${nm}`:`El colonizador ha vuelto de ${nm}`;if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];t+=`; los recursos vuelven a ${U(o.id).name}`}}
 toast(t,null,'f')}

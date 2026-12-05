@@ -107,8 +107,8 @@ h+=L<mx?infoBox(`Nivel siguiente (${L+1})`,eff(L+1),infoUnB(p,k,L+1),RQ(p,k,L+1)
 infoOpen(bic(k,L,dm),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h)}
 const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b>${a.filter(Boolean).map(x=>x.startsWith('<div')?x:`<p>${x}</p>`).join('')}</div>`;
 /* Modal de una nave del Astillero (la ⓘ de sus tarjetas): como infoB/infoT, pero sin niveles: cuántas tienes, lo que hacen con tus mejoras y lo que cuesta y exige construirla. Solo lectura. */
-function infoS(t){const p=P(SP),d=SH[t];if(!p||!d)return;const hm=S.fleet[t]||0,tt=statsFl(t),a=S.tech.a||0,b=S.tech.b||0,s=lv(p,'s');
-const st=[`En casa: <b>${hm}</b> · en vuelo: <b>${tt-hm}</b> · total: <b>${tt}</b>`];
+function infoS(t){const p=P(SP),d=SH[t];if(!p||!d)return;const hm=p.fl[t]||0,tt=statsFl(t),a=S.tech.a||0,b=S.tech.b||0,s=lv(p,'s');
+const st=[`En este planeta: <b>${hm}</b> · en otros planetas o en vuelo: <b>${tt-hm}</b> · total: <b>${tt}</b>`];
 if(d.pw)st.push(`Poder ${infN(d.pw*(1+LVP.ar*a))} · carga ${fmt(Math.round(d.cg*(1+LVP.bc*b)))} (con tus mejoras).`,`Si un saqueo falla, se pierde un ${Math.round(100*rdLost(1,t))} % de las naves de este modelo enviadas (con tu Blindaje).`);
 if(t==='e')st.push(`Éxito por unidad: <b style="color:${semC(Math.round(100*exPc('x',0,1)),70,40)}">${Math.round(100*exPc('x',0,1))} %</b> en un planeta de dificultad 1 (con tu Espionaje); baja ${Math.round(100*LVP.xd)} puntos por cada punto más de dificultad.`);
 if(t==='c')st.push(`Éxito por unidad: <b style="color:${semC(Math.round(100*exPc('c',0,1)),70,40)}">${Math.round(100*exPc('c',0,1))} %</b> en un planeta de dificultad 1 (con tu Colonización); baja ${Math.round(100*LVP.xd)} puntos por cada punto más de dificultad.`,cvMax()?`Puede llevar hasta ${fmt(cvMax())} de cada recurso (Convoyes de colonización).`:'Sin Convoyes de colonización no lleva recursos.');

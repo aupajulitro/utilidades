@@ -11,7 +11,7 @@ p.sq&&a.push({e:p.sq.end,t:`Construyendo ${SH[p.sq.t].n}`,w:n,pid:p.id,v:'f',i:'
 S.mis.forEach(m=>{const u=U(m.to),oc=m.to>=100&&m.to<1000&&!S.rk.includes(m.to),tk={x:'s',c:'c',r:'r'}[m.k==='b'?m.w:m.k],im=m.k==='s'?sic('s'):tk&&tic(tk);a.push({e:m.end,im:im&&(m.k==='b'?im:prg(im,m.end,mpDur(m))),t:`${{x:'Explorando',c:'Colonizando',r:'Saqueando',s:'Suministrando',b:'Volviendo de'}[m.k]} ${oc?'un puesto rival':u.name}${m.k==='r'?` (${mTx(m)})`:m.k==='s'?spTx(m):m.res?' (con recursos)':''}${exTx(m)}`,w:'Misión',pid:null,v:m.to>=1000?'m':m.to>=100?'r':m.k==='s'?'b':'m',i:m.k==='r'?'raid':m.k==='c'?'planet':m.k==='s'?'cargo':'scout'})});
 a.sort((x,y)=>x.e-y.e);
 return a.length?`<p class=st>En marcha en todos tus planetas: ${a.length}. Toca una para ir a ella.</p>`+a.map(x=>`<div class=card style="cursor:pointer" onclick="goTo(${x.pid===null?'null':x.pid},'${x.v}')"><div class=row><div class=pl>${x.im?`<span class=qi${x.dm?' style="filter:brightness(.45) saturate(.6)"':''}>${x.im}</span>`:`<span style="display:flex;color:#8fa3c8">${gly(x.i,22)}</span>`}<div><b>${x.t}</b><div class=st>${x.w}</div></div></div><span class=lv ${x.e>1e14?'':`data-end="${x.e}"`}>${x.e>1e14?'en cola':''}</span></div></div>`).join(''):'<p class=st>No hay nada en marcha.</p>'}
-function raidView(){let h=`<p class=st>${rdTy().filter(t=>t==='r'||S.fleet[t]>0).map(t=>SH[t].n+'s: '+S.fleet[t]).join(' · ')}${fgNote(1,' · ')}</p>`;
+function raidView(){let h=`<p class=st>${rdTy().filter(t=>t==='r'||selFl()[t]>0).map(t=>SH[t].n+'s: '+selFl()[t]).join(' · ')}${fgNote(1,' · ')}</p>`;
 S.ru.filter(u=>fgVis(u.id)).sort((a,b)=>a.dist-b.dist).forEach(u=>{h+=rbCard(u,1)});return h}
 function msSq(m){const ok='xcr'.includes(m.k)&&!rcOff(m);return`<div role=button aria-label="Cancelar misión" onclick="${ok?`rcOpen(${m.to},${m.end})`:`toast('${m.k==='s'?'Los suministros no se pueden cancelar':'Ya está de vuelta'}')`}" style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[ok?'red':'off']}">${gly('recall',22)}</div>`}
 function missionsView(){return S.mis.length?S.mis.slice().sort((x,y)=>x.end-y.end).map(m=>{const tk={x:'s',c:'c',r:'r'}[m.k==='b'?m.w:m.k],im=m.k==='s'?sic('s'):tk&&tic(tk),ic=m.k==='r'?'raid':m.k==='c'?'planet':m.k==='s'?'cargo':'scout';
@@ -40,7 +40,7 @@ h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,cq,'','','',p.q&&p.q
 else if(V==='i'){const tc=k=>{const L=S.tech[k],Lr=rqL(p,k),mx=T[k].max;
 return card(T[k].n,`Nivel ${L}/${mx}${Lr>L?` (→${Lr})`:''}`,T[k].d,Lr<mx?cost(T[k].b,T[k].f,Lr):null,'','','',(c=>c?prg(tic(k),c.rq.end,tT(k,L,c)):tic(k))(S.cs.find(c=>c.rq&&c.rq.k===k)),Lr<mx?tT(k,Lr,p):0,undefined,undefined,rsBar(p,k,1),TGR.some(g=>g.k===k)?undefined:`infoT('${k}')`,1,1)};h+=TGR.map(g=>lbAcc(g,tc)).join('')}
 else if(V==='f'){for(const t in SH){const d=SH[t],nf=x=>String(+x.toFixed(2)).replace('.',','),ds=d.d+(d.pw?` Con tus mejoras: poder ${nf(d.pw*(1+LVP.ar*(S.tech.a||0)))}, carga ${Math.round(d.cg*(1+LVP.bc*(S.tech.b||0)))}.`:'');
-h+=card(d.n,`Disponibles: ${S.fleet[t]}`,ds,d.b,'','','',p.sq&&p.sq.t===t?prg(sic(t),p.sq.end,tS(t,p)):sic(t),tS(t,p),undefined,undefined,sqBar(p,t)+dsEx(t),`infoS('${t}')`,1)}
+h+=card(d.n,`Disponibles: ${p.fl[t]}`,ds,d.b,'','','',p.sq&&p.sq.t===t?prg(sic(t),p.sq.end,tS(t,p)):sic(t),tS(t,p),undefined,undefined,sqBar(p,t)+dsEx(t),`infoS('${t}')`,1)}
 }
 else if(V==='p'){h+=portView(p,ev)}else if(V==='e'){h+=empireView(p)}
 return h}

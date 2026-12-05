@@ -1,5 +1,5 @@
 /* convoy.js — Colonizar: modal para elegir cuántos colonizadores envías (con el % de éxito) y, con Convoyes de colonización, los recursos que viajan con ellos (cvOpen, cvUpd, cvSend, sobre qtyOpen de ui-core); cvTake los descuenta del planeta de origen.
- * Lee: S.tech, S.fleet y los recursos del planeta seleccionado. Escribe: esos recursos (solo en cvTake). Estado propio: CVM.
+ * Lee: S.tech, p.fl y los recursos del planeta seleccionado. Escribe: esos recursos (solo en cvTake). Estado propio: CVM.
  * NO debe: tocar colas ni guardado, ni definir fórmulas (cvMax y exPc están en rules).
  */
 let CVM=null;
@@ -9,7 +9,7 @@ if(!t)return null;for(const k in r)R(p)[k]-=r[k];return r}
 function cvUpd(){$('#cvl').innerHTML=exLn('c',CVM.to,CVM.n)}
 function cvOpen(to){const mx=cvLim(),u=U(to),tv=fmtT(Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p))),h=U(P(SP).id),rs=cvMax()>0;CVM={to,n:1,r:{m:0,c:0,g:0}};
 qtyOpen({t:`Colonizar ${u.name}`,i:`Envía varias naves para aumentar la probabilidad de éxito. Tiempo de viaje ${tv}.${rs?` Los recursos salen de ${h.name}.`:''}`,
-pre:'<div class=st id=cvl style="margin-bottom:8px"></div>',rows:[{h:'<div class=st>Colonizadores</div>',mt:1,mn:1,mx:()=>S.fleet.c,get:()=>CVM.n,set:v=>{CVM.n=Math.max(1,Math.min(S.fleet.c,Math.floor(+v||1)))}},
+pre:'<div class=st id=cvl style="margin-bottom:8px"></div>',rows:[{h:'<div class=st>Colonizadores</div>',mt:1,mn:1,mx:()=>selFl().c,get:()=>CVM.n,set:v=>{CVM.n=Math.max(1,Math.min(selFl().c,Math.floor(+v||1)))}},
 ...(rs?['m','c','g'].map(k=>({h:`<div class=st style="margin-top:8px">${RN[k]} · disponibles ${fmt(mx[k])}</div>`,mn:0,mx:()=>cvLim()[k],get:()=>CVM.r[k],set:v=>{CVM.r[k]=Math.max(0,Math.min(cvLim()[k],Math.floor(+v||0)))}})):[])],
 gt:'Colonizar',go:'cvSend()',gm:10,u:cvUpd})}
 function cvSend(){const t=CVM.to,n=CVM.n,r={...CVM.r};CVM=null;closeM();send('c',t,r,n)}
