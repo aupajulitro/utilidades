@@ -56,7 +56,7 @@ u:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaci
 d:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${LVT.r(LVP.ut,L)} % más rápidos (se suma a la Universidad).`,
 h:()=>'Puede unirse a la red de recursos compartidos (requiere la tecnología Redes de transporte).',
 o:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,k:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,
-w:L=>`+${Math.round(100*LVP.w*L)} % de defensa sobre el poder de la flota de la colonia (suma con las Torretas). Defensa mínima de ${infN(LVP.dd[0]*L)} aunque no haya flota; frena como mucho un ${Math.round(100*LVP.dx)} % del ataque.`,t:L=>`+${Math.round(100*LVP.t*L)} % de defensa sobre el poder de la flota de la colonia (suma con las Murallas). Defensa mínima de ${infN(LVP.dd[0]*L)} aunque no haya flota; frena como mucho un ${Math.round(100*LVP.dx)} % del ataque.`,
+w:L=>`+${Math.round(100*LVP.w*L)} % de defensa sobre el poder de la flota de la colonia (suma con las Torretas). Defensa mínima de ${infN(LVP.dd[0]*L)} aunque no haya flota.`,t:L=>`+${Math.round(100*LVP.t*L)} % de defensa sobre el poder de la flota de la colonia (suma con las Murallas). Defensa mínima de ${infN(LVP.dd[0]*L)} aunque no haya flota.`,
 p:L=>`Visitas ${Math.round(100*LVP.pt*L)} % más frecuentes, ${Math.round(100*LVP.pm*L)} % más de lo que dejan los mercaderes y menos refugiados.`,
 v:(L,p,q)=>`Preaviso del ${Math.round(100*warnP(q))} % de los eventos de este planeta (la tormenta dura la mitad y el meteorito no hace daño).`,
 r:()=>`+${LVT.p(LVP.ak[0])} % de producción y −${LVP.ak[1]} de rebelión hacia la que tiende el planeta (con el Arca completa).`};

@@ -13,7 +13,7 @@ ${view(p)}
 function tick(skip){gmTick();if(!S)return;if(!skip&&advance(Date.now()))dirty=true,render();
 const p=P(SP),rp=p;
 const nb=$('#obn');if(nb)nb.textContent=obReady()?'¡Recompensa disponible!':'';
-const ri=$('#rbi');if(ri){ri.innerHTML=(p.rb>=40?gly('warn')+' ':'')+`<span style="color:${semC(p.rb,40,50)}">Rebelión ${p.rb.toFixed(0)}% (→ ${rbT(p).toFixed(0)}%)</span> · Defensas −${Math.round(defRed(p)*100)}% a los rebeldes`+(p.rb>50?` · éxito rebelde ${Math.round(rebWin(p)*100)}%`:' · sin ataques')+(S.sh>0?` · ${gly('shield')} ${fmtT(Math.round(S.sh/1000))}`:'')+(lv(p,'v')>0?` · Preaviso ${Math.round(warnP(p)*100)}%`:'')+(p.st>Date.now()?` · ${gly('storm')} tormenta ${fmtT(Math.ceil((p.st-Date.now())/1000))}`:'')}
+const ri=$('#rbi');if(ri){ri.innerHTML=(p.rb>=40?gly('warn')+' ':'')+`<span style="color:${semC(p.rb,40,50)}">Rebelión ${p.rb.toFixed(0)}% (→ ${rbT(p).toFixed(0)}%)</span> · Defensas −${Math.round(defRed(p)*100)}% al daño de los rebeldes · ataque cada ~${fmtT(Math.round(LVP.rk/Math.max(1,p.rb)))}`+(S.sh>0?` · ${gly('shield')} ${fmtT(Math.round(S.sh/1000))}`:'')+(lv(p,'v')>0?` · Preaviso ${Math.round(warnP(p)*100)}%`:'')+(p.st>Date.now()?` · ${gly('storm')} tormenta ${fmtT(Math.ceil((p.st-Date.now())/1000))}`:'')}
 for(let i=0;i<3;i++){const k='mcg'[i],r=R(p)[k],c=capN(p,k),e=$('#rv'+i);if(e){e.textContent=fmt(r)+' / '+fmt(c);e.className=r>=c?'full':'';$('#rp'+i).textContent='+'+prodN(p,i).toFixed(1)+'/s'}}
 document.querySelectorAll('[data-cost]').forEach(b=>{if(!b.dataset.off){const c=JSON.parse(b.dataset.cost);b.disabled=!afford(R(rp),c);avSet(b,c,rp)}});
 document.querySelectorAll('.ch[data-n]').forEach(e=>{const k=e.dataset.k,n=+e.dataset.n,miss=n-R(rp)[k];let t=`${fmt(n)} ${RN[k]}`;
