@@ -70,7 +70,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `exDf(id)` dificultad 1-5 de un planeta (sale de su id; no se guarda) · `exPc(k,id,n)` · S.tech · probabilidad de éxito de explorar (`x`: 50 % + 8 pts × Espionaje) o colonizar (`c`: 40 % + 8 pts × Colonización) con `n` unidades: por unidad, menos 8 pts por punto de dificultad sobre 1 (10 %-90 %); total 1−(1−p)ⁿ, máx. 95 % · `exTx(m)` texto « (N)» de una misión de exploración o colonización con varias unidades · `exAv(L)` dificultad máxima de lo que queda ya explorado al desvelar una zona con Espionaje `L` (L − 1; 0 = nada; la usa `info.js`) · `exAu()` · S.tech · `exAv` con el nivel actual (la usa `fgAu`) · `exEvP()` · S.tech · probabilidad de evento al explorar con éxito: 10 % + 3 pts × Espionaje (10-25 %)
 - v210: `LVP.iv` (data.js, cifras de la incursión alienígena) = [segundos entre comprobaciones 21600, probabilidad .08, zonas descubiertas por punto 2, [mín 2, máx 5] de puntos, penalización de producción .3, defensa extra 4] · `prod` × `ivB(p.id,i)` (invasion.js) · `need(u)` usa `ztD(u.id−1000)` si `u.iv` · `rdDef(u)` = `⌈dist²/2⌉ + LVP.iv[5]` si `u.iv` (sin `rdGr`)
 - v215: `rdDef(u)` suma `u.dp||0` (solo los puestos piratas de poi.js tienen `dp`; en el resto, sin cambio)
-- v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global
+- v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global (en el código solo estuvo desde la v239)
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
@@ -182,6 +182,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `spRp(v)` · casilla «Repetir el envío automáticamente» del modal (`SUM.rp`)
 - `spSend()` · → closeM,sendSupply,rtAdd · si la casilla está marcada y el envío salió, crea la ruta recurrente con la carga y la escolta reales de la misión
 - `spEx(t)` · S.cs,S.fleet,S.mis · botón «Pedir suministros» (lo pinta `view` arriba en Colonia, si hay más de una colonia; en una colonia en red solo pinta las rutas con `rtEx`) (deshabilitado «Pedir suministros · motivo» si la colonia está en red, falta nave, otra colonia o hueco de misión); debajo añade las rutas de la colonia con `rtEx` · → spT,fmtT,rtEx
+- v239: `spOs()` solo devuelve colonias con `fl.s>0` (botones de origen) · `spDraw()` pinta el modal con solo las escoltas (`ESM`) que hay en el origen elegido (`et`); `spOpen` la llama al abrir y `spPick` al cambiar de origen (repinta la modal conservando `SUM`, incluida `SUM.rp`); `spUpd` ignora filas o botones que no existen
 - v238: las naves y la escolta salen de la colonia de origen del modal (`P(SUM.o).fl`): `spOpen` elige por defecto la primera colonia con naves de suministros (distinta del destino), los botones de origen muestran cuántas tiene cada una, las filas de naves y escolta muestran «en el origen» (`#spfs`, `#spf<t>`, las pone `spUpd`; salen siempre las tres escoltas), `spPick` recorta `SUM.n` y `SUM.es` a lo que tiene el nuevo origen y `spUpd` deshabilita Enviar si no tiene naves de suministros · `spEx` exige una nave de suministros en otra colonia
 
 ## routes.js
