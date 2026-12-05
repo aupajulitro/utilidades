@@ -39,7 +39,7 @@ return a}
 function strip(){const a=stripL();return a.length?`<div class=ms>${a.map(([t,e])=>`<span class=ch>${t} · <span data-end="${e}"></span></span>`).join('')}</div>`:''}
 function goTo(pid,v){if(pid!=null&&P(pid)){SP=pid;localStorage.setItem('je_sp',pid)}go(v)}
 function go(v){QO=false;const x=TABMAP[v];if(x){v=x[0];if(v==='p')SUBP=x[1];else SUBE=x[1]}V=v;localStorage.setItem('je_v',v);render();$('#app').scrollTop=0}
-function tabGo(v){if(v==='p')SUBP=tabVis('m')?'c':tabVis('r')?'s':'m';else if(v==='e')SUBE='s';go(v)}
+function tabGo(v){if(v==='p')SUBP=tabVis('m')||tabVis('r')?'c':'m';else if(v==='e')SUBE='s';go(v)}
 function selPlanet(id){QO=false;SP=id;localStorage.setItem('je_sp',id);render()}
 const subTabs=(g,l,c)=>`<div class=tabs style="margin-bottom:8px">${l.map(([k,n])=>`<button class="tab ${k===c?'on':''}" onclick="subGo('${g}','${k}')">${n}</button>`).join('')}</div>`;
 function subGo(g,k){QO=false;if(g==='p')SUBP=k;else SUBE=k;render()}

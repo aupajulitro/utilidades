@@ -1,4 +1,4 @@
-/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Astillero/Puerto/Imperio), portView, empireView, mapView, missionsView, tradeView, queueView, raidView.
+/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Astillero/Puerto/Imperio), portView (sub-pestañas Planetas y Misiones; v228), empireView, mapView, missionsView, tradeView, queueView, raidView.
  * Lee: S. Solo genera HTML con botones onclick hacia actions/raids/trade.
  * NO debe: mutar S directamente.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
@@ -11,8 +11,8 @@ p.sq&&a.push({e:p.sq.end,t:`Construyendo ${SH[p.sq.t].n}`,w:n,pid:p.id,v:'f',i:'
 S.mis.forEach(m=>{const u=U(m.to),oc=m.to>=100&&m.to<1000&&!S.rk.includes(m.to),tk={x:'s',c:'c',r:'r'}[m.k==='b'?m.w:m.k],im=m.k==='s'?sic('s'):tk&&tic(tk);a.push({e:m.end,im:im&&(m.k==='b'?im:prg(im,m.end,mpDur(m))),t:`${{x:'Explorando',c:'Colonizando',r:'Saqueando',s:'Suministrando',b:'Volviendo de'}[m.k]} ${oc?'un puesto rival':u.name}${m.k==='r'?` (${mTx(m)})`:m.k==='s'?spTx(m):m.res?' (con recursos)':''}${exTx(m)}`,w:'Misión',pid:null,v:m.to>=1000?'m':m.to>=100?'r':m.k==='s'?'b':'m',i:m.k==='r'?'raid':m.k==='c'?'planet':m.k==='s'?'cargo':'scout'})});
 a.sort((x,y)=>x.e-y.e);
 return a.length?`<p class=st>En marcha en todos tus planetas: ${a.length}. Toca una para ir a ella.</p>`+a.map(x=>`<div class=card style="cursor:pointer" onclick="goTo(${x.pid===null?'null':x.pid},'${x.v}')"><div class=row><div class=pl>${x.im?`<span class=qi${x.dm?' style="filter:brightness(.45) saturate(.6)"':''}>${x.im}</span>`:`<span style="display:flex;color:#8fa3c8">${gly(x.i,22)}</span>`}<div><b>${x.t}</b><div class=st>${x.w}</div></div></div><span class=lv ${x.e>1e14?'':`data-end="${x.e}"`}>${x.e>1e14?'en cola':''}</span></div></div>`).join(''):'<p class=st>No hay nada en marcha.</p>'}
-function raidView(){let h=`<p class=st>${rdTy().filter(t=>t==='r'||S.fleet[t]>0).map(t=>SH[t].n+'s: '+S.fleet[t]).join(' · ')} · Misiones: ${S.mis.length}/${1+S.tech.m}${fgNote(1,' · ')}</p>`;
-S.ru.filter(u=>fgVis(u.id)).forEach(u=>{h+=rbCard(u)});return h}
+function raidView(){let h=`<p class=st>${rdTy().filter(t=>t==='r'||S.fleet[t]>0).map(t=>SH[t].n+'s: '+S.fleet[t]).join(' · ')}${fgNote(1,' · ')}</p>`;
+S.ru.filter(u=>fgVis(u.id)).sort((a,b)=>a.dist-b.dist).forEach(u=>{h+=rbCard(u,1)});return h}
 function msSq(m){const ok='xcr'.includes(m.k)&&!rcOff(m);return`<div role=button aria-label="Cancelar misión" onclick="${ok?`rcOpen(${m.to},${m.end})`:`toast('${m.k==='s'?'Los suministros no se pueden cancelar':'Ya está de vuelta'}')`}" style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[ok?'red':'off']}">${gly('recall',22)}</div>`}
 function missionsView(){return S.mis.length?S.mis.slice().sort((x,y)=>x.end-y.end).map(m=>{const tk={x:'s',c:'c',r:'r'}[m.k==='b'?m.w:m.k],im=m.k==='s'?sic('s'):tk&&tic(tk),ic=m.k==='r'?'raid':m.k==='c'?'planet':m.k==='s'?'cargo':'scout';
 return`<div class=card><div class=row><div class=pl>${im?`<span class=qi>${m.k==='b'?im:prg(im,m.end,mpDur(m))}</span>`:`<span style="display:flex;color:#8fa3c8">${gly(ic,22)}</span>`}<div><b>${{x:'Explorando',c:'Colonizando',r:'Saqueando',s:'Suministrando',b:'Volviendo de'}[m.k]} ${U(m.to).name}${m.k==='r'?' ('+m.n+')':m.k==='s'?spTx(m):m.res?' (con recursos)':''}${exTx(m)}</b><div class=st>Misión</div></div></div><div style="display:flex;align-items:center;gap:8px"><span class=lv data-end="${m.end}"></span>${msSq(m)}</div></div></div>`}).join(''):'<p class=st>No hay misiones en curso.</p>'}
@@ -20,10 +20,10 @@ function tradeView(p){const ch=(f,cur)=>RS.map(k=>`<button class="tab ${k===cur?
 return `<div class=card><b>Comercio en ${U(p.id).name}</b><p>Los mercaderes cambian recursos con una comisión del ${Math.round(comm()*100)}%. Los valores relativos son: 1 metal, 1,7 cristal y 3,4 gas.</p><div class=st>Dar</div><div class=tabs>${ch('tf',TF)}</div><div class=st>Recibir</div><div class=tabs>${ch('tt',TT)}</div><div class=st>Cantidad (tienes ${fmt(R(p)[TF])})</div><input id=ta type=number inputmode=numeric min=0 value="${TA}" oninput="tin(this.value)"><button class="tab" type=button onclick="tmax()">Todo</button><p id=tp style="margin-top:10px"></p><button class=go onclick="trade()">Cambiar</button></div>`}
 function mapView(){let h='';const tt2={m:0,c:0,g:0},pp=[0,0,0];S.cs.forEach(q=>{for(let i=0;i<3;i++){if(!q.nj)tt2['mcg'[i]]+=R(q)['mcg'[i]];pp[i]+=prod(q,i)}});if(S.cs.some(q=>q.nj))for(const k in tt2)tt2[k]+=S.net[k];
 h+=`<p class=st>Alcance actual: distancia ${2+2*S.tech.p}. Misiones: ${S.mis.length}/${1+S.tech.m}. Colonias: ${S.cs.length}/${1+S.tech.c}.${fgNote(0,' ')}</p>`;
-S.u.filter(u=>u.id&&fgVis(u.id)).forEach(u=>{h+=cbCard(u)});return h+poView()}
-function portView(p,ev){const ss=[];if(tabVis('m'))ss.push(['c','Colonización']);if(tabVis('r'))ss.push(['s','Saqueos']);ss.push(['m','Misiones en curso']);
+S.u.filter(u=>u.id&&fgVis(u.id)).sort((a,b)=>a.dist-b.dist).forEach(u=>{h+=cbCard(u,1)});return h}
+function portView(p,ev){const ss=[];if(tabVis('m')||tabVis('r'))ss.push(['c','Planetas']);ss.push(['m','Misiones en curso']);
 if(!ss.some(([k])=>k===SUBP))SUBP=ss[0][0];
-return `<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="mpOpen()">${gly('map')}Abrir mapa</button>`+(ev||'')+subTabs('p',ss,SUBP)+(SUBP==='c'?mapView():SUBP==='s'?raidView():missionsView())}
+return `<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="mpOpen()">${gly('map')}Abrir mapa</button>`+(ev||'')+subTabs('p',ss,SUBP)+(SUBP==='c'?(tabVis('m')?mapView():'')+(tabVis('r')?raidView():'')+(tabVis('m')?poView():''):missionsView())}
 function empireView(p){const ss=[['s','Estadísticas'],['h','Eventos']];if(tabVis('x'))ss.push(['x','Comercio']);if(tabVis('q'))ss.push(['q','Colas']);
 if(!ss.some(([k])=>k===SUBE))SUBE=ss[ss.length-1][0];
 return subTabs('e',ss,SUBE)+(SUBE==='x'?tradeView(p):SUBE==='q'?queueView():SUBE==='h'?histView():statsView())}
