@@ -27,6 +27,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `SH`
 - `BT` · S.tech · `LVP` cifras por nivel compartidas por las fórmulas y por info.js: `ut` (.08, velocidad de obras, investigaciones y naves por nivel de Universidad y de Fábrica de drones; la usa `ef`), `up` (.05, producción por nivel de ambas; la usa `prod`), `w` (.04) y `t` (.06) (reducción de la victoria rebelde por nivel de Murallas y de Torretas), `dx` (.9, tope; los usa `defRed`) y `cv` (carga de Convoyes por nivel: 0 / 500 / 1.500 / 3.000; la usa `cvAt`), `lb` (.15, tiempo por nivel de Laboratorio y de Astillero; `tT`, `tS`, `infS`), `ee` (.1, producción y velocidad por nivel de Eficiencia; `prod`, `ef`), `oc` (4, rebelión por nivel de Ocio y de Parque; `rbT`), `mt` (.15, tiempo de reparación por nivel de Mantenimiento; `repT`), `rt` ([.85,.03], desgaste del botín: base y suavizado por nivel de Rutas; `rdLoot`, `wrP`), `xb` (.5) y `cb` (.4) (% base de éxito de explorar y de colonizar), `xs` (.08, por nivel de Espionaje y de Colonización), `xd` (.08, por punto de dificultad) y `ev` ([.1,.03], hallazgo al explorar; `exEvP`), `bc` (.25, carga por nivel de Bodegas; `rdLoot`, `statsShips`, `infoS`, `INET.b`), `ar` (.1, poder por nivel de Armamento; `rdPct`, `statsShips`, `infoS`, `INET.a`) y `bf` (.2, naves perdidas menos por nivel de Blindaje; `rdLost`, `INET.f`) `pv` (.25, velocidad de viaje por nivel de Propulsión; `send`, `mpDur`, `mpPanel`, `raid`, `openRaid`, `rcT`, `raidView`, `mapView`, `spT`, `INET.p`), `pt` (.15, visitas por nivel de Puerto comercial; `advance`, `INEB.p`), `pm` (.05, lo que dejan los mercaderes; `visitor`, `INEB.p`), `pr` (.1, refugiados; `visitor`) `cm` ([.2,.03], comisión de los mercaderes: base y puntos por nivel de Tácticas comerciales; `comm`, `INET.x`), `vg` ([.08,.8], preaviso por nivel de Estación de vigilancia y tope; `warnP`, `B.v`), `pi` ([25,3], % base de piratas y puntos por nivel de Espionaje, en enteros; `exEvt`, `INET.s`), `ro` ([12,2,2], % que roban los piratas, puntos por nivel y mínimo), `ra` ([40,35], reparto anomalía:ruinas), `an` ([20,5]) y `rn` ([15,5]) (minutos base y por nivel de Espionaje de la anomalía y de las ruinas), `bo` (.25, bono de producción de la anomalía; `prod`, `exEvt`, `statsTmp`), `sc` (500), `sv` (1,5) y `sr` (riesgos en ruta) de los suministros (`SUC`, `SUR` y `spT` de rules; `SH.s`), `se` ([.08,.8]: fracción relativa que quita cada punto de poder de la escolta a los riesgos `sr` y tope; `supRk`, v187; también en el texto de `SH.s`), `ts` ([.5,600,300]: factor de producción de las minas con tormenta solar, duración en segundos y duración con preaviso; `prod`, `evento`, texto de `view`), `ak` ([.1,10]: bono de producción y puntos de rebelión que quita el Arca completa; `prod`, `rbT`, `B.r`, `INEB.r`), `ea` ([.35,.65,.95]: umbrales del tipo de evento aleatorio; `evento`), `ei` ([1200,1200,600]: segundos mínimos y aleatorios entre eventos y segundos de producción del hallazgo de recursos; `evento`) y `rg` ([8,2], enteros: rebelión que quitan los refugiados acogidos, ahora y en la base; `refugee`, `rfCard`), `zt` ([.25,.25,2]: bono de producción de metal del cinturón de asteroides, bono de gas de la nube de gas y distancia que suma la nebulosa a los planetas y puestos de su zona; `ztB`, `ztD` de zones.js) y `zr` ([.4,.4,.8]: probabilidad de que una zona tenga rasgo y umbrales acumulados del cinturón de asteroides y de la nube de gas sobre una tirada de 0 a 1, el resto es nebulosa; `ztR` de zones.js) · tras `SH`, una línea sustituye el `{s}` de las descripciones de las naves con `pw` por «Poder, carga y pérdida base» leídos de sus campos `pw`, `cg`, `ls` · `LVP` se declara la primera de data.js porque las descripciones de `B` y `T` la usan al cargarse · `LVT` formatos de texto para esas descripciones: `p(x)` porcentaje entero, `n(x)` decimal con coma, `k(n)` miles con punto, `r(x,L)` % de reducción de tiempo de un factor de velocidad `x` en el nivel `L` (`1-1/(1+x·L)`; lo usan las descripciones de Universidad y Fábrica de drones y `INEB.u`/`INEB.d` de info.js)
 - v215: `LVP.po` (data.js, cifras de los puntos de interés) = {pn:[segundos mínimos y aleatorios entre apariciones 1800, 1800], mx:2 por zona, cd:48 horas, pa:.25 emboscada, dp:2 defensa extra del puesto pirata, mn:[20,5] minutos base y por nivel de Espionaje de restos y puesto abandonado, rw:{rui:[1,1,1],res:[2,1,0],aba:[0,1,2]} reparto metal/cristal/gas}
+- v249: sin `SH.s` ni `LVP.sc/sv/sr/se`
 
 ## rules.js
 - `tB(k,L,p)`
@@ -73,7 +74,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `LVP.iv` (data.js, cifras de la incursión alienígena) = [segundos entre comprobaciones 21600, probabilidad .08, zonas descubiertas por punto 2, [mín 2, máx 5] de puntos, penalización de producción .3, defensa extra 4] · `prod` × `ivB(p.id,i)` (invasion.js) · `need(u)` usa `ztD(u.id−1000)` si `u.iv` · `rdDef(u)` = `⌈dist²/2⌉ + LVP.iv[5]` si `u.iv` (sin `rdGr`)
 - v215: `rdDef(u)` suma `u.dp||0` (solo los puestos piratas de poi.js tienen `dp`; en el resto, sin cambio)
 - v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global (en el código solo estuvo desde la v239)
-- v247: `shUn('s')` siempre falso y `shUnT('s')` = «Retirada: ya no se construye» (la nave de suministros ya no se construye; `ship` y `sqWhy` lo respetan)
+- v247 (revertido en v249): `shUn('s')` falso; en v249 desaparece el modelo `s` y `shUn`/`shUnT` vuelven a su forma anterior · v249: se eliminan `SUC`, `SUR`, `spT`, `spTx`, `ESM`, `supPw`, `supRk`
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
@@ -97,6 +98,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v245: `done(m)` tiene la rama `m.k==='t'` → `xfDone(m)` (transfer.js), tras la de suministros
 - v247: `advance` ya no llama a `rtRun`
+- v249: `supDone` eliminada (y la rama `m.k==='s'` de `done`); `SVB` se queda para los traslados
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -184,7 +186,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## supply.js y routes.js (retirados en v247)
 - Fuera de `MODS` y borrados del repo: `SUM`, `spOs`, `spLim`, `spTake`, `spFix`, `spUpd`, `spEs`, `spOpen`, `spDraw`, `spPick`, `spSet`, `spStep`, `spSl`, `spRp`, `spSend`, `spEx`, `rtOf`, `rtP`, `rtAdd`, `rtRun`, `rtEx`, `rtTog`, `rtDel` y `sendSupply` (actions.js) ya no existen. Los textos de este índice que los mencionan (rules, engine, actions, recall, ui-views, v187-v241) son historia.
-- Legado que sigue: `supDone`, `SVB`, `supRk`, `ESM`, `spT`, `spTx`, `SUC`, `SUR`, `rcSp`, `rcSe`, `LVP.sc/sv/sr/se`, `SH.s`; las misiones `k:'s'` y las vueltas `w:'s'` ya en vuelo se resuelven con ellos hasta que desaparezcan.
+- v249: el legado también se eliminó: `supDone`, `rcSe`, `rcSp`, `supRk`, `supPw`, `ESM`, `spT`, `spTx`, `SUC`, `SUR`, `SH.s` y `LVP.sc/sv/sr/se` ya no existen; `prep` elimina las misiones `k:'s'` y las vueltas `w:'s'` (carga y escolta vuelven al origen). Se conservan `SVB` (traslados) y los campos `S.rt`, `p.fl.s`, `S.fleet.s`.
 
 ## recall.js
 - `RCM` (estado del modal: misión elegida por `to` y `end`; no se guarda)
@@ -201,6 +203,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v246: `rcDone` rama `w:'t'` devuelve también `m.res` (carga de la ida cancelada o sobrante de la vuelta de un «ida y vuelta») a `R(mOr(m))` con «; los recursos vuelven a X»; `rcOpen` dice «Los recursos vuelven a X» en los traslados con carga (en los convoyes de colonización, «del convoy»); la vuelta `b`/`w:'t'` no se puede cancelar (`rcFind` solo acepta `x`,`c`,`r`,`t`)
 - v245: `rcFind`, `rcEx` y `rcOpen` aceptan los traslados (`k:'t'`; `RCK.t` «traslado»; texto «Vuelven tus … en T»); `recall` crea la vuelta `k:'b'` con `w:'t'` copiando `n`, `f`, `o`; `rcDone` rama `w:'t'`: devuelve `m.f` a `mOr(m).fl` con aviso «La flota ha vuelto de X»
 - v247: `rcDone` rama `w:'s'` ya no suma `m.n` a `p.fl.s`: las naves de suministros se desguazan al volver (aviso) y la escolta vuelve a `mOr(m).fl`
+- v249: eliminados `rcSe`, `rcSp` y la rama `w:'s'` de `rcDone`
 
 ## transfer.js
 - `XFM` (estado del modal: destino `to`, origen `o`, cantidades por modelo `f`, carga elegida `r {m,c,g}` y `rr`; no se guarda) · `xfN(f)` total de naves de una flota `{modelo:n}` · `xfNm(t,n)` nombre de modelo en singular o plural (`SH[t].pl` si existe) · `xfTx(m)` texto «1 explorador, 3 corsarios» de una misión con `m.f` · `xfTop(m)` modelo con más naves de la misión (la imagen en Colas y Misiones) · `xfRt(r)` texto «900 de metal, 50 de gas» de una carga (v246) · `xfNet(o,d)` ¿origen y destino están los dos en la red? (v246; entonces no hay carga)
@@ -243,6 +246,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v215: `prep` pone `S.po` (valida y deja como mucho 40; ids ≥ 3000, `k` de `PKS`, números finitos), `S.pi` (≥ 3000 y mayor que cualquier id de `S.po`) y `S.pn` (ahora + `LVP.po.pn`)
 - v238: `norm(p)` pone `p.fl` (`e,c,r,f,k,a,s` a 0 por defecto) · `prep` suma `S.fleet` a `p.fl` del Hogar tras `norm` y la deja a cero (idempotente; `S.fleet` sigue existiendo y `okS` la sigue exigiendo)
 - v247: `prep` pone `S.fleet.s` y `p.fl.s` a 0 en cada carga (idempotente) y saca de `p.sq`/`p.sqq` las naves `s` en obra o en cola devolviendo su coste a `R(p)` (`nextShip` arranca la siguiente); la nave de suministros está retirada
+- v249: `prep` además elimina las misiones `k:'s'` y las vueltas `k:'b'` `w:'s'` de `S.mis`: la carga `res` de las `k:'s'` vuelve a `R(mOr(m))` y la escolta `es` de ambas a `mOr(m).fl` (idempotente)
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -333,6 +337,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `statsFl(t)` = `flSum(t)` (todas las colonias) + lo que va en vuelo; la tabla de Naves usa `flSum` como «en casa»
 
 - v245: `statsFl(t)` cuenta también `m.f[t]` de las misiones `k:'t'` (y de sus vueltas `b`/`w:'t'`)
+- v249: `statsFl` ya no cuenta suministros ni escolta de `k:'s'`; la tabla de naves no usa `SUC` (el modelo `s` ya no existe)
+
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
 - `arkV(b)` · `AKV` iconos SVG de las 6 partes (`s`,`m`,`c`,`h`,`w`,`a`), 36 px en 48×48, que pinta la cabecera de `arkCard`; el emoji `i` de `AK` ya no se muestra
@@ -361,6 +367,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `INLS` textos largos de ambientación por nave (solo texto) · `infoBx(t,a)` bloque con título y líneas (las que empiezan por `<div` van sin `<p>`) · `infoS(t)` · S.fleet,S.tech · P(SP) · modal de una nave: imagen `sic`, «Tu flota» (`statsFl`; poder y carga con Armamento y Bodegas; `rdLost`; `exPc` con dificultad 1, coloreado con `semC(pct,70,40)`; `cvMax`; `SUC`, `SUR`) y «Construirla en este planeta» (`chipsS`, `tS`, `lv(p,'s')`, `shUn`/`shUnT`) · → sic,statsFl,rdLost,exPc,cvMax,tS,shUn,shUnT,chipsS,fmtT,fmt,lv,infoOpen
 - v238: `infoS` dice «En este planeta» (`p.fl`), «en otros planetas o en vuelo» y total (`statsFl`)
 - v247: `INET.s` («Puede construir») no lista la nave de suministros
+- v249: `infoS` sin la línea de carga y riesgo de la nave de suministros e `INLS` sin su texto largo
 
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
@@ -411,6 +418,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `selPlanet(id)` · localStorage setItem:je_sp · → render
 
 - v245: `stripL()` pone «Trasladando a X» a los traslados (`t`)
+- v249: `stripL` sin «Suministros a»
+
 ## evcard.js
 - `EVT` · 11 tipos de evento `{g icono GLY, t título, l texto de ambientación (a aprobar)}`: storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui, más exp, col, rai y sup (v208, solo miniaturas del historial: nunca abren modal, sin texto `l`) · `EVK` (último tipo que pasó por `evRet`; lo pone `evRet` y lo lee `done` de engine; no se guarda) · `evIm(k)` · miniatura de 52 px (`.qi`) del tipo `k`: `img/events/<k>.webp` si está en `EVI`, si no su icono `GLY`; la usa `histView` · `EVQ` (cola, máx. 8) · `EVI` (Set de tipos con imagen `img/events/<tipo>.webp` cargada; se prueba al arrancar); nada se guarda
 - `evShow(k,pid,x)` · con `LOG` activo solo anota `x`; si no, encola (salvo `rf`) y llama a `evNext` · `evRet(k,pid,x)` · igual, anota `EVK=k` y devuelve `x` (lo usa `exEvt`)
@@ -470,6 +479,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v240: `mpBk(m,a,b,now)` usa `spT(m.to)` como tiempo de ida para `m.w==='s'` (antes la fórmula de explorar, sin el factor de suministros) · `mpShip` usa `rcSp(m)` en la vuelta de suministros (sin «1 nave» fantasma con `n`=0)
 
 - v245: `MPK.t` y `MPF.t` («Traslados» en el grupo Misiones de `MPFL`); `mpShip` dice «Trasladando · Origen → Destino», usa `xfTx(m)` y lleva `rcEx` (cancelable; la vuelta `b` no); `mpSg` incluye `xfN(selFl())`, así que la casilla de enviar flota del panel se repinta al cambiar la flota
+- v249: sin `MPK.s`, sin pastilla «Suministros» en Misiones (`MPF.s`) y sin ramas `s` en `mpDur`, `mpBk` y `mpShip`
+
 ## city.js
 - `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)
@@ -577,6 +588,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v246: `queueView` y `missionsView` añaden a los traslados « · con recursos» (`m.res`) y « · ida y vuelta» (`m.rr`) tras la lista de naves
 - v245: `queueView`, `missionsView` y `msSq` tratan `k:'t'` (y la vuelta `b`/`w:'t'`): «Trasladando a X (naves)», imagen de la nave más numerosa (`sic(xfTop(m))`, con `prg` en la ida), icono `ship`, sin `exTx`; `msSq` permite cancelar `t`
 - v247: `view` ya no pinta `spEx`/`rtEx` en Colonia y el Astillero salta el modelo `s`
+- v249: `queueView`, `missionsView` y `msSq` sin ramas de suministros (`rcSp`, `spTx`, `sic('s')`)
 
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
