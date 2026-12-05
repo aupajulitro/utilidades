@@ -49,7 +49,7 @@ return`<div class=card><div class=pl>${gly(PIK[kk][0],34,PIK[kk][1])}<div><b>${u
 /* Fichas de Puerto → Colonización (debajo de los planetas): casillas de 44 px con los estilos RBS de raidbar.js */
 const poM=id=>S.mis.find(m=>m.to===id);
 function poAct(id,k){const u=poU(id),bm=poM(id);
-if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u),o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:u.pir?(rdN(selFl())<1?'Necesitas corsarios':''):(selFl().e<1?'Necesitas un explorador':'');return o?['off',o]:['ok','']}
+if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u,SP),o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:u.pir?(rdN(selFl())<1?'Necesitas corsarios':''):(selFl().e<1?'Necesitas un explorador':'');return o?['off',o]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}
 function poSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="poTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22)}</div>`}
 function poTap(k,id){const[s,w]=poAct(id,k),bm=poM(id),u=poU(id);

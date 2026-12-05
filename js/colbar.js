@@ -5,7 +5,7 @@
 function cbAct(id,k){const u=U(id),kn=S.known.includes(id),bm=rbM(id);
 if(k==='g')return['ok',''];
 if(k==='a')return S.mis.some(m=>m.to===id)?['off','No puedes abandonarla con misiones en curso hacia ella']:['red',''];
-if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u),slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c,o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:(kn?selFl().c:selFl().e)<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'';return o?['off',o]:['ok','']}
+if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u,SP),slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c,o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:(kn?selFl().c:selFl().e)<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'';return o?['off',o]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}
 function cbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="cbTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22)}</div>`}
 /* Casilla tocada: verde/roja → su acción o modal; amarilla o gris → motivo */

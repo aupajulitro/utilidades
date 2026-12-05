@@ -14,7 +14,7 @@ const rk=supRk(SUM.es),ne=ESM.reduce((a,t)=>a+SUM.es[t],0),pc=x=>String(Math.rou
 spOs().forEach(c=>{const b=$('#spo'+c.id);if(b)b.className='tab'+(c.id===SUM.o?' on':'')})}
 function spOpen(to){const d=P(to),o=S.cs.find(c=>c.id!==to&&c.fl.s>0);if(!d||d.nj||!o)return;SUM={to,o:o.id,n:1,r:{m:0,c:0,g:0},es:{r:0,f:0,a:0},rp:false};spDraw()}
 function spDraw(){const to=SUM.to,fo=P(SUM.o).fl,et=ESM.filter(t=>(fo[t]||0)>0);
-qtyOpen({sc:1,t:`Pedir suministros para ${U(to).name}`,i:`Carga ${fmt(SUC)} por nave · viaje de ${fmtT(spT(to))}. La escolta es opcional.`,
+qtyOpen({sc:1,t:`Pedir suministros para ${U(to).name}`,i:`Carga ${fmt(SUC)} por nave · viaje de ${fmtT(spT(to,SUM.o))}. La escolta es opcional.`,
 pre:`<div class=st>Enviar desde</div><div class=tabs>${spOs().map(c=>`<button class=tab id=spo${c.id} onclick="spPick(${c.id})">${U(c.id).name}${c.nj?' · red':''} · ${c.fl.s} naves</button>`).join('')}</div><p class=st id=spw></p>`,
 rows:[{h:'<div class=st style="margin-top:8px">Naves de suministros · en el origen <span id=spfs></span></div>',mn:1,mx:()=>P(SUM.o).fl.s,get:()=>SUM.n,set:v=>spSet('n',v),mt:1},
 ...et.map(t=>({h:`<div class=st style="margin-top:8px">Escolta · ${SH[t].n} · en el origen <span id=spf${t}></span></div>`,mn:0,mx:()=>P(SUM.o).fl[t]||0,get:()=>SUM.es[t],set:v=>spEs(t,v),mt:1})),
@@ -26,4 +26,4 @@ function spEs(t,v){SUM.es[t]=Math.max(0,Math.min(P(SUM.o).fl[t]||0,Math.floor(+v
 function spRp(v){if(SUM)SUM.rp=v}
 function spSend(){const s=SUM,l=S.mis.length;SUM=null;closeM();sendSupply(s.to,s.o,s.n,s.r,s.es);if(s.rp&&S.mis.length>l){const m=S.mis[S.mis.length-1];rtAdd(m.to,m.o,m.n,m.res,m.es)}}
 function spEx(t){if(t!=='s')return'';const p=P(SP),off=S.cs.length<2?'Necesitas otra colonia':p.nj?'Esta colonia ya comparte recursos (red)':!S.cs.some(c=>c.id!==p.id&&c.fl.s>0)?'Necesitas una nave de suministros en otra colonia':S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':'';
-return `<button class=go style="margin-bottom:8px" ${off?'disabled':''} onclick="spOpen(${p.id})">${off?`Pedir suministros · ${off}`:`Pedir suministros (${fmtT(spT(p.id))})`}</button>`+rtEx(p)}
+return `<button class=go style="margin-bottom:8px" ${off?'disabled':''} onclick="spOpen(${p.id})">${off?`Pedir suministros · ${off}`:`Pedir suministros (${fmtT(spT(p.id,S.cs.find(c=>c.id!==p.id&&c.fl.s>0).id))})`}</button>`+rtEx(p)}

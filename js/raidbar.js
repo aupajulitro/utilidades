@@ -5,7 +5,7 @@ const RBS={ok:'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-sha
 const rbM=id=>S.mis.find(m=>m.to===id);
 /* Estado de la casilla k del puesto id: [ok|off|run|red, motivo]; k: r = explorar o saquear, d = diplomacia, t = tributo, c = cancelar misión */
 function rbAct(id,k){const u=U(id),kn=S.rk.includes(id),bm=rbM(id);
-if(k==='r'){if(bm)return['run','Misión en curso'];const o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<need(u)?`Fuera de alcance: Propulsión ${need(u)}`:kn?(rdN(selFl())<1?'Necesitas corsarios':''):(selFl().e<1?'Necesitas un explorador':'');return o?['off',o]:['ok','']}
+if(k==='r'){if(bm)return['run','Misión en curso'];const o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<need(u,SP)?`Fuera de alcance: Propulsión ${need(u,SP)}`:kn?(rdN(selFl())<1?'Necesitas corsarios':''):(selFl().e<1?'Necesitas un explorador':'');return o?['off',o]:['ok','']}
 if(k==='d'){return cxPct(cxN(id)+1)>0?['ok','']:['off','Sin riesgo de contraataque']}
 if(k==='t'){const w=tbWhy(id);return w?['off',w]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}

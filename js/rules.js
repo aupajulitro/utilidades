@@ -1,5 +1,5 @@
 /* rules.js — Fórmulas del juego: costes, tiempos, producción, capacidad, rebelión/defensa, requisitos, huecos de cola.
- * Lee: S. Escribe: nada. Sin DOM.
+ * Lee: S (y, solo en ejecución, mpXY y MPR de map.js para la distancia desde una colonia, v241). Escribe: nada. Sin DOM.
  * NO debe: mutar S, llamar a toast/render ni tocar storage.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)));
@@ -34,7 +34,9 @@ const slots=()=>1+(S.tech.q||0),used=p=>(p.q?1:0)+(p.bq||[]).length,sUsed=p=>(p.
 /* Cola de investigaciones por colonia: `RQN` (3 en total: 1 en curso + 2 en cola), `rqUsed(p)` ocupadas, `rqL(p,k)` nivel que tendrá la tecnología k en esa colonia contando lo en curso y encolado, `rqLab(k,L)` Laboratorio que exige investigar el nivel L+1 (Mantenimiento, al menos 3), `rqOt(p,k)` ¿se investiga o está encolada en otra colonia? */
 const RQN=3,rqUsed=p=>(p.rq?1:0)+(p.rqq||[]).length,rqL=(p,k)=>(S.tech[k]||0)+(p.rq&&p.rq.k===k?1:0)+(p.rqq||[]).filter(i=>i.k===k).length,rqLab=(k,L)=>k==='h'?Math.max(3,L+1):L+1,rqOt=(p,k)=>S.cs.some(c=>c!==p&&(c.rq&&c.rq.k===k||(c.rqq||[]).some(i=>i.k===k)));
 const vb=p=>{const b={...p.b};if(p.q&&!p.q.rep)b[p.q.k]++;(p.bq||[]).forEach(it=>{if(!it.rep)b[it.k]++});return b};
-const need=u=>Math.max(0,Math.ceil((u.dist+ztD(u.iv?u.id-1000:u.id)-2)/2));
+/* v241: distancia de viaje desde el origen `o` (id de colonia; sin o o el Hogar = la de siempre). Colonia→Hogar: dist de la colonia; si no, anillos del mapa (mín. 1); en zonas e incursiones se resta la ventaja de borde (anillos al centro − dist de la zona). */
+const dst=(to,o)=>{const u=U(to);if(!o)return u.dist;if(!to)return U(o).dist;const a=mpXY(o),b=mpXY(to);if(!a||!b)return u.dist;const g=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/MPR),e=to>=1000&&to<3000?Math.max(0,Math.ceil(Math.hypot(b[0],b[1])/MPR)-u.dist):0;return Math.max(1,g-e)},travT=(to,o)=>Math.ceil(dst(to,o)*20/(1+LVP.pv*S.tech.p));
+const need=(u,o)=>Math.max(0,Math.ceil(((o?dst(u.id,o):u.dist)+ztD(u.iv?u.id-1000:u.id)-2)/2));
 /* Rasgos de zona (zones.js, solo en ejecución): ztB(id,i) multiplica la producción de metal (cinturón de asteroides) o de gas (nube de gas) de la colonia `id`; ztD(id) suma distancia a los planetas y puestos de una nebulosa para el alcance (`need`). */
 /* Crecimiento de los puestos rivales: +1 de poder por cada RGR[0] ms (24 h) desde S.rv['p'+id] (o desde el último saqueo, S.wr[..].t, si es más reciente), con tope RGR[1]; se calcula al leer, no se guarda. */
 const RGR=[864e5,3],rdGr=(id,now=Date.now())=>Math.max(0,Math.min(RGR[1],Math.floor((now-Math.max((S.rv||{})['p'+id]||now,((S.wr||{})['p'+id]||{}).t||0))/RGR[0])));
@@ -59,7 +61,7 @@ const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' na
 const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
 const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
 const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
-const SUC=LVP.sc,SUR=LVP.sr,spT=to=>Math.ceil(Math.max(1,U(to).dist)*20/(1+LVP.pv*S.tech.p)*LVP.sv),spTx=m=>' ('+m.n+(m.n>1?' naves':' nave')+(m.es&&rdN(m.es)?' + '+rdN(m.es)+' de escolta':'')+')';
+const SUC=LVP.sc,SUR=LVP.sr,spT=(to,o)=>Math.ceil(Math.max(1,dst(to,o))*20/(1+LVP.pv*S.tech.p)*LVP.sv),spTx=m=>' ('+m.n+(m.n>1?' naves':' nave')+(m.es&&rdN(m.es)?' + '+rdN(m.es)+' de escolta':'')+')';
 /* Escolta de suministros: ESM = modelos que pueden escoltar (corsario, fragata, acorazado; no el Carguero); supPw(es) = poder de la escolta con Armamento; supRk(es) = {tot,par} los riesgos de SUR reducidos un LVP.se[0] por punto de poder, con tope LVP.se[1]. */
 const ESM=['r','f','a'],supPw=es=>ESM.reduce((a,t)=>a+Math.max(0,Math.floor(+((es||{})[t])||0))*SH[t].pw,0)*(1+LVP.ar*(S.tech.a||0)),supRk=es=>{const f=1-Math.min(LVP.se[1],LVP.se[0]*supPw(es));return{tot:SUR.tot*f,par:SUR.par*f}};
 const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{const p=Math.max(.1,Math.min(.9,(k==='x'?LVP.xb+LVP.xs*(S.tech.s||0):LVP.cb+LVP.xs*(S.tech.c||0))-LVP.xd*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
