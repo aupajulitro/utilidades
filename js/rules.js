@@ -60,12 +60,9 @@ const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>
 /* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */
 const xfCg=f=>Math.round(Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0)*(SH[t].cg||0),0)*(1+LVP.bc*(S.tech.b||0)));
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
-const shUn=t=>t==='s'?false:t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
-const shUnT=t=>t==='s'?'Retirada: ya no se construye':t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
+const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
+const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
 const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
-const SUC=LVP.sc,SUR=LVP.sr,spT=(to,o)=>Math.ceil(Math.max(1,dst(to,o))*20/(1+LVP.pv*S.tech.p)*LVP.sv),spTx=m=>' ('+m.n+(m.n>1?' naves':' nave')+(m.es&&rdN(m.es)?' + '+rdN(m.es)+' de escolta':'')+')';
-/* Escolta de suministros: ESM = modelos que pueden escoltar (corsario, fragata, acorazado; no el Carguero); supPw(es) = poder de la escolta con Armamento; supRk(es) = {tot,par} los riesgos de SUR reducidos un LVP.se[0] por punto de poder, con tope LVP.se[1]. */
-const ESM=['r','f','a'],supPw=es=>ESM.reduce((a,t)=>a+Math.max(0,Math.floor(+((es||{})[t])||0))*SH[t].pw,0)*(1+LVP.ar*(S.tech.a||0)),supRk=es=>{const f=1-Math.min(LVP.se[1],LVP.se[0]*supPw(es));return{tot:SUR.tot*f,par:SUR.par*f}};
 const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{const p=Math.max(.1,Math.min(.9,(k==='x'?LVP.xb+LVP.xs*(S.tech.s||0):LVP.cb+LVP.xs*(S.tech.c||0))-LVP.xd*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
 const exEvP=()=>LVP.ev[0]+LVP.ev[1]*(S.tech.s||0);
 /* Dificultad máxima de los planetas y puestos que quedan ya explorados al desvelar una zona: Espionaje − 1 (0 = ninguno); exAv(L) con un nivel dado (la usa info.js), exAu() con el actual. */

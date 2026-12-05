@@ -2,10 +2,10 @@
  * Lee: S.u, S.ru, S.fg (zonas, vía fog.js; sus rasgos, vía zones.js), S.known, S.rk, S.cs, S.mis, p.fl (selFl), S.tech (y, vía rules, wrP, cxN, cxPct). Escribe: nada de S ni de localStorage. Crea y borra su propio `#mpo` (no usa `#md`, para que las modales de explorar, colonizar o saquear se abran encima y al cerrarlas el mapa siga ahí). Estado propio (no se guarda): MPV, MPS, MPN, MPF, MPFO, MPT, MPC, MPQ, MPG, MPP, MPB.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas; las órdenes reales son exOpen, cvOpen, openRaid, rcEx, dpEx. La posición de cada planeta sale de su id (no se guarda).
  */
-const MPR=34,MPK={x:'#76d6f2',c:'#6fcf97',r:'#e8a86a',s:'#b9a2ff',t:'#5be3b0',b:'#93a4c4'};
+const MPR=34,MPK={x:'#76d6f2',c:'#6fcf97',r:'#e8a86a',t:'#5be3b0',b:'#93a4c4'};
 let MPGS=1,MPH=300,MPM=8,MPV={x:0,y:0,z:1},MPS=null,MPN=null,MPT=0,MPC=null,MPQ='',MPG=null;const MPP=new Map();let MPB=null;
 /* Pastillas del mapa (`#mpf`): 1 = se dibuja, 0 = oculto (col colonias, pla planetas no colonizados, riv puestos rivales, poi lugares de interés, zt insignias de rasgo de zona (v226; una sola pastilla suelta junto a los botones de grupo, sin desplegable: oculta o muestra todas a la vez); x, c, r, s tipos de misión, y las de vuelta `k:'b'` siguen a su tipo original `w`). Solo ocultan el dibujo (y la selección o el panel si tocaban algo oculto); no cambian ninguna misión ni nada de S. No se guardan: duran lo que la página abierta, como el zoom. Se agrupan en dos botones (Lugares y Misiones, `MPFL`) que despliegan sus pastillas debajo (`MPFO` = grupo abierto, null = ninguno); las pastillas saltan de línea si no caben. */
-const MPF={col:1,pla:1,riv:1,poi:1,zt:1,x:1,c:1,r:1,s:1,t:1},MPFL=[['v','Lugares',[['col','Colonias','#5be3b0'],['pla','Planetas','#cfd9ee'],['riv','Rivales','#e8a86a'],['poi','Interés','#b9a2ff']]],['m','Misiones',[['x','Explorar',MPK.x],['c','Colonizar',MPK.c],['r','Saquear',MPK.r],['s','Suministros',MPK.s],['t','Traslados',MPK.t]]]];let MPFO=null;
+const MPF={col:1,pla:1,riv:1,poi:1,zt:1,x:1,c:1,r:1,t:1},MPFL=[['v','Lugares',[['col','Colonias','#5be3b0'],['pla','Planetas','#cfd9ee'],['riv','Rivales','#e8a86a'],['poi','Interés','#b9a2ff']]],['m','Misiones',[['x','Explorar',MPK.x],['c','Colonizar',MPK.c],['r','Saquear',MPK.r],['t','Traslados',MPK.t]]]];let MPFO=null;
 const mpSm=m=>MPF[m.k==='b'?m.w:m.k]!==0;
 const mpPh=id=>id>=3000?!MPF.poi:id>=1000?(id<2000&&fgIs(id)&&!MPF.zt):id>=100?!MPF.riv:P(id)?!MPF.col:!MPF.pla;
 /* Botones de grupo (con cuántas pastillas hay encendidas, en amarillo si alguna está apagada: `semC(1,0,2)` da el amarillo de atención) y, debajo, las pastillas del grupo abierto. */
@@ -20,10 +20,10 @@ for(const d in g){const a=g[d].sort((x,y)=>x[1]-y[1]),n=a.length,mg=Math.min(.6,
 for(let it=0;it<8&&n>1;it++)for(let i=0;i<n;i++){const j=(i+1)%n,gp=(a[j][1]-a[i][1]+6.2832)%6.2832;if(gp<mg){const s=(mg-gp)/2;a[i][1]-=s;a[j][1]+=s}}
 a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
 MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);MPC={k,p};return p};
-const mpDur=m=>m.k==='s'?spT(m.to,mOr(m).id):m.k==='b'?0:travT(m.to,mOr(m).id)*(m.k==='r'?2:1);
+const mpDur=m=>m.k==='b'?0:travT(m.to,mOr(m).id)*(m.k==='r'?2:1);
 const mpXY=id=>mpPos()[id]||(id>=3000?poXY(id):fgC(id>=2000?id-1000:id));
 /* Nave de una misión de vuelta (`k:'b'`): sale del objetivo y llega a casa en `end`. `st` (cuándo empieza a volver; lo pone `recall`) da la duración de la vuelta; la distancia ya recorrida al cancelar sale de ella y del tiempo de ida (misma fórmula que `rcT`), así que la nave va a la misma velocidad que a la ida. Las antiguas sin `st` no se dibujan. */
-const mpBk=(m,a,b,now)=>{const d=(m.end-m.st)/1000,t=m.w==='s'?spT(m.to,mOr(m).id):travT(m.to,mOr(m).id);if(!(d>0)||!(t>0))return null;const f=Math.min(1,d/t)*Math.max(0,Math.min(1,(m.end-now)/(d*1000)));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+180]};
+const mpBk=(m,a,b,now)=>{const d=(m.end-m.st)/1000,t=travT(m.to,mOr(m).id);if(!(d>0)||!(t>0))return null;const f=Math.min(1,d/t)*Math.max(0,Math.min(1,(m.end-now)/(d*1000)));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+180]};
 const mpDot=(m,now)=>{const a=mpXY(m.o!=null?m.o:0),b=mpXY(m.to),d=mpDur(m);if(!a||!b)return null;if(m.k==='b')return mpBk(m,a,b,now);if(!d)return null;const f0=Math.max(0,Math.min(1,1-(m.end-now)/(d*1000)));let f=f0;if(m.k==='r')f=f<.5?f*2:(1-f)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+(m.k==='r'&&f0>=.5?180:0)]};
 /* Nave de una misión en vuelo: icono `GLY.shipm` (morro a la derecha = ángulo 0) en un grupo que se coloca, gira hacia el destino (en saqueos, a la vuelta, hacia casa) y escala con `mpSh`; trazo oscuro debajo para que se vea sobre cualquier fondo. Lleva una zona táctil transparente (`data-mn` = clave `to_end` de la misión) para seleccionarla (`MPN`). */
 const mpSh=(e,d)=>{e.dataset.x=d[0].toFixed(1);e.dataset.y=d[1].toFixed(1);e.dataset.a=d[2].toFixed(1);e.setAttribute('transform',`translate(${e.dataset.x} ${e.dataset.y}) rotate(${e.dataset.a}) scale(${MPGS.toFixed(4)})`)};
@@ -61,9 +61,9 @@ return s+'</svg>'}
 /* Misión de cualquier tipo por su clave `to_end` (también las de vuelta `k:'b'`). */
 const mpMis=k=>S.mis.find(m=>m.to+'_'+m.end===k&&mpSm(m));
 /* Panel de la nave tocada: tipo de misión, objetivo, unidades, tiempo restante (lo cuenta mpLive con `data-end`) y el botón de cancelar de siempre (rcEx; los suministros y las de vuelta no se cancelan). */
-function mpShip(m){const b=m.k==='b',y=b?m.w:m.k,L={x:'Explorando',c:'Colonizando',r:m.to>=2000?'Atacando':'Saqueando',s:'Suministros',t:'Trasladando'},n=m.n||1,tg=m.k==='s'||m.k==='t'?`${U(m.o!=null?m.o:0).name} → ${U(m.to).name}`:rcNm(m),
-tx=y==='s'&&b?rcSp(m):y==='r'?mTx(m):y==='t'?xfTx(m):y==='x'?`${n} explorador${n>1?'es':''}`:y==='c'?`${n} colonizador${n>1?'es':''}`:`${n} nave${n>1?'s':''} de suministros`,t=Math.max(0,Math.ceil((m.end-Date.now())/1000));
-return`<div class=card><div class=pl>${gly('shipm',34,MPK[m.k])}<div><b>${b?'Volviendo de '+tg:(L[m.k]||'En misión')+' · '+tg}</b><div class=st>${tx} · ${b?'Llega a casa':m.k==='r'?'Vuelve':'Llega'} en <span data-end="${m.end}">${fmtT(t)}</span></div></div></div>${m.k==='s'||b?'':`<div style="margin-top:8px">${rcEx(m)}</div>`}</div>`}
+function mpShip(m){const b=m.k==='b',y=b?m.w:m.k,L={x:'Explorando',c:'Colonizando',r:m.to>=2000?'Atacando':'Saqueando',t:'Trasladando'},n=m.n||1,tg=m.k==='t'?`${U(m.o!=null?m.o:0).name} → ${U(m.to).name}`:rcNm(m),
+tx=y==='r'?mTx(m):y==='t'?xfTx(m):y==='x'?`${n} explorador${n>1?'es':''}`:y==='c'?`${n} colonizador${n>1?'es':''}`:`${n} nave${n>1?'s':''}`,t=Math.max(0,Math.ceil((m.end-Date.now())/1000));
+return`<div class=card><div class=pl>${gly('shipm',34,MPK[m.k])}<div><b>${b?'Volviendo de '+tg:(L[m.k]||'En misión')+' · '+tg}</b><div class=st>${tx} · ${b?'Llega a casa':m.k==='r'?'Vuelve':'Llega'} en <span data-end="${m.end}">${fmtT(t)}</span></div></div></div>${b?'':`<div style="margin-top:8px">${rcEx(m)}</div>`}</div>`}
 /* Panel del planeta tocado: mismos botones y motivos que mapView (planetas) y raidView (puestos rivales); si hay una nave tocada, el de la nave. */
 function mpPanel(){if(MPN!==null){const m=mpMis(MPN);if(m)return mpShip(m)}const u=MPS!==null&&U(MPS);if(!u)return'';
 if(u.iv)return ivPn(u);

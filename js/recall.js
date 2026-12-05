@@ -16,12 +16,9 @@ md.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Cancelar ${R
 function rcSend(){const r=RCM;RCM=null;closeM();if(r)recall(r.to,r.end)}
 function recall(to,end){const m=rcFind(to,end);if(!m||rcOff(m))return;const t=Date.now(),el=Math.round(rcEl(m)),r={k:'b',w:m.k,to:m.to,st:t,end:t+el*1000};for(const x of['n','f','res','o'])if(m[x]!=null)r[x]=m[x];S.mis[S.mis.indexOf(m)]=r;
 toast(`Misión cancelada (${RCK[m.k]} de ${rcNm(m)}): vuelven en ${fmtT(el)}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
-const rcSe=m=>ESM.reduce((a,t)=>a+Math.max(0,Math.floor(+(m.es||{})[t]||0)),0);
-const rcSp=m=>{const n=m.n||0,e=rcSe(m);return(n>0?`${n} nave${n>1?'s':''} de suministros`:'')+(n>0&&e?' + ':'')+(e?(n>0?`${e} de escolta`:`${e} nave${e>1?'s':''} de escolta`):'')};
 function rcDone(m){const nm=rcNm(m);let t;
 if(m.w==='r'){const fl=mFl(m),f=mOr(m).fl;rdTy().forEach(x=>{f[x]=(f[x]||0)+(fl[x]||0)});t=`La flota de saqueo ha vuelto de ${nm}`}
 else if(m.w==='t'){const f=mOr(m).fl;for(const x in m.f||{})f[x]=(f[x]||0)+m.f[x];t=`La flota ha vuelto de ${nm}`;if(m.res){const o=mOr(m);for(const k in m.res)R(o)[k]+=m.res[k];t+=`; los recursos vuelven a ${U(o.id).name}`}}
 else if(m.w==='x'){mOr(m).fl.e+=m.n||1;t=m.n>1?`Los ${m.n} exploradores han vuelto de ${nm}`:`El explorador ha vuelto de ${nm}`}
-else if(m.w==='s'){const f=mOr(m).fl,es=m.es||{};ESM.forEach(x=>{f[x]=(f[x]||0)+Math.max(0,Math.floor(+es[x]||0))});t=(m.n>0?(m.n>1?`Las ${m.n} naves de suministros, retiradas del servicio, se desguazan al volver`:'La nave de suministros, retirada del servicio, se desguaza al volver'):'La escolta ha vuelto')+` de ${nm}`+(m.n>0&&rcSe(m)?'; la escolta vuelve a su colonia':'')}
 else{mOr(m).fl.c+=m.n||1;t=m.n>1?`Los ${m.n} colonizadores han vuelto de ${nm}`:`El colonizador ha vuelto de ${nm}`;if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];t+=`; los recursos vuelven a ${U(o.id).name}`}}
 toast(t,null,'f')}

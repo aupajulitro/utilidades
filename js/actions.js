@@ -29,10 +29,10 @@ else{if(f.c<n||S.cs.length+S.mis.filter(m=>m.k==='c').length>=1+S.tech.c)return;
 const ms={k,to,end:Date.now()+travT(to,SP)*1000,n,pr:exPc(k,to,n),o:SP};if(rs)ms.res=rs;S.mis.push(ms);change()}
 
 function refundOf(p){const r={m:0,c:0,g:0};for(const k in B)for(let l=0;l<p.b[k];l++){const c=cost(B[k].b,B[k].f,l);for(const x in c)r[x]+=Math.floor(c[x]/2)}for(const x in r)r[x]+=Math.floor(R(p)[x]);for(const q of[p.q,p.rq,p.sq,p.rr,...(p.rqq||[]),...(p.bq||[]),...(p.sqq||[])])if(q)for(const x in q.c)r[x]+=q.c[x];return r}
-function abOpen(id){const p=id==null?P(SP):P(id);if(!p||!p.id||S.mis.some(m=>m.to===p.id&&!(m.k==='b'&&(m.w==='s'||m.w==='t'))))return toast('No puedes abandonarla con misiones en curso hacia ella');const r=refundOf(p);
+function abOpen(id){const p=id==null?P(SP):P(id);if(!p||!p.id||S.mis.some(m=>m.to===p.id&&!(m.k==='b'&&m.w==='t')))return toast('No puedes abandonarla con misiones en curso hacia ella');const r=refundOf(p);
 const ns=Object.values(p.fl).reduce((a,v)=>a+v,0);
 cfOpen({t:`Abandonar ${U(p.id).name}`,i:`Recibirás en ${U(S.cs[0].id).name}: <b>${fmt(r.m)}</b> de metal, <b>${fmt(r.c)}</b> de cristal y <b>${fmt(r.g)}</b> de gas (la mitad de lo invertido en edificios más lo almacenado).${ns?` Sus <b>${ns}</b> naves pasan también a ${U(S.cs[0].id).name}.`:''} <b>No se puede deshacer.</b>`,g:'Abandonar',c:'#ff8a8a',f:()=>abandon(p.id)})}
-function abandon(id){const p=id==null?P(SP):P(id);if(!p||!p.id||S.mis.some(m=>m.to===p.id&&!(m.k==='b'&&(m.w==='s'||m.w==='t'))))return toast('No puedes abandonarla con misiones en curso hacia ella');const r=refundOf(p);
+function abandon(id){const p=id==null?P(SP):P(id);if(!p||!p.id||S.mis.some(m=>m.to===p.id&&!(m.k==='b'&&m.w==='t')))return toast('No puedes abandonarla con misiones en curso hacia ella');const r=refundOf(p);
 for(const x in r)R(S.cs[0])[x]+=r[x];for(const t in p.fl)S.cs[0].fl[t]=(S.cs[0].fl[t]||0)+p.fl[t];S.cs=S.cs.filter(c=>c.id!==p.id);dirty=true;selPlanet(S.cs[0].id)}
 /* Guardado en Firebase */
 function useAcc(kind){const p=P(SP),q=p[kind];if(!q||S.acc<1)return;S.acc--;q.end=Date.now()+Math.max(0,q.end-Date.now())/2;change()}
