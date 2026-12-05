@@ -22,6 +22,6 @@ function rcDone(m){const nm=rcNm(m);let t;
 if(m.w==='r'){const fl=mFl(m),f=mOr(m).fl;rdTy().forEach(x=>{f[x]=(f[x]||0)+(fl[x]||0)});t=`La flota de saqueo ha vuelto de ${nm}`}
 else if(m.w==='t'){const f=mOr(m).fl;for(const x in m.f||{})f[x]=(f[x]||0)+m.f[x];t=`La flota ha vuelto de ${nm}`;if(m.res){const o=mOr(m);for(const k in m.res)R(o)[k]+=m.res[k];t+=`; los recursos vuelven a ${U(o.id).name}`}}
 else if(m.w==='x'){mOr(m).fl.e+=m.n||1;t=m.n>1?`Los ${m.n} exploradores han vuelto de ${nm}`:`El explorador ha vuelto de ${nm}`}
-else if(m.w==='s'){const f=mOr(m).fl,es=m.es||{};f.s=(f.s||0)+(m.n||0);ESM.forEach(x=>{f[x]=(f[x]||0)+Math.max(0,Math.floor(+es[x]||0))});t=(m.n>0?(m.n>1?`Las ${m.n} naves de suministros han vuelto`:'La nave de suministros ha vuelto'):'La escolta ha vuelto')+` de ${nm}`+(m.n>0&&rcSe(m)?' con su escolta':'')}
+else if(m.w==='s'){const f=mOr(m).fl,es=m.es||{};ESM.forEach(x=>{f[x]=(f[x]||0)+Math.max(0,Math.floor(+es[x]||0))});t=(m.n>0?(m.n>1?`Las ${m.n} naves de suministros, retiradas del servicio, se desguazan al volver`:'La nave de suministros, retirada del servicio, se desguaza al volver'):'La escolta ha vuelto')+` de ${nm}`+(m.n>0&&rcSe(m)?'; la escolta vuelve a su colonia':'')}
 else{mOr(m).fl.c+=m.n||1;t=m.n>1?`Los ${m.n} colonizadores han vuelto de ${nm}`:`El colonizador ha vuelto de ${nm}`;if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];t+=`; los recursos vuelven a ${U(o.id).name}`}}
 toast(t,null,'f')}

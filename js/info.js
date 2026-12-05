@@ -51,7 +51,7 @@ const infN=x=>String(+x.toFixed(2)).replace('.',','),infS=L=>Math.round(100*(1-1
 const infM=k=>(L,p,q)=>{const r=prod(q,IDX[k]);return `Produce ${infN(r)}/s (${fmt(r*3600)}/h). Tendencia de rebelión del planeta: ${infN(rbT(q))} %.`};
 const INEB={z:L=>`Los demás edificios (salvo Ocio y Parque) pueden llegar al nivel ${L+2}.`,m:infM('m'),c:infM('c'),g:infM('g'),
 a:(L,p,q)=>`Capacidad de la colonia: ${fmt(capK(q,'m'))} de metal, ${fmt(capK(q,'c'))} de cristal y ${fmt(capK(q,'g'))} de gas.`,
-s:L=>`Puede construir: ${Object.keys(SH).filter(t=>SH[t].s<=L).map(t=>SH[t].n).join(', ')}. Naves un ${infS(L)} % más rápidas de construir.`,
+s:L=>`Puede construir: ${Object.keys(SH).filter(t=>t!=='s'&&SH[t].s<=L).map(t=>SH[t].n).join(', ')}. Naves un ${infS(L)} % más rápidas de construir.`,
 l:L=>`Permite investigar tecnologías hasta el nivel ${L}; investigaciones un ${infS(L)} % más rápidas.`,
 u:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${LVT.r(LVP.ut,L)} % más rápidos (se suma a la Fábrica de drones).`,
 d:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${LVT.r(LVP.ut,L)} % más rápidos (se suma a la Universidad).`,

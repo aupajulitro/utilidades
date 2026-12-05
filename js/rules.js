@@ -60,8 +60,8 @@ const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>
 /* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */
 const xfCg=f=>Math.round(Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0)*(SH[t].cg||0),0)*(1+LVP.bc*(S.tech.b||0)));
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
-const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
-const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
+const shUn=t=>t==='s'?false:t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
+const shUnT=t=>t==='s'?'Retirada: ya no se construye':t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
 const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
 const SUC=LVP.sc,SUR=LVP.sr,spT=(to,o)=>Math.ceil(Math.max(1,dst(to,o))*20/(1+LVP.pv*S.tech.p)*LVP.sv),spTx=m=>' ('+m.n+(m.n>1?' naves':' nave')+(m.es&&rdN(m.es)?' + '+rdN(m.es)+' de escolta':'')+')';
 /* Escolta de suministros: ESM = modelos que pueden escoltar (corsario, fragata, acorazado; no el Carguero); supPw(es) = poder de la escolta con Armamento; supRk(es) = {tot,par} los riesgos de SUR reducidos un LVP.se[0] por punto de poder, con tope LVP.se[1]. */
