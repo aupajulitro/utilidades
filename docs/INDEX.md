@@ -73,6 +73,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `LVP.iv` (data.js, cifras de la incursión alienígena) = [segundos entre comprobaciones 21600, probabilidad .08, zonas descubiertas por punto 2, [mín 2, máx 5] de puntos, penalización de producción .3, defensa extra 4] · `prod` × `ivB(p.id,i)` (invasion.js) · `need(u)` usa `ztD(u.id−1000)` si `u.iv` · `rdDef(u)` = `⌈dist²/2⌉ + LVP.iv[5]` si `u.iv` (sin `rdGr`)
 - v215: `rdDef(u)` suma `u.dp||0` (solo los puestos piratas de poi.js tienen `dp`; en el resto, sin cambio)
 - v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global (en el código solo estuvo desde la v239)
+- v247: `shUn('s')` siempre falso y `shUnT('s')` = «Retirada: ya no se construye» (la nave de suministros ya no se construye; `ship` y `sqWhy` lo respetan)
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
@@ -95,6 +96,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v240: `supDone(m)` no devuelve nada a `p.fl`: tras entregar la carga crea la misión de vuelta `{k:'b',w:'s',to,o:mOr(m).id,n:supervivientes,es?,st:m.end,end:m.end+spT(to)·1000}` (no si `n`=0 y sin escolta) y la deja en `SVB` (global de módulo, no se guarda); `advance` la añade a `S.mis` justo después del `filter` (`if(SVB.length)S.mis.push(...SVB.splice(0))`; dentro del `filter` se perdería); el texto de llegada dice cuándo vuelven (`fmtT`) · → spT,mOr,fmtT
 
 - v245: `done(m)` tiene la rama `m.k==='t'` → `xfDone(m)` (transfer.js), tras la de suministros
+- v247: `advance` ya no llama a `rtRun`
+
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
 - `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.dc,p.b · el meteorito anota la causa `m` · el hallazgo de tecnología solo elige tecnologías de bloques abiertos (`tgOf`/`tgOn`, v158) · usa `LVP.ts` (tormenta: factor, duración y duración con preaviso), `LVP.ea` (umbrales del tipo de evento) y `LVP.ei` (intervalo y hallazgo de recursos) · → warnP,prod,toast,histAdd
@@ -139,6 +142,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `send(k,to,res,n)` descuenta de `selFl()` y guarda siempre `o:SP` en la misión · `sendSupply(to,o,n,res,es)` descuenta naves y escolta de `P(o).fl` · `abOpen`/`abandon` pasan las naves de la colonia (`p.fl`) al Hogar y la confirmación lo dice
 
 - v245: `abOpen`/`abandon` ignoran también la vuelta del traslado (`k:'b'`, `w:'t'`), como la de suministros; un traslado en ida hacia la colonia (`m.to`) sigue bloqueando abandonarla
+- v247: `sendSupply` eliminada
+
 ## dismantle.js
 - `DSP`
 - `DSM`
@@ -177,27 +182,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `cvSend()` · → closeM,send
 - v238: `cvOpen` toma el máximo de colonizadores de `selFl().c`
 
-## supply.js
-- `SUM` (estado del modal: destino, origen, naves y carga; no se guarda)
-- `spOs()` colonias que pueden ser origen (todas menos el destino) · `spLim(k)` · S.fleet,S.cs · máximo de un recurso: lo que tenga el origen (`R`: la red si está conectado) y el hueco de carga (500 × naves)
-- `spTake(p,n,res)` · descuenta `res` (acotado a lo disponible y a 500 × n) de `R(p)` y lo devuelve; null si no queda nada
-- `spFix()` recorta la carga al cambiar origen o naves · `spUpd()` · repinta también el riesgo en ruta con la escolta (`supRk`; `semC(x,10,20)` para perderlo todo y `semC(x,20,40)` para saqueo parcial) · `spEs(t,v)` fija la escolta del modelo `t` (0 a lo que hay en casa) · → fmt,spLim,supRk,supPw
-- `spOpen(to)` · S.fleet,S.cs · modal con origen (botones) y, por este orden (v189), una fila −/+ y un slider para las naves de suministros, otra por cada modelo de `ESM` que haya en casa (escolta opcional, `SUM.es`; v187) y una por recurso (−/+ de 10 en 10) · → spT,fmtT,fmt,U,P,ESM
-- `spPick(o)` · `spSet(k,v)` · `spStep(k,d)` · `spSl(k,v)`
-- `spRp(v)` · casilla «Repetir el envío automáticamente» del modal (`SUM.rp`)
-- `spSend()` · → closeM,sendSupply,rtAdd · si la casilla está marcada y el envío salió, crea la ruta recurrente con la carga y la escolta reales de la misión
-- `spEx(t)` · S.cs,S.fleet,S.mis · botón «Pedir suministros» (lo pinta `view` arriba en Colonia, si hay más de una colonia; en una colonia en red solo pinta las rutas con `rtEx`) (deshabilitado «Pedir suministros · motivo» si la colonia está en red, falta nave, otra colonia o hueco de misión); debajo añade las rutas de la colonia con `rtEx` · → spT,fmtT,rtEx
-- v239: `spOs()` solo devuelve colonias con `fl.s>0` (botones de origen) · `spDraw()` pinta el modal con solo las escoltas (`ESM`) que hay en el origen elegido (`et`); `spOpen` la llama al abrir y `spPick` al cambiar de origen (repinta la modal conservando `SUM`, incluida `SUM.rp`); `spUpd` ignora filas o botones que no existen
-- v238: las naves y la escolta salen de la colonia de origen del modal (`P(SUM.o).fl`): `spOpen` elige por defecto la primera colonia con naves de suministros (distinta del destino), los botones de origen muestran cuántas tiene cada una, las filas de naves y escolta muestran «en el origen» (`#spfs`, `#spf<t>`, las pone `spUpd`; salen siempre las tres escoltas), `spPick` recorta `SUM.n` y `SUM.es` a lo que tiene el nuevo origen y `spUpd` deshabilita Enviar si no tiene naves de suministros · `spEx` exige una nave de suministros en otra colonia
-
-## routes.js
-- `rtOf(to)` · S.rt · ruta cuyo destino es `to` · `rtP(id)` · S.cs · colonia por id
-- `rtAdd(to,o,n,res,es)` · S.rt · (con `es` y algún modelo, la ruta guarda la escolta) crea o sustituye la ruta a `to` (una por destino), activa · → change
-- `rtRun(now)` · S.rt,S.mis,S.fleet,S.tech · la llama `advance` justo después del `filter` de `S.mis` (si se añadiera dentro, se perdería): cancela las rutas cuyo destino ya no existe o entró en la red o cuyo origen ya no existe; para cada ruta activa sin misión `k:'s'` suya en vuelo, la pausa con aviso si faltan naves de suministros o de escolta (`r.es`), hueco de misión o carga completa en el origen, y si no, relanza (como `sendSupply`, descontando también la escolta) · como mucho un relanzamiento por ruta y llamada · → rtP,spTake,spT,toast,R,U
-- `rtEx(p)` · S.rt · líneas «(icono repeat) Ruta A → B · naves (+ escolta) · carga · estado» con botones Pausar/Reanudar y Cancelar de las rutas cuyo origen o destino es `p` · → fmt,U
-- `rtTog(to)` · `rtDel(to)` · S.rt · pausan/reanudan y cancelan una ruta · → change
-- v238: `rtRun` comprueba y descuenta naves y escolta de `o.fl` (colonia de origen de la ruta)
-- v240: `rtRun` no relanza ni pausa si hay una vuelta `k:'b'` `w:'s'` con el mismo origen y destino que la ruta; si faltan naves o escolta y hay una vuelta con el mismo origen, espera sin pausar; solo pausa si faltan de verdad
+## supply.js y routes.js (retirados en v247)
+- Fuera de `MODS` y borrados del repo: `SUM`, `spOs`, `spLim`, `spTake`, `spFix`, `spUpd`, `spEs`, `spOpen`, `spDraw`, `spPick`, `spSet`, `spStep`, `spSl`, `spRp`, `spSend`, `spEx`, `rtOf`, `rtP`, `rtAdd`, `rtRun`, `rtEx`, `rtTog`, `rtDel` y `sendSupply` (actions.js) ya no existen. Los textos de este índice que los mencionan (rules, engine, actions, recall, ui-views, v187-v241) son historia.
+- Legado que sigue: `supDone`, `SVB`, `supRk`, `ESM`, `spT`, `spTx`, `SUC`, `SUR`, `rcSp`, `rcSe`, `LVP.sc/sv/sr/se`, `SH.s`; las misiones `k:'s'` y las vueltas `w:'s'` ya en vuelo se resuelven con ellos hasta que desaparezcan.
 
 ## recall.js
 - `RCM` (estado del modal: misión elegida por `to` y `end`; no se guarda)
@@ -213,6 +200,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v246: `rcDone` rama `w:'t'` devuelve también `m.res` (carga de la ida cancelada o sobrante de la vuelta de un «ida y vuelta») a `R(mOr(m))` con «; los recursos vuelven a X»; `rcOpen` dice «Los recursos vuelven a X» en los traslados con carga (en los convoyes de colonización, «del convoy»); la vuelta `b`/`w:'t'` no se puede cancelar (`rcFind` solo acepta `x`,`c`,`r`,`t`)
 - v245: `rcFind`, `rcEx` y `rcOpen` aceptan los traslados (`k:'t'`; `RCK.t` «traslado»; texto «Vuelven tus … en T»); `recall` crea la vuelta `k:'b'` con `w:'t'` copiando `n`, `f`, `o`; `rcDone` rama `w:'t'`: devuelve `m.f` a `mOr(m).fl` con aviso «La flota ha vuelto de X»
+- v247: `rcDone` rama `w:'s'` ya no suma `m.n` a `p.fl.s`: las naves de suministros se desguazan al volver (aviso) y la escolta vuelve a `mOr(m).fl`
+
 ## transfer.js
 - `XFM` (estado del modal: destino `to`, origen `o`, cantidades por modelo `f`, carga elegida `r {m,c,g}` y `rr`; no se guarda) · `xfN(f)` total de naves de una flota `{modelo:n}` · `xfNm(t,n)` nombre de modelo en singular o plural (`SH[t].pl` si existe) · `xfTx(m)` texto «1 explorador, 3 corsarios» de una misión con `m.f` · `xfTop(m)` modelo con más naves de la misión (la imagen en Colas y Misiones) · `xfRt(r)` texto «900 de metal, 50 de gas» de una carga (v246) · `xfNet(o,d)` ¿origen y destino están los dos en la red? (v246; entonces no hay carga)
 - `xfWhy(to)` · S.mis,S.tech,p.fl · motivo por el que no se puede enviar flota a la colonia `to` desde la seleccionada ('' si se puede): destino no propio o la propia colonia, hueco de misión (`1+S.tech.m`), Propulsión (`need(U(to),SP)`) o sin naves en la colonia · → need,U,P
@@ -253,6 +242,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `prep` pone `S.iv` (`{pts:[],ne:ahora+LVP.iv[0] s}`; `pts` filtrado a enteros > 0)
 - v215: `prep` pone `S.po` (valida y deja como mucho 40; ids ≥ 3000, `k` de `PKS`, números finitos), `S.pi` (≥ 3000 y mayor que cualquier id de `S.po`) y `S.pn` (ahora + `LVP.po.pn`)
 - v238: `norm(p)` pone `p.fl` (`e,c,r,f,k,a,s` a 0 por defecto) · `prep` suma `S.fleet` a `p.fl` del Hogar tras `norm` y la deja a cero (idempotente; `S.fleet` sigue existiendo y `okS` la sigue exigiendo)
+- v247: `prep` pone `S.fleet.s` y `p.fl.s` a 0 en cada carga (idempotente) y saca de `p.sq`/`p.sqq` las naves `s` en obra o en cola devolviendo su coste a `R(p)` (`nextShip` arranca la siguiente); la nave de suministros está retirada
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -370,6 +360,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `infoB(k)` · P(SP) · modal de un edificio de la colonia seleccionada: imagen `bic`, nivel actual y siguiente (`RQ` para «para subirlo»; si está dañado avisa) · → bic,maxL,RQ,prod,rbT,capK,reqTxt,U,P · `infoT(k)` · S.tech · modal de una tecnología: imagen `tic`, nivel actual y siguiente (laboratorio y `trq` para «para subirlo»; «Permite subir: Tecnología nivel(es) …» con `infoUnD`, que recorre `TDEP` y agrupa los niveles que se habilitan al llegar a L, junto a `INUT`) · → tic,lv,trq,P
 - `INLS` textos largos de ambientación por nave (solo texto) · `infoBx(t,a)` bloque con título y líneas (las que empiezan por `<div` van sin `<p>`) · `infoS(t)` · S.fleet,S.tech · P(SP) · modal de una nave: imagen `sic`, «Tu flota» (`statsFl`; poder y carga con Armamento y Bodegas; `rdLost`; `exPc` con dificultad 1, coloreado con `semC(pct,70,40)`; `cvMax`; `SUC`, `SUR`) y «Construirla en este planeta» (`chipsS`, `tS`, `lv(p,'s')`, `shUn`/`shUnT`) · → sic,statsFl,rdLost,exPc,cvMax,tS,shUn,shUnT,chipsS,fmtT,fmt,lv,infoOpen
 - v238: `infoS` dice «En este planeta» (`p.fl`), «en otros planetas o en vuelo» y total (`statsFl`)
+- v247: `INET.s` («Puede construir») no lista la nave de suministros
 
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
@@ -585,6 +576,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v246: `queueView` y `missionsView` añaden a los traslados « · con recursos» (`m.res`) y « · ida y vuelta» (`m.rr`) tras la lista de naves
 - v245: `queueView`, `missionsView` y `msSq` tratan `k:'t'` (y la vuelta `b`/`w:'t'`): «Trasladando a X (naves)», imagen de la nave más numerosa (`sic(xfTop(m))`, con `prg` en la ida), icono `ship`, sin `exTx`; `msSq` permite cancelar `t`
+- v247: `view` ya no pinta `spEx`/`rtEx` en Colonia y el Astillero salta el modelo `s`
+
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
 - `GUIDE` · las 10 páginas (la 5, «Puerto: explorar y colonizar», explica los rasgos de zona con sus tres iconos de `ZT`) `{t,v,b,g?}`: título, visual (función que devuelve HTML con `bic`, `tic`, `sic`, `planet`), texto y botón opcional `g` = `{l,v,s?}` (ir a la pestaña `v`, sub-pestaña `s`) o `{l,f}` (código a ejecutar); textos cualitativos, sin cifras de reglas · → bic,tic,sic,planet,RN
