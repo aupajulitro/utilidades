@@ -39,7 +39,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `lv(p,k)` · p.dm,p.b
 - `rbT(p)` · p.rb0,p.b · −`LVP.ak[1]` si `arkBn(p)`
 - `arkDone()` · S.ark · ¿las 6 partes del Arca al nivel 5? · `arkBn(p)` · p.id,p.b,p.dm · ¿recibe el bonus del Arca (`LVP.ak`: +10 % producción, −10 rebelión)? Hogar (`id` 0) con el Arca completa; colonia con Portal al Arca (`r`, sin dañar) y el Arca completa
-- `defRed(p)` · p.rb,p.b · usa `LVP.w`, `LVP.t` y `LVP.dx`
+- `defRed(p,a)` · p.fl,p.rb,p.b · v250: fracción que frena la defensa a un atacante de poder `a` (por defecto `dfA(p)`): mín(`LVP.dx`, D÷(a+D)) con `dfD(p)` = máx(`dfPw(p)`, `LVP.dd[0]`×(Murallas+Torretas))×(1+`LVP.w`·Murallas+`LVP.t`·Torretas), `dfPw` = poder de `p.fl` con Armamento; `dfA(p)` poder rebelde y `dfC(c)` del contraataque (`LVP.dd`) · antes: `LVP.w·Murallas+LVP.t·Torretas` con tope `LVP.dx`
 - `RQ(p,k,tL,b=p.b)` · S.tech · p.b
 - `reqTxt(k)`
 - `repC(p,k)` · p.b
@@ -75,6 +75,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v215: `rdDef(u)` suma `u.dp||0` (solo los puestos piratas de poi.js tienen `dp`; en el resto, sin cambio)
 - v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global (en el código solo estuvo desde la v239)
 - v247 (revertido en v249): `shUn('s')` falso; en v249 desaparece el modelo `s` y `shUn`/`shUnT` vuelven a su forma anterior · v249: se eliminan `SUC`, `SUR`, `spT`, `spTx`, `ESM`, `supPw`, `supRk`
+
+## battle.js
+- `btRun(p,a)` · p.fl,R(p),p.mn · v250: bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
@@ -257,7 +260,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `seBack()` · al volver a primer plano: comprueba la sesión y luego `checkNew` · → seCheck,checkNew
 
 ## godmode.js
-- `GMS` (interruptores `{inf,ins,trv}`; no se guardan) · `GMB` (1e12, nivel de los materiales infinitos) · `GMI` (2e5, iteraciones PBKDF2) · `GMO`/`GME` (listas de interruptores y de sucesos forzables: storm, met, find, tech, vis, rf, re0, re1, cx0, cx1, inv, ivw, po, pa) · `GMU` (desbloqueado hasta recargar o salir; no se guarda) · `GMH` (nodo leído de Firebase, solo mientras se pide la contraseña) · `GMT`/`GMF`/`GMX` (pulsación larga)
+- `GMS` (interruptores `{inf,ins,trv}`; no se guardan) · `GMB` (1e12, nivel de los materiales infinitos) · `GMI` (2e5, iteraciones PBKDF2) · `GMO`/`GME` (listas de interruptores y de sucesos forzables: storm, met, find, tech, vis, rf, re0, re1, cx0, cx1, inv, ivw, po, pa, mn (v251: crea la luna de la colonia seleccionada, `p.mn=1`)) · `GMU` (desbloqueado hasta recargar o salir; no se guarda) · `GMH` (nodo leído de Firebase, solo mientras se pide la contraseña) · `GMT`/`GMF`/`GMX` (pulsación larga)
 - `gmOn()` · ¿algún interruptor activo? · `gmBd()` · aviso «Modo dios» de la cabecera (lo pinta `render`), '' si no hay ninguno · `gmDer(pw,salt,it)` · PBKDF2-SHA-256 de 256 bits en base64 (`crypto.subtle`) · `gmB64`, `gmUn` · base64 ⇄ bytes
 - `gmOpen()` · S · ventana sobre `#md` (`#gmc` con `#gmb`, para no borrar la ✕ común); no abre si ya hay una modal; pide la contraseña (`gmAuth`) o, ya desbloqueado, pinta el panel (`gmDraw`) · `gmAuth()` · Firebase GET `juego_espacial_modo`: si no existe → `gmNew`; si existe, lo pasa por `san` y valida (sal y hash en base64, iteraciones 1e5-2e6) → `gmAsk`; sin `crypto.subtle` o sin red, aviso y Cerrar
 - `gmNew()` · formulario de creación (contraseña y repetición) · `gmMake()` · valida (mín. 8, iguales), genera sal, calcula el hash y lo guarda con PUT `if-match: null_etag` (si ya existe, 412 → `gmAuth`) · `gmAsk()` · `gmEnter()` · compara el hash con el guardado y desbloquea (`GMU`)
