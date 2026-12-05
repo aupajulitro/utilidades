@@ -39,7 +39,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `lv(p,k)` · p.dm,p.b
 - `rbT(p)` · p.rb0,p.b · −`LVP.ak[1]` si `arkBn(p)`
 - `arkDone()` · S.ark · ¿las 6 partes del Arca al nivel 5? · `arkBn(p)` · p.id,p.b,p.dm · ¿recibe el bonus del Arca (`LVP.ak`: +10 % producción, −10 rebelión)? Hogar (`id` 0) con el Arca completa; colonia con Portal al Arca (`r`, sin dañar) y el Arca completa
-- `defRed(p,a)` · p.fl,p.rb,p.b · v250: fracción que frena la defensa a un atacante de poder `a` (por defecto `dfA(p)`): mín(`LVP.dx`, D÷(a+D)) con `dfD(p)` = máx(`dfPw(p)`, `LVP.dd[0]`×(Murallas+Torretas))×(1+`LVP.w`·Murallas+`LVP.t`·Torretas), `dfPw` = poder de `p.fl` con Armamento; `dfA(p)` poder rebelde y `dfC(c)` del contraataque (`LVP.dd`) · antes: `LVP.w·Murallas+LVP.t·Torretas` con tope `LVP.dx`
+- v252: `defRed(p,a)` = D÷(a+D) sin tope; `dfS(p)` suma de niveles de edificios ÷ `LVP.rs` (mín. 1); `dfA(p)` = máx(`LVP.rm`, rebelión)/100 × `dfS`; `dfC(c)` = `rdDef` del puesto `c.from`; `rbT` con suelo `LVP.rm`; `rebWin` sin uso · `LVP.dd` = [.5]; nuevas `rm`, `rk`, `rs`, `rr`, `rc`; `advance` dispara `attack` sin umbral (`rb/LVP.rk` por segundo, enfriamiento `LVP.rc`, `p.ra`); `attack` y `cxHit` sin tirada de victoria
+- `defRed(p,a)` · p.fl,p.rb,p.b · v250 (sustituida): fracción que frena la defensa a un atacante de poder `a` (por defecto `dfA(p)`): mín(`LVP.dx`, D÷(a+D)) con `dfD(p)` = máx(`dfPw(p)`, `LVP.dd[0]`×(Murallas+Torretas))×(1+`LVP.w`·Murallas+`LVP.t`·Torretas), `dfPw` = poder de `p.fl` con Armamento; `dfA(p)` poder rebelde y `dfC(c)` del contraataque (`LVP.dd`) · antes: `LVP.w·Murallas+LVP.t·Torretas` con tope `LVP.dx`
 - `RQ(p,k,tL,b=p.b)` · S.tech · p.b
 - `reqTxt(k)`
 - `repC(p,k)` · p.b
@@ -77,7 +78,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v247 (revertido en v249): `shUn('s')` falso; en v249 desaparece el modelo `s` y `shUn`/`shUnT` vuelven a su forma anterior · v249: se eliminan `SUC`, `SUR`, `spT`, `spTx`, `ESM`, `supPw`, `supRk`
 
 ## battle.js
-- `btRun(p,a)` · p.fl,R(p),p.mn · v250: bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
+- v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
+- `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
