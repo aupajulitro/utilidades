@@ -57,6 +57,8 @@ const trS=(k,L)=>{const o=[];{const g=tgOf(k);if(g&&!tgOn(g))o.push(T[g.k].n)}if
 const trq=(k,L)=>{const o=trS(k,L),m=trM(k,L+1);if(m)o.push(m);return o.length?'Requiere '+o.join(', '):''};
 const trN=()=>trM('v',1);
 const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0),0),rdPw=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].pw,0),rdCg=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].cg,0);
+/* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */
+const xfCg=f=>Math.round(Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0)*(SH[t].cg||0),0)*(1+LVP.bc*(S.tech.b||0)));
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
 const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
 const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
