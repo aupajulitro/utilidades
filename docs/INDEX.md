@@ -18,6 +18,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `LOG`
 - v210: `ivU(id)` (invasion.js) · `U` resuelve los ids ≥ 2000 como puntos de incursión (`ivU`: la zona `id−1000` con `name` «Incursión · Zona N», `iv:1`, `zn:0`) antes que como zona (`fgZ`)
 - v215: `U` resuelve los ids ≥ 3000 como puntos de interés con `poU` (poi.js), antes que `ivU` (≥ 2000) y `fgZ` (≥ 1000)
+- v238: `mOr(m)` colonia de origen de una misión (`P(m.o)` o, si falta o no existe, `S.cs[0]`) · `flSum(t)` total en casa de un modelo sumando `p.fl` de todas las colonias · `selFl()` flota `p.fl` de la colonia seleccionada
 
 ## data.js
 - `RN`
@@ -69,6 +70,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `exDf(id)` dificultad 1-5 de un planeta (sale de su id; no se guarda) · `exPc(k,id,n)` · S.tech · probabilidad de éxito de explorar (`x`: 50 % + 8 pts × Espionaje) o colonizar (`c`: 40 % + 8 pts × Colonización) con `n` unidades: por unidad, menos 8 pts por punto de dificultad sobre 1 (10 %-90 %); total 1−(1−p)ⁿ, máx. 95 % · `exTx(m)` texto « (N)» de una misión de exploración o colonización con varias unidades · `exAv(L)` dificultad máxima de lo que queda ya explorado al desvelar una zona con Espionaje `L` (L − 1; 0 = nada; la usa `info.js`) · `exAu()` · S.tech · `exAv` con el nivel actual (la usa `fgAu`) · `exEvP()` · S.tech · probabilidad de evento al explorar con éxito: 10 % + 3 pts × Espionaje (10-25 %)
 - v210: `LVP.iv` (data.js, cifras de la incursión alienígena) = [segundos entre comprobaciones 21600, probabilidad .08, zonas descubiertas por punto 2, [mín 2, máx 5] de puntos, penalización de producción .3, defensa extra 4] · `prod` × `ivB(p.id,i)` (invasion.js) · `need(u)` usa `ztD(u.id−1000)` si `u.iv` · `rdDef(u)` = `⌈dist²/2⌉ + LVP.iv[5]` si `u.iv` (sin `rdGr`)
 - v215: `rdDef(u)` suma `u.dp||0` (solo los puestos piratas de poi.js tienen `dp`; en el resto, sin cambio)
+- v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
@@ -87,6 +89,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v212: `advance` llama a `gmRush(now)` (godmode.js) justo después de fijar `S.t` · `visitor(fk)`: con `'rf'` fuerza los refugiados (solo si no hay otros pendientes) y con `'vis'` fuerza la visita; sin argumento, igual que antes · `attack(p,w)`: `w` = 0 fuerza ataque repelido, 1 fuerza ataque con robo y daño; sin `w`, tirada normal
 - v222: `advance` resuelve al llegar la flota los ataques a puntos: antes del `filter` de `S.mis`, cada misión `k:'r'` con `to` ≥ 2000 sin `m.rs` y con `rcOff(m)` (o `end` ≤ ahora) pasa por `poArr` (≥ 3000) o `ivArr` (2000-2999); `done` solo devuelve la flota cuando la misión ya lleva `rs` · → poArr,ivArr,rcOff
 - v215: `done(m)` deriva las misiones con `m.to` ≥ 3000 a `poDone` (poi.js) antes de cualquier otra rama, así que no pasan por `fgZ`, `exEvt`, `S.rd` ni `ivDone` · `advance` llama a `poTick(now)` justo después de `ivRun`
+- v238: la flota es `p.fl` por colonia: `advance` suma cada nave terminada a `p.fl` de la colonia que la construye; `done` (explorar sin `n`, saqueo con éxito o fallo, colonización sin hueco) y `supDone` (naves y escolta) devuelven las naves a `mOr(m).fl`; el botín sigue al Hogar
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -129,6 +132,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `abOpen(id)` · S.mis,S.cs · modal de confirmación para abandonar una colonia (`cfOpen`, rojo); `id` opcional (v229): sin él, la colonia seleccionada (`SP`, como el botón de Colonia); con él, esa colonia, sin cambiar la selección; avisa con `toast` si hay misiones hacia ella · → refundOf,cfOpen
 - `abandon(id)` · S.mis,S.cs · `id` opcional (v229), como `abOpen`; devuelve la mitad de lo invertido y lo almacenado al Hogar y quita la colonia · → toast,selPlanet
 - `useAcc(kind)` · S.acc
+- v238: `send(k,to,res,n)` descuenta de `selFl()` y guarda siempre `o:SP` en la misión · `sendSupply(to,o,n,res,es)` descuenta naves y escolta de `P(o).fl` · `abOpen`/`abandon` pasan las naves de la colonia (`p.fl`) al Hogar y la confirmación lo dice
 
 ## dismantle.js
 - `DSP`
@@ -143,6 +147,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `dsSl(v)` · S.fleet · → dsUpd
 - `dsSend()` · → closeM,dismantle
 - `dismantle(t,n)` · S.fleet,S.cs · → dsRet,toast,change
+- v238: `dsEx`, `dsOpen`, `dismantle` usan `selFl()` y devuelven el 50 % a la colonia seleccionada (`P(SP)`), no al Hogar
 
 ## demolish.js
 - `DBP`
@@ -165,6 +170,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `cvSl(k,v)` · → cvLim,cvUpd
 - `cvQ(d)` · `cvQs(v)` · cantidad de colonizadores
 - `cvSend()` · → closeM,send
+- v238: `cvOpen` toma el máximo de colonizadores de `selFl().c`
 
 ## supply.js
 - `SUM` (estado del modal: destino, origen, naves y carga; no se guarda)
@@ -176,6 +182,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `spRp(v)` · casilla «Repetir el envío automáticamente» del modal (`SUM.rp`)
 - `spSend()` · → closeM,sendSupply,rtAdd · si la casilla está marcada y el envío salió, crea la ruta recurrente con la carga y la escolta reales de la misión
 - `spEx(t)` · S.cs,S.fleet,S.mis · botón «Pedir suministros» (lo pinta `view` arriba en Colonia, si hay más de una colonia; en una colonia en red solo pinta las rutas con `rtEx`) (deshabilitado «Pedir suministros · motivo» si la colonia está en red, falta nave, otra colonia o hueco de misión); debajo añade las rutas de la colonia con `rtEx` · → spT,fmtT,rtEx
+- v238: las naves y la escolta salen de la colonia de origen del modal (`P(SUM.o).fl`): `spOpen` elige por defecto la primera colonia con naves de suministros (distinta del destino), los botones de origen muestran cuántas tiene cada una, las filas de naves y escolta muestran «en el origen» (`#spfs`, `#spf<t>`, las pone `spUpd`; salen siempre las tres escoltas), `spPick` recorta `SUM.n` y `SUM.es` a lo que tiene el nuevo origen y `spUpd` deshabilita Enviar si no tiene naves de suministros · `spEx` exige una nave de suministros en otra colonia
 
 ## routes.js
 - `rtOf(to)` · S.rt · ruta cuyo destino es `to` · `rtP(id)` · S.cs · colonia por id
@@ -183,6 +190,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rtRun(now)` · S.rt,S.mis,S.fleet,S.tech · la llama `advance` justo después del `filter` de `S.mis` (si se añadiera dentro, se perdería): cancela las rutas cuyo destino ya no existe o entró en la red o cuyo origen ya no existe; para cada ruta activa sin misión `k:'s'` suya en vuelo, la pausa con aviso si faltan naves de suministros o de escolta (`r.es`), hueco de misión o carga completa en el origen, y si no, relanza (como `sendSupply`, descontando también la escolta) · como mucho un relanzamiento por ruta y llamada · → rtP,spTake,spT,toast,R,U
 - `rtEx(p)` · S.rt · líneas «(icono repeat) Ruta A → B · naves (+ escolta) · carga · estado» con botones Pausar/Reanudar y Cancelar de las rutas cuyo origen o destino es `p` · → fmt,U
 - `rtTog(to)` · `rtDel(to)` · S.rt · pausan/reanudan y cancelan una ruta · → change
+- v238: `rtRun` comprueba y descuenta naves y escolta de `o.fl` (colonia de origen de la ruta)
 
 ## recall.js
 - `RCM` (estado del modal: misión elegida por `to` y `end`; no se guarda)
@@ -193,6 +201,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rcSend()` · → closeM,recall
 - `recall(to,end)` · S.mis · sustituye la misión por una de vuelta `{k:'b',w,to,st,end,n?,f?,res?,o?}` que llega en el tiempo ya recorrido (`st` = cuándo empieza a volver; lo usa el mapa para dibujarla) · → rcFind,rcOff,rcEl,toast,change
 - `rcDone(m)` · S.fleet · llegada de una misión de vuelta: `n` exploradores, `n` colonizadores (y sus recursos a `R(origen)`) o flota de saqueo vuelven a `S.fleet` · → toast,mFl,rdTy,P,R,U
+- v238: `rcDone` devuelve naves a `mOr(m).fl` (colonia de origen)
 
 ## expedition.js
 - `EXM` (estado del modal: destino y nº de exploradores; no se guarda)
@@ -202,6 +211,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `exStep(d)` · `exSl(v)` · S.fleet · → exUpd
 - `exSend()` · → closeM,send
 - v215: `exLn`/`exOpen` distinguen los ids ≥ 3000 (lugar de interés: sin texto de zona ni línea de hallazgo `exEvP`) y limitan los textos de zona a los ids < 2000
+- v238: `exOpen` toma el máximo de exploradores de `selFl().e`
 
 ## storage.js
 - `DB`
@@ -223,6 +233,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `logout()` · localStorage removeItem:je_code · → render
 - v210: `prep` pone `S.iv` (`{pts:[],ne:ahora+LVP.iv[0] s}`; `pts` filtrado a enteros > 0)
 - v215: `prep` pone `S.po` (valida y deja como mucho 40; ids ≥ 3000, `k` de `PKS`, números finitos), `S.pi` (≥ 3000 y mayor que cualquier id de `S.po`) y `S.pn` (ahora + `LVP.po.pn`)
+- v238: `norm(p)` pone `p.fl` (`e,c,r,f,k,a,s` a 0 por defecto) · `prep` suma `S.fleet` a `p.fl` del Hogar tras `norm` y la deja a cero (idempotente; `S.fleet` sigue existiendo y `okS` la sigue exigiendo)
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -256,6 +267,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `sendRaid()` · S.rl · anota en `S.rl['p'+id]` la flota enviada (solo modelos con cantidad > 0) antes de llamar a `raid` · → closeM,raid,rdTy
 - v210: `raid(to,f)` ignora los ids ≥ 2000 cuyo punto ya no existe (`ivHas`) · `mUpd` y `openRaid` con `u.iv`: título «Atacar», sin líneas de botín, solo el % de éxito
 - v215: `raid(to,f)` aplica el filtro de la incursión (`ivHas`) solo a los ids 2000-2999
+- v238: `raid`, `openRaid`, `mAll` usan `selFl()`; la misión guarda `o:SP`
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -309,6 +321,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `statsBody()` · S.cs,S.net · HTML del panel: producción por hora, `statsChart`, Mejoras temporales, Naves, almacén de la red y de cada colonia suelta · → statsTmp,statsShips,statsBox,statsTr,prod,arkIc
 - `statsLive()` · se repinta cada 2 s mientras `V==='e'` y `SUBE==='s'` y se para solo al salir · `statsView()` · devuelve `<div id=stb>` y arranca `statsLive`
 - v210: `statsBody` añade `ivIc(p)` junto al nombre de las colonias afectadas por la incursión y una línea en la nota de la tabla
+- v238: `statsFl(t)` = `flSum(t)` (todas las colonias) + lo que va en vuelo; la tabla de Naves usa `flSum` como «en casa»
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -336,6 +349,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `infoBox(t,d,u,r)` · bloque «Nivel …» con lo que da (`d`), lo que desbloquea (`u`) y lo que falta para subirlo (`r`) · `infoOpen(img,name,sub,lore,sum,boxes)` · modal sobre `#md` con botón «Cerrar» (`closeM`)
 - `infoB(k)` · P(SP) · modal de un edificio de la colonia seleccionada: imagen `bic`, nivel actual y siguiente (`RQ` para «para subirlo»; si está dañado avisa) · → bic,maxL,RQ,prod,rbT,capK,reqTxt,U,P · `infoT(k)` · S.tech · modal de una tecnología: imagen `tic`, nivel actual y siguiente (laboratorio y `trq` para «para subirlo»; «Permite subir: Tecnología nivel(es) …» con `infoUnD`, que recorre `TDEP` y agrupa los niveles que se habilitan al llegar a L, junto a `INUT`) · → tic,lv,trq,P
 - `INLS` textos largos de ambientación por nave (solo texto) · `infoBx(t,a)` bloque con título y líneas (las que empiezan por `<div` van sin `<p>`) · `infoS(t)` · S.fleet,S.tech · P(SP) · modal de una nave: imagen `sic`, «Tu flota» (`statsFl`; poder y carga con Armamento y Bodegas; `rdLost`; `exPc` con dificultad 1, coloreado con `semC(pct,70,40)`; `cvMax`; `SUC`, `SUR`) y «Construirla en este planeta» (`chipsS`, `tS`, `lv(p,'s')`, `shUn`/`shUnT`) · → sic,statsFl,rdLost,exPc,cvMax,tS,shUn,shUnT,chipsS,fmtT,fmt,lv,infoOpen
+- v238: `infoS` dice «En este planeta» (`p.fl`), «en otros planetas o en vuelo» y total (`statsFl`)
 
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
@@ -418,8 +432,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v214: `ivRun(now,dt,f)` · con `f` lanza la incursión sin mirar `S.iv.ne`, la probabilidad ni `dt` (lo usa `gmEv` de godmode.js; devuelve false si ya hay una, `FGON` apagado o faltan zonas descubiertas) y no toca `S.iv.ne`; sin `f`, igual que antes
 - v222: `ivArr(m)` · S.iv,S.mis,S.ev,S.hist · la llama `advance` al llegar la flota a un punto de incursión: pone `m.rs` ({m:0,c:0,g:0}); éxito (`rdPct`): quita el punto de `S.iv.pts` y, si era el último, `S.iv.ne` = `m.end` + `LVP.iv[0]` s y `ivEnd`; fallo: pérdidas en `m.f`/`m.n` y el punto sigue · `ivDone(m)` con `m.rs` solo devuelve la flota
 - v219: `ivEnd(x,pid)` · S.ev,S.hist · fin de la incursión: anota `histAdd('i',pid,x,0,'ivw')` y abre la modal de victoria con `evShow('ivw',pid,x)`; la llaman `ivDone` (en lugar del `toast`, solo al caer el último punto) y `gmEv` (modo dios) · → histAdd,evShow
-
-
+- v238: `ivDone` devuelve la flota y las supervivientes a `mOr(m).fl`; el estado de la casilla de atacar usa `selFl()`
 
 ## map.js
 - `MPR` (34, unidades por anillo) · `MPGS` (escala actual de los elementos que crecen con el zoom; la fija `mpApply` y la usa `mpSh`) · `MPH` (medio lado del viewBox, 300 como mínimo; crece con el planeta más lejano) · `MPM` (distancia máxima de todos los planetas, mínimo 8: nº de anillos) · `MPK` colores por tipo de misión · `MPV` (vista `{x,y,z}`, zoom 1-5) · `MPS` (planeta tocado) · `MPN` (nave en vuelo tocada: clave `to_end` de su misión; elegir una quita el planeta y al revés) · `MPF` (pastillas de filtro: 1 se dibuja, 0 oculto; `col` colonias, `pla` planetas no colonizados, `riv` puestos rivales, `x`/`c`/`r`/`s` tipos de misión) y `MPFL` (los dos grupos, `v` Lugares y `m` Misiones, cada uno con sus pastillas: clave, texto y color) · `MPFO` (grupo desplegado: `v`, `m` o null) · `MPT` (intervalo) · `MPC` (caché de posiciones) · `MPQ` (firma de lo pintado) · `MPG`/`MPP` (gesto y punteros activos) · `MPB` (caché del fondo, por semilla y `MPH`); ninguno se guarda
@@ -502,6 +515,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rbLn(id)` · línea de estado de altura fija: «Explorando/Saqueando/Volviendo · tiempo» o «Tributo disponible en tiempo» (`data-end`, lo repinta `tick`) · → tbW
 - `RBD` (3 listas de 8 frases: aspecto, rumor, cierre) · `rbH(id,k)` hash entero del id · `rbDs(id)` · descripción literaria de un puesto rival: una frase de cada lista elegida por `rbH`; no se guarda nada
 - `rbCard(u,mp)` · S.rk,S.mis · (v224: con `mp` verdadero omite la descripción `rbDs` y añade « · Saqueable» en amarillo (`semC(1,0,2)`) a la distancia si el puesto está explorado, y el rombo ámbar en la esquina inferior derecha del planeta (SVG con las coordenadas del mapa); lo pasa `mpPanel` del mapa) ficha del puesto `u`: planeta (con `prg`/`mpDur` si explora o saquea), Defensa (+crecimiento `semC(gr,1,2)`), Desgaste (`semC(wp,10,30)`), Contraataque (`semC(cp,20,40)`), en tres líneas a la derecha del nombre y la distancia, fila fija con el rasgo (`ztTg` sin su «·» inicial, o «Sin rasgo de zona»), descripción literaria de 4 líneas (`rbDs`), casillas y línea de estado; «—» en los datos si no está explorado; la llama `raidView` · → planet,prg,mpDur,ztTg,rdDef,rdGr,wrP,cxPct,cxN,semC,gly
+- v238: `rbAct` lee `selFl()` (naves de la colonia seleccionada)
 
 ## colbar.js
 - `cbAct(id,k)` · S.known,S.cs,S.mis,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/colonizar, g ir a la colonia, a abandonar colonia (v229: solo en colonias que no son el Hogar; roja, o gris con «No puedes abandonarla con misiones en curso hacia ella»), c cancelar): mismas condiciones y motivos que los botones anteriores de `mapView` · → rbM,need,rcOff
@@ -510,6 +524,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `CBD` (3 listas de 8 frases: cielo, rareza, cierre) · `cbH(id,k)` hash entero del id · `cbDs(id)` · descripción literaria de un planeta: una frase de cada lista elegida por `cbH`; no se guarda nada
 - `cbBd(p)` · punto verde (abajo a la derecha) e insignias redondas de 22 px sobre el planeta de una colonia, como las del mapa: red (`gly('net')` cian, arriba a la derecha, si `nj`) y Arca (`gly('ark')` ámbar, arriba a la izquierda, si `arkBn(p)`); solo las pone `cbCard` con `mp` · → gly,arkBn
 - `cbCard(u,mp)` · S.known,S.cs,S.mis · (v224: con `mp` verdadero omite la descripción `cbDs` y añade a la distancia « · Dificultad D/5» o, si es una colonia, « · Colonizado» en verde (`semC`), pone sobre el planeta las insignias de `cbBd` y deja vacía la línea de estado; lo pasa `mpPanel` del mapa) ficha del planeta `u`: planeta (con `prg`/`mpDur` si explora o colonizan), máximos de minas de metal, cristal y gas (`u.rich`; «—» si no está explorado) en tres líneas a la derecha del nombre y la distancia, fila fija con el rasgo (`ztTg` sin su «·» inicial, o «Sin rasgo de zona»), descripción literaria de 4 líneas (`cbDs`), casillas y línea de estado; la llama `mapView` · → planet,prg,mpDur,ztTg,rbM,gly
+- v238: `cbAct` lee `selFl()` (colonizador o explorador de la colonia seleccionada)
+
 ## poi.js
 - `PKS` (['ano','rui','res','aba']; la usa `prep`) · `PN` nombres de los cuatro tipos · `PD` descripciones breves (a aprobar)
 - `poU(id)` · S.po · punto de interés como «planeta» para `U` (ids ≥ 3000): `{id,name,dist,rich,dp,po:1,k,pir,z,t}`; `name` = tipo (o «Puesto pirata») + nº; `dp` = `LVP.po.dp` si es puesto pirata (lo suma `rdDef`); si el punto ya no existe devuelve un marcador «Lugar de interés» con `gone:1` · `poXY(id)` · S.po · `[x,y]` en el mapa (lo usa `mpXY`) · `poAmb(now)` · S.po,S.mis · modo dios: convierte en puesto pirata el primer punto sin pirata ni misión en camino (false si no hay) · `poClean()` · S.rl,S.po · borra de `S.rl` las entradas de puntos que ya no existen
@@ -519,6 +535,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v220: `poHas(id)` · S.po · ¿existe el punto? · `PIK` icono de `GLY` y color por tipo (`ano` anomaly lila, `rui` city ámbar, `res` ship azul acero, `aba` cargo cian, `pir` raid rojo) · `poBd(u,sel)` · S.po,S.mis · insignia SVG tocable del punto en el mapa (`data-pid` = su id, `data-t`/`data-x`/`data-y` para que `mpApply` la escale; aro blanco si está tocado, aro parpadeante `mpb` si hay misión visible hacia él, borde discontinuo si es pirata, nombre `mpt`); la pinta `mpSvg` · `poPn(u)` · S.mis,S.fleet,S.tech · panel inferior del mapa del punto tocado: icono, nombre, distancia, zona, dificultad o Defensa, «Desaparece en» (`data-end`, lo cuenta `mpLive`), descripción `PD` y botón Explorar / Atacar con su motivo (`poAct`, `poTap`) o, con misión, `poLn` y `rcEx`; lo devuelve `mpPanel` · → poM,poAct,poLn,rcEx,fgGeo,rdDef,exDf,gly,mpSm
 - `poCard(u)` · ficha del punto: imagen del evento (`evInn`, con `prg`/`mpDur` si hay misión), nombre, distancia y zona, dificultad (o Defensa si es puesto pirata), descripción de alto fijo, casillas y línea de estado · `poView()` · S.po · lista de fichas con una línea de introducción, ordenada por antigüedad ('' si no hay); la añade `mapView` al final de Colonización · → evInn,prg,mpDur,fgGeo,exDf,rdDef,gly
 - v222: `poArr(m)` · S.po,S.mis,S.ev,S.hist · la llama `advance` al llegar la flota a un puesto pirata: pone `m.rs` ({m,c,g} y, si hay éxito, `x,y,d,nm` del punto); éxito (`rdPct`): quita el punto (`poClean`), guarda el botín `rdLoot` en `m.rs`, `histAdd('r',…,'rai')` y `toast`; fallo: quita las pérdidas de `m.f`/`m.n` (`rdLost`) y el punto sigue; sin el punto, `toast` y la flota vuelve · `poDone(m)` con `m.rs`: devuelve la flota y suma el botín al Hogar con `toast` · `poU`/`poXY` usan la copia `m.rs.{x,y,d,nm}` de la misión que vuelve cuando el punto ya no existe
+- v238: `poDone` devuelve exploradores y flota a `mOr(m).fl`; el estado de las casillas usa `selFl()`; el botín sigue al Hogar
 
 ## places.js
 - `PGA` · grupos abiertos `{clave:true}` (i lugares de interés, u sin explorar, s saqueos, c colonizados, k sin colonizar); no se guarda; `view` (ui-views.js) lo vacía al pintar cualquier pestaña o sub-pestaña que no sea Puerto → Lugares, así se entra siempre con todo cerrado
@@ -536,6 +553,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `portView(p)` (hasta v227) · sub-pestañas Colonización (`mapView`, lista), Saqueos (`raidView`, lista) y, encima de las sub-pestañas, el botón «🗺️ Abrir mapa» (`mpOpen` de map.js) y, justo debajo de él, los avisos de evento `ev` que recibe como segundo parámetro (`portView(p,ev)`, v186), Saqueos (`raidView`) y Misiones en curso (`missionsView`); cada una solo si `tabVis` lo permite (Misiones, siempre) · `empireView(p)` · sub-pestañas Estadísticas (`statsView`), Eventos (`histView`), Comercio (`tradeView`) y Colas (`queueView`) · → tabVis,subTabs,histView
 - `view(p)` · pestañas Colonia (con `ztLn` bajo «Ver colonia» si la zona de la colonia tiene rasgo, v171; primera fila `.btr` (v182, dos botones al 50 %): «🏙️ Ver colonia» (`ciOpen` de city.js) + El Arca (`arkBtn`, solo en el Hogar) o + «Abandonar colonia» (resto de colonias); debajo, `ztLn`, «Pedir suministros»/rutas, y justo después la cola de construcción, que también lleva las reparaciones (`p.q`/`p.bq` con `rep`; el edificio dañado muestra Reparar / Reparándose / En cola de reparación), antes de la primera ficha de edificio), Laboratorio (botón «🌳 Árbol de tecnologías» al principio, `trOpen` de tree.js, desde donde también se puede investigar; tres acordeones por bloque con `lbAcc` de techgroups.js, cerrados al entrar), Astillero (cada nave con `sqBar` y `dsEx`, sin botones de construir ni encolar, v172), Puerto (`portView`) e Imperio (`empireView`) · S.tech,S.cs,S.fleet,S.mis,S.net,S.u,S.known · p.q,p.b,p.rq,p.sq,p.dm · → rfCard,infoB,infoT,infoS,lvBar,rsBar,sqBar,arkBtn,arkDone,cost,fmt,fmtT,prod,reqTxt,trq,shUn,shUnT,tabVis,tabAct,repC,maxL,icon,bic,planet,card,slots,build,qBlock,bqList,sqList,research,ship,repair,cancelRR,rpAcc,cancelB,cancelR,cancelS,need,send,selPlanet,comm,tin,tmax,trade,abandon,dsEx,cvOpen,exOpen,spEx,dbEx,rcEx,ciOpen,trOpen,prg · el edificio dañado (v205) sale por la misma ruta que el sano (ficha con ⓘ `infoB`, `lvBar`, `nb`, `rv`, con el reborde `DW`); abajo, en el sitio de `dbEx` (que no se pinta en los dañados): «Reparar» a todo el ancho (`data-cost`; con la cola llena, `aR` y deshabilitado con `data-off`), «Cancelar» a todo el ancho si está en cola de reparación (`cancelRR`) o «Cancelar» + `rpAcc` al 50 % si se repara; los chips son el coste de Reparar, el de Acelerar mientras se repara sin haber acelerado, nada tras acelerar, o lo ya pagado en gris si está en cola · los avisos de evento (desde v207 sin `rfCard`, que sale en la modal de `evcard`; en Colonia, la tarjeta de tormenta solar, que lee `LVP.ts`) salen justo después de la cola de la pestaña (v185), arriba en Imperio y, en Puerto, bajo el botón «Abrir mapa» (v186: `view` pasa `ev` a `portView`)
 - v215: `mapView` añade `poView()` (poi.js) al final de la lista de Colonización
+- v238: Astillero: «Disponibles» = `p.fl[t]` de la colonia mostrada; `raidView` (sin uso) lee `selFl()`
 
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`

@@ -8,7 +8,7 @@ Los scripts se cargan en este orden desde la lista `MODS` de `index.html` (un `<
 | # | Módulo | Qué es | No debe |
 |---|--------|--------|---------|
 | 1 | util | helpers puros (`$`, `fmt`, `fmtT`, `afford`, `rng`, `semC`) | depender de S |
-| 2 | state | globales de sesión (`S SP V SUBP SUBE TABMAP code dirty st err LOG`), `P U R mem` | lógica o HTML |
+| 2 | state | globales de sesión (`S SP V SUBP SUBE TABMAP code dirty st err LOG`), `P U R mem`, helpers de flota `mOr flSum selFl` (v238: flota en `p.fl` por colonia) | lógica o HTML |
 | 3 | data | tablas: recursos, `B` edificios, `T` tecnologías (con tres de acceso a bloques), `TGR` bloques de tecnología, `SH` naves, tiempos, `LVP` (cifras por nivel que comparten `rules`, `info` y las descripciones de `B` y `T`; `LVT` solo les da formato de texto) | lógica de UI/guardado |
 | 4 | rules | fórmulas (coste, tiempo, producción, capacidad, rebelión, requisitos); `prod` y `need` leen los rasgos de zona de zones.js (`ztB`, `ztD`, v171) | mutar S, DOM, toast |
 | 5 | engine | `advance(now)`: tiempo, colas, misiones, eventos; `newGame`, `genRU`, `sync`; `phTake` anota cada 10 min la producción por hora del imperio en `S.ph` (histórico para la gráfica de Estadísticas; es lo único que toca `dirty`) | HTML, localStorage |
