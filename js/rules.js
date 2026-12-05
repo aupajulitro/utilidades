@@ -11,7 +11,7 @@ const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP
 const lv=(p,k)=>p.dm&&p.dm.includes(k)?0:p.b[k];
 const arkDone=()=>'smchwa'.split('').every(k=>((S.ark||{})[k]||0)>=5),arkBn=p=>arkDone()&&(!p.id||lv(p,'r')>0);
 const rbT=p=>Math.max(0,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-LVP.oc*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?LVP.ak[1]:0)));
-const defRed=p=>Math.min(LVP.dx,LVP.w*lv(p,'w')+LVP.t*lv(p,'t')),rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
+const dfPw=p=>rdPw(p.fl||{})*(1+LVP.ar*(S.tech.a||0)),dfD=p=>Math.max(dfPw(p),LVP.dd[0]*(lv(p,'w')+lv(p,'t')))*(1+LVP.w*lv(p,'w')+LVP.t*lv(p,'t')),dfA=p=>LVP.dd[1]+LVP.dd[2]*Math.max(0,p.rb-50),dfC=c=>LVP.dd[3]+LVP.dd[4]*c.n,defRed=(p,a)=>{const D=dfD(p);return Math.min(LVP.dx,D/((a==null?dfA(p):a)+D))},rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
 const RQ=(p,k,tL,b=p.b)=>{const o=[],nd=(x,n)=>{if((b[x]||0)<n)o.push(`${B[x].n} ${n}`)};
 if(!'zok'.includes(k))nd('z',tL-2);
 if(k in IDX&&tL>1&&(b.a||0)<10)nd('a',Math.ceil(tL/2));

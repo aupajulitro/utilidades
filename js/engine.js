@@ -32,10 +32,10 @@ const p=S.cs[Math.floor(Math.random()*S.cs.length)],who=['Unos mercaderes','Unos
 for(const k in g)R(p)[k]+=g[k];
 S.ev=`${who} han visitado ${U(p.id).name} y dejan ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;histAdd('v',p.id,S.ev,0,'vis');evShow('vis',p.id,S.ev)}
 function attack(p,w){const n=U(p.id).name;
-if(w===0||w!==1&&Math.random()>=rebWin(p)){p.rb=Math.max(0,p.rb-3);S.cnt.rep++;S.ev=`Ataque separatista repelido en ${n}.`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev);return}
-const pool=R(p),st={};for(const k of['m','c','g']){st[k]=Math.floor(pool[k]*.2);pool[k]-=st[k]}
+if(w===0||w!==1&&Math.random()>=rebWin(p)){const b=btRun(p,dfA(p));p.rb=Math.max(0,p.rb-3);S.cnt.rep++;S.ev=`Ataque separatista repelido en ${n}.${b}`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev);return}
+const b=btRun(p,dfA(p)),pool=R(p),st={};for(const k of['m','c','g']){st[k]=Math.floor(pool[k]*.2);pool[k]-=st[k]}
 const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k));let d='';if(ok.length){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);(p.dc=p.dc||{})[k]='a';d=` ${B[k].n} dañado.`}
-S.ev=`Ataque separatista en ${n}: roban ${st.m} de metal, ${st.c} de cristal y ${st.g} de gas.${d}`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev)}
+S.ev=`Ataque separatista en ${n}: roban ${st.m} de metal, ${st.c} de cristal y ${st.g} de gas.${d}${b}`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev)}
 function advance(now){const dt=Math.min((now-S.t)/1000,172800);S.t=now;if(dt<=0)return false;gmRush(now);if(S.sh>0&&dt<=120)S.sh=Math.max(0,S.sh-dt*1000);
 S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dt)}});
 if(S.cs.some(p=>p.nj)){const m=mem();for(let i=0;i<3;i++){const k='mcg'[i],c=m.reduce((a,p)=>a+capK(p,k),0);if(S.net[k]<c)S.net[k]=Math.min(c,S.net[k]+m.reduce((a,p)=>a+prod(p,i),0)*dt)}}
