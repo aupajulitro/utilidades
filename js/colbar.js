@@ -1,6 +1,6 @@
-/* colbar.js — Fichas de planeta de Colonización por casillas cuadradas (`cbCard`, lo pinta `mapView`): altura fija: cabecera con los máximos de minas a la derecha, rasgo de zona (o «Sin rasgo de zona»), descripción literaria de alto fijo (`cbDs`, sale del id) y solo iconos (explorar o colonizar, ir a la colonia, cancelar misión) con una línea de estado con cuenta atrás; mismo lenguaje que raidbar.js. Casilla verde abre la modal de siempre, gris dice el motivo con `toast`.
+/* colbar.js — Fichas de planeta de Colonización por casillas cuadradas (`cbCard`, lo pinta `mapView`; el mapa, `mpPanel`): altura fija: cabecera con los máximos de minas a la derecha, rasgo de zona (o «Sin rasgo de zona»), descripción literaria de alto fijo (`cbDs`, sale del id) y solo iconos (explorar o colonizar, ir a la colonia, cancelar misión) con una línea de estado con cuenta atrás; mismo lenguaje que raidbar.js. Casilla verde abre la modal de siempre, gris dice el motivo con `toast`.
  * Lee: S.u, S.known, S.cs, S.mis, S.fleet, S.tech (vía need, rcOff, mpDur). Escribe: nada; las acciones las hacen `exOpen`, `cvOpen`, `selPlanet`/`go`, `rcOpen`. Sin estado propio.
- * NO debe: mutar S, tocar colas, guardado ni fórmulas. Usa `RBS` y `rbM` de raidbar.js (que se carga antes). `mpPanel` (mapa) y `rcEx` siguen con sus botones. */
+ * NO debe: mutar S, tocar colas, guardado ni fórmulas. Usa `RBS` y `rbM` de raidbar.js (que se carga antes). `mpPanel` (mapa, v224) pinta `cbCard(u,1)`: sin descripción y con la dificultad junto a la distancia; `rcEx` sigue en el panel de nave y en el de zona. */
 /* Estado de la casilla k del planeta id: [ok|off|run|red, motivo]; k: r = explorar o colonizar, g = ir a la colonia, c = cancelar misión */
 function cbAct(id,k){const u=U(id),kn=S.known.includes(id),bm=rbM(id);
 if(k==='g')return['ok',''];
@@ -9,7 +9,7 @@ return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vu
 function cbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="cbTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22)}</div>`}
 /* Casilla tocada: verde/roja → su acción o modal; amarilla o gris → motivo */
 function cbTap(k,id){const[s,w]=cbAct(id,k),bm=rbM(id);
-if(k==='g'){selPlanet(id);go('b');return}
+if(k==='g'){if($('#mpo'))mpClose();selPlanet(id);go('b');return}
 if(s==='ok'){S.known.includes(id)?cvOpen(id):exOpen(id);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}toast(w)}
 /* Línea de estado de altura fija: misión en curso o «Colonizado» (cuenta atrás con `data-end`, la repinta `tick`) */
@@ -20,11 +20,11 @@ const CBD=[["Un cielo de ceniza cubre llanuras que nadie ha pisado.","Dos lunas 
 ["Un buen lugar para empezar de cero.","Quien llegue aquí tendrá que ganarse cada palmo.","Pocos mundos prometen tanto con tan poco.","Esperan allí sus primeros colonos, sin prisa.","Un hogar posible, si se le trata con respeto.","Lo bastante lejos del resto para sentirse libre.","Cada amanecer allí parece el primero.","Es un mundo que se deja descubrir despacio."]];
 function cbH(id,k){let x=(id*374761393+k*668265263)>>>0;x=Math.imul(x^(x>>>13),1274126177)>>>0;return(x^(x>>>16))>>>0}
 function cbDs(id){return CBD.map((a,k)=>a[cbH(id,k)%a.length]).join(' ')}
-function cbCard(u){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),
+function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),
 dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb),
 zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1');
-return`<div class=card><div class=pl><span class=rbp style="display:flex">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}</div></div><div style="flex:none;text-align:right">${dt(0)}${dt(1)}${dt(2)}</div></div>
+return`<div class=card><div class=pl><span class=rbp style="display:flex">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp&&!own?` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${dt(0)}${dt(1)}${dt(2)}</div></div>
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
-<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>
+${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>`}
 <div style="display:flex;gap:8px;margin-top:10px">${own?sq('g','city','Ir a la colonia'):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${cbLn(id)}</div></div>`}

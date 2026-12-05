@@ -71,19 +71,7 @@ if(u.po)return poPn(u);
 if(u.zn&&fgIs(u.id))return ztPn(u.id);
 if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:S.fleet.e<1?'Necesitas un explorador':'';
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">${off?`Explorar zona · ${off}`:`Explorar zona (${fmtT(secs)})`}</button>${bm?rcEx(bm):''}</div></div>`}
-const rv=u.id>=100,bm=S.mis.find(m=>m.to===u.id),n=need(u),secs=Math.ceil(u.dist*20/(1+LVP.pv*S.tech.p)),fr=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:'';let kn,own=null,tit,inf,btn;
-if(rv){kn=S.rk.includes(u.id);const wp=wrP(u.id),cp=Math.round(100*cxPct(cxN(u.id)+1));tit=kn?u.name:'Puesto sin explorar';
-inf=`Distancia ${u.dist}${ztTg(u.id)}`+(kn?` · Defensa ${rdDef(u)} · Desgaste <b style="color:${semC(wp,10,30)}">${wp}%</b> · Contraataque <b style="color:${semC(cp,20,40)}">${cp}%</b>`:'');
-if(bm)btn=`<button class=go disabled>${{x:'Explorando',r:'Saqueando'}[bm.k]||'En misión'} (<span data-end="${bm.end}"></span>)</button>`+rcEx(bm);
-else if(!kn){const off=fr||(S.fleet.e<1?'Necesitas un explorador':'');btn=`<button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">${off?`Explorar · ${off}`:`Explorar (${fmtT(secs)})`}</button>`}
-else{const off=fr||(rdN(S.fleet)<1?'Necesitas corsarios':'');btn=`<button class=go style="background:#e8a86a" ${off?'disabled':''} onclick="openRaid(${u.id})">${off?`Saquear · ${off}`:'Saquear'}</button>`+dpEx(u.id)}}
-else{own=P(u.id);kn=S.known.includes(u.id);tit=kn||own?u.name:'Planeta sin explorar';
-inf=`Distancia ${u.dist}${ztTg(u.id)} · `+(kn||own?`Máx. de minas: metal ${u.rich[0]}, cristal ${u.rich[1]}, gas ${u.rich[2]}`:'Recursos desconocidos')+(own?'':` · Dificultad ${exDf(u.id)}/5`);
-if(own)btn=`<button class=go onclick="mpClose();selPlanet(${u.id});go('b')">Ir a la colonia</button>`;
-else{const k=kn?'c':'x',lab=kn?'Colonizar':'Explorar',have=kn?S.fleet.c:S.fleet.e,slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c;
-const off=bm?`En camino (<span data-end="${bm.end}"></span>)`:fr||(have<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'');
-btn=`<button class=go ${off?'disabled':''} onclick="${k==='c'?`cvOpen(${u.id})`:`exOpen(${u.id})`}">${off?`${lab} · ${off}`:lab+' ('+fmtT(secs)+')'}</button>`+(bm?rcEx(bm):'')}}
-return`<div class=card><div class=pl>${planet(u.id,60,!(own||kn))}<div><b>${tit}</b><div class=st>${inf}</div></div></div>${own?'<div class=tag>Colonizado</div>':''}<div style="margin-top:8px">${btn}</div></div>`}
+return u.id>=100?rbCard(u,1):cbCard(u,1)}
 const mpIn=()=>{const n=fgZN();return`Alcance ${2+2*S.tech.p} · Misiones ${S.mis.length}/${1+S.tech.m} · Colonias ${S.cs.length}/${1+S.tech.c}${n?` · Zonas con niebla ${n}`:''}${ivOn()?` · Incursión ${S.iv.pts.length}`:''}${(S.po||[]).length?` · Lugares de interés ${S.po.length}`:''}`};
 const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.length,(S.fg||[]).length,S.cs.map(c=>c.id+(c.nj?'n':'')),S.fleet.e,S.fleet.c,rdN(S.fleet),S.tech.p,S.tech.m,S.tech.c,S.iv&&S.iv.pts.join(),(S.po||[]).map(p=>p.id+(p.pir?'p':'')).join()]);
 /* Abre el mapa a pantalla completa en su propia capa #mpo (bajo #md, para que las modales de las órdenes se abran encima). */
