@@ -343,7 +343,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v245: `statsFl(t)` cuenta también `m.f[t]` de las misiones `k:'t'` (y de sus vueltas `b`/`w:'t'`)
 - v249: `statsFl` ya no cuenta suministros ni escolta de `k:'s'`; la tabla de naves no usa `SUC` (el modelo `s` ya no existe)
-- v254: `statsByCol()` · S.cs · p.fl · desplegable «Por colonia» al final de la tarjeta Naves (solo con 2 o más colonias): por colonia, las naves en casa por modelo (`SH[t].n`/`.pl`), «Sin naves» si no hay; lo añade `statsShips` bajo la tabla · `statsFt()` · abre o cierra en sitio (sin repintar) · `statsFo` (variable de módulo, no se guarda; `statsLive` la respeta al repintar cada 2 s)
+- v254 (v255: tabla en vez de lista): `statsByCol()` · S.cs · p.fl · desplegable «Reparto por colonia» al final de la tarjeta Naves (solo con 2 o más colonias): tabla con una fila por colonia, una columna por modelo con naves en casa en alguna colonia (`SH[t].n`), «·» si 0 y fila final «En casa» con totales; lo añade `statsShips` bajo la tabla · `statsFt()` · abre o cierra en sitio (sin repintar) · `statsFo` (variable de módulo, no se guarda; `statsLive` la respeta al repintar cada 2 s)
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
