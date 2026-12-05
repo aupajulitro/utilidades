@@ -9,7 +9,7 @@ function pgTog(k){PGA[k]=!PGA[k];const b=$('#pgb'+k),c=$('#pgc'+k);if(b)b.style.
 /* Contenido de Puerto → Lugares: los cinco grupos; la derecha de cada cabecera lleva «Alcance actual: N» y «Misiones: x/y» y, en colonizados y sin colonizar, también «Colonias: x/y» */
 function pgView(){const m=tabVis('m'),r=tabVis('r'),
 a=[`Alcance actual: ${2+2*S.tech.p}`,`Misiones: ${S.mis.length}/${1+S.tech.m}`],a3=a.concat(`Colonias: ${S.cs.length}/${1+S.tech.c}`),
-pl=m?S.u.filter(u=>u.id&&fgVis(u.id)).sort((x,y)=>x.dist-y.dist):[],
+pl=m?S.u.filter(u=>(!u.id||fgVis(u.id))).sort((x,y)=>x.dist-y.dist):[],
 ow=pl.filter(u=>P(u.id)),kn=pl.filter(u=>!P(u.id)&&S.known.includes(u.id)),un=pl.filter(u=>!P(u.id)&&!S.known.includes(u.id)),
 ru=r?S.ru.filter(u=>fgVis(u.id)).sort((x,y)=>x.dist-y.dist):[],np=m?(S.po||[]).length:0,
 g=(k,t,ic,c,l,w,f,x)=>l.length?pgAcc(k,t,ic,c,l.length,w,l.map(f).join(''),x):'',
