@@ -4,7 +4,7 @@
 <title>Simulador de ritmo · Colonias Estelares</title>
 <!-- Simulador de ritmo: abre ../index.html en un iframe oculto, sustituye Date.now y Math.random por un reloj simulado y una semilla,
      anula red, guardado, sesión, render y tick, y avanza la partida con advance() en pasos de 60 s mientras un bot voraz juega
-     (construye, investiga, naves, explora, coloniza, saquea, paga tributo y sube el Arca usando solo funciones globales del juego).
+     (construye, investiga, naves (solo en el Hogar, de donde salen todos los envíos), explora, coloniza, saquea, paga tributo y sube el Arca usando solo funciones globales del juego).
      Saca los hitos con su hora simulada, una tabla por día (recursos, producción, colonias, tecnologías, flota, Arca) y dónde se atasca el ritmo.
      Lee/escribe: solo el iframe y localStorage (je_code/je_v/je_sp, que quita para que el juego no cargue nada y restaura al acabar). No entra en MODS.
      No debe: guardar en Firebase (red, save y sesión quedan anulados en el iframe), cambiar reglas ni tocar archivos del juego. Requiere http(s), no file://. -->
@@ -35,7 +35,8 @@ const Z=(w,f)=>{try{f()}catch(e){ER(w,e)}};
 const mk=n=>{if(!(n in H)){H[n]=(clock-t0)/1000;hl.push(n)}};
 const homeRdy=()=>arkReq().every(x=>x[1]>=x[2]);
 const mt=m=>m.k==='b'?m.w:m.k;
-function tot(t){let n=S.fleet[t]||0;for(const m of S.mis){const k=mt(m);if(k==='x'&&t==='e')n+=m.n==null?1:m.n;else if(k==='c'&&t==='c')n+=m.n==null?1:m.n;else if(k==='r')n+=(mFl(m)[t]||0)}return n}
+const HF=()=>S.cs[0].fl;
+function tot(t){let n=HF()[t]||0;for(const m of S.mis){const k=mt(m);if(k==='x'&&t==='e')n+=m.n==null?1:m.n;else if(k==='c'&&t==='c')n+=m.n==null?1:m.n;else if(k==='r')n+=(mFl(m)[t]||0)}return n}
 function exT(){const o=[];
 Z('zonas',()=>fgGeo().z.forEach(z=>{if(!fgIs(z.id))o.push(z.id)}));
 S.u.forEach(u=>{if(u.id>0&&fgVis(u.id)&&!S.known.includes(u.id))o.push(u.id)});
@@ -63,27 +64,27 @@ function colony(p){SP=p.id;
 Z('reparar',()=>{const qd=k=>(p.rr&&p.rr.k===k)||(p.q&&p.q.rep&&p.q.k===k)||(p.bq||[]).some(i=>i.rep&&i.k===k),k=p.dm.find(x=>!qd(x)),n=()=>(p.q?1:0)+(p.bq||[]).length;if(k&&!p.rr){const n0=n();repair(k);if(p.rr||n()>n0)A('reparar')}});
 Z('construir',()=>{if(!p.q)pBuild(p)});
 Z('investigar',()=>{if(!p.rq&&lv(p,'l')>=1)pRes(p)});
-Z('naves',()=>{if(!p.sq&&lv(p,'s')>=1)pShip(p)})}
+Z('naves',()=>{if(!p.sq&&lv(p,'s')>=1&&p.id===S.cs[0].id)pShip(p)})}
 function expl(){
-while(S.mis.length<1+S.tech.m&&S.fleet.e>0){let done=0,blk=0;
-for(const id of exT()){const u=U(id);if(S.tech.p<need(u)){if(!blk)blk=2;continue}
-let n=0;for(let i=1;i<=S.fleet.e;i++)if(exPc('x',id,i)>=70){n=i;break}
-if(!n&&exPc('x',id,S.fleet.e)>=45)n=S.fleet.e;
+while(S.mis.length<1+S.tech.m&&HF().e>0){let done=0,blk=0;SP=S.cs[0].id;
+for(const id of exT()){const u=U(id);if(S.tech.p<need(u,SP)){if(!blk)blk=2;continue}
+let n=0;for(let i=1;i<=HF().e;i++)if(exPc('x',id,i)>=70){n=i;break}
+if(!n&&exPc('x',id,HF().e)>=45)n=HF().e;
 if(!n){blk=1;continue}
 const l=S.mis.length;send('x',id,null,n);if(S.mis.length>l){A('explorar');done=1;break}}
 if(!done){if(blk===1)nb('Explorar: éxito bajo con los exploradores que hay (falta Espionaje o más exploradores)');else if(blk===2)nb('Explorar: falta Propulsión para llegar a lo que queda');break}}
-if(S.mis.length>=1+S.tech.m&&S.fleet.e>0&&exT().length)nb('Explorar: sin hueco de misión (falta Flotas coordinadas)')}
-function colo(){const c=colC();if(!c.length||S.fleet.c<1||S.mis.length>=1+S.tech.m)return;
+if(S.mis.length>=1+S.tech.m&&HF().e>0&&exT().length)nb('Explorar: sin hueco de misión (falta Flotas coordinadas)')}
+function colo(){const c=colC();SP=S.cs[0].id;if(!c.length||HF().c<1||S.mis.length>=1+S.tech.m)return;
 if(S.cs.length+S.mis.filter(m=>m.k==='c').length>=1+S.tech.c){nb('Colonizar: tope de colonias (falta Colonización)');return}
 const f=id=>{const r=U(id).rich;return(r[0]+r[1]+r[2])/U(id).dist};c.sort((a,b)=>f(b)-f(a));
-for(const id of c){if(S.tech.p<need(U(id)))continue;let n=0;for(let i=1;i<=S.fleet.c;i++)if(exPc('c',id,i)>=70){n=i;break}
-if(!n&&exPc('c',id,S.fleet.c)>=45)n=S.fleet.c;if(!n)continue;
+for(const id of c){if(S.tech.p<need(U(id),SP))continue;let n=0;for(let i=1;i<=HF().c;i++)if(exPc('c',id,i)>=70){n=i;break}
+if(!n&&exPc('c',id,HF().c)>=45)n=HF().c;if(!n)continue;
 SP=S.cs[0].id;const m=cvMax(),l=S.mis.length;send('c',id,{m:m,c:m,g:m},n);if(S.mis.length>l){A('colonizar');return}}}
 function raidB(){if(S.mis.length>=1+S.tech.m)return;
 try{if(!tabVis('r'))return}catch(e){}
-SP=S.cs[0].id;const fl={};rdTy().forEach(t=>{if(S.fleet[t]>0)fl[t]=S.fleet[t]});if(!rdN(fl))return;
+SP=S.cs[0].id;const fl={};rdTy().forEach(t=>{if(HF()[t]>0)fl[t]=HF()[t]});if(!rdN(fl))return;
 let bi=null,bv=0,any=0;
-for(const u of S.ru){const id=u.id;if(!S.rk.includes(id)||S.mis.some(m=>m.to===id&&m.k!=='b'))continue;if(S.tech.p<need(U(id)))continue;any=1;
+for(const u of S.ru){const id=u.id;if(!S.rk.includes(id)||S.mis.some(m=>m.to===id&&m.k!=='b'))continue;if(S.tech.p<need(U(id),SP))continue;any=1;
 const pc=rdPct(fl,u);if(pc<70)continue;const lo=rdLoot(fl,u).real,v=(lo.m+lo.c+lo.g)*pc;if(v>bv){bv=v;bi=id}}
 if(bi===null){if(any)nb('Saquear: ningún puesto explorado con éxito ≥70 % con la flota que hay en casa');return}
 const l=S.mis.length;raid(bi,fl);if(S.mis.length>l)A('saquear')}
@@ -121,7 +122,7 @@ if(arkDone())mk('ARCA COMPLETA')}
 function row(){const t={m:S.net.m,c:S.net.c,g:S.net.g},pr=[0,0,0];
 S.cs.forEach(p=>{if(!p.nj)for(const k in t)t[k]+=p.r[k];for(let i=0;i<3;i++)pr[i]+=prod(p,i)*3600});
 let top='',tv=0;for(const k in labD)if(labD[k]>tv){tv=labD[k];top=k}
-rows.push({d:steps/PD,m:t.m,c:t.c,g:t.g,pm:pr[0],pc:pr[1],pg:pr[2],cs:S.cs.length,tp:S.tech.p||0,ts:S.tech.s||0,tc:S.tech.c||0,tr:S.tech.r||0,tl:S.tech.l||0,fe:S.fleet.e||0,fc:S.fleet.c||0,fr:S.fleet.r||0,sac:S.cnt.sac||0,kn:S.known.length,ark:arkPct(),act:dA,idle:Math.round(100*dI/PD),top:top?top+' ('+Math.round(100*tv/PD)+' %)':''});
+rows.push({d:steps/PD,m:t.m,c:t.c,g:t.g,pm:pr[0],pc:pr[1],pg:pr[2],cs:S.cs.length,tp:S.tech.p||0,ts:S.tech.s||0,tc:S.tech.c||0,tr:S.tech.r||0,tl:S.tech.l||0,fe:flSum('e'),fc:flSum('c'),fr:flSum('r'),sac:S.cnt.sac||0,kn:S.known.length,ark:arkPct(),act:dA,idle:Math.round(100*dI/PD),top:top?top+' ('+Math.round(100*tv/PD)+' %)':''});
 dA=0;dI=0;labD={}}
 function step(){clock+=MS;
 try{advance(clock)}catch(e){ER('advance',e);dead=1;return}
@@ -188,7 +189,7 @@ function show(r,days){
   h+='<h2>Acciones del bot</h2><p class=mu>'+(Object.entries(r.acts).sort((a,b)=>b[1]-a[1]).map(x=>esc(x[0])+' '+x[1]).join(' · ')||'ninguna')+' · avisos del juego: '+r.toasts+'</p>';
   const er=Object.entries(r.errs).sort((a,b)=>b[1]-a[1]);
   h+='<h2>Fallos del bot</h2>'+(er.length?'<p class=mu>Llamadas que dieron error al ejecutarse (suelen ser suposiciones del bot, no atascos del juego):</p>'+tbl(['Fallo','Veces'],er.map(x=>[esc(x[0]),x[1]]),[0,1]):'<p class=mu>Ninguno.</p>');
-  h+='<h2>Qué es y qué no es</h2><p class=mu>El bot es una estrategia voraz, no un jugador real: construye y investiga lo más barato primero, no encola, manda toda la flota de saqueo junta, no usa aceleradores, objetivos, comercio, suministros ni escudo y no reacciona a eventos salvo refugiados y reparaciones. Los tiempos son orientativos; sirven para comparar fases y ver qué recurso o requisito frena. Misma semilla y mismos ajustes = mismo resultado.</p>';
+  h+='<h2>Qué es y qué no es</h2><p class=mu>El bot es una estrategia voraz, no un jugador real: construye y investiga lo más barato primero, no encola, construye las naves solo en el Hogar y manda desde él toda la flota de saqueo junta, no usa aceleradores, objetivos, comercio, suministros ni escudo y no reacciona a eventos salvo refugiados y reparaciones. Los tiempos son orientativos; sirven para comparar fases y ver qué recurso o requisito frena. Misma semilla y mismos ajustes = mismo resultado.</p>';
   $('out').innerHTML=h;
 }
 </script>
