@@ -133,6 +133,6 @@ html.inv nav{background:#12080d}
 /* Botones en burdeos apagado durante la incursión (v219): sustituyen al azul acero #26344f; los de color en línea (Cancelar, etc.) necesitan !important; los del mapa usan el panel rojizo */
 html.inv .card button.mx,html.inv #mpo .mpx,html.inv #cio .cix,html.inv #tro .trx{background:#4a2231e6}
 html.inv .card button:disabled,html.inv .go:disabled{background:#3a1d2b!important}
-html.inv [style*="26344f"]{background:#4a2231!important}
+html.inv [style*="26344f"],html.inv [style*="1d2b49"]{background:#4a2231!important}
 html.inv #mpo .mpf button,html.inv #mpo .mpz button{background:#291621e6}
 .tab[data-pid="0"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
