@@ -379,6 +379,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
 - `GLC` · color por defecto de los iconos con significado (ark y reward ámbar, net y shield cian, storm, accel y warn amarillo, anomaly lila) · `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el de `GLC` y, si no tiene, el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
 - v210: `GLY.alien` (cabeza de alienígena) y `GLC.alien` rojo `#ff8a8a`
+- v256: `GLY.moon` (luna creciente) y `GLC.moon` azul acero `#8fa3c8`; los pintan `render` (cabecera, tras `arkIc`) y `statsBody` si `p.mn`
 
 ## ui-art.js
 - `icon(p,c)`
@@ -612,6 +613,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `avTx(s)` · texto corto de un tiempo (45 s, 3 min, 2 h) · `avSet(b,c,p)` · añade « · en X» / «Sube el Almacén» / «Sin producción» al botón deshabilitado por recursos (solo `build`, `research`, `ship`, sin hijos); guarda el texto original en `data-t0` y lo restaura al poder pagar · → avT,avTx
 - v210: `render()` pone o quita la clase `inv` de `<html>` según `ivOn()` y pinta `ivTop()` en la fila del Arca y la red
 
+- v256: `render()` pinta `gly('moon')` en la cabecera, a la derecha de `arkIc(p)`, si `p.mn`; `view` ya no pinta la línea «Esta colonia tiene una luna» de Colonia (ui-views.js)
 - v212: `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`
 
 ## main.js
