@@ -1,15 +1,17 @@
-/* colbar.js — Fichas de planeta de Colonización por casillas cuadradas (`cbCard`, lo pinta `mapView`; el mapa, `mpPanel`): altura fija: cabecera con los máximos de minas a la derecha, rasgo de zona (o «Sin rasgo de zona»), descripción literaria de alto fijo (`cbDs`, sale del id) y solo iconos (explorar o colonizar, ir a la colonia, cancelar misión) con una línea de estado con cuenta atrás; mismo lenguaje que raidbar.js. Casilla verde abre la modal de siempre, gris dice el motivo con `toast`.
+/* colbar.js — Fichas de planeta de Colonización por casillas cuadradas (`cbCard`, lo pinta `mapView`; el mapa, `mpPanel`): altura fija: cabecera con los máximos de minas a la derecha, rasgo de zona (o «Sin rasgo de zona»), descripción literaria de alto fijo (`cbDs`, sale del id) y solo iconos (explorar o colonizar, ir a la colonia, abandonar colonia, cancelar misión) con una línea de estado con cuenta atrás; mismo lenguaje que raidbar.js. Casilla verde abre la modal de siempre, gris dice el motivo con `toast`.
  * Lee: S.u, S.known, S.cs, S.mis, S.fleet, S.tech (vía need, rcOff, mpDur). Escribe: nada; las acciones las hacen `exOpen`, `cvOpen`, `selPlanet`/`go`, `rcOpen`. Sin estado propio.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas. Usa `RBS` y `rbM` de raidbar.js (que se carga antes). `mpPanel` (mapa, v224) pinta `cbCard(u,1)`: sin descripción y con «Dificultad D/5» (o «Colonizado» en verde si es colonia) junto a la distancia y el punto verde y las insignias de red y Arca sobre el planeta (`cbBd`); `rcEx` sigue en el panel de nave y en el de zona. */
-/* Estado de la casilla k del planeta id: [ok|off|run|red, motivo]; k: r = explorar o colonizar, g = ir a la colonia, c = cancelar misión */
+/* Estado de la casilla k del planeta id: [ok|off|run|red, motivo]; k: r = explorar o colonizar, g = ir a la colonia, a = abandonar colonia (solo colonias que no son el Hogar; roja, abre `abOpen(id)`), c = cancelar misión */
 function cbAct(id,k){const u=U(id),kn=S.known.includes(id),bm=rbM(id);
 if(k==='g')return['ok',''];
+if(k==='a')return S.mis.some(m=>m.to===id)?['off','No puedes abandonarla con misiones en curso hacia ella']:['red',''];
 if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u),slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c,o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:(kn?S.fleet.c:S.fleet.e)<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'';return o?['off',o]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}
 function cbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="cbTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22)}</div>`}
 /* Casilla tocada: verde/roja → su acción o modal; amarilla o gris → motivo */
 function cbTap(k,id){const[s,w]=cbAct(id,k),bm=rbM(id);
 if(k==='g'){if($('#mpo'))mpClose();selPlanet(id);go('b');return}
+if(k==='a'){if(s==='red')abOpen(id);else toast(w);return}
 if(s==='ok'){S.known.includes(id)?cvOpen(id):exOpen(id);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}toast(w)}
 /* Línea de estado de altura fija: misión en curso o «Colonizado» (cuenta atrás con `data-end`, la repinta `tick`) */
@@ -28,5 +30,5 @@ zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1');
 return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${semC(1,1,0)}">Colonizado</b>`:` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${dt(0)}${dt(1)}${dt(2)}</div></div>
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
 ${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>`}
-<div style="display:flex;gap:8px;margin-top:10px">${own?sq('g','city','Ir a la colonia'):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
+<div style="display:flex;gap:8px;margin-top:10px">${own?sq('g','city','Ir a la colonia')+(id?sq('a','abandon','Abandonar colonia'):''):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${mp&&own?'':cbLn(id)}</div></div>`}

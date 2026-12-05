@@ -33,6 +33,7 @@ repeat:'<path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 013-3h13"/><path d="M7 2
 dipl:'<path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M15 9h5v8h-2v3l-3-3h-4v-2"/>',
 tribute:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
 recall:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
+abandon:'<path d="M3 21h18"/><path d="M5 21V11l5-3v13"/><path d="M10 21V4l6 3v14"/><path d="M15 15l5 5M20 15l-5 5"/>',
 alien:'<path d="M12 3C7 3 4 6.5 4 10.5c0 4.5 3.5 8 6 10h4c2.5-2 6-5.5 6-10C20 6.5 17 3 12 3z"/><path d="M7 10.5c2 .2 3.4 1.4 4 3.2M17 10.5c-2 .2-3.4 1.4-4 3.2"/>'};
 /* Color por defecto de los iconos con significado (el color pasado a gly lo sustituye; el resto hereda el del texto) */
 const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a'};

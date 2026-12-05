@@ -1,4 +1,4 @@
-/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Astillero/Puerto/Imperio), portView (sub-pestañas Planetas y Misiones; v228), empireView, mapView, missionsView, tradeView, queueView, raidView.
+/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Astillero/Puerto/Imperio), portView (sub-pestañas Lugares y Misiones; v228), empireView, mapView, missionsView, tradeView, queueView, raidView.
  * Lee: S. Solo genera HTML con botones onclick hacia actions/raids/trade.
  * NO debe: mutar S directamente.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
@@ -21,7 +21,7 @@ return `<div class=card><b>Comercio en ${U(p.id).name}</b><p>Los mercaderes camb
 function mapView(){let h='';const tt2={m:0,c:0,g:0},pp=[0,0,0];S.cs.forEach(q=>{for(let i=0;i<3;i++){if(!q.nj)tt2['mcg'[i]]+=R(q)['mcg'[i]];pp[i]+=prod(q,i)}});if(S.cs.some(q=>q.nj))for(const k in tt2)tt2[k]+=S.net[k];
 h+=`<p class=st>Alcance actual: distancia ${2+2*S.tech.p}. Misiones: ${S.mis.length}/${1+S.tech.m}. Colonias: ${S.cs.length}/${1+S.tech.c}.${fgNote(0,' ')}</p>`;
 S.u.filter(u=>u.id&&fgVis(u.id)).sort((a,b)=>a.dist-b.dist).forEach(u=>{h+=cbCard(u,1)});return h}
-function portView(p,ev){const ss=[];if(tabVis('m')||tabVis('r'))ss.push(['c','Planetas']);ss.push(['m','Misiones en curso']);
+function portView(p,ev){const ss=[];if(tabVis('m')||tabVis('r'))ss.push(['c','Lugares']);ss.push(['m','Misiones en curso']);
 if(!ss.some(([k])=>k===SUBP))SUBP=ss[0][0];
 return `<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="mpOpen()">${gly('map')}Abrir mapa</button>`+(ev||'')+subTabs('p',ss,SUBP)+(SUBP==='c'?(tabVis('m')?mapView():'')+(tabVis('r')?raidView():'')+(tabVis('m')?poView():''):missionsView())}
 function empireView(p){const ss=[['s','Estadísticas'],['h','Eventos']];if(tabVis('x'))ss.push(['x','Comercio']);if(tabVis('q'))ss.push(['q','Colas']);
