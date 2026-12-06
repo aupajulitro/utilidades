@@ -379,7 +379,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
 - `GLC` · color por defecto de los iconos con significado (ark y reward ámbar, net y shield cian, storm, accel y warn amarillo, anomaly lila) · `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el de `GLC` y, si no tiene, el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
 - v210: `GLY.alien` (cabeza de alienígena) y `GLC.alien` rojo `#ff8a8a`
-- v256: `GLY.moon` (luna creciente) y `GLC.moon` azul acero `#8fa3c8`; los pintan `render` (cabecera, tras `arkIc`) y `statsBody` si `p.mn`
+- v256 (v257: rellena y centrada): `GLY.moon` (luna creciente) y `GLC.moon` azul acero `#8fa3c8`; los pintan `render` (cabecera, tras `arkIc`) y `statsBody` si `p.mn`
 
 ## ui-art.js
 - `icon(p,c)`
