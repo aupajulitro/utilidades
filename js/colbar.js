@@ -1,9 +1,9 @@
 /* colbar.js — Fichas de planeta de Colonización por casillas cuadradas (`cbCard`, lo pinta `mapView`; el mapa, `mpPanel`): altura fija: cabecera con los máximos de minas a la derecha, rasgo de zona (o «Sin rasgo de zona»), descripción literaria de alto fijo (`cbDs`, sale del id) y solo iconos (explorar o colonizar, ir a la colonia, enviar flota (v245, transfer.js), abandonar colonia, cancelar misión) con una línea de estado con cuenta atrás; mismo lenguaje que raidbar.js. Casilla verde abre la modal de siempre, gris dice el motivo con `toast`.
  * Lee: S.u, S.known, S.cs, S.mis, p.fl, S.tech (vía need, rcOff, mpDur). Escribe: nada; las acciones las hacen `exOpen`, `cvOpen`, `selPlanet`/`go`, `rcOpen`. Sin estado propio.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas. Usa `RBS` y `rbM` de raidbar.js (que se carga antes). `mpPanel` (mapa, v224) pinta `cbCard(u,1)`: sin descripción y con «Dificultad D/5» (o «Colonizado» en verde si es colonia) junto a la distancia y el punto verde y las insignias de red y Arca sobre el planeta (`cbBd`); `rcEx` sigue en el panel de nave y en el de zona. */
-/* Estado de la casilla k del planeta id: [ok|off|run|red, motivo]; k: r = explorar o colonizar, g = ir a la colonia, a = abandonar colonia (solo colonias que no son el Hogar; roja, abre `abOpen(id)`), c = cancelar misión */
+/* Estado de la casilla k del planeta id: [ok|off|run|red, motivo]; k: r = explorar o colonizar, g = ir a la colonia, s = cambiar a esta colonia sin salir del mapa (v272; solo en el panel del mapa, `mp`, y en colonias que no son la actual), a = abandonar colonia (solo colonias que no son el Hogar; roja, abre `abOpen(id)`), c = cancelar misión */
 function cbAct(id,k){const u=U(id),kn=S.known.includes(id),bm=rbM(id);
-if(k==='g')return['ok',''];
+if(k==='g'||k==='s')return['ok',''];
 if(k==='f'){const w=xfWhy(id);return w?['off',w]:['ok','']}
 if(k==='a')return S.mis.some(m=>m.to===id&&!(m.k==='b'&&(m.w==='s'||m.w==='t')))?['off','No puedes abandonarla con misiones en curso hacia ella']:['red',''];
 if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u,SP),slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c,o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:(kn?selFl().c:selFl().e)<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'';return o?['off',o]:['ok','']}
@@ -12,6 +12,7 @@ function cbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="
 /* Casilla tocada: verde/roja → su acción o modal; amarilla o gris → motivo */
 function cbTap(k,id){const[s,w]=cbAct(id,k),bm=rbM(id);
 if(k==='g'){if($('#mpo'))mpClose();selPlanet(id);go('b');return}
+if(k==='s'){if(id!==SP){selPlanet(id);if($('#mpo'))mpRef()}return}
 if(k==='f'){if(s==='ok')xfOpen(id);else toast(w);return}
 if(k==='a'){if(s==='red')abOpen(id);else toast(w);return}
 if(s==='ok'){S.known.includes(id)?cvOpen(id):exOpen(id);return}
@@ -29,8 +30,8 @@ function cbBd(p){const b=(k,c,x)=>`<span style="position:absolute;top:0;${x}:0;w
 function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),
 dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb),
 zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1');
-return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${semC(1,1,0)}">Colonizado</b>`:` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${dt(0)}${dt(1)}${dt(2)}</div></div>
+return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${semC(1,1,0)}">${id===SP?'Colonia actual':'Colonizado'}</b>`:` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${dt(0)}${dt(1)}${dt(2)}</div></div>
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
 ${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>`}
-<div style="display:flex;gap:8px;margin-top:10px">${own?sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
+<div style="display:flex;gap:8px;margin-top:10px">${own?(mp&&id!==SP?sq('s','pin','Cambiar a esta colonia'):'')+sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${mp&&own?'':cbLn(id)}</div></div>`}
