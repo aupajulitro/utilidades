@@ -110,3 +110,5 @@ v279: `stats`→`dmSm` (dominion), `dmLv`, `dmTr` (rules) (solo en ejecución).
 v280: `raidbar`→`dmIvOpen`, `dmIvWhy` (dominion); `dominion`→`dpLack` (diplomacy), `qtyOpen`, `mpRef`, `dmIc`, `dmTrL` (rules) (solo en ejecución; `dominion` se carga tras `diplomacy`).
 
 v282: `map`→`dmBr` (dominion; solo en ejecución): el borde verde del mapa solo pinta la frontera del imperio, no los tramos entre zonas dominadas; `dominion` guarda `DMB` (caché de sesión por objeto de `fgGeo`, no se guarda).
+
+v283 (cultura): fórmulas `cuRate`, `cuCoN` en rules (cifras `LVP.cu`); saldo, tope, pago y devolución (`cu*`) en dominion, que escribe `S.cu` y tiene un `setInterval` propio que repinta los costes `.dmcu` y el botón del panel de zona construible. `engine`→`cuPay`, `raids`→`cuLn`, `recall`→`cuAdd`, `stats`→`cuCap`, `cuN`, `cuLn`, `cuRate` (solo en ejecución).

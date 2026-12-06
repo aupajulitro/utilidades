@@ -1,4 +1,4 @@
-/* dominion.js — Dominio de zonas (v274, fase 1): contigüidad de zonas, puestos rivales sometidos (títeres, `S.sm`), puesto de avanzada en zonas sin puestos rivales (`S.av`), zona dominada con el borde verde en el mapa y ficha del puesto de avanzada.
+/* dominion.js — Dominio de zonas (v274, fase 1): contigüidad de zonas, puestos rivales sometidos (títeres, `S.sm`), puesto de avanzada en zonas sin puestos rivales (`S.av`), cultura que cuesta ambas cosas (`S.cu`, v283), zona dominada con el borde verde en el mapa y ficha del puesto de avanzada.
  * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277; pago de niveles de mina, dmIvGo, v280), y S.sm[..].n (niveles comprados, v280); estado de sesión propio DMA, DMB, DMV, DMT, DIM, DIT (no se guarda).
  * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `cfOpen`. */
 let DMA=null,DMT=0,DMI=0;{const im=new Image();im.onload=()=>{DMI=1};im.src='img/dominion/outpost.webp'}
@@ -21,34 +21,44 @@ if(!DMB.e[i]){const z=g.z[i],a=dmAdj()[i];DMB.e[i]=z.po.map((p,k)=>{const q=z.po
 let d='',x=null;DMB.e[i].forEach(o=>{if(o.n.some(j=>dom.has(j)))return;d+=(x===o.p?'L':'M'+o.p[0].toFixed(1)+' '+o.p[1].toFixed(1)+'L')+o.q[0].toFixed(1)+' '+o.q[1].toFixed(1);x=o.q});return d}
 function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada o con colonia'}
 const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i);
+/* v283: cultura. Saldo en `S.cu`; N = zonas dominadas sin la central; el saldo no pasa de `cuCap` (las devoluciones tampoco, y nunca se resta saldo por el tope). Se paga al enviar (`m.cu`) y vuelve si la misión falla o se cancela */
+const cuN=()=>[...dmZ().dom].filter(i=>i>0).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>LVP.cu[5]*cuCo();
+function cuAdd(x){const v=S.cu||0;S.cu=Math.max(v,Math.min(cuCap(),v+x))}
+const cuPay=dt=>cuAdd(cuRate()*dt/3600);
+function cuBack(m){if(!m.cu)return'';cuAdd(m.cu);delete m.cu;return' Recuperas la cultura (sin pasar del tope).'}
+const cuWhy=()=>(S.cu||0)<cuCo()?`Cultura insuficiente (llevas ${fmt(Math.floor(S.cu||0))}/${fmt(cuCo())})`:'';
+function cuLn(){const c=cuCo(),v=S.cu||0,r=cuRate(),ok=v>=c;return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(c)} de cultura (tienes ${fmt(Math.floor(v))})${ok?'':r>0?' en '+fmtT(Math.ceil((c-v)/r*3600)):' · sin producción'}</span>`}
+/* Repinta cada segundo los costes de cultura a la vista (`.dmcu`) y el botón del panel de zona construible del mapa */
+setInterval(()=>{if(!S)return;document.querySelectorAll('.dmcu').forEach(e=>{const h=cuLn();if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}});
+const z=document.querySelector('[data-dmzp]');if(z){const w=dmAvWhy(+z.dataset.dmzp),b=z.querySelector('button'),t='Construir puesto de avanzada'+(w?' · '+w:'');if(b.textContent!==t){b.textContent=t;b.disabled=!!w}}},1000);
 /* Motivo por el que no se puede someter el puesto `id` desde la colonia seleccionada ('' si se puede) */
-function dmSbWhy(id){const u=U(id);if(!S.rk.includes(id))return'Explora el puesto primero';if(dmSm(id))return'Ya es un títere';if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(u,SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;const z=fgGeo().of[id];if(z!=null){const w=dmCan(z);if(w)return w}return rdN(selFl())<1?'Necesitas corsarios':''}
+function dmSbWhy(id){const u=U(id);if(!S.rk.includes(id))return'Explora el puesto primero';if(dmSm(id))return'Ya es un títere';if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(u,SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;const z=fgGeo().of[id];if(z!=null){const w=dmCan(z);if(w)return w}return rdN(selFl())<1?'Necesitas corsarios':cuWhy()}
 /* Acción real de someter (la llama sendRaid con la flota elegida en el modal de saqueo): misión `k:'r'` con `sb:1`, ida y vuelta como un saqueo */
-function dmGo(to,f){const n=rdN(f);if(dmSbWhy(to)||n<1||rdTy().some(t=>(f[t]||0)<0||(selFl()[t]||0)<(f[t]||0))||S.mis.some(m=>m.to===to))return;
-const fl={};rdTy().forEach(t=>{if(f[t]>0){fl[t]=f[t];selFl()[t]-=f[t]}});S.mis.push({k:'r',to,n,f:fl,end:Date.now()+2*travT(to,SP)*1000,o:SP,sb:1});change()}
+function dmGo(to,f){const n=rdN(f),w=dmSbWhy(to);if(w){toast(w);return}if(n<1||rdTy().some(t=>(f[t]||0)<0||(selFl()[t]||0)<(f[t]||0))||S.mis.some(m=>m.to===to))return;
+const fl={};rdTy().forEach(t=>{if(f[t]>0){fl[t]=f[t];selFl()[t]-=f[t]}});const cu=cuCo();S.cu-=cu;S.mis.push({k:'r',to,n,f:fl,end:Date.now()+2*travT(to,SP)*1000,o:SP,sb:1,cu});change()}
 /* Puesto de avanzada: coste de la zona `i` (metal, cristal, gas × anillos de distancia) y motivo por el que no se puede construir */
 const dmCo=i=>{const d=fgGeo().z[i].dist,b=LVP.dm[0];return{m:b[0]*d,c:b[1]*d,g:b[2]*d}};
-function dmAvWhy(i){const to=1000+i;if(!dmCand(i))return'No se puede construir aquí';if(S.mis.some(m=>m.to===to))return'Misión en curso hacia la zona';const w=dmCan(i);if(w)return w;if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(U(to),SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return selFl().c<1?'Necesitas un colonizador':''}
+function dmAvWhy(i){const to=1000+i;if(!dmCand(i))return'No se puede construir aquí';if(S.mis.some(m=>m.to===to))return'Misión en curso hacia la zona';const w=dmCan(i);if(w)return w;if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(U(to),SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return selFl().c<1?'Necesitas un colonizador':cuWhy()}
 /* Coste con `lack` en rojo recurso a recurso (CONVENTIONS); lo repinta cada segundo el intervalo DMT mientras el modal está abierto */
 function dmCs(i){const c=dmCo(i),p=P(SP),r=R(p);return[['m','metal'],['c','cristal'],['g','gas']].map(([k,n])=>{const v=c[k],ok=r[k]>=v,s=ok?0:avT(p,{[k]:v}),w=ok?'':s>0?' en '+fmtT(s):s===-1?' · mejora el almacén':' · sin producción';return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(v)} ${n}${w}</span>`}).join(' · ')}
 function dmAvOpen(i){const w=dmAvWhy(i);if(w){toast(w);return}const Z=fgGeo().z[i],to=1000+i,pc=Math.round(100*exPc('c',to,1));
-cfOpen({t:'Construir puesto de avanzada',i:`Envías <b>1 colonizador</b> a <b>${Z.name}</b> para levantar un puesto de avanzada: la zona pasa a estar dominada y podrás expandirte a las contiguas. Viaje ${fmtT(travT(to,SP))}. Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b>. El colonizador se gasta al llegar, salga bien o mal; el coste solo se gasta si sale bien (si falla, vuelve a ${U(SP).name}).<br>Coste: <span id=dmc>${dmCs(i)}</span>`,g:'Construir',f:()=>dmAvGo(i)});
+cfOpen({t:'Construir puesto de avanzada',i:`Envías <b>1 colonizador</b> a <b>${Z.name}</b> para levantar un puesto de avanzada: la zona pasa a estar dominada y podrás expandirte a las contiguas. Viaje ${fmtT(travT(to,SP))}. Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b>. El colonizador se gasta al llegar, salga bien o mal; el coste solo se gasta si sale bien (si falla, vuelve a ${U(SP).name}).<br>Coste: <span id=dmc>${dmCs(i)}</span><br>Cultura: <span class=dmcu>${cuLn()}</span> (vuelve si falla)`,g:'Construir',f:()=>dmAvGo(i)});
 clearInterval(DMT);DMT=setInterval(()=>{const e=$('#dmc');if(!e){clearInterval(DMT);DMT=0;return}e.innerHTML=dmCs(i)},1000)}
 /* Acción real: paga el coste de R(colonia seleccionada), gasta el colonizador y lanza la misión `k:'c'` con `av:1` a la zona */
 function dmAvGo(i){const to=1000+i,w=dmAvWhy(i);if(w){toast(w);return}const p=P(SP),c=dmCo(i);if(!afford(R(p),c)){toast('Faltan recursos para el puesto de avanzada');dmAvOpen(i);return}
-const r=R(p);for(const k in c)r[k]-=c[k];selFl().c--;S.mis.push({k:'c',to,n:1,pr:exPc('c',to,1),end:Date.now()+travT(to,SP)*1000,res:{...c},o:SP,av:1});toast('Colonizador en camino a '+fgGeo().z[i].name+' ('+fmtT(travT(to,SP))+')');change()}
+const r=R(p),cu=cuCo();for(const k in c)r[k]-=c[k];S.cu-=cu;selFl().c--;S.mis.push({k:'c',to,n:1,pr:exPc('c',to,1),end:Date.now()+travT(to,SP)*1000,res:{...c},o:SP,av:1,cu});toast('Colonizador en camino a '+fgGeo().z[i].name+' ('+fmtT(travT(to,SP))+')');change()}
 /* v275: la sumisión se resuelve al llegar la flota al puesto (la llama `advance`); `m.rs` la marca resuelta y la vuelta solo trae las naves */
 function dmArr(m){const u=U(m.to),fl=mFl(m);let tx;m.rs=1;
-if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to))tx=`${u.name}: ya no se puede someter; la flota vuelve`;
-else if(Math.random()<rdPct(fl,u)){S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end-travT(m.to,mOr(m).id)*1000)};S.cx=S.cx.filter(c=>c.from!==m.to);tx=`${u.name} se somete y pasa a ser un puesto títere: ya no es saqueable ni ataca`}
-else{const lo={},left={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));left[x]=n-lo[x]});m.f=left;m.n=rdN(left);const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);tx=`Sumisión fallida en ${u.name}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.')}
+if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to))tx=`${u.name}: ya no se puede someter; la flota vuelve.`+cuBack(m);
+else if(Math.random()<rdPct(fl,u)){S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end-travT(m.to,mOr(m).id)*1000)};S.cx=S.cx.filter(c=>c.from!==m.to);delete m.cu;tx=`${u.name} se somete y pasa a ser un puesto títere: ya no es saqueable ni ataca`}
+else{const lo={},left={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));left[x]=n-lo[x]});m.f=left;m.n=rdN(left);const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);tx=`Sumisión fallida en ${u.name}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.')+cuBack(m)}
 histAdd('r',m.to,tx,0,'rai');toast(tx,null,'r')}
 /* Llegada de una misión de puesto de avanzada (`av`) o vuelta de una de someter (`sb`); la llama `done` de engine.js. Sin tocar S.rd, S.wr ni S.cnt */
 function dmDone(m){const u=U(m.to),o=mOr(m);let tx;
 if(m.av){const i=m.to-1000,nm=(fgGeo().z[i]||u).name,bk=()=>{let w='';if(m.res){for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}return w};S.av=S.av||{};
-if(dmHas(i)){o.fl.c+=m.n||1;tx=`${nm} ya tiene un puesto de avanzada`+bk()}
-else if(Math.random()<m.pr){S.av['z'+i]=m.end;tx=`Puesto de avanzada construido en ${nm}: la zona queda dominada`}
-else tx=`Puesto de avanzada fallido en ${nm}: se pierde el colonizador`+bk();
+if(dmHas(i)){o.fl.c+=m.n||1;tx=`${nm} ya tiene un puesto de avanzada`+bk()+'.'+cuBack(m)}
+else if(Math.random()<m.pr){S.av['z'+i]=m.end;delete m.cu;tx=`Puesto de avanzada construido en ${nm}: la zona queda dominada`}
+else tx=`Puesto de avanzada fallido en ${nm}: se pierde el colonizador`+bk()+'.'+cuBack(m);
 histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
 if(!m.rs)dmArr(m);const fl=mFl(m);rdTy().forEach(x=>{o.fl[x]=(o.fl[x]||0)+(fl[x]||0)});toast(`La flota vuelve de ${u.name}`,null,'r')}
 /* Modo dios (v276): somete (`sm`) o levanta un puesto de avanzada (`av`) en el objetivo válido más cercano, sin flota ni coste; devuelve su nombre o '' */
@@ -87,4 +97,4 @@ return`<g data-pid="${id}" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.
 function dmPn(i){const Z=fgGeo().z[i];if(!Z||!dmHas(i))return'';
 return`<div class=card><div class=pl><span style="display:flex;flex:none">${dmIm(60)}</span><div style="flex:1;min-width:0"><b>Puesto de avanzada · ${Z.name}</b><div class=st>Distancia ${Z.dist} · <b style="color:#5be3b0">Zona dominada</b></div></div></div><div class=st style="margin-top:8px;font-style:italic">${dmDs(i)}</div><div class=st style="margin-top:6px">Mientras exista, la zona cuenta como dominada y puedes expandirte a las zonas contiguas.</div></div>`}
 function dmZp(zid){const i=zid-1000;if(!dmCand(i))return'';const Z=fgGeo().z[i],w=dmAvWhy(i);
-return`<div class=card><div class=pl><span style="display:flex;flex:none">${gly('outpost',34)}</span><div style="flex:1;min-width:0"><b>Puesto de avanzada</b><div class=st>${Z.name} no tiene puestos rivales. Un puesto de avanzada la deja dominada y te abre las zonas contiguas.</div></div></div><div style="margin-top:8px"><button class="go nw" ${w?'disabled':''} onclick="dmAvOpen(${i})">${w?'Construir puesto de avanzada · '+w:'Construir puesto de avanzada'}</button></div></div>`}
+return`<div class=card data-dmzp=${i}><div class=pl><span style="display:flex;flex:none">${gly('outpost',34)}</span><div style="flex:1;min-width:0"><b>Puesto de avanzada</b><div class=st>${Z.name} no tiene puestos rivales. Un puesto de avanzada la deja dominada y te abre las zonas contiguas.</div></div></div><div class=st style="margin-top:8px">Cultura: <span class=dmcu>${cuLn()}</span></div><div style="margin-top:8px"><button class="go nw" ${w?'disabled':''} onclick="dmAvOpen(${i})">${w?'Construir puesto de avanzada · '+w:'Construir puesto de avanzada'}</button></div></div>`}

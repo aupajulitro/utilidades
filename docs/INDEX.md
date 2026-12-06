@@ -96,6 +96,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v277: `LVP.dm` = [[600,400,200],43200,.2] (coste del puesto de avanzada, segundos por nivel de mina de un títere y fracción de tributo) · rules: `dmLv(u,t,now)` niveles [m,c,g] de un títere · `dmTr(u,t,now)` tributo por segundo [m,c,g]
 - v280: rules: `dmLv` suma `S.sm['p'+u.id].n` (niveles comprados, tope `u.rich`) · `dmTrL(L)` tributo por segundo de unos niveles dados (lo usa `dmTr`) · `dmIc(i,L)` · coste de subir la mina `i` (0 metal, 1 cristal, 2 gas) del nivel `L` al siguiente: `cost` de la mina propia × `LVP.dm[3]`
 
+- v283: `LVP.cu` = [2,1,1,100,1.15,2] (cultura por nivel y hora de Universidad, Ocio y Parque; coste base; factor por zona dominada; tope en veces el coste siguiente)
+- v283: rules: `cuRate()` · S.cs · cultura por hora · `cuCoN(n)` coste con `n` zonas dominadas
+
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
@@ -136,6 +139,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `done(m)` deriva las misiones con `m.sb` (someter un puesto rival) o `m.av` (puesto de avanzada) a `dmDone` (dominion.js) justo después de la rama de los puntos de interés; nada más cambia
 
 - v277: `advance` llama a `dmPay(now,dt)` (dominion.js) justo antes de `phTake`
+
+- v283: `advance` llama a `cuPay(dt)` (dominion.js) tras la producción, con `dt` (sin el acelerador temporal)
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -232,6 +237,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: el legado también se eliminó: `supDone`, `rcSe`, `rcSp`, `supRk`, `supPw`, `ESM`, `spT`, `spTx`, `SUC`, `SUR`, `SH.s` y `LVP.sc/sv/sr/se` ya no existen; `prep` elimina las misiones `k:'s'` y las vueltas `w:'s'` (carga y escolta vuelven al origen). Se conservan `SVB` (traslados) y los campos `S.rt`, `p.fl.s`, `S.fleet.s`.
 
 ## recall.js
+- v283: `recall` copia `cu` a la vuelta; `rcDone` la devuelve con `cuAdd`; `rcOpen` lo avisa
 - `RCM` (estado del modal: misión elegida por `to` y `end`; no se guarda)
 - `rcFind(to,end)` · S.mis · misión de exploración, colonización o saqueo identificada por objetivo y hora de llegada (no por posición)
 - `rcNm(m)` nombre del objetivo de una misión (las zonas dan su nombre, no «un puesto rival») · `rcT(m)` · S.tech · segundos totales de la misión (×2 en saqueos) · `rcEl(m)` · tiempo ya recorrido (con la Propulsión actual, acotado) · `rcOff(m)` · saqueo ya pasada la mitad (ya vuelve; no se puede cancelar) · `rcNm(m)` nombre del objetivo
@@ -300,6 +306,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v280: `prep` normaliza `S.sm[..].n` (enteros 0..`u.rich` de cada mina; `[0,0,0]` si falta o está mal formado)
 - v274: `prep` pone `S.sm` (objetos `{t}` solo de puestos de `S.ru`) y `S.av` (números > 0 con clave `z<n>`); `{}` por defecto
 
+- v283: `prep` pone `S.cu` (número ≥ 0; 0 por defecto)
+
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -341,6 +349,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `raid` rechaza los puestos sometidos (`dmSm`); `openRaid(id,sb)`: con `sb` el título es «Someter X», solo muestra el % de éxito (`MR.sb`; `mUpd` no pinta botín) y `sendRaid` llama a `dmGo` en vez de `raid` y no anota `S.rl`
 
 ## dominion.js
+- v283: `cuN()` zonas dominadas sin la central · `cuCo()` coste siguiente · `cuCap()` tope · `cuAdd(x)` · S.cu · suma sin pasar del tope ni restar · `cuPay(dt)` · `cuBack(m)` · devuelve `m.cu` y lo borra; da la frase · `cuWhy()` motivo ('' si alcanza) · `cuLn()` coste en HTML con `lack` y tiempo que falta · intervalo propio de 1 s (`.dmcu`, `[data-dmzp]`) · `dmSbWhy`/`dmAvWhy` incluyen `cuWhy`; `dmGo`/`dmAvGo` pagan y guardan `m.cu`; `dmGo` avisa con `toast` si ya no se puede; `dmArr`/`dmDone` devuelven al fallar
 - `DMA` (caché de contigüidad por objeto de `fgGeo`) · `DMT` (intervalo de repintado del coste del modal) · `DMI` (1 si carga `img/dominion/outpost.webp`); no se guardan · `dmSm(id)` ¿puesto sometido? (`S.sm`) · `dmHas(i)` ¿puesto de avanzada en la zona `i`? (`S.av`)
 - `dmAdj()` · fgGeo · conjuntos de zonas contiguas (comparten un tramo de borde; el punto medio de una arista de una zona está en una arista de la otra) · `dmZ()` · S.ru,S.sm,S.av,S.cs · `{dom,anc}`: zonas dominadas (con puestos rivales y todos sometidos, o con puesto de avanzada; la central sin puestos cuenta) y zonas ancla (la 0, las dominadas y las que tienen una colonia) · `dmCan(i)` · '' si la zona `i` es ancla o contigua a una; si no, el motivo · `dmFree(i)` zona sin puestos rivales · `dmCand(i)` · S.fg · zona desvelada, no central, sin puestos rivales y sin puesto de avanzada
 - `dmSbWhy(id)` · S.rk,S.mis,S.tech,p.fl · motivo por el que no se puede someter el puesto (sin explorar, ya títere, sin misiones libres, Propulsión, contigüidad, sin corsarios; '' si se puede) · `dmGo(to,f)` · S.mis,p.fl · lanza la misión `{k:'r',to,n,f,end,o,sb:1}` con la flota `f` (ida y vuelta, como `raid`) y `change()`
@@ -357,6 +366,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v278: `dmAdv(h)` · S.sm · solo modo dios: resta `h` horas a `S.sm[..].t` de todos los títeres y devuelve cuántos; sube sus niveles y el tributo sin cobro retroactivo (`dmPay` limita el tramo a `dt`)
 
 - v276: `dmForce(k)` · S.sm,S.av,S.cx · solo modo dios: `sm` somete el puesto explorado más cercano que cumpla la contigüidad; `av` levanta un puesto de avanzada en la zona construible más cercana; devuelve el nombre o ''. `GME` añade `sm` y `av`
+
+- v283: con `sb`, `openRaid` muestra el coste en cultura (`cuLn`)
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -419,6 +430,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v279: `statsPup()` · S.sm,S.ru · tarjeta «Títeres» (vacía sin puestos sometidos): totales por hora «Producen» (tributo ÷ `LVP.dm[2]`) y «Te dan» (`dmTr` × 3600) y desplegable «Por títere» (`statsPt`, estado `statsPo` solo de módulo) con `dmLv`/máximo (`u.rich`) y tributo por hora de cada mina; `statsBody` la añade tras `statsShips` · → dmSm,dmLv,dmTr
 - v267: `statsBody` añade `afCard()` (relics.js) entre Mejoras temporales y Naves
 - v268: `statsBody` ya no llama a `afCard` (retirada; el Archivo se abre desde la cabecera)
+
+- v283: `statsCu()` · S.cu · tarjeta «Cultura» entre Naves y Títeres
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
