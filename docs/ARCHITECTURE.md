@@ -108,3 +108,5 @@ v277: `engine`→`dmPay` (dominion; solo en ejecución); `dominion` escribe adem
 v279: `stats`→`dmSm` (dominion), `dmLv`, `dmTr` (rules) (solo en ejecución).
 
 v280: `raidbar`→`dmIvOpen`, `dmIvWhy` (dominion); `dominion`→`dpLack` (diplomacy), `qtyOpen`, `mpRef`, `dmIc`, `dmTrL` (rules) (solo en ejecución; `dominion` se carga tras `diplomacy`).
+
+v282: `map`→`dmBr` (dominion; solo en ejecución): el borde verde del mapa solo pinta la frontera del imperio, no los tramos entre zonas dominadas; `dominion` guarda `DMB` (caché de sesión por objeto de `fgGeo`, no se guarda).

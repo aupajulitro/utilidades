@@ -1,5 +1,5 @@
 /* dominion.js — Dominio de zonas (v274, fase 1): contigüidad de zonas, puestos rivales sometidos (títeres, `S.sm`), puesto de avanzada en zonas sin puestos rivales (`S.av`), zona dominada con el borde verde en el mapa y ficha del puesto de avanzada.
- * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277; pago de niveles de mina, dmIvGo, v280), y S.sm[..].n (niveles comprados, v280); estado de sesión propio DMA, DMV, DMT, DIM, DIT (no se guarda).
+ * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277; pago de niveles de mina, dmIvGo, v280), y S.sm[..].n (niveles comprados, v280); estado de sesión propio DMA, DMB, DMV, DMT, DIM, DIT (no se guarda).
  * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `cfOpen`. */
 let DMA=null,DMT=0,DMI=0;{const im=new Image();im.onload=()=>{DMI=1};im.src='img/dominion/outpost.webp'}
 const dmSm=id=>!!(S.sm&&S.sm['p'+id]),dmHas=i=>!!(S.av&&S.av['z'+i]);
@@ -13,6 +13,12 @@ function dmZ(){const g=fgGeo(),dom=new Set(),anc=new Set([0]),pc=g.z.map(()=>[0,
 S.ru.forEach(u=>{const i=g.of[u.id];if(i==null)return;pc[i][0]++;if(dmSm(u.id))pc[i][1]++});
 g.z.forEach((z,i)=>{if(dmHas(i)||(pc[i][0]?pc[i][0]===pc[i][1]:i===0))dom.add(i)});
 dom.forEach(i=>anc.add(i));S.cs.forEach(p=>{const i=g.of[p.id];if(i!=null)anc.add(i)});return{dom,anc}}
+/* v282: tramos del borde de la zona `i` que dan al exterior del imperio, es decir, los que NO comparte con una zona dominada (`dom`, de dmZ); los que dan al borde del mapa también cuentan. Se calcula al leer y se cachea por el objeto de fgGeo (como dmAdj); devuelve el trazo SVG ('' si no hay) */
+let DMB=null;
+const dmDp=(p,s,t)=>{const dx=t[0]-s[0],dy=t[1]-s[1],q=Math.max(0,Math.min(1,((p[0]-s[0])*dx+(p[1]-s[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(s[0]+dx*q-p[0],s[1]+dy*q-p[1])};
+function dmBr(i,dom){const g=fgGeo();if(!DMB||DMB.g!==g)DMB={g,e:[]};
+if(!DMB.e[i]){const z=g.z[i],a=dmAdj()[i];DMB.e[i]=z.po.map((p,k)=>{const q=z.po[(k+1)%z.po.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];return{p,q,n:[...a].filter(j=>g.z[j].po.some((s,l)=>dmDp(m,s,g.z[j].po[(l+1)%g.z[j].po.length])<.5))}})}
+let d='',x=null;DMB.e[i].forEach(o=>{if(o.n.some(j=>dom.has(j)))return;d+=(x===o.p?'L':'M'+o.p[0].toFixed(1)+' '+o.p[1].toFixed(1)+'L')+o.q[0].toFixed(1)+' '+o.q[1].toFixed(1);x=o.q});return d}
 function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada o con colonia'}
 const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i);
 /* Motivo por el que no se puede someter el puesto `id` desde la colonia seleccionada ('' si se puede) */
