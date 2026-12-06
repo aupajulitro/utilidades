@@ -33,6 +33,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v260: `LVP.lm` = [5,2] (máximo % de bonus de la mina lunar por recurso; anillos que resta la luna a la distancia de las misiones que salen de la colonia)
 - v258: `LVP.sb` = [[10,.1],[50,.2],[100,.3],[1000,.4]] (tamaño del lote y reducción de tiempo por nivel de la tecnología `j`) · `T.j` «Producción en serie» (b {m:300,c:250,g:120}, f 2, máx. 4) y `TGR` Expansión con `j`
 - v263: `LVP.lu` = [3,1,.5,.25,1] (puntos extra de la mina lunar, anillos extra del muelle, fracción del robo que frena el búnker, preaviso extra del radar, huecos extra de investigación del laboratorio lunar) · `B` gana n Mina lunar, e Muelle lunar, b Búnker lunar, i Radar lunar y j Laboratorio lunar (`lu:1`, máx. 1, f 1) y `LUK` = sus claves; `BT` con sus tiempos
+- v265: `LVP.ta` = [2, 1800, .2] (factor del acelerador temporal, duración en segundos y probabilidad de que un hallazgo de recursos lo dé; `advance`, `evento`, `statsTmp`)
 
 ## rules.js
 - `tB(k,L,p)`
@@ -122,6 +123,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v258: `advance` suma `p.sq.n||1` naves a `p.fl` (y a `S.cnt.cor` si son corsarios) al terminar la nave en obra, con aviso «Lote ×N: Modelo completado»; `visitor` excluye `j` de la suma de niveles de tecnología del botín
 - v263: `visitor` no suma los niveles de edificios `lu` al botín
+- v265: `taShift(x)` (ms) resta `x` al `end` de `p.q`, `p.rq`, `p.sq` y de cada misión de `S.mis` (y al `st` de las de vuelta) · `advance(now)` calcula `ov` (segundos del tramo que caen antes de `S.ta`), `xt` = `ov`×(`LVP.ta[0]`−1) y `dp` = `dt`+`xt`: la producción (colonias y red) usa `dp` en vez de `dt`, y si `xt` > 0 llama a `taShift`; no toca `S.ne`, `S.nv`, `S.pn`, `S.iv.ne`, `dt` de los ataques ni `S.sh`/`S.bo`/`p.st`
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -133,6 +135,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v212: `evento(now,dt,fk)` · con `fk` (`storm`, `met`, `find`, `tech`) lo lanza ya, sobre la colonia seleccionada y sin tocar `S.ne` ni mirar `dt`; sin `fk`, igual que antes (con `tech` y sin tecnologías posibles sale un hallazgo de recursos)
 
 - v263: `warnP(p)` suma `LVP.lu[3]` con Radar lunar (`lv(p,'i')`; sigue acotado por `LVP.vg[1]`) · el meteorito de `evento` no daña edificios `lu`
+- v265: `evento` (hallazgo de recursos `find`): con probabilidad `LVP.ta[2]` pone `S.ta` = máx(`S.ta`, ahora + `LVP.ta[1]` s) (renueva, no suma) y añade una frase al texto del suceso
 
 ## counter.js
 - `cxPlan(to,n)` · S.cx,S.tr · resta los saqueos olvidados (`cxE`) y, con n efectivo ≥3, probabilidad `cxPct(n)` (15 % +10 % por saqueo extra, máx. 60 %); programa el golpe a 5-10 min con el n efectivo · → cxE,cxPct
@@ -279,6 +282,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v260: `norm` pone `p.mr` (0 por defecto; genera la mina de las lunas existentes con azar fijo por `id`)
 
 - v263: `norm` pone a 0 las claves `LUK` (n, e, b, i, j) de `p.b`
+- v265: `prep` pone `S.ta` (`+S.ta||0`)
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -372,6 +376,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v245: `statsFl(t)` cuenta también `m.f[t]` de las misiones `k:'t'` (y de sus vueltas `b`/`w:'t'`)
 - v249: `statsFl` ya no cuenta suministros ni escolta de `k:'s'`; la tabla de naves no usa `SUC` (el modelo `s` ya no existe)
 - v254 (v255: tabla en vez de lista): `statsByCol()` · S.cs · p.fl · desplegable «Reparto por colonia» al final de la tarjeta Naves (solo con 2 o más colonias): tabla con una fila por colonia, una columna por modelo con naves en casa en alguna colonia (`SH[t].n`), «·» si 0 y fila final «En casa» con totales; lo añade `statsShips` bajo la tabla · `statsFt()` · abre o cierra en sitio (sin repintar) · `statsFo` (variable de módulo, no se guarda; `statsLive` la respeta al repintar cada 2 s)
+- v265: `statsTmp` añade la línea «Acelerador temporal (×N)» (icono `clock`, tiempo restante de `S.ta`) y una frase en la nota
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)

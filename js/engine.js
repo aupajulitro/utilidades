@@ -34,9 +34,10 @@ S.ev=`${who} han visitado ${U(p.id).name} y dejan ${g.m} de metal, ${g.c} de cri
 function attack(p,w){const n=U(p.id).name,a=dfA(p),D=dfD(p),b=btRun(p,a,w===0?.1:w===1?1:a/(a+D),'a');p.ra=Date.now();
 if(b.q<.5){p.rb=Math.max(LVP.rm,p.rb-3);S.cnt.rep++}
 S.ev=`Ataque separatista en ${n}${b.q<.5?' (en su mayoría repelido)':''}: ${btTx(b.st)}${b.t}`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev)}
-function advance(now){const dt=Math.min((now-S.t)/1000,172800);S.t=now;if(dt<=0)return false;gmRush(now);if(S.sh>0&&dt<=120)S.sh=Math.max(0,S.sh-dt*1000);
-S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dt)}});
-if(S.cs.some(p=>p.nj)){const m=mem();for(let i=0;i<3;i++){const k='mcg'[i],c=m.reduce((a,p)=>a+capK(p,k),0);if(S.net[k]<c)S.net[k]=Math.min(c,S.net[k]+m.reduce((a,p)=>a+prod(p,i),0)*dt)}}
+function taShift(x){S.cs.forEach(p=>{for(const k of['q','rq','sq'])if(p[k])p[k].end-=x});S.mis.forEach(m=>{m.end-=x;if(m.st)m.st-=x})}
+function advance(now){const dt=Math.min((now-S.t)/1000,172800),ov=S.ta>0?Math.max(0,Math.min(now,S.ta)-(now-dt*1000))/1000:0,xt=ov*(LVP.ta[0]-1),dp=dt+xt;S.t=now;if(dt<=0)return false;gmRush(now);if(xt>0)taShift(xt*1000);if(S.sh>0&&dt<=120)S.sh=Math.max(0,S.sh-dt*1000);
+S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dp)}});
+if(S.cs.some(p=>p.nj)){const m=mem();for(let i=0;i<3;i++){const k='mcg'[i],c=m.reduce((a,p)=>a+capK(p,k),0);if(S.net[k]<c)S.net[k]=Math.min(c,S.net[k]+m.reduce((a,p)=>a+prod(p,i),0)*dp)}}
 let ch=false;
 S.cs.forEach(p=>{while(p.q&&p.q.end<=now){const e=p.q.end,k=p.q.k;if(p.q.rep){p.dm=p.dm.filter(x=>x!==k);S.cnt.rp=(S.cnt.rp||0)+1;toast(`${B[k].n} de ${U(p.id).name} reparado`,p.id,'b')}else{p.b[k]++;toast(`${B[k].n} de ${U(p.id).name} mejorado`,p.id,'b')}delete p.q;startNext(p,e);ch=true}
 p.rb+=(rbT(p)-p.rb)*Math.min(1,dt/600);if(dt<=120&&!(S.sh>0)&&now-(p.ra||0)>=LVP.rc*1000&&Math.random()<1-Math.exp(-dt*p.rb/LVP.rk)){attack(p);ch=true}});
