@@ -26,7 +26,7 @@ let SVB=[];
 function visitor(fk){const lvl=S.cs.reduce((a,p)=>a+lv(p,'p'),0);
 if(!S.rf&&(fk==='rf'||!fk&&Math.random()<.3/(1+LVP.pr*lvl))){const q=S.cs[Math.floor(Math.random()*S.cs.length)],pool=R(q),c={};for(const k of['m','c','g'])c[k]=Math.floor(pool[k]*.15);
 S.rf={pid:q.id,c,exp:Date.now()+600000};S.ev=`Llegan refugiados a ${U(q.id).name}: decide si los aceptas.`;histAdd('v',q.id,S.ev,1,'rf');evShow('rf',q.id,S.ev);return}
-let pw=0;S.cs.forEach(p=>{for(const k in p.b)if(k!=='v'&&k!=='r')pw+=p.b[k]});for(const k in S.tech)if(k!=='i'&&k!=='h'&&k!=='s'&&!TGR.some(g=>g.k===k))pw+=2*S.tech[k];
+let pw=0;S.cs.forEach(p=>{for(const k in p.b)if(k!=='v'&&k!=='r')pw+=p.b[k]});for(const k in S.tech)if(k!=='i'&&k!=='h'&&k!=='s'&&k!=='j'&&!TGR.some(g=>g.k===k))pw+=2*S.tech[k];
 const f=(.6+Math.random()*.8)*(1+LVP.pm*lvl),g={m:Math.round((40+pw*14)*f),c:Math.round((30+pw*10)*f),g:Math.round((12+pw*4)*f)};
 const p=S.cs[Math.floor(Math.random()*S.cs.length)],who=['Unos mercaderes','Unos peregrinos','Una nave a la deriva'][Math.floor(Math.random()*3)];
 for(const k in g)R(p)[k]+=g[k];
@@ -40,7 +40,7 @@ if(S.cs.some(p=>p.nj)){const m=mem();for(let i=0;i<3;i++){const k='mcg'[i],c=m.r
 let ch=false;
 S.cs.forEach(p=>{while(p.q&&p.q.end<=now){const e=p.q.end,k=p.q.k;if(p.q.rep){p.dm=p.dm.filter(x=>x!==k);S.cnt.rp=(S.cnt.rp||0)+1;toast(`${B[k].n} de ${U(p.id).name} reparado`,p.id,'b')}else{p.b[k]++;toast(`${B[k].n} de ${U(p.id).name} mejorado`,p.id,'b')}delete p.q;startNext(p,e);ch=true}
 p.rb+=(rbT(p)-p.rb)*Math.min(1,dt/600);if(dt<=120&&!(S.sh>0)&&now-(p.ra||0)>=LVP.rc*1000&&Math.random()<1-Math.exp(-dt*p.rb/LVP.rk)){attack(p);ch=true}});
-S.cs.forEach(p=>{while(p.rq&&p.rq.end<=now){const e=p.rq.end;S.tech[p.rq.k]++;toast('Investigación completada: '+T[p.rq.k].n,p.id,'i');delete p.rq;startNextR(p,e);ch=true}while(p.sq&&p.sq.end<=now){const e=p.sq.end;p.fl[p.sq.t]++;if(p.sq.t==='r')S.cnt.cor++;toast(SH[p.sq.t].n+(SH[p.sq.t].fm?' construida':' construido'),p.id,'f');delete p.sq;nextShip(p,e);ch=true}});
+S.cs.forEach(p=>{while(p.rq&&p.rq.end<=now){const e=p.rq.end;S.tech[p.rq.k]++;toast('Investigación completada: '+T[p.rq.k].n,p.id,'i');delete p.rq;startNextR(p,e);ch=true}while(p.sq&&p.sq.end<=now){const e=p.sq.end;const n=p.sq.n||1;p.fl[p.sq.t]+=n;if(p.sq.t==='r')S.cnt.cor+=n;toast(n>1?`Lote ×${n}: ${SH[p.sq.t].n} completado`:SH[p.sq.t].n+(SH[p.sq.t].fm?' construida':' construido'),p.id,'f');delete p.sq;nextShip(p,e);ch=true}});
 S.mis.forEach(m=>{if(m.k==='r'&&m.to>=2000&&!m.rs&&(m.end<=now||rcOff(m))){m.to>=3000?poArr(m):ivArr(m);ch=true}});S.mis=S.mis.filter(m=>{if(m.end>now)return true;ch=true;done(m);return false});if(SVB.length)S.mis.push(...SVB.splice(0));if(S.rf&&S.rf.exp<=now){histRes('Los refugiados se marcharon sin que decidieras.');delete S.rf;ch=true}if(S.nv<=now){visitor();S.nv=now+(900+Math.random()*900)*1000/(1+LVP.pt*S.cs.reduce((a,p)=>a+lv(p,'p'),0));ch=true}if(evento(now,dt))ch=true;if(cxRun(now,dt))ch=true;if(ivRun(now,dt))ch=true;if(poTick(now))ch=true;phTake(now);sync();return ch}
 
 /* Histórico de producción: cada PHI ms anota la producción por hora del imperio (suma de todas las colonias) en S.ph y deja las últimas PHN; lo dibuja stats.js */

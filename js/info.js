@@ -24,7 +24,8 @@ r:'Pequeños, rápidos y un poco sucios. Los corsarios viven del botín y de los
 f:'Más blindaje, más cañones y menos sitio para la carga. La fragata no huye de una pelea: la busca, porque sabe que sale cara a quien se la da. Sus capitanes presumen de volver con menos agujeros que el resto.',
 k:'Un casco panzudo, casi sin armas y con bodegas del tamaño de un almacén. Los cargueros no ganan batallas, pero sin ellos nadie se llevaría el botín a casa. Se les ve rezagados en cada saqueo, y cobran su parte igual.',
 a:'Una fortaleza con motores. Cada placa del acorazado se ha pensado para aguantar lo que otros no aguantan, y cada cañón para que el enemigo se lo piense. Cuando aparece en el horizonte, los puestos rivales empiezan a negociar.'};
-const INLT={p:'Cada generación de motores acorta el vacío entre mundos. Los ingenieros hablan de empuje y de eficiencia; los pilotos, de volver antes a casa.',
+const INLT={j:'Una nave a mano es un oficio; cien naves son una cadena. Con plantillas, utillaje compartido y relevos de turno, el astillero deja de montar una a una y empieza a sacar lotes enteros.',
+p:'Cada generación de motores acorta el vacío entre mundos. Los ingenieros hablan de empuje y de eficiencia; los pilotos, de volver antes a casa.',
 c:'Fundar un mundo exige más que una nave: manuales, semillas, voluntarios y mucha suerte. Los equipos de colonización aprenden de cada fracaso, y los fracasos en el espacio salen caros.',
 m:'Una nave sola es una apuesta; una flota, un plan. Con protocolos comunes y rutas que no se cruzan, tu imperio sostiene varias misiones a la vez sin que se estorben.',
 n:'Raíles, esclusas y convoyes automáticos tejen una red invisible entre colonias. Lo que cae en un almacén queda a disposición de todos, y la distancia deja de ser excusa.',
@@ -61,7 +62,8 @@ p:L=>`Visitas ${Math.round(100*LVP.pt*L)} % más frecuentes, ${Math.round(100*LV
 v:(L,p,q)=>`Preaviso del ${Math.round(100*warnP(q))} % de los eventos de este planeta (la tormenta dura la mitad y el meteorito no hace daño).`,
 r:()=>`+${LVT.p(LVP.ak[0])} % de producción y −${LVP.ak[1]} de rebelión hacia la que tiende el planeta (con el Arca completa).`};
 /* Qué da cada nivel L de una tecnología. */
-const INET={p:L=>`Alcance hasta distancia ${2+2*L}`+(L?`; viajes un ${Math.round(100*LVP.pv*L)} % más rápidos.`:'.'),
+const INET={j:L=>L?`Lotes en el Astillero: ${LVP.sb.slice(0,L).map(([n,d])=>`×${LVT.k(n)} (−${Math.round(100*d)} % de tiempo)`).join(', ')}.`:'',
+p:L=>`Alcance hasta distancia ${2+2*L}`+(L?`; viajes un ${Math.round(100*LVP.pv*L)} % más rápidos.`:'.'),
 c:L=>`Hasta ${1+L} colonia${L?'s':''}. Éxito de cada colonizador: ${Math.round(100*(LVP.cb+LVP.xs*L))} % base, ajustado por la dificultad del planeta.`,
 m:L=>`Hasta ${1+L} ${L?'misiones simultáneas':'misión simultánea'}.`,
 n:L=>L?'Los planetas con Hangar de transporte pueden unirse a la red de recursos compartidos.':'',
@@ -80,7 +82,8 @@ i:L=>L?`Cada colonizador puede llevar hasta ${fmt(cvAt(L))} de cada recurso.`:''
 h:L=>`Reparaciones un ${Math.round(100*LVP.mt*L)} % más rápidas.`,
 s:L=>`Éxito de cada explorador: ${Math.round(100*(LVP.xb+LVP.xs*L))} % base. Hallazgos al explorar con éxito: ${Math.round(100*(LVP.ev[0]+LVP.ev[1]*L))} % (de ellos, ${LVP.pi[0]-LVP.pi[1]*L} % son piratas).`};
 /* Qué desbloquea alcanzar el nivel L de una tecnología ('' si nada). */
-const INUT={p:L=>(L===1?'La sección Colonización del Puerto. ':'')+`Planetas a distancia ${2*L+1}-${2*L+2}.`+(L%2===0&&L<=6?` Junto a Colonización ${L}, Convoyes de colonización nivel ${L/2}.`:''),
+const INUT={j:L=>`Lotes de ×${LVT.k(LVP.sb[L-1][0])} en el Astillero.`,
+p:L=>(L===1?'La sección Colonización del Puerto. ':'')+`Planetas a distancia ${2*L+1}-${2*L+2}.`+(L%2===0&&L<=6?` Junto a Colonización ${L}, Convoyes de colonización nivel ${L/2}.`:''),
 c:L=>L%2===0&&L<=6?`Junto a Propulsión ${L}, Convoyes de colonización nivel ${L/2}.`:'',
 n:L=>L===1?'Los Hangares pueden conectar colonias a la red.':'',
 x:L=>L===1?'La sección Comercio de Imperio.':'',

@@ -29,6 +29,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v215: `LVP.po` (data.js, cifras de los puntos de interés) = {pn:[segundos mínimos y aleatorios entre apariciones 1800, 1800], mx:2 por zona, cd:48 horas, pa:.25 emboscada, dp:2 defensa extra del puesto pirata, mn:[20,5] minutos base y por nivel de Espionaje de restos y puesto abandonado, rw:{rui:[1,1,1],res:[2,1,0],aba:[0,1,2]} reparto metal/cristal/gas}
 - v249: sin `SH.s` ni `LVP.sc/sv/sr/se`
 
+- v258: `LVP.sb` = [[10,.1],[50,.2],[100,.3],[1000,.4]] (tamaño del lote y reducción de tiempo por nivel de la tecnología `j`) · `T.j` «Producción en serie» (b {m:300,c:250,g:120}, f 2, máx. 4) y `TGR` Expansión con `j`
 ## rules.js
 - `tB(k,L,p)`
 - `tT(k,L,p)`
@@ -77,6 +78,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global (en el código solo estuvo desde la v239)
 - v247 (revertido en v249): `shUn('s')` falso; en v249 desaparece el modelo `s` y `shUn`/`shUnT` vuelven a su forma anterior · v249: se eliminan `SUC`, `SUR`, `spT`, `spTx`, `ESM`, `supPw`, `supRk`
 
+- v258: `sbN()` · S.tech · tamaños de lote que se pueden elegir (`[1]` más los `LVP.sb` desbloqueados por el nivel de `j`) · `sbD(n)` reducción de tiempo del lote de `n` · `sbC(c,n)` coste `c` × `n` · `tSn(t,p,n)` segundos de un lote de `n` naves: `max(5, round(n·tS(t,p)·(1−sbD(n))))` (con `n`=1, `tS`) · `TDEP.j` = Flotas coordinadas (`m`) del mismo nivel
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
@@ -105,6 +107,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v247: `advance` ya no llama a `rtRun`
 - v249: `supDone` eliminada (y la rama `m.k==='s'` de `done`); `SVB` se queda para los traslados
 
+- v258: `advance` suma `p.sq.n||1` naves a `p.fl` (y a `S.cnt.cor` si son corsarios) al terminar la nave en obra, con aviso «Lote ×N: Modelo completado»; `visitor` excluye `j` de la suma de niveles de tecnología del botín
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
 - `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.dc,p.b · el meteorito anota la causa `m` · el hallazgo de tecnología solo elige tecnologías de bloques abiertos (`tgOf`/`tgOn`, v158) · usa `LVP.ts` (tormenta: factor, duración y duración con preaviso), `LVP.ea` (umbrales del tipo de evento) y `LVP.ei` (intervalo y hallazgo de recursos) · → warnP,prod,toast,histAdd
@@ -151,6 +154,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v245: `abOpen`/`abandon` ignoran también la vuelta del traslado (`k:'b'`, `w:'t'`), como la de suministros; un traslado en ida hacia la colonia (`m.to`) sigue bloqueando abandonarla
 - v247: `sendSupply` eliminada
 
+- v258: `nextShip(p,t)` pasa `n` de la entrada de `p.sqq` a `p.sq` (solo si > 1) y usa `tSn` · `ship(t,n)` (n opcional, 1 por defecto; debe estar en `sbN()`) paga `sbC(SH[t].b,n)` y crea `{t,c,n?}` en `p.sq` o `p.sqq`; ocupa un solo hueco
 ## dismantle.js
 - `DSP`
 - `DSM`
@@ -375,6 +379,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v247: `INET.s` («Puede construir») no lista la nave de suministros
 - v249: `infoS` sin la línea de carga y riesgo de la nave de suministros e `INLS` sin su texto largo
 
+- v258: `INLT.j`, `INET.j` (lotes y reducción de tiempo por nivel) e `INUT.j` (lote que desbloquea el nivel L)
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
 - `GLC` · color por defecto de los iconos con significado (ark y reward ámbar, net y shield cian, storm, accel y warn amarillo, anomaly lila) · `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el de `GLC` y, si no tiene, el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
@@ -395,6 +400,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `orb(id)`
 - `prg(img,end,seg)` · progreso en la imagen de lo que está en curso (estándar, ver CONVENTIONS): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho y con el % en el centro; `end` en ms, `seg` duración total en segundos (`tB`/`tT`/`tS`); lo usa `view` en el edificio en obra (Colonia), la tecnología en curso (Laboratorio; en la colonia que la investiga, aunque no sea la seleccionada) la nave en construcción (Astillero), el nodo en curso del árbol (`trNd`), los edificios con obra o reparación de la ciudad (`ciTile`) y el edificio dañado que se repara (Colonia; en curso se pinta sin el gris de dañado, con `bic(k,L,false)`, para que el barrido lo «recupere») · `prgUpd()` · pone `--p` y el texto de todos los `.pg` con `Date.now()` (acotado 0-100 %); la llama `tick` cada segundo
 
+- v258: `TI.j` (cadena de montaje: tres cajas sobre una cinta) hasta que exista `img/research/j.webp`
 ## ui-core.js
 - `tabVis(k)` · S.tech · solo condiciona m (Propulsión), r (saqueos), x (comercio) y q (laboratorio), que ahora son sub-pestañas; el resto, siempre visible
 - `tabAct(k,p)` · S.cs · p.b · i: la colonia tiene Laboratorio; f: tiene Astillero; p: alguna colonia tiene Astillero
@@ -427,6 +433,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v245: `stripL()` pone «Trasladando a X» a los traslados (`t`)
 - v249: `stripL` sin «Suministros a»
 
+- v258: `stripL` y `sqList` añaden « ×N» a las naves en obra o en cola con lote
 ## evcard.js
 - `EVT` · 11 tipos de evento `{g icono GLY, t título, l texto de ambientación (a aprobar)}`: storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui, más exp, col, rai y sup (v208, solo miniaturas del historial: nunca abren modal, sin texto `l`) · `EVK` (último tipo que pasó por `evRet`; lo pone `evRet` y lo lee `done` de engine; no se guarda) · `evIm(k)` · miniatura de 52 px (`.qi`) del tipo `k`: `img/events/<k>.webp` si está en `EVI`, si no su icono `GLY`; la usa `histView` · `EVQ` (cola, máx. 8) · `EVI` (Set de tipos con imagen `img/events/<tipo>.webp` cargada; se prueba al arrancar); nada se guarda
 - `evShow(k,pid,x)` · con `LOG` activo solo anota `x`; si no, encola (salvo `rf`) y llama a `evNext` · `evRet(k,pid,x)` · igual, anota `EVK=k` y devuelve `x` (lo usa `exEvt`)
@@ -516,6 +523,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `trSg()` · SP,S.tech,S.cs · firma de lo pintado (colonia, bloque, nodo tocado, niveles, laboratorios, investigaciones y colas, `trRq` de cada nivel y `rsWhy` de cada tecnología, imágenes cargadas `INV.size`; el zoom ya no entra, se aplica en sitio) · → trRq,rsWhy
 - `trRef()` repinta conservando el scroll en los dos ejes y llama a `prgUpd` · `trOpen()` crea `#tro`, ajusta el zoom con `trFit` y arranca `trLive` · `trClose()` · `trLive()` · cada segundo repinta solo si cambia la firma y, si no, `trTick`; se para sola al cerrar · lo único que escribe es `research`/`cancelR`/`cancelRQ`, y solo vía `rsTap`/`rsAsk`
 
+- v258: `TRN.j` = [3,2] (Expansión, bajo Flotas coordinadas)
 ## levels.js
 (edificios de Colonia, `lv*`, e investigaciones de Laboratorio y árbol, `rs*`)
 - `lvWhy(p,k)` · p.b,p.q,p.bq · motivo por el que no se puede subir el siguiente nivel ('' si se puede; mismas condiciones que `build`, sin los recursos): nivel máximo, requisitos (`RQ`) o cola llena · → vb,maxL,RQ,used,slots
@@ -542,6 +550,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `sqAdd(t)` · «+»: `toast` con el motivo (`sqWhy`) o con «Faltan recursos…» (`afford`), o `ship(t)` (empieza a construir o encola) · → sqWhy,afford,R,toast,ship
 - `sqTap(t,i)` · casilla tocada (`i` = -1 la que se construye, `i` ≥ 0 índice de `p.sqq`; no hace nada si esa casilla ya no es de ese modelo) · → sqAsk · `sqAsk(t,i)` · confirmación con `cfOpen` · → cfOpen,sqCancel · `sqCancel(t,i)` · acción real: `cancelS()` o `cancelSQ(i)` · → cancelS,cancelSQ
 
+- v258: `SQB` (lote elegido por modelo, `{t:n}`; solo de sesión) · `sqN(t)` lote actual (1 si no hay `j` o ya no está disponible) · `sqBn(t)` rota al siguiente lote desbloqueado y repinta (`render`) · `sqBar` pinta, solo con `sbN().length>1`, la casilla «×N» antes del «+» y pone «×N» en las casillas amarilla y de cola de un lote (`min-width` 30 px, mismo alto) · `sqAdd` comprueba el coste del lote y llama a `ship(t,n)` · `sqAsk` dice «este lote de N naves»
 ## raidbar.js
 - `RBS` estilos de casilla (ok verde, off gris, run amarilla, red) · `rbM(id)` · S.mis · misión hacia el puesto `id`
 - `rbAct(id,k)` · S.mis,S.rk,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/saquear, d diplomacia, t tributo, c cancelar): mismas condiciones y motivos que los botones de `raidView`, `dpEx`, `tbEx` y `rcEx` · → need,rdN,cxPct,cxN,tbWhy,rcOff
@@ -597,6 +606,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v247: `view` ya no pinta `spEx`/`rtEx` en Colonia y el Astillero salta el modelo `s`
 - v249: `queueView`, `missionsView` y `msSq` sin ramas de suministros (`rcSp`, `spTx`, `sic('s')`)
 
+- v258: la ficha del Astillero (`view`) muestra coste (`sbC`) y tiempo (`tSn`) del lote elegido (`sqN`) y el progreso de la nave en obra con `tSn(t,p,p.sq.n||1)`; `queueView` pone « ×N» y usa `tSn` en el progreso
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
 - v248: la página «Red y suministros» pasa a «Red y traslados» (envío de flota con carga) y «Astillero: naves» ya no menciona la nave de suministros

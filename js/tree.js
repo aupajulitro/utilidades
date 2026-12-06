@@ -5,7 +5,7 @@
 /* Medidas (separación de columnas y filas, diámetro del nodo, margen, distancia del centro a la que acaba cada línea: el aro llega a 42, así que quedan unos píxeles de aire) y color de cada recurso */
 const TRX=104,TRY=140,TRD=88,TRG=16,TRO=48,TRK={m:'#e8a86a',c:'#76d6f2',g:'#b9a2ff'};let TRL=0,TRQ='',TRZ=.85,TRW=0,TRH=0,TRM=0,TRS=null;const TRP=new Map();
 /* Posición [columna, fila] de cada nodo (puede ser media: 0,5), a mano; la raíz de cada bloque va con la clave de su tecnología de acceso (w, o, z). Una tecnología nueva se coloca aquí además de en `T` y `TGR`; si falta, sale en una fila extra debajo */
-const TRN={w:[2,0],y:[2,1],b:[.5,2],a:[3.5,2],f:[2,3],r:[4,3],h:[.5,4],v:[2,4.5],o:[2,0],l:[2,1],q:[0,2],e:[1,2],x:[3,2],d:[4,2],n:[2,3],z:[2,0],p:[2,1],s:[0,1],m:[4,1],c:[1,2],i:[2,3]};
+const TRN={w:[2,0],y:[2,1],b:[.5,2],a:[3.5,2],f:[2,3],r:[4,3],h:[.5,4],v:[2,4.5],o:[2,0],l:[2,1],q:[0,2],e:[1,2],x:[3,2],d:[4,2],n:[2,3],z:[2,0],p:[2,1],s:[0,1],m:[4,1],c:[1,2],i:[2,3],j:[3,2]};
 /* Bloque que se ve (índice de TGR; no se guarda) y tecnologías que se pintan: las del bloque si su acceso está investigado; si no, solo la de acceso */
 let TRB=0;const trCols=()=>{const g=TGR[TRB];return tgOn(g)?g.t:[g.k]};
 const trWhy=(k,p)=>rsWhy(p,k);
