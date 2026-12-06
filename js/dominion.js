@@ -1,5 +1,5 @@
 /* dominion.js — Dominio de zonas (v274, fase 1): contigüidad de zonas, puestos rivales sometidos (títeres, `S.sm`), puesto de avanzada en zonas sin puestos rivales (`S.av`), zona dominada con el borde verde en el mapa y ficha del puesto de avanzada.
- * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277); estado de sesión propio DMA, DMV, DMT (no se guarda).
+ * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277; pago de niveles de mina, dmIvGo, v280), y S.sm[..].n (niveles comprados, v280); estado de sesión propio DMA, DMV, DMT, DIM, DIT (no se guarda).
  * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `cfOpen`. */
 let DMA=null,DMT=0,DMI=0;{const im=new Image();im.onload=()=>{DMI=1};im.src='img/dominion/outpost.webp'}
 const dmSm=id=>!!(S.sm&&S.sm['p'+id]),dmHas=i=>!!(S.av&&S.av['z'+i]);
@@ -50,6 +50,25 @@ function dmForce(k){const g=fgGeo();if(k==='sm'){const u=S.ru.filter(r=>S.rk.inc
 const i=g.z.map((z,i)=>i).filter(i=>dmCand(i)&&!dmCan(i)).sort((a,b)=>g.z[a].dist-g.z[b].dist)[0];if(i==null)return'';S.av=S.av||{};S.av['z'+i]=Date.now();return g.z[i].name}
 /* Modo dios (v278): adelanta `h` horas la sumisión de todos los títeres (resta tiempo a `S.sm[..].t`) para ver subir niveles y tributo sin esperar; devuelve cuántos */
 function dmAdv(h){let n=0;for(const k in S.sm||{}){S.sm[k].t-=h*36e5;n++}return n}
+/* v280: inversión del jugador: paga niveles de mina de un títere desde el Hogar (o la red); se suman a los que suben por tiempo (`S.sm[..].n`, `dmLv` de rules) con tope `u.rich`. Coste: el de subir tu propia mina ese nivel × `LVP.dm[3]` (`dmIc`). Modal sobre `qtyOpen`, como `dpOpen` de diplomacy.js */
+let DIM=null,DIT=0;
+const dmIvL=id=>dmLv(U(id),S.sm['p'+id].t,Date.now()),dmIvMx=i=>Math.max(0,U(DIM.id).rich[i]-dmIvL(DIM.id)[i]);
+function dmIvWhy(id){if(!dmSm(id))return'No es un títere';const u=U(id),L=dmIvL(id);return u.rich.every((r,i)=>L[i]>=r)?'Minas al máximo':''}
+function dmIvCo(id,q){const L=dmIvL(id),c={m:0,c:0,g:0};q.forEach((n,i)=>{for(let j=0;j<n;j++){const x=dmIc(i,L[i]+j);for(const k in x)c[k]+=x[k]}});return c}
+function dmIvUpd(){if(!DIM||!$('#dmic')){clearInterval(DIT);DIT=0;return}
+const id=DIM.id,u=U(id),t=S.sm['p'+id].t,L=dmIvL(id),q=DIM.q.map((x,i)=>Math.min(x,dmIvMx(i))),c=dmIvCo(id,q),a=dmTr(u,t,Date.now()),b=dmTrL(L.map((l,i)=>l+q[i])),nm=['m','c','g'];DIM.q=q;
+$('#dmia').textContent=nm.map((k,i)=>RN[k]+' '+L[i]+(q[i]?' → '+(L[i]+q[i]):'')).join(' · ');
+$('#dmib').textContent=nm.map((k,i)=>q[i]?`${fmt(Math.round(a[i]*3600))} → ${fmt(Math.round(b[i]*3600))} ${RN[k].toLowerCase()}`:'').filter(Boolean).join(' · ')||'sin cambio';
+$('#dmic').innerHTML=Object.keys(c).filter(k=>c[k]>0).map(k=>dpLack(k,c[k],S.cs[0])).join(' · ')||'sin coste'}
+function dmIvOpen(id){const w=dmIvWhy(id);if(w){toast(w);return}const u=U(id),L=dmIvL(id),ks=[0,1,2].filter(i=>u.rich[i]>L[i]);DIM={id,q:[0,0,0]};DIM.q[ks[0]]=1;
+qtyOpen({t:`Invertir en ${u.name}`,i:`Pagas niveles de mina del títere: se suman a los que sube solo (uno cada ${fmtT(LVP.dm[1])}), hasta el máximo de su planeta, y aumentan su producción y el tributo que te da. Se paga desde ${S.cs[0].nj?'la red':'el Hogar'}. El pago es definitivo.`,
+rows:ks.map(i=>({mn:0,mt:1,h:B['mcg'[i]].n,mx:()=>dmIvMx(i),get:()=>DIM.q[i],set:v=>{DIM.q[i]=Math.max(0,Math.min(dmIvMx(i),Math.floor(+v||0)))},fm:n=>String(n)})),
+post:`<div class=st style="margin-top:8px">Niveles de mina: <b id=dmia></b></div><div class=st>Tributo por hora: <b id=dmib></b></div><div class=st style="margin-top:8px">Coste: <span id=dmic></span></div>`,gt:'Invertir',go:'dmIvSend()',u:dmIvUpd});
+clearInterval(DIT);DIT=setInterval(dmIvUpd,1000)}
+function dmIvSend(){if(!DIM)return;const id=DIM.id,q=DIM.q.map((x,i)=>Math.min(x,dmIvMx(i)));if(!q.some(x=>x)){toast('Elige al menos un nivel');return}if(!afford(R(S.cs[0]),dmIvCo(id,q))){toast('Te faltan recursos para esta inversión');return}DIM=null;closeM();dmIvGo(id,q)}
+function dmIvGo(id,q){if(dmIvWhy(id))return;const u=U(id),s=S.sm['p'+id],L=dmIvL(id),r=R(S.cs[0]);q=q.map((x,i)=>Math.max(0,Math.min(Math.floor(+x||0),u.rich[i]-L[i])));const c=dmIvCo(id,q),k=q.reduce((a,x)=>a+x,0);if(k<1||!afford(r,c))return;
+for(const x in c)r[x]-=c[x];s.n=(s.n||[0,0,0]).map((x,i)=>x+q[i]);toast(`Inviertes en ${u.name}: +${k} ${k>1?'niveles':'nivel'} de mina`);
+const y=$('#app').scrollTop;change();$('#app').scrollTop=y;if($('#mpo'))mpRef()}
 /* v277: tributo de los títeres al Hogar (o a la red) por los `dt` segundos avanzados, sin pasar del almacén; cada uno cuenta como mucho desde su sumisión y con el nivel de la mitad del tramo. La llama `advance` */
 function dmPay(now,dt){const h=S.cs[0],r=R(h);S.ru.forEach(u=>{const s=S.sm&&S.sm['p'+u.id];if(!s)return;const sec=Math.min(dt,(now-s.t)/1000);if(!(sec>0))return;
 dmTr(u,s.t,now-sec*500).forEach((v,i)=>{const k='mcg'[i],c=capN(h,k);if(r[k]<c)r[k]=Math.min(c,r[k]+v*sec)})})}

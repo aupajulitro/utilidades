@@ -34,6 +34,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v258: `LVP.sb` = [[10,.1],[50,.2],[100,.3],[1000,.4]] (tamaño del lote y reducción de tiempo por nivel de la tecnología `j`) · `T.j` «Producción en serie» (b {m:300,c:250,g:120}, f 2, máx. 4) y `TGR` Expansión con `j`
 - v263: `LVP.lu` = [3,1,.5,.25,1] (puntos extra de la mina lunar, anillos extra del muelle, fracción del robo que frena el búnker, preaviso extra del radar, huecos extra de investigación del laboratorio lunar) · `B` gana n Mina lunar, e Muelle lunar, b Búnker lunar, i Radar lunar y j Laboratorio lunar (`lu:1`, máx. 1, f 1) y `LUK` = sus claves; `BT` con sus tiempos
 - v265: `LVP.ta` = [2, 1800, .2] (factor del acelerador temporal, duración en segundos y probabilidad de que un hallazgo de recursos lo dé; `advance`, `evento`, `statsTmp`)
+- v280: `LVP.dm` = [[600,400,200],43200,.2,1] (el 4.º valor multiplica el coste de comprar niveles de mina de un títere, `dmIc`)
 - v267: `LVP.af` = [.2,.02,.03,.04,.04] (probabilidad de que una ruina o anomalía explorada deje un artefacto y, por pieza, bono de producción, reducción del tiempo de investigación, bono de defensa y de botín; `afDrop`, `afN`)
 
 - v274: `LVP.dm` = [[600,400,200]] (metal, cristal y gas por anillo de distancia de la zona de un puesto de avanzada; `dmCo` de dominion.js)
@@ -93,6 +94,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v267: `afN(f)` · S.af · piezas de la familia `f` (0 producción, 1 investigación, 2 defensa, 3 botín) · `prod` × (1+`LVP.af[1]`·`afN(0)`) · `tT` × (1−`LVP.af[2]`·`afN(1)`) · `dfD` × (1+`LVP.af[3]`·`afN(2)`) · `rdLoot` multiplica el botín máximo y la capacidad de carga por 1+`LVP.af[4]`·`afN(3)`
 
 - v277: `LVP.dm` = [[600,400,200],43200,.2] (coste del puesto de avanzada, segundos por nivel de mina de un títere y fracción de tributo) · rules: `dmLv(u,t,now)` niveles [m,c,g] de un títere · `dmTr(u,t,now)` tributo por segundo [m,c,g]
+- v280: rules: `dmLv` suma `S.sm['p'+u.id].n` (niveles comprados, tope `u.rich`) · `dmTrL(L)` tributo por segundo de unos niveles dados (lo usa `dmTr`) · `dmIc(i,L)` · coste de subir la mina `i` (0 metal, 1 cristal, 2 gas) del nivel `L` al siguiente: `cost` de la mina propia × `LVP.dm[3]`
 
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
@@ -295,6 +297,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v265: `prep` pone `S.ta` (`+S.ta||0`)
 - v267: `prep` pone `S.af` (enteros 0-11 sin repetir; `[]` por defecto)
 
+- v280: `prep` normaliza `S.sm[..].n` (enteros 0..`u.rich` de cada mina; `[0,0,0]` si falta o está mal formado)
 - v274: `prep` pone `S.sm` (objetos `{t}` solo de puestos de `S.ru`) y `S.av` (números > 0 con clave `z<n>`); `{}` por defecto
 
 ## session.js
@@ -347,6 +350,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v277: `dmPay(now,dt)` · S.sm,S.ru · R(Hogar) · cobra el tributo de los títeres por el tramo avanzado (desde su sumisión como mucho, con el nivel de la mitad del tramo), sin pasar de `capN` · → dmTr,capN,R
 
+- v280: `DIM` (compra en el modal: `{id,q:[m,c,g]}`) y `DIT` (intervalo), solo de sesión · `dmIvL(id)` niveles actuales del títere · `dmIvMx(i)` niveles que aún caben en la mina `i` del modal · `dmIvWhy(id)` · S.sm · motivo por el que no se puede invertir ('No es un títere', 'Minas al máximo'; '' si se puede) · `dmIvCo(id,q)` · coste total en {m,c,g} de comprar `q` niveles (suma `dmIc` nivel a nivel) · `dmIvUpd()` repinta niveles, tributo por hora antes → después y coste con `lack` (`dpLack` de diplomacy.js, sobre el Hogar) cada segundo · `dmIvOpen(id)` · modal sobre `qtyOpen` (una fila por mina con hueco) · `dmIvSend()` valida y cierra · `dmIvGo(id,q)` · S.sm,R(Hogar) · acción real: recorta `q` al hueco, paga, suma a `S.sm[..].n`, `toast`, `change()` conservando el scroll y `mpRef()` si el mapa está abierto
 - v275: `dmArr(m)` · S.sm,S.cx,S.hist · resuelve la sumisión al llegar la flota (la llama `advance`), pone `m.rs=1` y deja en `m.f`/`m.n` las supervivientes; `dmDone` con `sb` solo devuelve la flota (antes la resolvía). `rbSq` pinta el icono con `currentColor`; `rbLn` dice «Volviendo» tras `rs`; `mpSvg` y `rbCard(u,1)` marcan los títeres con `puppet`
 
 - v278: `dmAdv(h)` · S.sm · solo modo dios: resta `h` horas a `S.sm[..].t` de todos los títeres y devuelve cuántos; sube sus niveles y el tributo sin cobro retroactivo (`dmPay` limita el tramo a `dt`)
@@ -654,6 +658,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v274: `rbAct` gana la casilla `s` («Someter», icono `puppet`; `dmSbWhy`) y marca saquear, diplomacia y tributo como «Es un puesto títere»; `rbTap` abre `openRaid(id,1)`; `rbLn` dice «Sometiendo»; `rbCard` pone «Títere» junto a la distancia, «—» en Desgaste y Contraataque y no pinta las casillas de saquear, diplomacia, tributo y someter en un puesto sometido
 
+- v280: casilla `i` «Invertir» (icono `build`; `dmIvWhy`, `dmIvOpen`) en los puestos sometidos, entre las casillas de la ficha y la de cancelar misión; `rbTap` abre `dmIvOpen`
 - v277: en un puesto sometido, `rbCard` cambia Defensa, Desgaste y Contraataque por nivel/máximo y tributo por hora de cada mina, y `rbLn` (sin misión) dice a dónde va el tributo y cuándo suben · → dmLv,dmTr
 
 ## colbar.js
@@ -729,6 +734,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v267: `GUIDE` · las páginas «Puerto: explorar y colonizar» e «Imperio: el panel de control» mencionan los artefactos y el Archivo, sin cifras
 - v268: `GUIDE` · esas dos páginas dicen que el Archivo se abre desde el icono de la cabecera (entre las recompensas y la guía), sin cifras
 - v273: `GUIDE` · «Puerto: explorar y colonizar» explica el cambio de colonia en el mapa (casilla o pulsación larga), el aro de la colonia actual y la línea de alcance, sin cifras
+- v281: `GUIDE` · «Puerto: saqueos» menciona la casilla «Invertir» de los títeres (niveles de mina pagados), sin cifras
 - v279: `GUIDE` · «Imperio: el panel de control» menciona la tarjeta Títeres de Estadísticas, sin cifras
 - v278: `GUIDE` · «Puerto: saqueos» añade un párrafo sin cifras: el títere crece solo, paga tributo, dónde se ve su ficha y que el puesto de avanzada no produce
 - v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
