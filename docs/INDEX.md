@@ -506,6 +506,10 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: sin `MPK.s`, sin pastilla «Suministros» en Misiones (`MPF.s`) y sin ramas `s` en `mpDur`, `mpBk` y `mpShip`
 
 - v260: `mpSvg` (círculo de alcance) y `mpIn` («Alcance N») suman `lmB(SP)`; `pgView` (places.js) también en «Alcance actual»
+## moon.js
+- `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
+- `moonBd(p)` · p.mn · HTML del icono de la luna para la vista de colonia (círculo de 14 % del lienzo, arriba a la derecha de `#cit`, fuera del terreno; imagen o icono `moon`; `onclick="moonOpen()"`); '' si la colonia no tiene luna; lo añade `ciHtml` de city.js · `moonOpen()` · P(SP),LVP · tarjeta sobre `#md` (no abre si ya hay otra modal): foto, «Luna de X», ambientación y «Mejoras de la luna» (escombros `LVP.de[3]` frente a `de[0]`, defensa `de[4]`, mina lunar con `lmP`, viajes `LVP.lm[1]`), con «Cerrar» · → P,U,LVP,lmP,gly,closeM
+
 ## city.js
 - `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)
@@ -513,6 +517,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `ciSvg(p)` · p.b,p.dm · terreno (tono según el id del planeta), anillo de murallas (grosor 3 + 1,1 × nivel; discontinuo y apagado a nivel 0; amarillo si están dañadas) y una torrecilla por nivel de torretas; solo adorno (no se tocan; Murallas y Torretas se tocan en su tarjeta)
 - `ciTile(p,k)` · p.b,p.dm,p.q (`q.rep` = reparación) · edificio en su hueco: mismo tamaño siempre, apagado a nivel 0, nivel, ⚠️ solo si está dañado y sin reparar; con obra o reparación en curso envuelve la imagen con `prg` y no lleva icono de obra ni de reparación (a color aunque sea nivel 0; la reparación, sin el gris de dañado); tocarlo abre `infoB` · → ciBic,infoB,prg,tB,repT
 - `ciHtml(p)` · HTML de la capa (el Portal al Arca solo en colonias con el Arca completa) · → ciSvg,ciTile,arkDone,U
+- v261: `ciHtml` añade `moonBd(p)` (moon.js) dentro de `#cit`, tras los edificios; `ciSg` incluye `p.mn`, `p.mr` y `MNI`
 - `ciSg(p)` firma de lo pintado (incluye el fin de la obra y de la reparación, por si se aceleran) · `ciRef()` repinta la capa con la colonia `P(SP)` y llama a `prgUpd` · `ciOpen()` crea `#cio` y arranca `ciLive` · `ciClose()` · `ciLive()` · cada segundo repinta solo si cambia la firma (otra colonia, niveles, daños, obras, Arca); se para solo al cerrar · → P,ciSg,ciRef
 
 ## tree.js

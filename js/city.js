@@ -1,4 +1,4 @@
-/* city.js — Vista de colonia a pantalla completa (ciOpen): una ciudad sobre un terreno con los edificios de la colonia seleccionada, cada uno en su hueco fijo; las murallas son un anillo y las torretas torrecillas sobre él (dibujados en código). Se abre con el botón «Ver colonia» al principio de Colonia. Tocar un edificio (incluidas las tarjetas de Murallas y Torretas) abre su ⓘ (infoB); el anillo y las torrecillas son solo adorno.
+/* city.js — Vista de colonia a pantalla completa (ciOpen): una ciudad sobre un terreno con los edificios de la colonia seleccionada, cada uno en su hueco fijo; las murallas son un anillo y las torretas torrecillas sobre él (dibujados en código). Se abre con el botón «Ver colonia» al principio de Colonia. Tocar un edificio (incluidas las tarjetas de Murallas y Torretas) abre su ⓘ (infoB); el anillo y las torrecillas son solo adorno. Con luna, su icono (`moonBd`, moon.js) sale en una esquina de `#cit`, fuera del círculo, y abre su tarjeta.
  * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), arkDone, bic, BI, tB, repT, prg. Escribe: nada de S ni de localStorage. Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima y al cerrarla la ciudad siga ahí). Estado propio (no se guarda): CIT, CITN, CIL, CIQ. Imágenes: img/city/<id>.webp (misma tira de variantes que img/buildings; si falta, se usa bic: tira de buildings, sprite o SVG).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
@@ -17,8 +17,8 @@ return s+'</svg>'}
 function ciTile(p,k){const q=ciPos[k],L=p.b[k]||0,dm=p.dm.includes(k),z=k==='z',ob=p.q&&!p.q.rep&&p.q.k===k,rp=p.q&&p.q.rep&&p.q.k===k,im=rp?prg(ciBic(k,L,false),p.q.end,repT(p,k)):ob?prg(ciBic(k,Math.max(L,1),false),p.q.end,tB(k,L,p)):ciBic(k,L,dm);
 return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${z?19:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}')">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
 function ciHtml(p){const ks=['z',...CI1,...CI2].filter(k=>k!=='r'||(p.id&&arkDone()));
-return`<div id=cit>${ciSvg(p)}${ks.map(k=>ciTile(p,k)).join('')}</div><div class=cii><b>${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button>`}
-const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!(p.id&&arkDone()),Object.keys(CIT).length]);
+return`<div id=cit>${ciSvg(p)}${ks.map(k=>ciTile(p,k)).join('')}${moonBd(p)}</div><div class=cii><b>${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button>`}
+const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!(p.id&&arkDone()),Object.keys(CIT).length,p.mn,p.mr,MNI]);
 function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;CIQ=ciSg(p);o.innerHTML=ciHtml(p);prgUpd()}
 function ciOpen(){if(!S||!P(SP))return;let o=$('#cio');if(!o){o=document.createElement('div');o.id='cio';document.body.appendChild(o)}ciRef();if(!CIL)CIL=setInterval(ciLive,1000)}
 function ciClose(){const o=$('#cio');if(o)o.remove()}

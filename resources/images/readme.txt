@@ -35,7 +35,7 @@ v	Ingeniería naval	large battleship hull blueprint on a holographic grid
 i	Convoyes de colonización	small colonizer ship towing two cargo pods
 h	Mantenimiento estelar	wrench and drone repairing a damaged hull panel
 s	Espionaje	single eye inside a satellite dish or radar scope
-
+j	Producción en serie	a row of three identical small spaceship hulls on a glowing assembly line conveyor belt, with a robotic arm above, mass production of starships
 
 EDIFICIOS  img/buildings:
 
@@ -143,3 +143,14 @@ ivp	Punto de incursión	a spiky alien beacon crystal pulsing with red light, flo
 res	Restos de batalla	Drifting wrecks of broken warship hulls and scrap in space
 aba	Puesto abandonado	A dark abandoned outpost station with unlit windows
 ivw Victoria en invasion   
+
+
+
+LUNA  images/moon (128×128 .webp, nombre = id)
+
+Prompt común (añade el Motivo al final):
+
+Flat vector game icon, single centered object, bold simple shapes, soft rim light from top-left, subtle glow, limited palette of deep navy, steel blue and warm amber (#e8a86a) with small cyan accents, dark navy background (#111c31), no text, no border, no extra objects, readable at 34 px, square 1:1
+
+Id	Evento	Motivo
+moon (nueva)	Luna	A grey cratered moon seen from a colony, with a faint amber glow of a mining outpost on its surface.
