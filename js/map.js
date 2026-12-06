@@ -41,7 +41,7 @@ const s=`<defs>${nd}</defs><g pointer-events="none">${nb}${dots(2600,MPH*2.2,1.1
 const mpBd=(x,k,c)=>`<circle cx="${x}" cy="-12" r="6.5" fill="#0d1523" fill-opacity=".85" stroke="#2a3b5e"/><svg x="${x-4.5}" y="-16.5" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLY[k]}</svg>`;
 /* Icono del botón de centrar: mira en azul acero con punto ámbar. */
 const MPIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" style="display:block;margin:auto"><circle cx="12" cy="12" r="7.5" stroke="#8fa3c8" stroke-width="1.8"/><path d="M12 1.5V6M12 18v4.5M1.5 12H6M18 12h4.5" stroke="#8fa3c8" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="#e8a86a"/></svg>';
-function mpSvg(){const ps=mpPos(),now=Date.now(),us=[...S.u,...S.ru],rg=(2+2*S.tech.p)*MPR,oc=ps[SP]||[0,0],cx=oc[0],cy=oc[1];
+function mpSvg(){const ps=mpPos(),now=Date.now(),us=[...S.u,...S.ru],rg=(2+2*S.tech.p+lmB(SP))*MPR,oc=ps[SP]||[0,0],cx=oc[0],cy=oc[1];
 let s=`<svg id=mpsvg viewBox="${-MPH} ${-MPH} ${2*MPH} ${2*MPH}" onpointerdown="mpDn(event)" onpointermove="mpMv(event)" onpointerup="mpUp(event)" onpointercancel="mpUp(event)" onwheel="mpWh(event)" style="width:100%;height:100%;display:block;touch-action:none">`;
 s+=mpBg();const g=FGON?fgGeo():null,rv=g?fgRv():null;let zb='';
 if(g){s+=`<defs><pattern id="fgp" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="14" height="14" fill="#070c18"/><rect width="5" height="14" fill="#0d1628"/></pattern></defs>`;
@@ -72,7 +72,7 @@ if(u.zn&&fgIs(u.id))return ztPn(u.id);
 if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u,SP),secs=travT(u.id,SP),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':'';
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">${off?`Explorar zona · ${off}`:`Explorar zona (${fmtT(secs)})`}</button>${bm?rcEx(bm):''}</div></div>`}
 return u.id>=100?rbCard(u,1):cbCard(u,1)}
-const mpIn=()=>{const n=fgZN();return`Alcance ${2+2*S.tech.p} · Misiones ${S.mis.length}/${1+S.tech.m} · Colonias ${S.cs.length}/${1+S.tech.c}${n?` · Zonas con niebla ${n}`:''}${ivOn()?` · Incursión ${S.iv.pts.length}`:''}${(S.po||[]).length?` · Lugares de interés ${S.po.length}`:''}`};
+const mpIn=()=>{const n=fgZN();return`Alcance ${2+2*S.tech.p+lmB(SP)} · Misiones ${S.mis.length}/${1+S.tech.m} · Colonias ${S.cs.length}/${1+S.tech.c}${n?` · Zonas con niebla ${n}`:''}${ivOn()?` · Incursión ${S.iv.pts.length}`:''}${(S.po||[]).length?` · Lugares de interés ${S.po.length}`:''}`};
 const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.length,(S.fg||[]).length,S.cs.map(c=>c.id+(c.nj?'n':'')),SP,selFl().e,selFl().c,rdN(selFl()),xfN(selFl()),S.tech.p,S.tech.m,S.tech.c,S.iv&&S.iv.pts.join(),(S.po||[]).map(p=>p.id+(p.pir?'p':'')).join()]);
 /* Abre el mapa a pantalla completa en su propia capa #mpo (bajo #md, para que las modales de las órdenes se abran encima). */
 function mpOpen(){if(!S)return;let o=$('#mpo');if(!o){o=document.createElement('div');o.id='mpo';document.body.appendChild(o)}

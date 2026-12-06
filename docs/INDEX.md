@@ -30,6 +30,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: sin `SH.s` ni `LVP.sc/sv/sr/se`
 
 - v259: `LVP.de` = [.3,.1,50,.45,.1]: el cuarto valor es la fracción del coste perdido que vuelve como escombros en una colonia con luna (`p.mn`; sin luna sigue `de[0]` = .3) y el quinto el bono de defensa con luna (+10 %, `dfD`)
+- v260: `LVP.lm` = [5,2] (máximo % de bonus de la mina lunar por recurso; anillos que resta la luna a la distancia de las misiones que salen de la colonia)
 - v258: `LVP.sb` = [[10,.1],[50,.2],[100,.3],[1000,.4]] (tamaño del lote y reducción de tiempo por nivel de la tecnología `j`) · `T.j` «Producción en serie» (b {m:300,c:250,g:120}, f 2, máx. 4) y `TGR` Expansión con `j`
 ## rules.js
 - `tB(k,L,p)`
@@ -43,6 +44,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `arkDone()` · S.ark · ¿las 6 partes del Arca al nivel 5? · `arkBn(p)` · p.id,p.b,p.dm · ¿recibe el bonus del Arca (`LVP.ak`: +10 % producción, −10 rebelión)? Hogar (`id` 0) con el Arca completa; colonia con Portal al Arca (`r`, sin dañar) y el Arca completa
 - v252: `defRed(p,a)` = D÷(a+D) sin tope; `dfS(p)` suma de niveles de edificios ÷ `LVP.rs` (mín. 1); `dfA(p)` = máx(`LVP.rm`, rebelión)/100 × `dfS`; `dfC(c)` = `rdDef` del puesto `c.from`; `rbT` con suelo `LVP.rm`; `rebWin` sin uso · `LVP.dd` = [.5]; nuevas `rm`, `rk`, `rs`, `rr`, `rc`; `advance` dispara `attack` sin umbral (`rb/LVP.rk` por segundo, enfriamiento `LVP.rc`, `p.ra`); `attack` y `cxHit` sin tirada de victoria
 - v259: `dfD(p)` se multiplica además por `1+LVP.de[4]` (1,10) si la colonia tiene luna (`p.mn`); sin luna, igual
+- v260: `lmP(p,i)` multiplicador de producción de la mina lunar (`prod` lo aplica) · `lmB(o)` anillos que resta la luna de la colonia `o` (0 sin luna o sin origen) · `dst0` = la `dst` de v241; `dst(to,o)` = `dst0` menos `lmB(o)` (mín. 1) · `need(u,o)` aplica `dst` también con `o` = 0 (Hogar)
 - `defRed(p,a)` · p.fl,p.rb,p.b · v250 (sustituida): fracción que frena la defensa a un atacante de poder `a` (por defecto `dfA(p)`): mín(`LVP.dx`, D÷(a+D)) con `dfD(p)` = máx(`dfPw(p)`, `LVP.dd[0]`×(Murallas+Torretas))×(1+`LVP.w`·Murallas+`LVP.t`·Torretas), `dfPw` = poder de `p.fl` con Armamento; `dfA(p)` poder rebelde y `dfC(c)` del contraataque (`LVP.dd`) · antes: `LVP.w·Murallas+LVP.t·Torretas` con tope `LVP.dx`
 - `RQ(p,k,tL,b=p.b)` · S.tech · p.b
 - `reqTxt(k)`
@@ -87,6 +89,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v259: `btRun` usa `LVP.de[p.mn?3:0]` como fracción de escombros: 45 % si la colonia ya tiene luna al empezar el combate, 30 % si no
 
+- v260: `moonMine(r)` · sortea la mina lunar `{m,c,g}` (% enteros 0 a `LVP.lm[0]`, al menos uno > 0) con la función de azar `r`; `btRun` la guarda en `p.mr` al formarse la luna; también la usan `norm` y el modo dios (`mn`)
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
 - `newGame()` · → rng
@@ -261,6 +264,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v247: `prep` pone `S.fleet.s` y `p.fl.s` a 0 en cada carga (idempotente) y saca de `p.sq`/`p.sqq` las naves `s` en obra o en cola devolviendo su coste a `R(p)` (`nextShip` arranca la siguiente); la nave de suministros está retirada
 - v249: `prep` además elimina las misiones `k:'s'` y las vueltas `k:'b'` `w:'s'` de `S.mis`: la carga `res` de las `k:'s'` vuelve a `R(mOr(m))` y la escolta `es` de ambas a `mOr(m).fl` (idempotente)
 
+- v260: `norm` pone `p.mr` (0 por defecto; genera la mina de las lunas existentes con azar fijo por `id`)
+
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -281,6 +286,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - (arranque) listeners de documento: `pointerdown` sobre `.tab[data-pid="0"]` arranca 1,5 s hasta `gmOpen` (`pointermove` de más de 10 px, `pointerup` y `pointercancel` lo cancelan), `click` en captura descarta el clic que sigue a la pulsación larga y `contextmenu` se anula sobre esa pastilla
 - v219: `GME` añade `ivw` «Victoria sobre la incursión»; `gmEv('ivw')` · S.iv · sin incursión activa avisa; si no, vacía `S.iv.pts`, reprograma `S.iv.ne` (`LVP.iv[0]` s) y llama a `ivEnd` (invasion.js)
 
+- v260: el botón `mn` de `gmEv` también sortea la mina lunar (`p.mr`)
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
 - `MR`
@@ -499,6 +505,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v245: `MPK.t` y `MPF.t` («Traslados» en el grupo Misiones de `MPFL`); `mpShip` dice «Trasladando · Origen → Destino», usa `xfTx(m)` y lleva `rcEx` (cancelable; la vuelta `b` no); `mpSg` incluye `xfN(selFl())`, así que la casilla de enviar flota del panel se repinta al cambiar la flota
 - v249: sin `MPK.s`, sin pastilla «Suministros» en Misiones (`MPF.s`) y sin ramas `s` en `mpDur`, `mpBk` y `mpShip`
 
+- v260: `mpSvg` (círculo de alcance) y `mpIn` («Alcance N») suman `lmB(SP)`; `pgView` (places.js) también en «Alcance actual»
 ## city.js
 - `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)

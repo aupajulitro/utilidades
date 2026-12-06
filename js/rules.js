@@ -9,7 +9,9 @@ const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)));
 const sbN=()=>[1,...LVP.sb.slice(0,S.tech.j||0).map(x=>x[0])],sbD=n=>{const b=LVP.sb.find(x=>x[0]===n);return b?b[1]:0},sbC=(c,n)=>Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v*n])),tSn=(t,p,n)=>n>1?Math.max(5,Math.round(n*tS(t,p)*(1-sbD(n)))):tS(t,p);
 const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L))]));
 const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a));
-const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?LVP.ts[0]:1)*(S.bo>Date.now()?1+LVP.bo:1)*(arkBn(p)?1+LVP.ak[0]:1)*ztB(p.id,i)*ivB(p.id,i)};
+const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?LVP.ts[0]:1)*(S.bo>Date.now()?1+LVP.bo:1)*(arkBn(p)?1+LVP.ak[0]:1)*ztB(p.id,i)*ivB(p.id,i)*lmP(p,i)};
+/* Luna (v260): `lmP(p,i)` multiplicador de producción de la mina lunar (1 + % del recurso `i`; 1 sin luna) y `lmB(o)` anillos que resta la luna de la colonia `o` a la distancia de las misiones que salen de ella (`LVP.lm[1]`; 0 sin luna o sin origen) */
+const lmP=(p,i)=>p.mn&&p.mr?1+Math.max(0,Math.min(LVP.lm[0],+p.mr['mcg'[i]]||0))/100:1,lmB=o=>o!=null&&(P(o)||{}).mn?LVP.lm[1]:0;
 const lv=(p,k)=>p.dm&&p.dm.includes(k)?0:p.b[k];
 const arkDone=()=>'smchwa'.split('').every(k=>((S.ark||{})[k]||0)>=5),arkBn=p=>arkDone()&&(!p.id||lv(p,'r')>0);
 const rbT=p=>Math.max(LVP.rm,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-LVP.oc*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?LVP.ak[1]:0)));
@@ -37,8 +39,8 @@ const slots=()=>1+(S.tech.q||0),used=p=>(p.q?1:0)+(p.bq||[]).length,sUsed=p=>(p.
 const RQN=3,rqUsed=p=>(p.rq?1:0)+(p.rqq||[]).length,rqL=(p,k)=>(S.tech[k]||0)+(p.rq&&p.rq.k===k?1:0)+(p.rqq||[]).filter(i=>i.k===k).length,rqLab=(k,L)=>k==='h'?Math.max(3,L+1):L+1,rqOt=(p,k)=>S.cs.some(c=>c!==p&&(c.rq&&c.rq.k===k||(c.rqq||[]).some(i=>i.k===k)));
 const vb=p=>{const b={...p.b};if(p.q&&!p.q.rep)b[p.q.k]++;(p.bq||[]).forEach(it=>{if(!it.rep)b[it.k]++});return b};
 /* v241: distancia de viaje desde el origen `o` (id de colonia; sin o o el Hogar = la de siempre). Colonia→Hogar: dist de la colonia; si no, anillos del mapa (mín. 1); en zonas e incursiones se resta la ventaja de borde (anillos al centro − dist de la zona). */
-const dst=(to,o)=>{const u=U(to);if(!o)return u.dist;if(!to)return U(o).dist;const a=mpXY(o),b=mpXY(to);if(!a||!b)return u.dist;const g=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/MPR),e=to>=1000&&to<3000?Math.max(0,Math.ceil(Math.hypot(b[0],b[1])/MPR)-u.dist):0;return Math.max(1,g-e)},travT=(to,o)=>Math.ceil(dst(to,o)*20/(1+LVP.pv*S.tech.p));
-const need=(u,o)=>Math.max(0,Math.ceil(((o?dst(u.id,o):u.dist)+ztD(u.iv?u.id-1000:u.id)-2)/2));
+const dst0=(to,o)=>{const u=U(to);if(!o)return u.dist;if(!to)return U(o).dist;const a=mpXY(o),b=mpXY(to);if(!a||!b)return u.dist;const g=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/MPR),e=to>=1000&&to<3000?Math.max(0,Math.ceil(Math.hypot(b[0],b[1])/MPR)-u.dist):0;return Math.max(1,g-e)},dst=(to,o)=>{const d=dst0(to,o),b=lmB(o);return b?Math.max(1,d-b):d},travT=(to,o)=>Math.ceil(dst(to,o)*20/(1+LVP.pv*S.tech.p));
+const need=(u,o)=>Math.max(0,Math.ceil(((o!=null?dst(u.id,o):u.dist)+ztD(u.iv?u.id-1000:u.id)-2)/2));
 /* Rasgos de zona (zones.js, solo en ejecución): ztB(id,i) multiplica la producción de metal (cinturón de asteroides) o de gas (nube de gas) de la colonia `id`; ztD(id) suma distancia a los planetas y puestos de una nebulosa para el alcance (`need`). */
 /* Crecimiento de los puestos rivales: +1 de poder por cada RGR[0] ms (24 h) desde S.rv['p'+id] (o desde el último saqueo, S.wr[..].t, si es más reciente), con tope RGR[1]; se calcula al leer, no se guarda. */
 const RGR=[864e5,3],rdGr=(id,now=Date.now())=>Math.max(0,Math.min(RGR[1],Math.floor((now-Math.max((S.rv||{})['p'+id]||now,((S.wr||{})['p'+id]||{}).t||0))/RGR[0])));
