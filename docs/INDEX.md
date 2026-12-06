@@ -383,6 +383,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v254 (v255: tabla en vez de lista): `statsByCol()` · S.cs · p.fl · desplegable «Reparto por colonia» al final de la tarjeta Naves (solo con 2 o más colonias): tabla con una fila por colonia, una columna por modelo con naves en casa en alguna colonia (`SH[t].n`), «·» si 0 y fila final «En casa» con totales; lo añade `statsShips` bajo la tabla · `statsFt()` · abre o cierra en sitio (sin repintar) · `statsFo` (variable de módulo, no se guarda; `statsLive` la respeta al repintar cada 2 s)
 - v265: `statsTmp` añade la línea «Acelerador temporal (×N)» (icono `clock`, tiempo restante de `S.ta`) y una frase en la nota
 - v267: `statsBody` añade `afCard()` (relics.js) entre Mejoras temporales y Naves
+- v268: `statsBody` ya no llama a `afCard` (retirada; el Archivo se abre desde la cabecera)
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -424,6 +425,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v256 (v257: rellena y centrada): `GLY.moon` (luna creciente) y `GLC.moon` azul acero `#8fa3c8`; los pintan `render` (cabecera, tras `arkIc`) y `statsBody` si `p.mn`
 
 - v263: `GLY.sun` y `GLC.sun` (ámbar `#e8a86a`), para la pastilla Colonia de la vista de colonia
+- v268: `GLY.relic` (gema facetada) y `GLC.relic` cian `#76d6f2`, para el icono del Archivo de artefactos en la cabecera
 
 ## ui-art.js
 - `icon(p,c)`
@@ -646,7 +648,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## relics.js
 - `AF` · las 12 piezas `{n,d}` (nombre y texto de ambientación, a aprobar; ids 0-11) · `AFE` · las 4 familias `{n,g,c,t(n)}` (nombre, icono de `GLY`, color y texto del efecto con `n` piezas, con cifras de `LVP.af`): 0 Producción, 1 Investigación, 2 Defensa, 3 Botín; la pieza `i` es de la familia ⌊i/3⌋
 - `afDrop(f)` · S.af · si `f` es falso, con probabilidad `LVP.af[0]`; elige al azar una pieza que falte, la añade a `S.af`, pone `dirty` y devuelve la frase «Entre los restos hallas un artefacto: X (efecto).»; '' si no cae o ya están las 12; con `f` (modo dios) no tira la probabilidad · la llaman `poDone` y `gmEv`
-- `afCard()` · S.af · tarjeta de Estadísticas: «Archivo de artefactos N/12», barra y efectos activos, con el botón «Abrir el Archivo» · `afOpen()` · S.af · ventana sobre `#md` con las 4 familias (n/3, efecto) y sus piezas (nombre y texto si están conseguidas, «Sin descubrir» si no), con «Cerrar»; solo lectura · → gly,afN,closeM
+- `AFL` (v268) textos largos de las fichas, a aprobar · `AFI` ids de imagen (`img/relics/<id>.webp`, en el orden de `AF`: core, prism, lattice, codex, lens, crystal, aegis, plate, beacon, compass, chest, coin) · `AFM` (Set de las que han cargado; se prueban al arrancar; si falta, icono de la familia) · `AFS` (pieza abierta, -1 = cuadrícula; solo de sesión, no se guarda)
+- `afIm(i,ok,s)` imagen de la pieza (o icono de su familia), oscurecida con «?» si no está conseguida · `afCell(i)` casilla tocable de la cuadrícula · `afDraw()` · S.af · pinta en `#afb` la cuadrícula de 3 columnas × 4 filas (una fila por familia, con n/3) o, con `AFS` ≥ 0, la ficha (imagen grande, nombre, familia, efecto, texto largo, Volver / Cerrar); se repinta al cargar una imagen · `afSel(i)` abre una ficha o vuelve (-1) · `afOpen()` · ventana sobre `#md` (card con `#afb` dentro, para no borrar la ✕ común); la llama el icono de la cabecera de `render`; solo lectura · → gly,afN,closeM
+- v268: sin `afCard` (la tarjeta de Estadísticas se retira)
 
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
@@ -681,6 +685,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v266: `GUIDE` · las páginas «Colonia: construir» (acordeones Planeta / Luna y pastillas de la vista de colonia) y «Rebelión y sucesos» (vista Luna y base lunar) ganan texto sin cifras
 - v267: `GUIDE` · las páginas «Puerto: explorar y colonizar» e «Imperio: el panel de control» mencionan los artefactos y el Archivo, sin cifras
+- v268: `GUIDE` · esas dos páginas dicen que el Archivo se abre desde el icono de la cabecera (entre las recompensas y la guía), sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
@@ -692,6 +697,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `render()` pone o quita la clase `inv` de `<html>` según `ivOn()` y pinta `ivTop()` en la fila del Arca y la red
 
 - v256: `render()` pinta `gly('moon')` en la cabecera, a la derecha de `arkIc(p)`, si `p.mn`; `view` ya no pinta la línea «Esta colonia tiene una luna» de Colonia (ui-views.js)
+- v268: `render()` pinta entre la medalla de recompensas y el 📖 el icono `relic` con el contador `#afn` (N/12, lo pone `tick` con `S.af` y `AF`) y `onclick="afOpen()"` (relics.js)
 - v212: `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`
 
 ## main.js

@@ -163,8 +163,29 @@ moonbg (nueva)	Fondo de la vista Luna	Large grey cratered moon surface seen from
 EDIFICIOS LUNARES (una copia en img/buildings/ y otra en img/city/, 128×128; ambas pueden ser la misma imagen)
 
 Id	Nombre	Motivo
-n (nueva)	Mina lunar	Lunar mining rig with a drill tower on grey regolith
-e (nueva)	Muelle lunar	Launch rail pier with a small ship ready to lift off
-b (nueva)	Búnker lunar	Half-buried armored dome bunker with a heavy door
-i (nueva)	Radar lunar	Radar dish pointing at the sky on a small base
-j (nueva)	Laboratorio lunar	Compact dome laboratory with a flask-shaped antenna
+n 	Mina lunar	Lunar mining rig with a drill tower on grey regolith
+e 	Muelle lunar	Launch rail pier with a small ship ready to lift off
+b 	Búnker lunar	Half-buried armored dome bunker with a heavy door
+i 	Radar lunar	Radar dish pointing at the sky on a small base
+j 	Laboratorio lunar	Compact dome laboratory with a flask-shaped antenna
+
+
+
+Imágenes que hay que generar (ARTEFACTOS img/relics)
+
+Estilo común, en inglés: flat vector icon, a single centered object, soft light from the top left, palette navy blue / steel blue / amber #e8a86a with cyan touches, background #111c31, no text, no border, readable at 34 px, square 1:1. La columna Motivo se añade al prompt. Súbelas como .webp 128×128 con el id como nombre. Mientras falten, uso el icono de su familia como respaldo.
+
+Id	Nombre	Motivo
+aegis 	Égida rota	half of a cracked round shield with a faint energy glow along the break
+beacon 	Baliza centinela	a small watchtower beacon emitting a ring of light
+chest 	Cofre sellado	a heavy sealed chest with glowing amber seams
+codex 	Códice estelar	a stack of engraved stone tablets with star-chart carvings
+coin 	Moneda sin cara	a smooth blank coin with a faint amber rim
+compass 	Brújula del saqueador	a compass with an amber needle pointing at a small glowing coin
+core 	Núcleo de resonancia	a glowing crystal heart suspended in a metal cage, faint vibrating rings
+crystal 	Cristal de datos	a faceted data crystal with thin circuit lines inside
+lattice 	Matriz de cosecha	an ancient mechanical lattice with gears and a glowing core
+lens 	Lente de claridad	a round glass lens in a brass ring with a bright focused glint
+plate 	Fragmento de coraza	a curved armor plate of unknown alloy with a hexagon pattern
+prism 	Prisma de fase	a triangular prism splitting a beam of starlight into amber and cyan rays
+

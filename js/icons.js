@@ -1,4 +1,4 @@
-/* icons.js — Iconos propios del juego: SVG planos de un solo color (currentColor, trazo 2 en una cuadrícula de 24) que sustituyen a los emojis en toda la interfaz. GLY = tabla nombre → trazos; gly(k,s,c) = SVG en línea (s = tamaño en px, por defecto 1,1 em; c = color opcional, por defecto el de `GLC` si el icono tiene uno —Arca, recompensa, red, escudo, tormenta, acelerador, aviso, anomalía— y si no el del texto).
+/* icons.js — Iconos propios del juego: SVG planos de un solo color (currentColor, trazo 2 en una cuadrícula de 24) que sustituyen a los emojis en toda la interfaz. GLY = tabla nombre → trazos; gly(k,s,c) = SVG en línea (s = tamaño en px, por defecto 1,1 em; c = color opcional, por defecto el de `GLC` si el icono tiene uno —Arca, recompensa, red, escudo, tormenta, acelerador, aviso, anomalía, Archivo de artefactos— y si no el del texto).
  * Lee: nada. Escribe: nada (funciones puras). Las usan render, ui-views, ui-core, stats, objectives, ark, city, tree y map (esta última pinta `GLY[k]` dentro de su propio SVG).
  * NO debe: depender de S ni del DOM, ni contener reglas. Un icono nuevo = una entrada nueva en GLY, nunca un emoji (ver CONVENTIONS). */
 const GLY={city:'<path d="M3 21h18"/><path d="M5 21V11l5-3v13"/><path d="M10 21V4l6 3v14"/><path d="M16 21v-8l3 2v6"/>',
@@ -36,7 +36,8 @@ recall:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
 abandon:'<path d="M3 21h18"/><path d="M5 21V11l5-3v13"/><path d="M10 21V4l6 3v14"/><path d="M15 15l5 5M20 15l-5 5"/>',
 alien:'<path d="M12 3C7 3 4 6.5 4 10.5c0 4.5 3.5 8 6 10h4c2.5-2 6-5.5 6-10C20 6.5 17 3 12 3z"/><path d="M7 10.5c2 .2 3.4 1.4 4 3.2M17 10.5c-2 .2-3.4 1.4-4 3.2"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
-moon:'<path fill="currentColor" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
+moon:'<path fill="currentColor" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+relic:'<path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M9.5 3L8 9l4 12 4-12-1.5-6"/>'};
 /* Color por defecto de los iconos con significado (el color pasado a gly lo sustituye; el resto hereda el del texto) */
-const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a',moon:'#8fa3c8',sun:'#e8a86a'};
+const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a',moon:'#8fa3c8',sun:'#e8a86a',relic:'#76d6f2'};
 const gly=(k,s,c)=>(c=c||GLC[k],`<svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s||c?` style="${s?`width:${s}px;height:${s}px;`:''}${c?`color:${c}`:''}"`:''}>${GLY[k]||''}</svg>`);
