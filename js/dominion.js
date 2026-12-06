@@ -1,5 +1,5 @@
 /* dominion.js — Dominio de zonas (v274, fase 1): contigüidad de zonas, puestos rivales sometidos (títeres, `S.sm`), puesto de avanzada en zonas sin puestos rivales (`S.av`), zona dominada con el borde verde en el mapa y ficha del puesto de avanzada.
- * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone); estado de sesión propio DMA, DMV, DMT (no se guarda).
+ * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277); estado de sesión propio DMA, DMV, DMT (no se guarda).
  * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `cfOpen`. */
 let DMA=null,DMT=0,DMI=0;{const im=new Image();im.onload=()=>{DMI=1};im.src='img/dominion/outpost.webp'}
 const dmSm=id=>!!(S.sm&&S.sm['p'+id]),dmHas=i=>!!(S.av&&S.av['z'+i]);
@@ -48,6 +48,9 @@ if(!m.rs)dmArr(m);const fl=mFl(m);rdTy().forEach(x=>{o.fl[x]=(o.fl[x]||0)+(fl[x]
 /* Modo dios (v276): somete (`sm`) o levanta un puesto de avanzada (`av`) en el objetivo válido más cercano, sin flota ni coste; devuelve su nombre o '' */
 function dmForce(k){const g=fgGeo();if(k==='sm'){const u=S.ru.filter(r=>S.rk.includes(r.id)&&!dmSm(r.id)&&(g.of[r.id]==null||!dmCan(g.of[r.id]))).sort((a,b)=>a.dist-b.dist)[0];if(!u)return'';S.sm=S.sm||{};S.sm['p'+u.id]={t:Date.now()};S.cx=S.cx.filter(c=>c.from!==u.id);return U(u.id).name}
 const i=g.z.map((z,i)=>i).filter(i=>dmCand(i)&&!dmCan(i)).sort((a,b)=>g.z[a].dist-g.z[b].dist)[0];if(i==null)return'';S.av=S.av||{};S.av['z'+i]=Date.now();return g.z[i].name}
+/* v277: tributo de los títeres al Hogar (o a la red) por los `dt` segundos avanzados, sin pasar del almacén; cada uno cuenta como mucho desde su sumisión y con el nivel de la mitad del tramo. La llama `advance` */
+function dmPay(now,dt){const h=S.cs[0],r=R(h);S.ru.forEach(u=>{const s=S.sm&&S.sm['p'+u.id];if(!s)return;const sec=Math.min(dt,(now-s.t)/1000);if(!(sec>0))return;
+dmTr(u,s.t,now-sec*500).forEach((v,i)=>{const k='mcg'[i],c=capN(h,k);if(r[k]<c)r[k]=Math.min(c,r[k]+v*sec)})})}
 /* Mapa: insignia del puesto de avanzada en el centro de la zona (id tocable 4000 + nº de zona; la pinta mpSvg), su panel y el panel de una zona donde se puede construir */
 const DMD=[["Una torre de señales y unos módulos presurizados sostienen la bandera de tu imperio.","Un pequeño puerto de amarre y varios depósitos blindados guardan el puesto.","Antenas, generadores y una pista improvisada forman la base."],["Desde aquí tus naves vigilan el sector con calma.","Los viajeros de la zona ya saben a quién pertenece este cielo.","Cada patrulla que sale de aquí amplía un poco más tus fronteras."]];
 const dmDs=i=>DMD.map((a,k)=>a[rbH(i,k+9)%a.length]).join(' ');
