@@ -340,6 +340,10 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `dmDone(m)` · S.sm,S.av,S.cx,S.mis,p.fl,R(origen) · llegada de una misión `sb`: sin puesto o ya títere, la flota vuelve; éxito (`rdPct`): la flota vuelve, `S.sm['p'+id]={t}` y se quitan sus `S.cx`; fallo: pérdidas como un saqueo (`rdLost`); y de una `av`: éxito con `m.pr` → `S.av['z'+i]`; fallo → vuelven los recursos y se pierde el colonizador; anota `histAdd` (`r`/`rai` y `x`/`col`) y `toast`; no toca `S.rd`, `S.wr` ni `S.cnt`
 - `dmBd(z,i)` · insignia SVG del puesto de avanzada en el centro de la zona (id tocable 4000 + `i`; desplazada 30 si la zona tiene rasgo) · `dmPn(i)` panel inferior del mapa del puesto de avanzada (foto `dmIm`, descripción `dmDs`) · `dmZp(zid)` panel de una zona construible (botón «Construir puesto de avanzada · motivo») que `mpPanel` añade al de rasgo de zona
 
+- v275: `dmArr(m)` · S.sm,S.cx,S.hist · resuelve la sumisión al llegar la flota (la llama `advance`), pone `m.rs=1` y deja en `m.f`/`m.n` las supervivientes; `dmDone` con `sb` solo devuelve la flota (antes la resolvía). `rbSq` pinta el icono con `currentColor`; `rbLn` dice «Volviendo» tras `rs`; `mpSvg` y `rbCard(u,1)` marcan los títeres con `puppet`
+
+- v276: `dmForce(k)` · S.sm,S.av,S.cx · solo modo dios: `sm` somete el puesto explorado más cercano que cumpla la contigüidad; `av` levanta un puesto de avanzada en la zona construible más cercana; devuelve el nombre o ''. `GME` añade `sm` y `av`
+
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
 - `dpLack(k,v,p)` · coste de un recurso como texto; con `lack` en rojo, «en (tiempo)», «sin producción» o «mejora el almacén» si no se paga con `R(p)` · → fmt,fmtT,prodN,capN
