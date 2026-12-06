@@ -411,6 +411,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: `statsFl` ya no cuenta suministros ni escolta de `k:'s'`; la tabla de naves no usa `SUC` (el modelo `s` ya no existe)
 - v254 (v255: tabla en vez de lista): `statsByCol()` · S.cs · p.fl · desplegable «Reparto por colonia» al final de la tarjeta Naves (solo con 2 o más colonias): tabla con una fila por colonia, una columna por modelo con naves en casa en alguna colonia (`SH[t].n`), «·» si 0 y fila final «En casa» con totales; lo añade `statsShips` bajo la tabla · `statsFt()` · abre o cierra en sitio (sin repintar) · `statsFo` (variable de módulo, no se guarda; `statsLive` la respeta al repintar cada 2 s)
 - v265: `statsTmp` añade la línea «Acelerador temporal (×N)» (icono `clock`, tiempo restante de `S.ta`) y una frase en la nota
+- v279: `statsPup()` · S.sm,S.ru · tarjeta «Títeres» (vacía sin puestos sometidos): totales por hora «Producen» (tributo ÷ `LVP.dm[2]`) y «Te dan» (`dmTr` × 3600) y desplegable «Por títere» (`statsPt`, estado `statsPo` solo de módulo) con `dmLv`/máximo (`u.rich`) y tributo por hora de cada mina; `statsBody` la añade tras `statsShips` · → dmSm,dmLv,dmTr
 - v267: `statsBody` añade `afCard()` (relics.js) entre Mejoras temporales y Naves
 - v268: `statsBody` ya no llama a `afCard` (retirada; el Archivo se abre desde la cabecera)
 
@@ -728,6 +729,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v267: `GUIDE` · las páginas «Puerto: explorar y colonizar» e «Imperio: el panel de control» mencionan los artefactos y el Archivo, sin cifras
 - v268: `GUIDE` · esas dos páginas dicen que el Archivo se abre desde el icono de la cabecera (entre las recompensas y la guía), sin cifras
 - v273: `GUIDE` · «Puerto: explorar y colonizar» explica el cambio de colonia en el mapa (casilla o pulsación larga), el aro de la colonia actual y la línea de alcance, sin cifras
+- v279: `GUIDE` · «Imperio: el panel de control» menciona la tarjeta Títeres de Estadísticas, sin cifras
 - v278: `GUIDE` · «Puerto: saqueos» añade un párrafo sin cifras: el títere crece solo, paga tributo, dónde se ve su ficha y que el puesto de avanzada no produce
 - v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
 
