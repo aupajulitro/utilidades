@@ -29,6 +29,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v215: `LVP.po` (data.js, cifras de los puntos de interés) = {pn:[segundos mínimos y aleatorios entre apariciones 1800, 1800], mx:2 por zona, cd:48 horas, pa:.25 emboscada, dp:2 defensa extra del puesto pirata, mn:[20,5] minutos base y por nivel de Espionaje de restos y puesto abandonado, rw:{rui:[1,1,1],res:[2,1,0],aba:[0,1,2]} reparto metal/cristal/gas}
 - v249: sin `SH.s` ni `LVP.sc/sv/sr/se`
 
+- v259: `LVP.de` = [.3,.1,50,.45,.1]: el cuarto valor es la fracción del coste perdido que vuelve como escombros en una colonia con luna (`p.mn`; sin luna sigue `de[0]` = .3) y el quinto el bono de defensa con luna (+10 %, `dfD`)
 - v258: `LVP.sb` = [[10,.1],[50,.2],[100,.3],[1000,.4]] (tamaño del lote y reducción de tiempo por nivel de la tecnología `j`) · `T.j` «Producción en serie» (b {m:300,c:250,g:120}, f 2, máx. 4) y `TGR` Expansión con `j`
 ## rules.js
 - `tB(k,L,p)`
@@ -41,6 +42,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rbT(p)` · p.rb0,p.b · −`LVP.ak[1]` si `arkBn(p)`
 - `arkDone()` · S.ark · ¿las 6 partes del Arca al nivel 5? · `arkBn(p)` · p.id,p.b,p.dm · ¿recibe el bonus del Arca (`LVP.ak`: +10 % producción, −10 rebelión)? Hogar (`id` 0) con el Arca completa; colonia con Portal al Arca (`r`, sin dañar) y el Arca completa
 - v252: `defRed(p,a)` = D÷(a+D) sin tope; `dfS(p)` suma de niveles de edificios ÷ `LVP.rs` (mín. 1); `dfA(p)` = máx(`LVP.rm`, rebelión)/100 × `dfS`; `dfC(c)` = `rdDef` del puesto `c.from`; `rbT` con suelo `LVP.rm`; `rebWin` sin uso · `LVP.dd` = [.5]; nuevas `rm`, `rk`, `rs`, `rr`, `rc`; `advance` dispara `attack` sin umbral (`rb/LVP.rk` por segundo, enfriamiento `LVP.rc`, `p.ra`); `attack` y `cxHit` sin tirada de victoria
+- v259: `dfD(p)` se multiplica además por `1+LVP.de[4]` (1,10) si la colonia tiene luna (`p.mn`); sin luna, igual
 - `defRed(p,a)` · p.fl,p.rb,p.b · v250 (sustituida): fracción que frena la defensa a un atacante de poder `a` (por defecto `dfA(p)`): mín(`LVP.dx`, D÷(a+D)) con `dfD(p)` = máx(`dfPw(p)`, `LVP.dd[0]`×(Murallas+Torretas))×(1+`LVP.w`·Murallas+`LVP.t`·Torretas), `dfPw` = poder de `p.fl` con Armamento; `dfA(p)` poder rebelde y `dfC(c)` del contraataque (`LVP.dd`) · antes: `LVP.w·Murallas+LVP.t·Torretas` con tope `LVP.dx`
 - `RQ(p,k,tL,b=p.b)` · S.tech · p.b
 - `reqTxt(k)`
@@ -82,6 +84,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
+
+- v259: `btRun` usa `LVP.de[p.mn?3:0]` como fracción de escombros: 45 % si la colonia ya tiene luna al empezar el combate, 30 % si no
 
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
