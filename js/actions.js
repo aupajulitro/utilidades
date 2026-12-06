@@ -10,7 +10,7 @@ function build(k){const p=P(SP),b=vb(p),L=b[k];if(used(p)>=slots()||p.dm.include
 if(!p.q)p.q={k,end:Date.now()+tB(k,L,p)*1000,c};else p.bq.push({k,L,c});change()}
 function cancelQ(i){const p=P(SP),it=p.bq[i];if(!it)return;for(const x in it.c)R(p)[x]+=it.c[x];p.bq.splice(i,1);reval(p);change()}
 function cancelSQ(i){const p=P(SP),it=p.sqq[i];if(!it)return;for(const x in it.c)R(p)[x]+=it.c[x];p.sqq.splice(i,1);change()}
-function research(k){const p=P(SP),L=rqL(p,k);if(rqUsed(p)>=RQN||rqOt(p,k)||L>=T[k].max||lv(p,'l')<rqLab(k,L)||trq(k,L))return;const c=cost(T[k].b,T[k].f,L);if(!afford(R(p),c))return;for(const x in c)R(p)[x]-=c[x];if(!p.rq)p.rq={k,end:Date.now()+tT(k,L,p)*1000,c};else p.rqq.push({k,L,c});change()}
+function research(k){const p=P(SP),L=rqL(p,k);if(rqUsed(p)>=rqN(p)||rqOt(p,k)||L>=T[k].max||lv(p,'l')<rqLab(k,L)||trq(k,L))return;const c=cost(T[k].b,T[k].f,L);if(!afford(R(p),c))return;for(const x in c)R(p)[x]-=c[x];if(!p.rq)p.rq={k,end:Date.now()+tT(k,L,p)*1000,c};else p.rqq.push({k,L,c});change()}
 function revalR(p){const v={};if(p.rq)v[p.rq.k]=1;const keep=[];let n=0;(p.rqq||[]).forEach(it=>{const L=(S.tech[it.k]||0)+(v[it.k]||0);if(it.L===L&&L<T[it.k].max&&lv(p,'l')>=rqLab(it.k,L)&&!trq(it.k,L)){v[it.k]=(v[it.k]||0)+1;keep.push(it)}else{for(const x in it.c)R(p)[x]+=it.c[x];n++}});p.rqq=keep;if(n)toast(`Se cancelaron ${n} investigación(es) en cola de ${U(p.id).name} que ya no se podían hacer (materiales devueltos)`,p.id,'i')}
 function startNextR(p,t){revalR(p);if(!p.rq&&p.rqq.length){const it=p.rqq.shift();p.rq={k:it.k,end:t+tT(it.k,it.L,p)*1000,c:it.c}}}
 function cancelRQ(i){const p=P(SP),it=(p.rqq||[])[i];if(!it)return;for(const x in it.c)R(p)[x]+=it.c[x];p.rqq.splice(i,1);revalR(p);change()}

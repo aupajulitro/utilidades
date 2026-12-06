@@ -35,9 +35,9 @@ cfOpen({t:cu?`Detener la obra: ${B[k].n} nivel ${n}`:`Quitar de la cola: ${B[k].
 /* Acción real, sin preguntar: la misma que los botones de cancelar de las colas (`cancelB` / `cancelQ`) */
 function lvCancel(k,n){const p=P(SP);if(p.q&&p.q.k===k&&n===p.b[k]+1){cancelB();return}const i=(p.bq||[]).findIndex(it=>it.k===k&&it.L+1===n);if(i>=0)cancelQ(i)}
 
-/* ===== Investigaciones (Laboratorio y árbol): mismo patrón, cola de RQN (1 en curso + 2 en cola) por colonia ===== */
+/* ===== Investigaciones (Laboratorio y árbol): mismo patrón, cola de `rqN(p)` (RQN = 3: 1 en curso + 2 en cola; +1 con el Laboratorio lunar) por colonia ===== */
 /* Por qué no se puede investigar el siguiente nivel de k en la colonia p ('' si se puede; sin los recursos): mismas condiciones y orden que `research` y el árbol */
-function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=RQN)return`Cola llena (${rqUsed(p)}/${RQN})`;return''}
+function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=rqN(p))return`Cola llena (${rqUsed(p)}/${rqN(p)})`;return''}
 /* Requisitos que faltan para el siguiente nivel, en amarillo: tecnologías (con «tienes»), Laboratorio, requisitos propios (saqueos, niveles de edificios), otra colonia y cola llena */
 function rsReq(p,k,rs){const L=rqL(p,k);if(L>=T[k].max)return lvSl(rs?LVMX:'',rs);const lb=lv(p,'l'),n=rqLab(k,L),c=[];
 trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} ${x}`,h))});

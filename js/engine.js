@@ -26,7 +26,7 @@ let SVB=[];
 function visitor(fk){const lvl=S.cs.reduce((a,p)=>a+lv(p,'p'),0);
 if(!S.rf&&(fk==='rf'||!fk&&Math.random()<.3/(1+LVP.pr*lvl))){const q=S.cs[Math.floor(Math.random()*S.cs.length)],pool=R(q),c={};for(const k of['m','c','g'])c[k]=Math.floor(pool[k]*.15);
 S.rf={pid:q.id,c,exp:Date.now()+600000};S.ev=`Llegan refugiados a ${U(q.id).name}: decide si los aceptas.`;histAdd('v',q.id,S.ev,1,'rf');evShow('rf',q.id,S.ev);return}
-let pw=0;S.cs.forEach(p=>{for(const k in p.b)if(k!=='v'&&k!=='r')pw+=p.b[k]});for(const k in S.tech)if(k!=='i'&&k!=='h'&&k!=='s'&&k!=='j'&&!TGR.some(g=>g.k===k))pw+=2*S.tech[k];
+let pw=0;S.cs.forEach(p=>{for(const k in p.b)if(k!=='v'&&k!=='r'&&!B[k].lu)pw+=p.b[k]});for(const k in S.tech)if(k!=='i'&&k!=='h'&&k!=='s'&&k!=='j'&&!TGR.some(g=>g.k===k))pw+=2*S.tech[k];
 const f=(.6+Math.random()*.8)*(1+LVP.pm*lvl),g={m:Math.round((40+pw*14)*f),c:Math.round((30+pw*10)*f),g:Math.round((12+pw*4)*f)};
 const p=S.cs[Math.floor(Math.random()*S.cs.length)],who=['Unos mercaderes','Unos peregrinos','Una nave a la deriva'][Math.floor(Math.random()*3)];
 for(const k in g)R(p)[k]+=g[k];

@@ -32,6 +32,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v259: `LVP.de` = [.3,.1,50,.45,.1]: el cuarto valor es la fracción del coste perdido que vuelve como escombros en una colonia con luna (`p.mn`; sin luna sigue `de[0]` = .3) y el quinto el bono de defensa con luna (+10 %, `dfD`)
 - v260: `LVP.lm` = [5,2] (máximo % de bonus de la mina lunar por recurso; anillos que resta la luna a la distancia de las misiones que salen de la colonia)
 - v258: `LVP.sb` = [[10,.1],[50,.2],[100,.3],[1000,.4]] (tamaño del lote y reducción de tiempo por nivel de la tecnología `j`) · `T.j` «Producción en serie» (b {m:300,c:250,g:120}, f 2, máx. 4) y `TGR` Expansión con `j`
+- v263: `LVP.lu` = [3,1,.5,.25,1] (puntos extra de la mina lunar, anillos extra del muelle, fracción del robo que frena el búnker, preaviso extra del radar, huecos extra de investigación del laboratorio lunar) · `B` gana n Mina lunar, e Muelle lunar, b Búnker lunar, i Radar lunar y j Laboratorio lunar (`lu:1`, máx. 1, f 1) y `LUK` = sus claves; `BT` con sus tiempos
+
 ## rules.js
 - `tB(k,L,p)`
 - `tT(k,L,p)`
@@ -83,6 +85,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v247 (revertido en v249): `shUn('s')` falso; en v249 desaparece el modelo `s` y `shUn`/`shUnT` vuelven a su forma anterior · v249: se eliminan `SUC`, `SUR`, `spT`, `spTx`, `ESM`, `supPw`, `supRk`
 
 - v258: `sbN()` · S.tech · tamaños de lote que se pueden elegir (`[1]` más los `LVP.sb` desbloqueados por el nivel de `j`) · `sbD(n)` reducción de tiempo del lote de `n` · `sbC(c,n)` coste `c` × `n` · `tSn(t,p,n)` segundos de un lote de `n` naves: `max(5, round(n·tS(t,p)·(1−sbD(n))))` (con `n`=1, `tS`) · `TDEP.j` = Flotas coordinadas (`m`) del mismo nivel
+- v263: `RQ` devuelve solo `Luna` para un edificio `lu` sin luna · `reqTxt` no les pone «Máx. nivel» y dice «Solo en colonias con luna» · `lmP` suma `LVP.lu[0]` con Mina lunar (`lv(p,'n')`) · `lmB` suma `LVP.lu[1]` con Muelle lunar (`'e'`) · `dfS` no cuenta los `lu` · `rqN(p)` = `RQN` + `LVP.lu[4]` con Laboratorio lunar (`'j'`)
+
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
@@ -90,6 +94,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v259: `btRun` usa `LVP.de[p.mn?3:0]` como fracción de escombros: 45 % si la colonia ya tiene luna al empezar el combate, 30 % si no
 
 - v260: `moonMine(r)` · sortea la mina lunar `{m,c,g}` (% enteros 0 a `LVP.lm[0]`, al menos uno > 0) con la función de azar `r`; `btRun` la guarda en `p.mr` al formarse la luna; también la usan `norm` y el modo dios (`mn`)
+- v263: `btRun` multiplica el robo por 1−`LVP.lu[2]` con Búnker lunar (`lv(p,'b')`) y no daña edificios `lu`
+
 ## engine.js
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
 - `newGame()` · → rng
@@ -115,6 +121,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: `supDone` eliminada (y la rama `m.k==='s'` de `done`); `SVB` se queda para los traslados
 
 - v258: `advance` suma `p.sq.n||1` naves a `p.fl` (y a `S.cnt.cor` si son corsarios) al terminar la nave en obra, con aviso «Lote ×N: Modelo completado»; `visitor` excluye `j` de la suma de niveles de tecnología del botín
+- v263: `visitor` no suma los niveles de edificios `lu` al botín
+
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
 - `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.dc,p.b · el meteorito anota la causa `m` · el hallazgo de tecnología solo elige tecnologías de bloques abiertos (`tgOf`/`tgOn`, v158) · usa `LVP.ts` (tormenta: factor, duración y duración con preaviso), `LVP.ea` (umbrales del tipo de evento) y `LVP.ei` (intervalo y hallazgo de recursos) · → warnP,prod,toast,histAdd
@@ -123,6 +131,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v207: `evento` y `exEvt` muestran el suceso con `evShow`/`evRet` (evcard.js) en lugar de `toast` (tipos storm, met, tech, find; pir, ano, rui); `exEvt` sigue devolviendo el texto
 
 - v212: `evento(now,dt,fk)` · con `fk` (`storm`, `met`, `find`, `tech`) lo lanza ya, sobre la colonia seleccionada y sin tocar `S.ne` ni mirar `dt`; sin `fk`, igual que antes (con `tech` y sin tecnologías posibles sale un hallazgo de recursos)
+
+- v263: `warnP(p)` suma `LVP.lu[3]` con Radar lunar (`lv(p,'i')`; sigue acotado por `LVP.vg[1]`) · el meteorito de `evento` no daña edificios `lu`
 
 ## counter.js
 - `cxPlan(to,n)` · S.cx,S.tr · resta los saqueos olvidados (`cxE`) y, con n efectivo ≥3, probabilidad `cxPct(n)` (15 % +10 % por saqueo extra, máx. 60 %); programa el golpe a 5-10 min con el n efectivo · → cxE,cxPct
@@ -162,6 +172,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v247: `sendSupply` eliminada
 
 - v258: `nextShip(p,t)` pasa `n` de la entrada de `p.sqq` a `p.sq` (solo si > 1) y usa `tSn` · `ship(t,n)` (n opcional, 1 por defecto; debe estar en `sbN()`) paga `sbC(SH[t].b,n)` y crea `{t,c,n?}` en `p.sq` o `p.sqq`; ocupa un solo hueco
+- v263: `research` usa `rqN(p)` en vez de `RQN` (rules.js)
+
 ## dismantle.js
 - `DSP`
 - `DSM`
@@ -265,6 +277,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: `prep` además elimina las misiones `k:'s'` y las vueltas `k:'b'` `w:'s'` de `S.mis`: la carga `res` de las `k:'s'` vuelve a `R(mOr(m))` y la escolta `es` de ambas a `mOr(m).fl` (idempotente)
 
 - v260: `norm` pone `p.mr` (0 por defecto; genera la mina de las lunas existentes con azar fijo por `id`)
+
+- v263: `norm` pone a 0 las claves `LUK` (n, e, b, i, j) de `p.b`
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -390,11 +404,15 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: `infoS` sin la línea de carga y riesgo de la nave de suministros e `INLS` sin su texto largo
 
 - v258: `INLT.j`, `INET.j` (lotes y reducción de tiempo por nivel) e `INUT.j` (lote que desbloquea el nivel L)
+- v263: `INEB` y `INLB` ganan n, e, b, i, j (efectos con cifras de `LVP.lu`; textos de ambientación a aprobar)
+
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
 - `GLC` · color por defecto de los iconos con significado (ark y reward ámbar, net y shield cian, storm, accel y warn amarillo, anomaly lila) · `gly(k,s,c)` · SVG en línea con clase `gi`; `s` tamaño en px (por defecto 1,1 em por CSS), `c` color opcional (por defecto el de `GLC` y, si no tiene, el del texto) · lo usan render, ui-views, ui-core, stats, objectives, ark, city y tree; map usa `GLY[k]` dentro de su propio SVG (`mpBd`, etiqueta de zona)
 - v210: `GLY.alien` (cabeza de alienígena) y `GLC.alien` rojo `#ff8a8a`
 - v256 (v257: rellena y centrada): `GLY.moon` (luna creciente) y `GLC.moon` azul acero `#8fa3c8`; los pintan `render` (cabecera, tras `arkIc`) y `statsBody` si `p.mn`
+
+- v263: `GLY.sun` y `GLC.sun` (ámbar `#e8a86a`), para la pastilla Colonia de la vista de colonia
 
 ## ui-art.js
 - `icon(p,c)`
@@ -411,6 +429,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `prg(img,end,seg)` · progreso en la imagen de lo que está en curso (estándar, ver CONVENTIONS): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho y con el % en el centro; `end` en ms, `seg` duración total en segundos (`tB`/`tT`/`tS`); lo usa `view` en el edificio en obra (Colonia), la tecnología en curso (Laboratorio; en la colonia que la investiga, aunque no sea la seleccionada) la nave en construcción (Astillero), el nodo en curso del árbol (`trNd`), los edificios con obra o reparación de la ciudad (`ciTile`) y el edificio dañado que se repara (Colonia; en curso se pinta sin el gris de dañado, con `bic(k,L,false)`, para que el barrido lo «recupere») · `prgUpd()` · pone `--p` y el texto de todos los `.pg` con `Date.now()` (acotado 0-100 %); la llama `tick` cada segundo
 
 - v258: `TI.j` (cadena de montaje: tres cajas sobre una cinta) hasta que exista `img/research/j.webp`
+- v263: `BI` gana n, e, b, i, j (SVG de respaldo; también hacen que `BLD` y `CIT` prueben `img/buildings/<id>.webp` e `img/city/<id>.webp` de los edificios lunares)
+
 ## ui-core.js
 - `tabVis(k)` · S.tech · solo condiciona m (Propulsión), r (saqueos), x (comercio) y q (laboratorio), que ahora son sub-pestañas; el resto, siempre visible
 - `tabAct(k,p)` · S.cs · p.b · i: la colonia tiene Laboratorio; f: tiene Astillero; p: alguna colonia tiene Astillero
@@ -510,6 +530,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
 - `moonBd(p)` · p.mn · HTML del icono de la luna para la vista de colonia (círculo de 14 % del lienzo, arriba a la derecha de `#cit`, fuera del terreno; imagen o icono `moon`; `onclick="moonOpen()"`); '' si la colonia no tiene luna; lo añade `ciHtml` de city.js · `moonOpen()` · P(SP),LVP · tarjeta sobre `#md` (no abre si ya hay otra modal): foto, «Luna de X», ambientación y «Mejoras de la luna» (escombros `LVP.de[3]` frente a `de[0]`, defensa `de[4]`, mina lunar con `lmP`, viajes `LVP.lm[1]`), con «Cerrar» · → P,U,LVP,lmP,gly,closeM
 
+- v263: `CIV` (0 Colonia, 1 Luna; solo de sesión; vuelve a 0 al abrir) y `MNB` (¿existe `img/moon/moonbg.webp`?) · `moonSet(v)` cambia la vista y repinta · `moonTabs(p)` pastillas Colonia (icono `sun`) y Luna, solo con luna · `moonBg(p)` luna de fondo (`moonbg.webp`, si falta `moon.webp`, si falta un dibujo) · `moonBd(p)` ahora es el botón ⓘ de la vista Luna (antes el icono de la luna en la ciudad, que se quita) · `cmAcc(k,t,ic,c,n,x,inner)` y `cmTog(k)` acordeón de la pestaña Colonia (Planeta / Luna) con estado `CMA` (no se guarda) · `moonOpen` dice `lmB(p.id)` anillos
+
 ## city.js
 - `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)
@@ -519,6 +541,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `ciHtml(p)` · HTML de la capa (el Portal al Arca solo en colonias con el Arca completa) · → ciSvg,ciTile,arkDone,U
 - v261: `ciHtml` añade `moonBd(p)` (moon.js) dentro de `#cit`, tras los edificios; `ciSg` incluye `p.mn`, `p.mr` y `MNI`
 - `ciSg(p)` firma de lo pintado (incluye el fin de la obra y de la reparación, por si se aceleran) · `ciRef()` repinta la capa con la colonia `P(SP)` y llama a `prgUpd` · `ciOpen()` crea `#cio` y arranca `ciLive` · `ciClose()` · `ciLive()` · cada segundo repinta solo si cambia la firma (otra colonia, niveles, daños, obras, Arca); se para solo al cerrar · → P,ciSg,ciRef
+
+- v263: `ciPos` + `ciLp` (5 huecos de los edificios lunares, anillo de radio 100 desde −90° cada 72°) · `ciTile` usa `ciPos[k]||ciLp[k]` · `ciHtml` con `CIV`: la vista Luna pinta `moonBg` y `LUK`; `ciSg` incluye `MNB` y la vista · `ciOpen` pone `CIV=0`
 
 ## tree.js
 - `TRN` (posición `[columna, fila]` de cada nodo, a mano, con medias columnas y filas; la raíz de cada bloque va con la clave de su acceso `w`, `o`, `z`; una tecnología nueva se coloca aquí además de en `T` y `TGR`, y si falta sale en una fila extra) · `TRX`/`TRY`/`TRD`/`TRG`/`TRO` (separación de columnas y de filas, diámetro del nodo, margen y distancia del centro a la que acaba cada línea) · `TRB` (índice del bloque que se ve, 0 Militar; no se guarda) y `trCols()` (las tecnologías de `TGR[TRB].t` si su acceso está investigado; si no, solo el acceso) · `trBl(i)` cambia de bloque (pastillas de arriba), quita el nodo tocado, ajusta el zoom con `trFit` y vuelve al inicio del lienzo · `TRK` (color de cada recurso) · `TRS` (tecnología tocada, la del panel; no se guarda) · `TRL` (intervalo) · `TRQ` (firma de lo pintado) · `TRZ` (zoom actual, continuo de 0,3 a 1,6) · `TRW`/`TRH` (tamaño del lienzo sin zoom) · `TRP` (punteros activos) · `TRM` (cuánto se ha movido el gesto; si pasa de 8, se descarta el clic) · `TRCSS` (estilos de la capa: nodos redondos, etiquetas, aro, panel inferior); ninguno se guarda
@@ -540,6 +564,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `trRef()` repinta conservando el scroll en los dos ejes y llama a `prgUpd` · `trOpen()` crea `#tro`, ajusta el zoom con `trFit` y arranca `trLive` · `trClose()` · `trLive()` · cada segundo repinta solo si cambia la firma y, si no, `trTick`; se para sola al cerrar · lo único que escribe es `research`/`cancelR`/`cancelRQ`, y solo vía `rsTap`/`rsAsk`
 
 - v258: `TRN.j` = [3,2] (Expansión, bajo Flotas coordinadas)
+- v263: `trRq` y la cabecera del árbol usan `rqN(p)` en vez de `RQN`
+
 ## levels.js
 (edificios de Colonia, `lv*`, e investigaciones de Laboratorio y árbol, `rs*`)
 - `lvWhy(p,k)` · p.b,p.q,p.bq · motivo por el que no se puede subir el siguiente nivel ('' si se puede; mismas condiciones que `build`, sin los recursos): nivel máximo, requisitos (`RQ`) o cola llena · → vb,maxL,RQ,used,slots
@@ -552,6 +578,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rsReq(p,k,rs)` · bloque «Nivel N exige:» con solo lo que falta (con `rs`, hueco fijo y `LVOK(L+1)` si no falta nada, v179; sin `rs`, como antes: lo usan `tgBig` y el árbol) (`trDe` con «tienes N», Laboratorio, `trS`, otra colonia; desde v170 ya no sale «Hueco en la cola», la cola llena la dice `rsWhy`) · → lvCp,trDe,trS
 - `rsBar(p,k)` · p.rq,p.rqq · casillas (hecho, en curso, en cola, siguiente posible, gris), «Investigando nivel N · tiempo» (`data-end`) y `rsReq`; lo pasa `view` como `extra` de `card` (con `nb`) en Laboratorio · → rsWhy,rsReq,rqL
 - `rsTap(k,n)` · casilla tocada: amarilla → `rsAsk`; la siguiente → `toast` con el motivo, `toast` si faltan recursos o `research(k)` · `rsAsk(k,n)` · confirmación (`cfOpen`) · `rsCancel(k,n)` · `cancelR()` o `cancelRQ(i)`; `revalR` cancela solo lo que deja de ser posible
+
+- v263: `rsWhy` usa `rqN(p)` en vez de `RQN`
 
 ## techgroups.js
 - (al cargarse) añade a `GLY` los iconos `tgw` (Militar), `tgo` (Economía) y `tgz` (Expansión); se pintan con `gly('tg'+g.k,tamaño,g.c)` (tree.js y guide.js también)
@@ -623,6 +651,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: `queueView`, `missionsView` y `msSq` sin ramas de suministros (`rcSp`, `spTx`, `sic('s')`)
 
 - v258: la ficha del Astillero (`view`) muestra coste (`sbC`) y tiempo (`tSn`) del lote elegido (`sqN`) y el progreso de la nave en obra con `tSn(t,p,p.sq.n||1)`; `queueView` pone « ×N» y usa `tSn` en el progreso
+- v263: `view` (Colonia): con luna (`p.mn`), la lista de edificios sale en dos acordeones, Planeta (`kp`, los de siempre) y Luna (`LUK`, con «Construidos: x/y»), con `cmAcc`; el bucle de edificios es ahora `bl(ks)` (mismo código, recibe la lista de claves); sin luna, igual · la cabecera de la cola de investigación usa `rqN(p)` · `view` vacía `CMA` al salir de Colonia o sin luna
+
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
 - v248: la página «Red y suministros» pasa a «Red y traslados» (envío de flota con carga) y «Astillero: naves» ya no menciona la nave de suministros
