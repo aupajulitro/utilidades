@@ -189,3 +189,11 @@ lens 	Lente de claridad	a round glass lens in a brass ring with a bright focused
 plate 	Fragmento de coraza	a curved armor plate of unknown alloy with a hexagon pattern
 prism 	Prisma de fase	a triangular prism splitting a beam of starlight into amber and cyan rays
 
+
+
+IMÁGENES NUEVAS (img/dominion)
+
+Prompt de estilo común: flat vector icon, single centered object, soft light from the top left, navy / steel blue / amber #e8a86a palette with cyan accents, background #111c31, no text, no border, readable at 34 px, square 1:1.
+
+Id	Nombre	Motivo
+outpost (nueva)	Puesto de avanzada	small fortified forward outpost on a rocky base with a flag and a signal antenna

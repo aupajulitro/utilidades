@@ -1,4 +1,4 @@
-/* places.js — Puerto → Lugares en acordeones (v230): cinco grupos plegables, cerrados al entrar como los de Laboratorio, en este orden: lugares de interés, planetas sin explorar, saqueos (puestos rivales), planetas colonizados y planetas sin colonizar (explorados). Cada cabecera lleva icono, nombre y nº de elementos y, a la derecha, dos filas con el alcance actual y las misiones (lugares de interés, planetas sin explorar y saqueos) o tres, con las colonias (planetas colonizados y sin colonizar; v231); un grupo vacío no sale. Ya no hay líneas de información encima de los grupos. Cada grupo conserva su orden (por distancia; los lugares de interés, por antigüedad) y la visibilidad de siempre (`tabVis('m')` para planetas y lugares de interés, `tabVis('r')` para saqueos). Las fichas son las de siempre (`cbCard(u,1)`, `rbCard(u,1)`, `poView`).
+/* places.js — Puerto → Lugares en acordeones (v230; v274: sexto grupo, Puestos sometidos, entre Saqueos y colonizados): cinco grupos plegables, cerrados al entrar como los de Laboratorio, en este orden: lugares de interés, planetas sin explorar, saqueos (puestos rivales), planetas colonizados y planetas sin colonizar (explorados). Cada cabecera lleva icono, nombre y nº de elementos y, a la derecha, dos filas con el alcance actual y las misiones (lugares de interés, planetas sin explorar y saqueos) o tres, con las colonias (planetas colonizados y sin colonizar; v231); un grupo vacío no sale. Ya no hay líneas de información encima de los grupos. Cada grupo conserva su orden (por distancia; los lugares de interés, por antigüedad) y la visibilidad de siempre (`tabVis('m')` para planetas y lugares de interés, `tabVis('r')` para saqueos). Las fichas son las de siempre (`cbCard(u,1)`, `rbCard(u,1)`, `poView`).
  * Lee: S.u, S.ru, S.po, S.known, S.cs, S.mis, S.tech, S.fleet (vía tabVis, fgVis, P, cbCard, rbCard, poView, gly). Escribe: PGA (grupos abiertos; no se guarda, ni en S ni en localStorage). `view` (ui-views.js) lo vacía al pintar cualquier pestaña o sub-pestaña que no sea Puerto → Lugares, así se entra siempre con todo cerrado.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas. `mapView` y `raidView` (ui-views.js) quedan sin uso desde v230 (no se borran). */
 let PGA={};
@@ -11,11 +11,11 @@ function pgView(){const m=tabVis('m'),r=tabVis('r'),
 a=[`Alcance actual: ${2+2*S.tech.p+lmB(SP)}`,`Misiones: ${S.mis.length}/${1+S.tech.m}`],a3=a.concat(`Colonias: ${S.cs.length}/${1+S.tech.c}`),
 pl=m?S.u.filter(u=>(!u.id||fgVis(u.id))).sort((x,y)=>x.dist-y.dist):[],
 ow=pl.filter(u=>P(u.id)),kn=pl.filter(u=>!P(u.id)&&S.known.includes(u.id)),un=pl.filter(u=>!P(u.id)&&!S.known.includes(u.id)),
-ru=r?S.ru.filter(u=>fgVis(u.id)).sort((x,y)=>x.dist-y.dist):[],np=m?(S.po||[]).length:0,
+ru=r?S.ru.filter(u=>fgVis(u.id)&&!dmSm(u.id)).sort((x,y)=>x.dist-y.dist):[],sm=r?S.ru.filter(u=>fgVis(u.id)&&dmSm(u.id)).sort((x,y)=>x.dist-y.dist):[],np=m?(S.po||[]).length:0,
 g=(k,t,ic,c,l,w,f,x)=>l.length?pgAcc(k,t,ic,c,l.length,w,l.map(f).join(''),x):'',
 pc=u=>cbCard(u,1);
 return(np?pgAcc('i','Lugares de interés','pin','#b9a2ff',np,['lugar','lugares'],poView(),a):'')
 +g('u','Planetas sin explorar','scout','#8fa3c8',un,['planeta','planetas'],pc,a)
-+g('s','Saqueos','raid','#e8a86a',ru,['puesto rival','puestos rivales'],u=>rbCard(u,1),a)
++g('s','Saqueos','raid','#e8a86a',ru,['puesto rival','puestos rivales'],u=>rbCard(u,1),a)+g('m','Puestos sometidos','puppet','#5be3b0',sm,['puesto títere','puestos títere'],u=>rbCard(u,1),a)
 +g('c','Planetas colonizados','city','#5be3b0',ow,['planeta','planetas'],pc,a3)
 +g('k','Planetas sin colonizar','planet','#76d6f2',kn,['planeta explorado','planetas explorados'],pc,a3)}

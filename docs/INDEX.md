@@ -36,6 +36,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v265: `LVP.ta` = [2, 1800, .2] (factor del acelerador temporal, duración en segundos y probabilidad de que un hallazgo de recursos lo dé; `advance`, `evento`, `statsTmp`)
 - v267: `LVP.af` = [.2,.02,.03,.04,.04] (probabilidad de que una ruina o anomalía explorada deje un artefacto y, por pieza, bono de producción, reducción del tiempo de investigación, bono de defensa y de botín; `afDrop`, `afN`)
 
+- v274: `LVP.dm` = [[600,400,200]] (metal, cristal y gas por anillo de distancia de la zona de un puesto de avanzada; `dmCo` de dominion.js)
+
 ## rules.js
 - `tB(k,L,p)`
 - `tT(k,L,p)`
@@ -126,6 +128,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v258: `advance` suma `p.sq.n||1` naves a `p.fl` (y a `S.cnt.cor` si son corsarios) al terminar la nave en obra, con aviso «Lote ×N: Modelo completado»; `visitor` excluye `j` de la suma de niveles de tecnología del botín
 - v263: `visitor` no suma los niveles de edificios `lu` al botín
 - v265: `taShift(x)` (ms) resta `x` al `end` de `p.q`, `p.rq`, `p.sq` y de cada misión de `S.mis` (y al `st` de las de vuelta) · `advance(now)` calcula `ov` (segundos del tramo que caen antes de `S.ta`), `xt` = `ov`×(`LVP.ta[0]`−1) y `dp` = `dt`+`xt`: la producción (colonias y red) usa `dp` en vez de `dt`, y si `xt` > 0 llama a `taShift`; no toca `S.ne`, `S.nv`, `S.pn`, `S.iv.ne`, `dt` de los ataques ni `S.sh`/`S.bo`/`p.st`
+
+- v274: `done(m)` deriva las misiones con `m.sb` (someter un puesto rival) o `m.av` (puesto de avanzada) a `dmDone` (dominion.js) justo después de la rama de los puntos de interés; nada más cambia
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -287,6 +291,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v265: `prep` pone `S.ta` (`+S.ta||0`)
 - v267: `prep` pone `S.af` (enteros 0-11 sin repetir; `[]` por defecto)
 
+- v274: `prep` pone `S.sm` (objetos `{t}` solo de puestos de `S.ru`) y `S.av` (números > 0 con clave `z<n>`); `{}` por defecto
+
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -323,6 +329,16 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `raid(to,f)` ignora los ids ≥ 2000 cuyo punto ya no existe (`ivHas`) · `mUpd` y `openRaid` con `u.iv`: título «Atacar», sin líneas de botín, solo el % de éxito
 - v215: `raid(to,f)` aplica el filtro de la incursión (`ivHas`) solo a los ids 2000-2999
 - v238: `raid`, `openRaid`, `mAll` usan `selFl()`; la misión guarda `o:SP`
+
+- v274: `raid` rechaza los puestos sometidos (`dmSm`); `openRaid(id,sb)`: con `sb` el título es «Someter X», solo muestra el % de éxito (`MR.sb`; `mUpd` no pinta botín) y `sendRaid` llama a `dmGo` en vez de `raid` y no anota `S.rl`
+
+## dominion.js
+- `DMA` (caché de contigüidad por objeto de `fgGeo`) · `DMT` (intervalo de repintado del coste del modal) · `DMI` (1 si carga `img/dominion/outpost.webp`); no se guardan · `dmSm(id)` ¿puesto sometido? (`S.sm`) · `dmHas(i)` ¿puesto de avanzada en la zona `i`? (`S.av`)
+- `dmAdj()` · fgGeo · conjuntos de zonas contiguas (comparten un tramo de borde; el punto medio de una arista de una zona está en una arista de la otra) · `dmZ()` · S.ru,S.sm,S.av,S.cs · `{dom,anc}`: zonas dominadas (con puestos rivales y todos sometidos, o con puesto de avanzada; la central sin puestos cuenta) y zonas ancla (la 0, las dominadas y las que tienen una colonia) · `dmCan(i)` · '' si la zona `i` es ancla o contigua a una; si no, el motivo · `dmFree(i)` zona sin puestos rivales · `dmCand(i)` · S.fg · zona desvelada, no central, sin puestos rivales y sin puesto de avanzada
+- `dmSbWhy(id)` · S.rk,S.mis,S.tech,p.fl · motivo por el que no se puede someter el puesto (sin explorar, ya títere, sin misiones libres, Propulsión, contigüidad, sin corsarios; '' si se puede) · `dmGo(to,f)` · S.mis,p.fl · lanza la misión `{k:'r',to,n,f,end,o,sb:1}` con la flota `f` (ida y vuelta, como `raid`) y `change()`
+- `dmCo(i)` coste del puesto de avanzada de la zona `i` (`LVP.dm[0]` × anillos de la zona) · `dmAvWhy(i)` motivo por el que no se puede construir ('' si se puede) · `dmCs(i)` coste en HTML con `lack` en rojo y «en (tiempo)» · `dmAvOpen(i)` · modal de confirmación con `cfOpen` (viaje, % de éxito con `exPc`, coste que repinta `DMT` cada segundo) · `dmAvGo(i)` · R(origen),p.fl,S.mis · acción real: paga el coste, gasta el colonizador y lanza `{k:'c',to:1000+i,n:1,pr,end,res,o,av:1}`
+- `dmDone(m)` · S.sm,S.av,S.cx,S.mis,p.fl,R(origen) · llegada de una misión `sb`: sin puesto o ya títere, la flota vuelve; éxito (`rdPct`): la flota vuelve, `S.sm['p'+id]={t}` y se quitan sus `S.cx`; fallo: pérdidas como un saqueo (`rdLost`); y de una `av`: éxito con `m.pr` → `S.av['z'+i]`; fallo → vuelven los recursos y se pierde el colonizador; anota `histAdd` (`r`/`rai` y `x`/`col`) y `toast`; no toca `S.rd`, `S.wr` ni `S.cnt`
+- `dmBd(z,i)` · insignia SVG del puesto de avanzada en el centro de la zona (id tocable 4000 + `i`; desplazada 30 si la zona tiene rasgo) · `dmPn(i)` panel inferior del mapa del puesto de avanzada (foto `dmIm`, descripción `dmDs`) · `dmZp(zid)` panel de una zona construible (botón «Construir puesto de avanzada · motivo») que `mpPanel` añade al de rasgo de zona
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -426,6 +442,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v263: `GLY.sun` y `GLC.sun` (ámbar `#e8a86a`), para la pastilla Colonia de la vista de colonia
 - v268: `GLY.relic` (gema facetada) y `GLC.relic` cian `#76d6f2`, para el icono del Archivo de artefactos en la cabecera
+
+- v274: `GLY.outpost` (bandera sobre una base) y `GLY.puppet` (marioneta), ambos con `GLC` verde `#5be3b0`
 
 ## ui-art.js
 - `icon(p,c)`
@@ -540,6 +558,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v272: `mpCirc(x,y,r)` trazo de un círculo · `mpRange(g,rv,cx,cy,rg)` · LVP.zt,ztR · dibuja el alcance de la colonia actual (la llama `mpSvg` en lugar del círculo fijo): tinte rojo fuera de `rg`, línea verde sólida y, en cada nebulosa desvelada (`ztR`=`neb`), un círculo de `rg − LVP.zt[2]×MPR` recortado a su zona (`clipPath` `mpco`/`mpcn<i>`); solo dibujo · `mpLp()` · S.cs · pulsación larga (`setTimeout` `MPL`, 500 ms, armado en `mpDn`, anulado en `mpMv`/`mpUp`/`mpClose`) sobre una colonia propia: `selPlanet` y marca `MPG.lp`; `mpUp` repinta con `mpRef` al soltar y no abre el panel · `mpSvg` marca la colonia actual (aro verde con halo, nombre en negrita) y el SVG lleva `oncontextmenu` y sin selección · `mpIn` empieza por «Desde <colonia>»
 - v260: `mpSvg` (círculo de alcance) y `mpIn` («Alcance N») suman `lmB(SP)`; `pgView` (places.js) también en «Alcance actual»
+- v274: `mpPh(id)` oculta los ids ≥ 4000 si ya no existe el puesto (`dmHas`) y la selección de una zona desvelada solo se oculta con «Rasgos» apagado si tiene rasgo · `mpXY(id)` resuelve 4000 + zona con el centro de la zona · `mpSvg` calcula `dmZ()`: el borde de las zonas dominadas es verde y grueso, las zonas construibles (`dmCand`) son tocables (`data-pid` = id de zona) y añade `dmBd` tras `ivBd` · `mpPanel` devuelve `dmPn` para ids 4000+ y, en una zona desvelada, el panel de rasgo (si lo hay) más `dmZp` · `mpRef` no suelta una zona construible ni los ids 4000+ · `mpSg` incluye `S.sm` y `S.av` · `mpShip` dice «Construyendo puesto» en las misiones `av`
+
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
 - `moonBd(p)` · p.mn · HTML del icono de la luna para la vista de colonia (círculo de 14 % del lienzo, arriba a la derecha de `#cit`, fuera del terreno; imagen o icono `moon`; `onclick="moonOpen()"`); '' si la colonia no tiene luna; lo añade `ciHtml` de city.js · `moonOpen()` · P(SP),LVP · tarjeta sobre `#md` (no abre si ya hay otra modal): foto, «Luna de X», ambientación y «Mejoras de la luna» (escombros `LVP.de[3]` frente a `de[0]`, defensa `de[4]`, mina lunar con `lmP`, viajes `LVP.lm[1]`), con «Cerrar» · → P,U,LVP,lmP,gly,closeM
@@ -618,6 +638,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rbCard(u,mp)` · S.rk,S.mis · (v224: con `mp` verdadero omite la descripción `rbDs` y añade « · Saqueable» en amarillo (`semC(1,0,2)`) a la distancia si el puesto está explorado, y el rombo ámbar en la esquina inferior derecha del planeta (SVG con las coordenadas del mapa); lo pasa `mpPanel` del mapa) ficha del puesto `u`: planeta (con `prg`/`mpDur` si explora o saquea), Defensa (+crecimiento `semC(gr,1,2)`), Desgaste (`semC(wp,10,30)`), Contraataque (`semC(cp,20,40)`), en tres líneas a la derecha del nombre y la distancia, fila fija con el rasgo (`ztTg` sin su «·» inicial, o «Sin rasgo de zona»), descripción literaria de 4 líneas (`rbDs`), casillas y línea de estado; «—» en los datos si no está explorado; la llama `raidView` · → planet,prg,mpDur,ztTg,rdDef,rdGr,wrP,cxPct,cxN,semC,gly
 - v238: `rbAct` lee `selFl()` (naves de la colonia seleccionada)
 
+- v274: `rbAct` gana la casilla `s` («Someter», icono `puppet`; `dmSbWhy`) y marca saquear, diplomacia y tributo como «Es un puesto títere»; `rbTap` abre `openRaid(id,1)`; `rbLn` dice «Sometiendo»; `rbCard` pone «Títere» junto a la distancia, «—» en Desgaste y Contraataque y no pinta las casillas de saquear, diplomacia, tributo y someter en un puesto sometido
+
 ## colbar.js
 - v272: `cbAct(id,'s')` siempre `ok` · `cbTap('s',id)` · casilla «Cambiar a esta colonia» (icono `pin`; solo con `mp`, colonia propia y `id!==SP`): `selPlanet(id)` y, con el mapa abierto, `mpRef()`; en la colonia actual `cbCard` dice «Colonia actual» en vez de «Colonizado»
 - `cbAct(id,k)` · S.known,S.cs,S.mis,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/colonizar, g ir a la colonia, a abandonar colonia (v229: solo en colonias que no son el Hogar; roja, o gris con «No puedes abandonarla con misiones en curso hacia ella»), c cancelar): mismas condiciones y motivos que los botones anteriores de `mapView` · → rbM,need,rcOff
@@ -647,6 +669,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `pgView()` · S.u,S.ru,S.po,S.known,S.cs,S.mis,S.tech,S.fleet · contenido de Puerto → Lugares (v231: ya no hay líneas de alcance ni de flota encima, y «Sin descubrir: N» ya no se muestra): los grupos, por este orden y solo si no están vacíos, con «Alcance actual: N» y «Misiones: x/y» a la derecha de la cabecera (y «Colonias: x/y» en colonizados y sin colonizar): lugares de interés (`poView`, `tabVis('m')`), planetas sin explorar, saqueos (`rbCard(u,1)`, `tabVis('r')`), planetas colonizados (los de `P(id)`; el Hogar entra desde v245) y planetas sin colonizar (conocidos y no colonizados) (`cbCard(u,1)`, `tabVis('m')`); cada uno por distancia · → tabVis,fgVis,P,cbCard,rbCard,poView,pgAcc,gly
 
 - v245: `pgView` incluye el Hogar en «Planetas colonizados» (`!u.id||fgVis(u.id)`; antes `u.id&&…`): su ficha no lleva «Abandonar» y, siendo la colonia seleccionada, tampoco «Enviar flota»
+- v274: `pgView` saca los puestos sometidos de Saqueos y los pone en un grupo nuevo, «Puestos sometidos» (clave `m`, icono `puppet`, entre Saqueos y colonizados), con `rbCard(u,1)`
+
 ## relics.js
 - `AF` · las 12 piezas `{n,d}` (nombre y texto de ambientación, a aprobar; ids 0-11) · `AFE` · las 4 familias `{n,g,c,t(n)}` (nombre, icono de `GLY`, color y texto del efecto con `n` piezas, con cifras de `LVP.af`): 0 Producción, 1 Investigación, 2 Defensa, 3 Botín; la pieza `i` es de la familia ⌊i/3⌋
 - `afDrop(f)` · S.af · si `f` es falso, con probabilidad `LVP.af[0]`; elige al azar una pieza que falte, la añade a `S.af`, pone `dirty` y devuelve la frase «Entre los restos hallas un artefacto: X (efecto).»; '' si no cae o ya están las 12; con `f` (modo dios) no tira la probabilidad · la llaman `poDone` y `gmEv`
