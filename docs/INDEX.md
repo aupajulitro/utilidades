@@ -660,6 +660,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `openGuide()` · localStorage setItem:je_guide · modal sobre `#md` (tarjeta `#gdc` con `#gdb` dentro, para no borrar la ✕ común), quita el puntito `#gdd` · → gdDraw · `gdDraw()` · pinta la página `GD`: título, visual, texto, botón «Ir a…» (deshabilitado «· aún no disponible aquí» si `tabAct` dice que esa sección no está activa en la colonia), Anterior / Siguiente (en la última, «¡A jugar!»), puntos y Cerrar · → tabAct,P
 - `gdTo(i)` · `gdStep(d)` · cambian de página · `gdGo(v,s)` · cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
 
+- v264: `GUIDE` · la página «Astillero: naves» añade un párrafo (sin cifras) sobre la casilla «×N» y los lotes de Producción en serie
+
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
