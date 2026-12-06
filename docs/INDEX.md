@@ -538,6 +538,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v245: `MPK.t` y `MPF.t` («Traslados» en el grupo Misiones de `MPFL`); `mpShip` dice «Trasladando · Origen → Destino», usa `xfTx(m)` y lleva `rcEx` (cancelable; la vuelta `b` no); `mpSg` incluye `xfN(selFl())`, así que la casilla de enviar flota del panel se repinta al cambiar la flota
 - v249: sin `MPK.s`, sin pastilla «Suministros» en Misiones (`MPF.s`) y sin ramas `s` en `mpDur`, `mpBk` y `mpShip`
 
+- v272: `mpCirc(x,y,r)` trazo de un círculo · `mpRange(g,rv,cx,cy,rg)` · LVP.zt,ztR · dibuja el alcance de la colonia actual (la llama `mpSvg` en lugar del círculo fijo): tinte rojo fuera de `rg`, línea verde sólida y, en cada nebulosa desvelada (`ztR`=`neb`), un círculo de `rg − LVP.zt[2]×MPR` recortado a su zona (`clipPath` `mpco`/`mpcn<i>`); solo dibujo · `mpLp()` · S.cs · pulsación larga (`setTimeout` `MPL`, 500 ms, armado en `mpDn`, anulado en `mpMv`/`mpUp`/`mpClose`) sobre una colonia propia: `selPlanet` y marca `MPG.lp`; `mpUp` repinta con `mpRef` al soltar y no abre el panel · `mpSvg` marca la colonia actual (aro verde con halo, nombre en negrita) y el SVG lleva `oncontextmenu` y sin selección · `mpIn` empieza por «Desde <colonia>»
 - v260: `mpSvg` (círculo de alcance) y `mpIn` («Alcance N») suman `lmB(SP)`; `pgView` (places.js) también en «Alcance actual»
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
@@ -618,6 +619,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `rbAct` lee `selFl()` (naves de la colonia seleccionada)
 
 ## colbar.js
+- v272: `cbAct(id,'s')` siempre `ok` · `cbTap('s',id)` · casilla «Cambiar a esta colonia» (icono `pin`; solo con `mp`, colonia propia y `id!==SP`): `selPlanet(id)` y, con el mapa abierto, `mpRef()`; en la colonia actual `cbCard` dice «Colonia actual» en vez de «Colonizado»
 - `cbAct(id,k)` · S.known,S.cs,S.mis,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/colonizar, g ir a la colonia, a abandonar colonia (v229: solo en colonias que no son el Hogar; roja, o gris con «No puedes abandonarla con misiones en curso hacia ella»), c cancelar): mismas condiciones y motivos que los botones anteriores de `mapView` · → rbM,need,rcOff
 - `cbSq(ic,s,k,id,lb)` · casilla de 44 px (estilos `RBS` de raidbar.js) · `cbTap(k,id)` · casilla tocada: verde → `exOpen`/`cvOpen` o `selPlanet`+`go('b')`; roja → `rcOpen` (o, en la casilla `a`, `abOpen(id)` de actions.js, sin cambiar la colonia seleccionada); amarilla o gris → `toast` con el motivo
 - `cbLn(id)` · línea de estado de altura fija: «Colonizado» o «Explorando/Colonizando/Volviendo · tiempo» (`data-end`, lo repinta `tick`)
@@ -686,6 +688,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v266: `GUIDE` · las páginas «Colonia: construir» (acordeones Planeta / Luna y pastillas de la vista de colonia) y «Rebelión y sucesos» (vista Luna y base lunar) ganan texto sin cifras
 - v267: `GUIDE` · las páginas «Puerto: explorar y colonizar» e «Imperio: el panel de control» mencionan los artefactos y el Archivo, sin cifras
 - v268: `GUIDE` · esas dos páginas dicen que el Archivo se abre desde el icono de la cabecera (entre las recompensas y la guía), sin cifras
+- v273: `GUIDE` · «Puerto: explorar y colonizar» explica el cambio de colonia en el mapa (casilla o pulsación larga), el aro de la colonia actual y la línea de alcance, sin cifras
 - v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
 
 ## scroll.js
