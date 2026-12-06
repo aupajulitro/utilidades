@@ -79,7 +79,7 @@ Dirección de dependencias: `util/state/data/rules` no llaman a nada de arriba. 
 
 v275: `engine`→`dmArr` en `advance` y `map`→`dmSm` (solo en ejecución); la sumisión se resuelve al llegar y `dmDone` solo devuelve la flota.
 
-v276: `godmode`→`dmForce` (dominion; solo en ejecución).
+v276: `godmode`→`dmForce` (dominion; solo en ejecución); v278: `godmode`→`dmAdv` (dominion; solo en ejecución).
 
 ## Convenciones técnicas que no se pueden romper
 - Cientos de `onclick="fn(...)"` inline → toda función llamada desde HTML debe ser **global** (declaración top-level). Nada de ES modules ni `type="module"`.

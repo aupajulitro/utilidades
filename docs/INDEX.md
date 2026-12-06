@@ -318,6 +318,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v219: `GME` añade `ivw` «Victoria sobre la incursión»; `gmEv('ivw')` · S.iv · sin incursión activa avisa; si no, vacía `S.iv.pts`, reprograma `S.iv.ne` (`LVP.iv[0]` s) y llama a `ivEnd` (invasion.js)
 
 - v260: el botón `mn` de `gmEv` también sortea la mina lunar (`p.mr`)
+- v278: `GME` añade `sa` «Adelantar títeres 12 h»; `gmEv('sa')` llama a `dmAdv(12)` (avisa si no hay títeres)
 - v267: `GME` añade `af` «Hallazgo de artefacto»; `gmEv('af')` · S.af · da un artefacto que falte con `afDrop(1)` (sin tirar la probabilidad), lo anota en el historial (`x`/`exp`) y avisa con `toast`; si ya están los 12, avisa en la ventana
 
 ## raids.js
@@ -347,6 +348,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v277: `dmPay(now,dt)` · S.sm,S.ru · R(Hogar) · cobra el tributo de los títeres por el tramo avanzado (desde su sumisión como mucho, con el nivel de la mitad del tramo), sin pasar de `capN` · → dmTr,capN,R
 
 - v275: `dmArr(m)` · S.sm,S.cx,S.hist · resuelve la sumisión al llegar la flota (la llama `advance`), pone `m.rs=1` y deja en `m.f`/`m.n` las supervivientes; `dmDone` con `sb` solo devuelve la flota (antes la resolvía). `rbSq` pinta el icono con `currentColor`; `rbLn` dice «Volviendo» tras `rs`; `mpSvg` y `rbCard(u,1)` marcan los títeres con `puppet`
+
+- v278: `dmAdv(h)` · S.sm · solo modo dios: resta `h` horas a `S.sm[..].t` de todos los títeres y devuelve cuántos; sube sus niveles y el tributo sin cobro retroactivo (`dmPay` limita el tramo a `dt`)
 
 - v276: `dmForce(k)` · S.sm,S.av,S.cx · solo modo dios: `sm` somete el puesto explorado más cercano que cumpla la contigüidad; `av` levanta un puesto de avanzada en la zona construible más cercana; devuelve el nombre o ''. `GME` añade `sm` y `av`
 
@@ -725,6 +728,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v267: `GUIDE` · las páginas «Puerto: explorar y colonizar» e «Imperio: el panel de control» mencionan los artefactos y el Archivo, sin cifras
 - v268: `GUIDE` · esas dos páginas dicen que el Archivo se abre desde el icono de la cabecera (entre las recompensas y la guía), sin cifras
 - v273: `GUIDE` · «Puerto: explorar y colonizar» explica el cambio de colonia en el mapa (casilla o pulsación larga), el aro de la colonia actual y la línea de alcance, sin cifras
+- v278: `GUIDE` · «Puerto: saqueos» añade un párrafo sin cifras: el títere crece solo, paga tributo, dónde se ve su ficha y que el puesto de avanzada no produce
 - v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
 
 ## scroll.js

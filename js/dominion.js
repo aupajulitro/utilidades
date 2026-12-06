@@ -48,6 +48,8 @@ if(!m.rs)dmArr(m);const fl=mFl(m);rdTy().forEach(x=>{o.fl[x]=(o.fl[x]||0)+(fl[x]
 /* Modo dios (v276): somete (`sm`) o levanta un puesto de avanzada (`av`) en el objetivo válido más cercano, sin flota ni coste; devuelve su nombre o '' */
 function dmForce(k){const g=fgGeo();if(k==='sm'){const u=S.ru.filter(r=>S.rk.includes(r.id)&&!dmSm(r.id)&&(g.of[r.id]==null||!dmCan(g.of[r.id]))).sort((a,b)=>a.dist-b.dist)[0];if(!u)return'';S.sm=S.sm||{};S.sm['p'+u.id]={t:Date.now()};S.cx=S.cx.filter(c=>c.from!==u.id);return U(u.id).name}
 const i=g.z.map((z,i)=>i).filter(i=>dmCand(i)&&!dmCan(i)).sort((a,b)=>g.z[a].dist-g.z[b].dist)[0];if(i==null)return'';S.av=S.av||{};S.av['z'+i]=Date.now();return g.z[i].name}
+/* Modo dios (v278): adelanta `h` horas la sumisión de todos los títeres (resta tiempo a `S.sm[..].t`) para ver subir niveles y tributo sin esperar; devuelve cuántos */
+function dmAdv(h){let n=0;for(const k in S.sm||{}){S.sm[k].t-=h*36e5;n++}return n}
 /* v277: tributo de los títeres al Hogar (o a la red) por los `dt` segundos avanzados, sin pasar del almacén; cada uno cuenta como mucho desde su sumisión y con el nivel de la mitad del tramo. La llama `advance` */
 function dmPay(now,dt){const h=S.cs[0],r=R(h);S.ru.forEach(u=>{const s=S.sm&&S.sm['p'+u.id];if(!s)return;const sec=Math.min(dt,(now-s.t)/1000);if(!(sec>0))return;
 dmTr(u,s.t,now-sec*500).forEach((v,i)=>{const k='mcg'[i],c=capN(h,k);if(r[k]<c)r[k]=Math.min(c,r[k]+v*sec)})})}
