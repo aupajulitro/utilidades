@@ -26,7 +26,7 @@ if(Math.random()<LVP.po.pa){p.pir=1;p.t=m.end;const q=poU(m.to),tx=`¡Emboscada!
 const k=p.k,e=S.tech.s||0;let tx;
 if(k==='ano'){const mn=LVP.an[0]+LVP.an[1]*e;S.bo=Math.max(S.bo||0,Date.now()+mn*6e4);tx=`Exploración de ${u.name} completada: +${LVT.p(LVP.bo)} % de producción en todas las colonias durante ${fmtT(mn*60)}.`}
 else{const mn=k==='rui'?LVP.rn[0]+LVP.rn[1]*e:LVP.po.mn[0]+LVP.po.mn[1]*e,w=LVP.po.rw[k],g={};for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(Ho,i)*60*mn*w[i],capN(Ho,c)-R(Ho)[c])));R(Ho)[c]+=g[c]}tx=`Exploración de ${u.name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
-rm();histAdd('x',m.to,tx,0,k);evShow(k,null,tx);return}
+if(k==='ano'||k==='rui')tx+=' '+afDrop();tx=tx.trim();rm();histAdd('x',m.to,tx,0,k);evShow(k,null,tx);return}
 const fl=mFl(m);
 if(m.rs){back(fl);const l=m.rs;if((l.m||0)+(l.c||0)+(l.g||0)>0){for(const c of 'mcg')R(Ho)[c]+=l[c]||0;toast(`Tu flota vuelve a casa con el botín: ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`,null,'r')}return}
 if(!p){back(fl);toast('El puesto pirata ya no está: tu flota vuelve',null,'f');return}

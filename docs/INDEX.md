@@ -34,6 +34,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v258: `LVP.sb` = [[10,.1],[50,.2],[100,.3],[1000,.4]] (tamaño del lote y reducción de tiempo por nivel de la tecnología `j`) · `T.j` «Producción en serie» (b {m:300,c:250,g:120}, f 2, máx. 4) y `TGR` Expansión con `j`
 - v263: `LVP.lu` = [3,1,.5,.25,1] (puntos extra de la mina lunar, anillos extra del muelle, fracción del robo que frena el búnker, preaviso extra del radar, huecos extra de investigación del laboratorio lunar) · `B` gana n Mina lunar, e Muelle lunar, b Búnker lunar, i Radar lunar y j Laboratorio lunar (`lu:1`, máx. 1, f 1) y `LUK` = sus claves; `BT` con sus tiempos
 - v265: `LVP.ta` = [2, 1800, .2] (factor del acelerador temporal, duración en segundos y probabilidad de que un hallazgo de recursos lo dé; `advance`, `evento`, `statsTmp`)
+- v267: `LVP.af` = [.2,.02,.03,.04,.04] (probabilidad de que una ruina o anomalía explorada deje un artefacto y, por pieza, bono de producción, reducción del tiempo de investigación, bono de defensa y de botín; `afDrop`, `afN`)
 
 ## rules.js
 - `tB(k,L,p)`
@@ -87,6 +88,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v258: `sbN()` · S.tech · tamaños de lote que se pueden elegir (`[1]` más los `LVP.sb` desbloqueados por el nivel de `j`) · `sbD(n)` reducción de tiempo del lote de `n` · `sbC(c,n)` coste `c` × `n` · `tSn(t,p,n)` segundos de un lote de `n` naves: `max(5, round(n·tS(t,p)·(1−sbD(n))))` (con `n`=1, `tS`) · `TDEP.j` = Flotas coordinadas (`m`) del mismo nivel
 - v263: `RQ` devuelve solo `Luna` para un edificio `lu` sin luna · `reqTxt` no les pone «Máx. nivel» y dice «Solo en colonias con luna» · `lmP` suma `LVP.lu[0]` con Mina lunar (`lv(p,'n')`) · `lmB` suma `LVP.lu[1]` con Muelle lunar (`'e'`) · `dfS` no cuenta los `lu` · `rqN(p)` = `RQN` + `LVP.lu[4]` con Laboratorio lunar (`'j'`)
+- v267: `afN(f)` · S.af · piezas de la familia `f` (0 producción, 1 investigación, 2 defensa, 3 botín) · `prod` × (1+`LVP.af[1]`·`afN(0)`) · `tT` × (1−`LVP.af[2]`·`afN(1)`) · `dfD` × (1+`LVP.af[3]`·`afN(2)`) · `rdLoot` multiplica el botín máximo y la capacidad de carga por 1+`LVP.af[4]`·`afN(3)`
 
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
@@ -283,6 +285,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v263: `norm` pone a 0 las claves `LUK` (n, e, b, i, j) de `p.b`
 - v265: `prep` pone `S.ta` (`+S.ta||0`)
+- v267: `prep` pone `S.af` (enteros 0-11 sin repetir; `[]` por defecto)
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -305,6 +308,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v219: `GME` añade `ivw` «Victoria sobre la incursión»; `gmEv('ivw')` · S.iv · sin incursión activa avisa; si no, vacía `S.iv.pts`, reprograma `S.iv.ne` (`LVP.iv[0]` s) y llama a `ivEnd` (invasion.js)
 
 - v260: el botón `mn` de `gmEv` también sortea la mina lunar (`p.mr`)
+- v267: `GME` añade `af` «Hallazgo de artefacto»; `gmEv('af')` · S.af · da un artefacto que falte con `afDrop(1)` (sin tirar la probabilidad), lo anota en el historial (`x`/`exp`) y avisa con `toast`; si ya están los 12, avisa en la ventana
+
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
 - `MR`
@@ -377,6 +382,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v249: `statsFl` ya no cuenta suministros ni escolta de `k:'s'`; la tabla de naves no usa `SUC` (el modelo `s` ya no existe)
 - v254 (v255: tabla en vez de lista): `statsByCol()` · S.cs · p.fl · desplegable «Reparto por colonia» al final de la tarjeta Naves (solo con 2 o más colonias): tabla con una fila por colonia, una columna por modelo con naves en casa en alguna colonia (`SH[t].n`), «·» si 0 y fila final «En casa» con totales; lo añade `statsShips` bajo la tabla · `statsFt()` · abre o cierra en sitio (sin repintar) · `statsFo` (variable de módulo, no se guarda; `statsLive` la respeta al repintar cada 2 s)
 - v265: `statsTmp` añade la línea «Acelerador temporal (×N)» (icono `clock`, tiempo restante de `S.ta`) y una frase en la nota
+- v267: `statsBody` añade `afCard()` (relics.js) entre Mejoras temporales y Naves
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -629,6 +635,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `poCard(u)` · ficha del punto: imagen del evento (`evInn`, con `prg`/`mpDur` si hay misión), nombre, distancia y zona, dificultad (o Defensa si es puesto pirata), descripción de alto fijo, casillas y línea de estado · `poView()` · S.po · lista de fichas con una línea de introducción, ordenada por antigüedad ('' si no hay); la añade `mapView` al final de Colonización · → evInn,prg,mpDur,fgGeo,exDf,rdDef,gly
 - v222: `poArr(m)` · S.po,S.mis,S.ev,S.hist · la llama `advance` al llegar la flota a un puesto pirata: pone `m.rs` ({m,c,g} y, si hay éxito, `x,y,d,nm` del punto); éxito (`rdPct`): quita el punto (`poClean`), guarda el botín `rdLoot` en `m.rs`, `histAdd('r',…,'rai')` y `toast`; fallo: quita las pérdidas de `m.f`/`m.n` (`rdLost`) y el punto sigue; sin el punto, `toast` y la flota vuelve · `poDone(m)` con `m.rs`: devuelve la flota y suma el botín al Hogar con `toast` · `poU`/`poXY` usan la copia `m.rs.{x,y,d,nm}` de la misión que vuelve cuando el punto ya no existe
 - v238: `poDone` devuelve exploradores y flota a `mOr(m).fl`; el estado de las casillas usa `selFl()`; el botín sigue al Hogar
+- v267: `poDone` (exploración con éxito de ruinas o anomalías) añade a su texto la frase de `afDrop()` si cae un artefacto, antes de `histAdd` y `evShow`
 
 ## places.js
 - `PGA` · grupos abiertos `{clave:true}` (i lugares de interés, u sin explorar, s saqueos, c colonizados, k sin colonizar); no se guarda; `view` (ui-views.js) lo vacía al pintar cualquier pestaña o sub-pestaña que no sea Puerto → Lugares, así se entra siempre con todo cerrado
@@ -636,6 +643,11 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `pgView()` · S.u,S.ru,S.po,S.known,S.cs,S.mis,S.tech,S.fleet · contenido de Puerto → Lugares (v231: ya no hay líneas de alcance ni de flota encima, y «Sin descubrir: N» ya no se muestra): los grupos, por este orden y solo si no están vacíos, con «Alcance actual: N» y «Misiones: x/y» a la derecha de la cabecera (y «Colonias: x/y» en colonizados y sin colonizar): lugares de interés (`poView`, `tabVis('m')`), planetas sin explorar, saqueos (`rbCard(u,1)`, `tabVis('r')`), planetas colonizados (los de `P(id)`; el Hogar entra desde v245) y planetas sin colonizar (conocidos y no colonizados) (`cbCard(u,1)`, `tabVis('m')`); cada uno por distancia · → tabVis,fgVis,P,cbCard,rbCard,poView,pgAcc,gly
 
 - v245: `pgView` incluye el Hogar en «Planetas colonizados» (`!u.id||fgVis(u.id)`; antes `u.id&&…`): su ficha no lleva «Abandonar» y, siendo la colonia seleccionada, tampoco «Enviar flota»
+## relics.js
+- `AF` · las 12 piezas `{n,d}` (nombre y texto de ambientación, a aprobar; ids 0-11) · `AFE` · las 4 familias `{n,g,c,t(n)}` (nombre, icono de `GLY`, color y texto del efecto con `n` piezas, con cifras de `LVP.af`): 0 Producción, 1 Investigación, 2 Defensa, 3 Botín; la pieza `i` es de la familia ⌊i/3⌋
+- `afDrop(f)` · S.af · si `f` es falso, con probabilidad `LVP.af[0]`; elige al azar una pieza que falte, la añade a `S.af`, pone `dirty` y devuelve la frase «Entre los restos hallas un artefacto: X (efecto).»; '' si no cae o ya están las 12; con `f` (modo dios) no tira la probabilidad · la llaman `poDone` y `gmEv`
+- `afCard()` · S.af · tarjeta de Estadísticas: «Archivo de artefactos N/12», barra y efectos activos, con el botón «Abrir el Archivo» · `afOpen()` · S.af · ventana sobre `#md` con las 4 familias (n/3, efecto) y sus piezas (nombre y texto si están conseguidas, «Sin descubrir» si no), con «Cerrar»; solo lectura · → gly,afN,closeM
+
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
 - `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rq,p.rqq,p.sq,p.bq,p.sqq · obras, reparaciones, investigaciones, naves y misiones llevan su imagen (`bic`, `tic`, `sic`, en `.qi` de 52 px) en lugar del icono: en curso con `prg` (`tB`/`tT`/`tS`, `repT`, `mpDur` en misiones), en cola oscurecida y sin progreso; las misiones usan la imagen de una tecnología (explorar → Espionaje `s`, colonizar → Colonización `c`, saquear → Rutas de saqueo `r`) o de la nave de suministros (`sic('s')`); las de vuelta (`k:'b'`) usan la de su tipo original (`m.w`) sin progreso, porque no se conoce su duración total · → goTo,mTx,spTx,exTx,prg,bic,tic,sic,tB,tT,tS,repT,mpDur
@@ -668,6 +680,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v264: `GUIDE` · la página «Astillero: naves» añade un párrafo (sin cifras) sobre la casilla «×N» y los lotes de Producción en serie
 
 - v266: `GUIDE` · las páginas «Colonia: construir» (acordeones Planeta / Luna y pastillas de la vista de colonia) y «Rebelión y sucesos» (vista Luna y base lunar) ganan texto sin cifras
+- v267: `GUIDE` · las páginas «Puerto: explorar y colonizar» e «Imperio: el panel de control» mencionan los artefactos y el Archivo, sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
