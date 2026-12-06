@@ -686,6 +686,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v266: `GUIDE` · las páginas «Colonia: construir» (acordeones Planeta / Luna y pastillas de la vista de colonia) y «Rebelión y sucesos» (vista Luna y base lunar) ganan texto sin cifras
 - v267: `GUIDE` · las páginas «Puerto: explorar y colonizar» e «Imperio: el panel de control» mencionan los artefactos y el Archivo, sin cifras
 - v268: `GUIDE` · esas dos páginas dicen que el Archivo se abre desde el icono de la cabecera (entre las recompensas y la guía), sin cifras
+- v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
