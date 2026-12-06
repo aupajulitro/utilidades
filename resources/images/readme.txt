@@ -154,3 +154,17 @@ Flat vector game icon, single centered object, bold simple shapes, soft rim ligh
 
 Id	Evento	Motivo
 moon (nueva)	Luna	A grey cratered moon seen from a colony, with a faint amber glow of a mining outpost on its surface.
+
+LUNA img/moon/
+
+Id	Nombre	Motivo
+moonbg (nueva)	Fondo de la vista Luna	Large grey cratered moon surface seen from above, soft light, no object on it. Excepción: cuadrada y grande (p. ej. 512×512), no 128×128
+
+EDIFICIOS LUNARES (una copia en img/buildings/ y otra en img/city/, 128×128; ambas pueden ser la misma imagen)
+
+Id	Nombre	Motivo
+n (nueva)	Mina lunar	Lunar mining rig with a drill tower on grey regolith
+e (nueva)	Muelle lunar	Launch rail pier with a small ship ready to lift off
+b (nueva)	Búnker lunar	Half-buried armored dome bunker with a heavy door
+i (nueva)	Radar lunar	Radar dish pointing at the sky on a small base
+j (nueva)	Laboratorio lunar	Compact dome laboratory with a flask-shaped antenna
