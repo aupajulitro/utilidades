@@ -31,18 +31,23 @@ clearInterval(DMT);DMT=setInterval(()=>{const e=$('#dmc');if(!e){clearInterval(D
 /* Acción real: paga el coste de R(colonia seleccionada), gasta el colonizador y lanza la misión `k:'c'` con `av:1` a la zona */
 function dmAvGo(i){const to=1000+i,w=dmAvWhy(i);if(w){toast(w);return}const p=P(SP),c=dmCo(i);if(!afford(R(p),c)){toast('Faltan recursos para el puesto de avanzada');dmAvOpen(i);return}
 const r=R(p);for(const k in c)r[k]-=c[k];selFl().c--;S.mis.push({k:'c',to,n:1,pr:exPc('c',to,1),end:Date.now()+travT(to,SP)*1000,res:{...c},o:SP,av:1});toast('Colonizador en camino a '+fgGeo().z[i].name+' ('+fmtT(travT(to,SP))+')');change()}
-/* Llegada de una misión de someter (`sb`) o de puesto de avanzada (`av`); la llama `done` de engine.js. Sin tocar S.rd, S.wr ni S.cnt */
+/* v275: la sumisión se resuelve al llegar la flota al puesto (la llama `advance`); `m.rs` la marca resuelta y la vuelta solo trae las naves */
+function dmArr(m){const u=U(m.to),fl=mFl(m);let tx;m.rs=1;
+if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to))tx=`${u.name}: ya no se puede someter; la flota vuelve`;
+else if(Math.random()<rdPct(fl,u)){S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end-travT(m.to,mOr(m).id)*1000)};S.cx=S.cx.filter(c=>c.from!==m.to);tx=`${u.name} se somete y pasa a ser un puesto títere: ya no es saqueable ni ataca`}
+else{const lo={},left={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));left[x]=n-lo[x]});m.f=left;m.n=rdN(left);const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);tx=`Sumisión fallida en ${u.name}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.')}
+histAdd('r',m.to,tx,0,'rai');toast(tx,null,'r')}
+/* Llegada de una misión de puesto de avanzada (`av`) o vuelta de una de someter (`sb`); la llama `done` de engine.js. Sin tocar S.rd, S.wr ni S.cnt */
 function dmDone(m){const u=U(m.to),o=mOr(m);let tx;
 if(m.av){const i=m.to-1000,nm=(fgGeo().z[i]||u).name,bk=()=>{let w='';if(m.res){for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}return w};S.av=S.av||{};
 if(dmHas(i)){o.fl.c+=m.n||1;tx=`${nm} ya tiene un puesto de avanzada`+bk()}
 else if(Math.random()<m.pr){S.av['z'+i]=m.end;tx=`Puesto de avanzada construido en ${nm}: la zona queda dominada`}
 else tx=`Puesto de avanzada fallido en ${nm}: se pierde el colonizador`+bk();
 histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
-const fl=mFl(m),back=()=>rdTy().forEach(x=>{o.fl[x]=(o.fl[x]||0)+(fl[x]||0)});
-if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to)){back();tx=`${u.name}: ya no se puede someter; la flota vuelve`}
-else if(Math.random()<rdPct(fl,u)){back();S.sm=S.sm||{};S.sm['p'+m.to]={t:m.end};S.cx=S.cx.filter(c=>c.from!==m.to);tx=`${u.name} se somete y pasa a ser un puesto títere: ya no es saqueable ni ataca`}
-else{const lo={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));o.fl[x]=(o.fl[x]||0)+n-lo[x]});const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);tx=`Sumisión fallida en ${u.name}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.')}
-histAdd('r',m.to,tx,0,'rai');toast(tx,null,'r')}
+if(!m.rs)dmArr(m);const fl=mFl(m);rdTy().forEach(x=>{o.fl[x]=(o.fl[x]||0)+(fl[x]||0)});toast(`La flota vuelve de ${u.name}`,null,'r')}
+/* Modo dios (v276): somete (`sm`) o levanta un puesto de avanzada (`av`) en el objetivo válido más cercano, sin flota ni coste; devuelve su nombre o '' */
+function dmForce(k){const g=fgGeo();if(k==='sm'){const u=S.ru.filter(r=>S.rk.includes(r.id)&&!dmSm(r.id)&&(g.of[r.id]==null||!dmCan(g.of[r.id]))).sort((a,b)=>a.dist-b.dist)[0];if(!u)return'';S.sm=S.sm||{};S.sm['p'+u.id]={t:Date.now()};S.cx=S.cx.filter(c=>c.from!==u.id);return U(u.id).name}
+const i=g.z.map((z,i)=>i).filter(i=>dmCand(i)&&!dmCan(i)).sort((a,b)=>g.z[a].dist-g.z[b].dist)[0];if(i==null)return'';S.av=S.av||{};S.av['z'+i]=Date.now();return g.z[i].name}
 /* Mapa: insignia del puesto de avanzada en el centro de la zona (id tocable 4000 + nº de zona; la pinta mpSvg), su panel y el panel de una zona donde se puede construir */
 const DMD=[["Una torre de señales y unos módulos presurizados sostienen la bandera de tu imperio.","Un pequeño puerto de amarre y varios depósitos blindados guardan el puesto.","Antenas, generadores y una pista improvisada forman la base."],["Desde aquí tus naves vigilan el sector con calma.","Los viajeros de la zona ya saben a quién pertenece este cielo.","Cada patrulla que sale de aquí amplía un poco más tus fronteras."]];
 const dmDs=i=>DMD.map((a,k)=>a[rbH(i,k+9)%a.length]).join(' ');
