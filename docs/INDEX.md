@@ -667,6 +667,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v264: `GUIDE` · la página «Astillero: naves» añade un párrafo (sin cifras) sobre la casilla «×N» y los lotes de Producción en serie
 
+- v266: `GUIDE` · las páginas «Colonia: construir» (acordeones Planeta / Luna y pastillas de la vista de colonia) y «Rebelión y sucesos» (vista Luna y base lunar) ganan texto sin cifras
+
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
