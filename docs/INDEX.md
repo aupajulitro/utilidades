@@ -92,6 +92,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v263: `RQ` devuelve solo `Luna` para un edificio `lu` sin luna · `reqTxt` no les pone «Máx. nivel» y dice «Solo en colonias con luna» · `lmP` suma `LVP.lu[0]` con Mina lunar (`lv(p,'n')`) · `lmB` suma `LVP.lu[1]` con Muelle lunar (`'e'`) · `dfS` no cuenta los `lu` · `rqN(p)` = `RQN` + `LVP.lu[4]` con Laboratorio lunar (`'j'`)
 - v267: `afN(f)` · S.af · piezas de la familia `f` (0 producción, 1 investigación, 2 defensa, 3 botín) · `prod` × (1+`LVP.af[1]`·`afN(0)`) · `tT` × (1−`LVP.af[2]`·`afN(1)`) · `dfD` × (1+`LVP.af[3]`·`afN(2)`) · `rdLoot` multiplica el botín máximo y la capacidad de carga por 1+`LVP.af[4]`·`afN(3)`
 
+- v277: `LVP.dm` = [[600,400,200],43200,.2] (coste del puesto de avanzada, segundos por nivel de mina de un títere y fracción de tributo) · rules: `dmLv(u,t,now)` niveles [m,c,g] de un títere · `dmTr(u,t,now)` tributo por segundo [m,c,g]
+
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
@@ -130,6 +132,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v265: `taShift(x)` (ms) resta `x` al `end` de `p.q`, `p.rq`, `p.sq` y de cada misión de `S.mis` (y al `st` de las de vuelta) · `advance(now)` calcula `ov` (segundos del tramo que caen antes de `S.ta`), `xt` = `ov`×(`LVP.ta[0]`−1) y `dp` = `dt`+`xt`: la producción (colonias y red) usa `dp` en vez de `dt`, y si `xt` > 0 llama a `taShift`; no toca `S.ne`, `S.nv`, `S.pn`, `S.iv.ne`, `dt` de los ataques ni `S.sh`/`S.bo`/`p.st`
 
 - v274: `done(m)` deriva las misiones con `m.sb` (someter un puesto rival) o `m.av` (puesto de avanzada) a `dmDone` (dominion.js) justo después de la rama de los puntos de interés; nada más cambia
+
+- v277: `advance` llama a `dmPay(now,dt)` (dominion.js) justo antes de `phTake`
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -339,6 +343,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `dmCo(i)` coste del puesto de avanzada de la zona `i` (`LVP.dm[0]` × anillos de la zona) · `dmAvWhy(i)` motivo por el que no se puede construir ('' si se puede) · `dmCs(i)` coste en HTML con `lack` en rojo y «en (tiempo)» · `dmAvOpen(i)` · modal de confirmación con `cfOpen` (viaje, % de éxito con `exPc`, coste que repinta `DMT` cada segundo) · `dmAvGo(i)` · R(origen),p.fl,S.mis · acción real: paga el coste, gasta el colonizador y lanza `{k:'c',to:1000+i,n:1,pr,end,res,o,av:1}`
 - `dmDone(m)` · S.sm,S.av,S.cx,S.mis,p.fl,R(origen) · llegada de una misión `sb`: sin puesto o ya títere, la flota vuelve; éxito (`rdPct`): la flota vuelve, `S.sm['p'+id]={t}` y se quitan sus `S.cx`; fallo: pérdidas como un saqueo (`rdLost`); y de una `av`: éxito con `m.pr` → `S.av['z'+i]`; fallo → vuelven los recursos y se pierde el colonizador; anota `histAdd` (`r`/`rai` y `x`/`col`) y `toast`; no toca `S.rd`, `S.wr` ni `S.cnt`
 - `dmBd(z,i)` · insignia SVG del puesto de avanzada en el centro de la zona (id tocable 4000 + `i`; desplazada 30 si la zona tiene rasgo) · `dmPn(i)` panel inferior del mapa del puesto de avanzada (foto `dmIm`, descripción `dmDs`) · `dmZp(zid)` panel de una zona construible (botón «Construir puesto de avanzada · motivo») que `mpPanel` añade al de rasgo de zona
+
+- v277: `dmPay(now,dt)` · S.sm,S.ru · R(Hogar) · cobra el tributo de los títeres por el tramo avanzado (desde su sumisión como mucho, con el nivel de la mitad del tramo), sin pasar de `capN` · → dmTr,capN,R
 
 - v275: `dmArr(m)` · S.sm,S.cx,S.hist · resuelve la sumisión al llegar la flota (la llama `advance`), pone `m.rs=1` y deja en `m.f`/`m.n` las supervivientes; `dmDone` con `sb` solo devuelve la flota (antes la resolvía). `rbSq` pinta el icono con `currentColor`; `rbLn` dice «Volviendo» tras `rs`; `mpSvg` y `rbCard(u,1)` marcan los títeres con `puppet`
 
@@ -643,6 +649,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `rbAct` lee `selFl()` (naves de la colonia seleccionada)
 
 - v274: `rbAct` gana la casilla `s` («Someter», icono `puppet`; `dmSbWhy`) y marca saquear, diplomacia y tributo como «Es un puesto títere»; `rbTap` abre `openRaid(id,1)`; `rbLn` dice «Sometiendo»; `rbCard` pone «Títere» junto a la distancia, «—» en Desgaste y Contraataque y no pinta las casillas de saquear, diplomacia, tributo y someter en un puesto sometido
+
+- v277: en un puesto sometido, `rbCard` cambia Defensa, Desgaste y Contraataque por nivel/máximo y tributo por hora de cada mina, y `rbLn` (sin misión) dice a dónde va el tributo y cuándo suben · → dmLv,dmTr
 
 ## colbar.js
 - v272: `cbAct(id,'s')` siempre `ok` · `cbTap('s',id)` · casilla «Cambiar a esta colonia» (icono `pin`; solo con `mp`, colonia propia y `id!==SP`): `selPlanet(id)` y, con el mapa abierto, `mpRef()`; en la colonia actual `cbCard` dice «Colonia actual» en vez de «Colonizado»

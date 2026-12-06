@@ -102,3 +102,5 @@ v276: `godmode`→`dmForce` (dominion; solo en ejecución).
 
 ## Zonas sensibles (reglas y compatibilidad)
 `data.js`, `rules.js`, `engine.js`, `norm`/`prep` en `storage.js` y los textos de juego. Se tocan solo si lo pedido lo requiere, avisando antes de qué cambia exactamente; el resto debe quedar idéntico.
+
+v277: `engine`→`dmPay` (dominion; solo en ejecución); `dominion` escribe además los recursos del Hogar o la red (tributo); las fórmulas `dmLv`/`dmTr` están en rules y las usan también `raidbar`.
