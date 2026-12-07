@@ -337,6 +337,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v267: `GME` añade `af` «Hallazgo de artefacto»; `gmEv('af')` · S.af · da un artefacto que falte con `afDrop(1)` (sin tirar la probabilidad), lo anota en el historial (`x`/`exp`) y avisa con `toast`; si ya están los 12, avisa en la ventana
 
 - v284: `GME` añade `cu` «Llenar la cultura»; `gmEv('cu')` · S.cu · lo pone en `cuCap()` (avisa si ya está al tope)
+- v289: `GME` añade `c1` «Bajar el control de las zonas a 1» y `c10` «Subir el control de las zonas a 10»; `gmEv` · S.ct · pone `v` (1 o `LVP.ct[0]`) en cada entrada existente de `S.ct` (con `c1`, además adelanta `t` un paso de `LVP.ct[1]` para que `ctRun` evalúe en el siguiente avance); avisa si no hay zonas con títeres
 
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
@@ -768,6 +769,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
 
 - v286: `GUIDE` · «Puerto: saqueos» añade que la cultura también sale de los edificios de los títeres y que «Invertir» permite levantar universidad, ocio y parque, sin cifras
+- v289: `GUIDE` · «Puerto: saqueos» explica el control de zona, la relación de los títeres y la rebelión; «Imperio: el panel de control» dice que la tarjeta Títeres muestra control y relación, sin cifras
 - v284: `GUIDE` · «Puerto: saqueos» explica la cultura (origen, gasto, devolución y tope) e «Imperio: el panel de control» menciona la tarjeta Cultura, sin cifras
 
 ## scroll.js
