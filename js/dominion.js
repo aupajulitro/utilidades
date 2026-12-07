@@ -104,15 +104,12 @@ function ctRev(i,us){const nm=fgGeo().z[i].name,m=us.length>1;us.forEach(u=>{del
 const tx=`${nm} se rebela: pierdes ${us.length} puesto${m?'s':''} títere y lo invertido en ${m?'ellos':'él'}. Tendrás que volver a someter${m?'los':'lo'}, pagando cultura.`;histAdd('r',us[0].id,tx,0,'rai');toast(tx,null,'r');dirty=true}
 function dmPay(now,dt){ctRun(now);const h=S.cs[0],r=R(h);S.ru.forEach(u=>{const s=S.sm&&S.sm['p'+u.id];if(!s)return;const sec=Math.min(dt,(now-s.t)/1000);if(!(sec>0))return;
 dmTr(u,s.t,now-sec*500).forEach((v,i)=>{const k='mcg'[i],c=capN(h,k);if(r[k]<c)r[k]=Math.min(c,r[k]+v*sec)})})}
-/* v290: control de zona en el mapa (solo lectura): títeres de una zona, balance diario, insignia tocable y panel */
+/* v290: control de zona en el mapa (solo lectura): títeres de una zona, balance diario e insignia (v292: no se toca) */
 const ctUs=i=>S.ru.filter(u=>dmSm(u.id)&&fgGeo().of[u.id]===i),ctHas=i=>ctUs(i).length>0;
 const ctDl=us=>us.reduce((a,u)=>a+dmRl(u.id),0),ctSg=d=>d>0?'+'+d:d<0?'−'+(-d):'0';
 const ctCl=v=>v>=7?'#5be3b0':semC(v,7,4);
-function ctBd(z,i){if(!ctHas(i))return'';const v=ctZ(i),c=ctCl(v),id=z.id;
-return`<g data-pid="${id}" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.c[1].toFixed(1)}"><rect x="-23" y="-42" width="46" height="18" rx="9" fill="#0d1523" fill-opacity=".92" stroke="${MPS===id?'#fff':c}" stroke-width="1.5"/><text x="0" y="-29" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${v}/${LVP.ct[0]}</text></g>`}
-function ctPn(i){const us=ctUs(i);if(!us.length)return'';const v=ctZ(i),d=ctDl(us),e=S.ct&&S.ct['z'+i],nx=e?e.t+LVP.ct[1]*1000:0,
-tx=d>0?(v<LVP.ct[0]?`Sube ${d} al día`:'Al máximo'):d<0?`Baja ${-d} al día`:'Sin cambios';
-return`<div class=card><div class=row><b>Control · ${fgGeo().z[i].name}</b><b style="color:${ctCl(v)}">${v}/${LVP.ct[0]}</b></div><div class=st style="margin-top:4px">${tx}${nx&&d&&(d<0||v<LVP.ct[0])?` · próximo cambio en <span data-end="${nx}">${fmtT(Math.max(0,(nx-Date.now())/1000))}</span>`:''}. Si llega a 0 pierdes todos los títeres de la zona.</div><div style="max-height:96px;overflow-y:auto;margin-top:6px">${us.map(u=>{const r=dmRl(u.id);return`<div class=row><span class=st>${U(u.id).name}</span><span class=st style="color:${semC(r+1,2,1)}">${['mala','neutra','buena'][r+1]} (${ctSg(r)})</span></div>`}).join('')}</div></div>`}
+function ctBd(z,i){if(!ctHas(i))return'';const v=ctZ(i),c=ctCl(v);
+return`<g pointer-events="none" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.c[1].toFixed(1)}"><rect x="-23" y="-42" width="46" height="18" rx="9" fill="#0d1523" fill-opacity=".92" stroke="${c}" stroke-width="1.5"/><text x="0" y="-29" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${v}/${LVP.ct[0]}</text></g>`}
 /* Mapa: insignia del puesto de avanzada en el centro de la zona (id tocable 4000 + nº de zona; la pinta mpSvg), su panel y el panel de una zona donde se puede construir */
 const DMD=[["Una torre de señales y unos módulos presurizados sostienen la bandera de tu imperio.","Un pequeño puerto de amarre y varios depósitos blindados guardan el puesto.","Antenas, generadores y una pista improvisada forman la base."],["Desde aquí tus naves vigilan el sector con calma.","Los viajeros de la zona ya saben a quién pertenece este cielo.","Cada patrulla que sale de aquí amplía un poco más tus fronteras."]];
 const dmDs=i=>DMD.map((a,k)=>a[rbH(i,k+9)%a.length]).join(' ');
