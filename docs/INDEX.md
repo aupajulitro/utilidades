@@ -698,6 +698,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `sqAdd(t)` · «+»: `toast` con el motivo (`sqWhy`) o con «Faltan recursos…» (`afford`), o `ship(t)` (empieza a construir o encola) · → sqWhy,afford,R,toast,ship
 - `sqTap(t,i)` · casilla tocada (`i` = -1 la que se construye, `i` ≥ 0 índice de `p.sqq`; no hace nada si esa casilla ya no es de ese modelo) · → sqAsk · `sqAsk(t,i)` · confirmación con `cfOpen` · → cfOpen,sqCancel · `sqCancel(t,i)` · acción real: `cancelS()` o `cancelSQ(i)` · → cancelS,cancelSQ
 
+- v299: `sqReq(p,t)` · p.b,S.cnt,S.un,S.tech · bloque «Construirla exige:» bajo la fila de casillas (lo añade `sqBar`): chips amarillos con `lvCp` (modelo bloqueado con `shUnT`, que ya lleva su «tienes/llevas»; «Astillero N (tienes M)») o etiqueta verde «✓ Cumple todos los requisitos», en hueco fijo `lvSl(…,1)` (levels.js, solo en ejecución); sin cola llena (la dice el «+»); solo lectura
 - v258: `SQB` (lote elegido por modelo, `{t:n}`; solo de sesión) · `sqN(t)` lote actual (1 si no hay `j` o ya no está disponible) · `sqBn(t)` rota al siguiente lote desbloqueado y repinta (`render`) · `sqBar` pinta, solo con `sbN().length>1`, la casilla «×N» antes del «+» y pone «×N» en las casillas amarilla y de cola de un lote (`min-width` 30 px, mismo alto) · `sqAdd` comprueba el coste del lote y llama a `ship(t,n)` · `sqAsk` dice «este lote de N naves»
 ## raidbar.js
 - `RBS` estilos de casilla (ok verde, off gris, run amarilla, red) · `rbM(id)` · S.mis · misión hacia el puesto `id`
