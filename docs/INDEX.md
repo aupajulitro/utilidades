@@ -343,6 +343,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v284: `GME` añade `cu` «Llenar la cultura»; `gmEv('cu')` · S.cu · lo pone en `cuCap()` (avisa si ya está al tope)
 - v289: `GME` añade `c1` «Bajar el control de las zonas a 1» y `c10` «Subir el control de las zonas a 10»; `gmEv` · S.ct · pone `v` (1 o `LVP.ct[0]`) en cada entrada existente de `S.ct` (con `c1`, además adelanta `t` un paso de `LVP.ct[1]` para que `ctRun` evalúe en el siguiente avance); avisa si no hay zonas con títeres
+- v298: `GME` añade `nt` «Civilizar el planeta más cercano»; `gmEv('nt')` llama a `dmForce('nt')` (avisa si no hay planetas candidatos)
 
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
@@ -385,6 +386,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v294: `dmBd(z,i,zt)` · con `zt` y rasgo en la zona pinta la insignia partida (mitad del icono del rasgo y mitad del puesto, `data-pid` = id de la zona); si no, la del puesto centrada (4000 + zona), sin desplazamiento · `dmZt(zid)` tarjeta única del rasgo (`ZT`, `ztZ`, `ztInfo` de zones.js) y del puesto (`dmIm`, `dmDs`); solo lectura
 - v290: `ctUs(i)` títeres de la zona `i` · `ctHas(i)` ¿tiene alguno? · `ctDl(us)` balance diario · `ctSg(d)` texto con signo · `ctCl(v)` color del control · `ctBd(z,i)` insignia informativa del mapa (v292: no se toca; `ctPn` retirada); solo lectura
+- v298 (modo dios): `dmForce('nt')` civiliza el planeta explorado, sin colonizar y de zona dominada más cercano (sin misión ni cultura)
 - v298: `dmNt(id)` ¿nativo civilizado? · `dmPu()` · S.sm · todos los vasallos (puestos rivales sometidos y nativos) como objetos de `U`; `ctUs`, `ctRun` y `dmPay` los usan (los nativos cuentan en el control de su zona y pagan tributo igual que un títere) · `dmCivZ(id)` ¿zona del planeta dominada? · `dmCivWhy(id)` motivo por el que no se puede civilizar ('' si se puede: colonizable, explorado, zona dominada, hueco de misión, Propulsión, misionero en casa, cultura) · `dmCivOpen(id)` confirmación con `cfOpen` (viaje, éxito `exPc('c')`, coste en cultura repintado por `.dmcu`) · `dmCivGo(id)` · S.cu,S.mis,p.fl · paga la cultura, descuenta el misionero y lanza `{k:'c',to,n:1,pr,end,o,nt:1,cu}` · `dmDone` con `m.nt`: éxito → `S.sm['p'+id]={t,nt:1}`; fallo → se pierde el misionero y vuelve la cultura (`cuBack`); `ctRev` dice «vasallos» si hay nativos entre los perdidos
 
 ## diplomacy.js
@@ -806,6 +808,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v291: `GUIDE` · «Puerto: saqueos» e «Imperio: el panel de control» presentan el control como algo de la zona (insignia en el mapa, desplegable por zona), sin cifras
 - v295: `GUIDE` · «Puerto: explorar y colonizar» explica la insignia partida de rasgo y puesto de avanzada y la tarjeta única, sin cifras
 - v297: `GUIDE` · «Puerto: saqueos» dice que el títere se distingue por su color azul (ya no por la marioneta), sin cifras
+- v298: `GUIDE` · «Astillero: naves» nombra al misionero y «Puerto: saqueos» explica los nativos civilizados (Civilizar, Pueblos civilizados, Invertir, control de zona y asimilar), sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
