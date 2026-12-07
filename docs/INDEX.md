@@ -780,6 +780,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v289: `GUIDE` · «Puerto: saqueos» explica el control de zona, la relación de los títeres y la rebelión; «Imperio: el panel de control» dice que la tarjeta Títeres muestra control y relación, sin cifras
 - v284: `GUIDE` · «Puerto: saqueos» explica la cultura (origen, gasto, devolución y tope) e «Imperio: el panel de control» menciona la tarjeta Cultura, sin cifras
 
+- v291: `GUIDE` · «Puerto: saqueos» e «Imperio: el panel de control» presentan el control como algo de la zona (insignia tocable en el mapa, desplegable por zona), sin cifras
+
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
