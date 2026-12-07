@@ -124,3 +124,5 @@ v289: `godmode`→`LVP` y escribe `S.ct` (botones `c1` y `c10`: control de las z
 v290: control de zona en la interfaz (solo lectura): `map`→`ctBd` (dominion); `raidbar`→`ctSg` (dominion); `stats`→`ctDl`, `ctSg`, `ctCl` (dominion), `ctZ` (rules), `fgGeo` (solo en ejecución).
 
 v293: la cabecera muestra la cultura: `render`→`cuCo` (dominion; solo en ejecución); `render` ya no usa `AF` (solo `afOpen`).
+
+v294: insignia partida de rasgo y puesto de avanzada: `dominion`→`ZT`, `ztZ`, `ztR`, `ztInfo` (zones.js) en `dmBd`/`dmZt`; `zones`→`dmHas` (dominion) en `ztBd`; `map`→`dmZt` (solo en ejecución).

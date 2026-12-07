@@ -54,7 +54,7 @@ let s=`<svg id=mpsvg viewBox="${-MPH} ${-MPH} ${2*MPH} ${2*MPH}" onpointerdown="
 s+=mpBg();const g=FGON?fgGeo():null,rv=g?fgRv():null;let zb='',gb='';
 if(g){s+=`<defs><pattern id="fgp" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="14" height="14" fill="#070c18"/><rect width="5" height="14" fill="#0d1628"/></pattern></defs>`;
 const dz=dmZ();g.z.forEach((z,i)=>{const d='M'+z.po.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z',sl=MPS===z.id;
-if(rv.has(i))zb+=(MPF.zt?ztBd(z,i):'')+ivBd(z,i,d)+dmBd(z,i)+ctBd(z,i);
+if(rv.has(i))zb+=(MPF.zt?ztBd(z,i):'')+ivBd(z,i,d)+dmBd(z,i,MPF.zt)+ctBd(z,i);
 if(rv.has(i)&&dz.dom.has(i)&&!sl){const b=dmBr(i,dz.dom);if(b){const cv=ctZ(i);gb+=`<path d="${b}" fill="none" stroke="${cv>=7?'#5be3b0':semC(cv,7,4)}" stroke-opacity=".95" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"/>`}}
 s+=rv.has(i)?`<path d="${d}" fill="#13233f" fill-opacity=".35" ${dmCand(i)?`data-pid="${z.id}" `:''}stroke="${sl?'#fff':'#4a6aa3'}" stroke-opacity=".6" stroke-width="${sl?2.5:1.5}" vector-effect="non-scaling-stroke" pointer-events="${dmCand(i)?'all':'none'}"/>`:`<path data-pid="${z.id}" d="${d}" fill="url(#fgp)" stroke="${sl?'#fff':'#4a5d85'}" stroke-width="${sl?2.5:1.5}" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`})}
 for(let d=1;d<=MPM+Math.ceil(Math.hypot(cx,cy)/MPR);d++)s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${d*MPR}" fill="none" stroke="#2a3b5e" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><text data-t="1" data-x="${(cx+3).toFixed(1)}" data-y="${(cy-d*MPR-3).toFixed(1)}" font-size="12" fill="#5b6d92">${d}</text>`;
@@ -77,7 +77,7 @@ return`<div class=card><div class=pl>${gly('shipm',34,MPK[m.k])}<div><b>${b?'Vol
 function mpPanel(){if(MPN!==null){const m=mpMis(MPN);if(m)return mpShip(m)}if(MPS!==null&&MPS>=4000&&MPS<5000)return dmPn(MPS-4000);const u=MPS!==null&&U(MPS);if(!u)return'';
 if(u.iv)return ivPn(u);
 if(u.po)return poPn(u);
-if(u.zn&&fgIs(u.id))return(ztZ(u.id)?ztPn(u.id):'')+dmZp(u.id);
+if(u.zn&&fgIs(u.id))return dmHas(u.id-1000)&&ztZ(u.id)?dmZt(u.id):(ztZ(u.id)?ztPn(u.id):'')+dmZp(u.id);
 if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u,SP),secs=travT(u.id,SP),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':'';
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">${off?`Explorar zona · ${off}`:`Explorar zona (${fmtT(secs)})`}</button>${bm?rcEx(bm):''}</div></div>`}
 return u.id>=100?rbCard(u,1):cbCard(u,1)}
@@ -89,7 +89,7 @@ o.innerHTML=`<div id=mpmap>${mpSvg()}</div><div class=mph><div class=mpi id=mpin
 MPQ=mpSg();mpApply();if(!MPT)MPT=setInterval(mpLive,1000)}
 function mpClose(){const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null;clearTimeout(MPL)}
 /* Repinta mapa, panel y línea de estado sin tocar el zoom. */
-function mpRef(){if(MPS!==null&&MPS>=1000&&MPS<2000&&fgIs(MPS)&&!ztZ(MPS)&&!dmCand(MPS-1000))MPS=null;if(MPS!==null&&MPS>=2000&&MPS<3000&&!ivHas(MPS))MPS=null;if(MPS!==null&&MPS>=3000&&MPS<4000&&!poHas(MPS))MPS=null;if(MPN!==null&&!mpMis(MPN))MPN=null;if(MPS!==null&&mpPh(MPS))MPS=null;const a=$('#mpmap'),b=$('#mpan'),c=$('#mpin');if(!a)return;a.innerHTML=mpSvg();b.innerHTML=mpPanel();c.textContent=mpIn();mpApply()}
+function mpRef(){if(MPS!==null&&MPS>=4000&&MPS<5000&&MPF.zt&&ztR(MPS-4000))MPS-=3000;else if(MPS!==null&&MPS>=1000&&MPS<2000&&!MPF.zt&&dmHas(MPS-1000)&&ztR(MPS-1000))MPS+=3000;if(MPS!==null&&MPS>=1000&&MPS<2000&&fgIs(MPS)&&!ztZ(MPS)&&!dmCand(MPS-1000))MPS=null;if(MPS!==null&&MPS>=2000&&MPS<3000&&!ivHas(MPS))MPS=null;if(MPS!==null&&MPS>=3000&&MPS<4000&&!poHas(MPS))MPS=null;if(MPN!==null&&!mpMis(MPN))MPN=null;if(MPS!==null&&mpPh(MPS))MPS=null;const a=$('#mpmap'),b=$('#mpan'),c=$('#mpin');if(!a)return;a.innerHTML=mpSvg();b.innerHTML=mpPanel();c.textContent=mpIn();mpApply()}
 /* Cada segundo mueve las naves de las misiones en vuelo, pone los tiempos del panel y repinta si han cambiado misiones, flota o planetas (sin modal encima ni gesto en curso); se para solo cuando el mapa se cierra. */
 function mpLive(){if(!$('#mpo')){clearInterval(MPT);MPT=0;return}if(!S){mpClose();return}const n=Date.now();
 S.mis.forEach(m=>{const e=$('#mpd'+m.to+'_'+m.end),d=mpDot(m,n);if(e&&d)mpSh(e,d)});

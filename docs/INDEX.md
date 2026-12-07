@@ -378,6 +378,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v288: `ctRun(now)` · S.ct,S.sm,S.ru · cada 24 h (máx. 2 pasos) suma al control de cada zona con títeres la relación de estos (`dmRl`), crea la entrada en 10 y borra las de zonas sin títeres; con control 0 llama a `ctRev(i,us)` (borra los títeres de la zona y su entrada, `histAdd` `r`/`rai`, `toast`, `dirty`); `dmPay` la llama al empezar · `dmIvUpd` muestra la relación (`#dmif`) y el tributo con `ctM`
 - v285: `dmIvMb(x)` · niveles que aún caben en el edificio `x` del modal · `dmIvWhy` dice «Todo al máximo» si minas y edificios están al tope · `dmIvCo(id,q,b)` suma el coste de los niveles de Universidad, Centro de ocio y Parque (`dmBc`) · `dmIvOpen` añade una fila por edificio con hueco y las líneas `#dmid` (edificios) y `#dmie` (cultura por hora de este títere) · `dmIvGo(id,q,b)` · S.sm,R(Hogar) · paga y suma a `S.sm[..].b`
 
+- v294: `dmBd(z,i,zt)` · con `zt` y rasgo en la zona pinta la insignia partida (mitad del icono del rasgo y mitad del puesto, `data-pid` = id de la zona); si no, la del puesto centrada (4000 + zona), sin desplazamiento · `dmZt(zid)` tarjeta única del rasgo (`ZT`, `ztZ`, `ztInfo` de zones.js) y del puesto (`dmIm`, `dmDs`); solo lectura
 - v290: `ctUs(i)` títeres de la zona `i` · `ctHas(i)` ¿tiene alguno? · `ctDl(us)` balance diario · `ctSg(d)` texto con signo · `ctCl(v)` color del control · `ctBd(z,i)` insignia informativa del mapa (v292: no se toca; `ctPn` retirada); solo lectura
 
 ## diplomacy.js
@@ -568,6 +569,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `ztIm(k,s)` · imagen del rasgo o, si falta, su icono, en un recuadro de `s` px · `ztTg(id)` · etiqueta tocable « · icono Nombre» (abre `ztInfo`) si la zona del planeta o puesto está desvelada y tiene rasgo, si no ''; la usan `mapView`, `raidView` y `mpPanel` · `ztLn(id)` · línea compacta de Colonia «icono + nombre del rasgo + ⓘ» (v183; el efecto sale al tocarla, en `ztInfo`) si la zona de la colonia tiene rasgo, si no '' (la pinta `view`)
 - `ztBd(z,i)` · insignia SVG tocable (`data-pid` = id de la zona, `data-t` para que `mpApply` la escale) en el centro de una zona desvelada con rasgo: círculo con el icono y el nombre; la pinta `mpSvg` · `ztPn(zid)` · panel inferior del mapa de esa zona: nombre, efecto y botón «Ver rasgo»; lo devuelve `mpPanel`
 - `ztInfo(k)` · tarjeta del rasgo sobre `infoOpen` de info.js: imagen o icono, nombre, texto, «Efecto» y «Zonas descubiertas con este rasgo» (nombres de las zonas desveladas con él) · → fgGeo,fgRv,infoOpen,infoBx,ztIm
+- v294: `ztBd(z,i)` devuelve '' si la zona tiene puesto de avanzada (`dmHas`; lo pinta la insignia partida de `dmBd`)
 ## invasion.js
 - `ivOn()` · S.iv · ¿hay incursión activa? · `ivHas(id)` · ¿existe el punto de incursión con ese id (2000 + zona)? · `ivNm(z)` nombre de la zona `z` (`fgZ(1000+z)`) · `ivU(id)` · punto de incursión como «planeta» para `U` (`{…fgZ, id, name:'Incursión · Zona N', zn:0, iv:1}`)
 - `ivB(id,i)` · S.iv · multiplicador de producción de la colonia `id`: `1 − LVP.iv[4]` si su zona (`fgGeo().of[id]`) tiene un punto activo, 1 si no; lo usa `prod` de rules · `ivIc(p)` icono `alien` si `ivB(p.id,0)<1` (lo usa `statsBody`) · `ivTop()` icono con el nº de puntos en la cabecera, tocable (`histOpen`; lo pinta `render`)
@@ -612,6 +614,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `mpPh(id)` oculta los ids ≥ 4000 si ya no existe el puesto (`dmHas`) y la selección de una zona desvelada solo se oculta con «Rasgos» apagado si tiene rasgo · `mpXY(id)` resuelve 4000 + zona con el centro de la zona · `mpSvg` calcula `dmZ()`: el borde de las zonas dominadas es verde y grueso, las zonas construibles (`dmCand`) son tocables (`data-pid` = id de zona) y añade `dmBd` tras `ivBd` · `mpPanel` devuelve `dmPn` para ids 4000+ y, en una zona desvelada, el panel de rasgo (si lo hay) más `dmZp` · `mpRef` no suelta una zona construible ni los ids 4000+ · `mpSg` incluye `S.sm` y `S.av` · `mpShip` dice «Construyendo puesto» en las misiones `av`
 
 - v290/v292: `mpSvg` pinta `ctBd`; las zonas con títeres no se tocan
+- v294: `mpSvg` llama a `dmBd(z,i,MPF.zt)` y `ztBd` no pinta si hay puesto; `mpPanel` devuelve `dmZt` en una zona con rasgo y puesto; `mpRef` pasa `MPS` de 1000+zona a 4000+zona (y al revés) al apagar o encender «Rasgos»
 
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
