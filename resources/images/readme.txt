@@ -10,7 +10,7 @@ f	Fragata	Combate pesado (poder 2, menos carga)	medium warship with armored hull
 k	Carguero	Casi sin combate, mucha carga (800)	wide boxy freighter spaceship with large stacked cargo containers clamped to its hull, weak engines
 a	Acorazado	La más poderosa (poder 4)	huge battleship with thick armor plating, multiple turrets along the hull and a glowing amber reactor core
 s	Nave de suministros	Lleva recursos entre colonias	medium transport ship with three glowing resource tanks (amber, cyan, violet) mounted along its sides
-
+m	Misionero	A small gentle starship with a cross-shaped prow, a sprout emblem on the hull and open cargo of seeds and books
 
 TECNOLOGIAS img/researchs:
 
