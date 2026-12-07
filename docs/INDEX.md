@@ -378,7 +378,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v288: `ctRun(now)` · S.ct,S.sm,S.ru · cada 24 h (máx. 2 pasos) suma al control de cada zona con títeres la relación de estos (`dmRl`), crea la entrada en 10 y borra las de zonas sin títeres; con control 0 llama a `ctRev(i,us)` (borra los títeres de la zona y su entrada, `histAdd` `r`/`rai`, `toast`, `dirty`); `dmPay` la llama al empezar · `dmIvUpd` muestra la relación (`#dmif`) y el tributo con `ctM`
 - v285: `dmIvMb(x)` · niveles que aún caben en el edificio `x` del modal · `dmIvWhy` dice «Todo al máximo» si minas y edificios están al tope · `dmIvCo(id,q,b)` suma el coste de los niveles de Universidad, Centro de ocio y Parque (`dmBc`) · `dmIvOpen` añade una fila por edificio con hueco y las líneas `#dmid` (edificios) y `#dmie` (cultura por hora de este títere) · `dmIvGo(id,q,b)` · S.sm,R(Hogar) · paga y suma a `S.sm[..].b`
 
-- v290: `ctUs(i)` títeres de la zona `i` · `ctHas(i)` ¿tiene alguno? · `ctDl(us)` balance diario · `ctSg(d)` texto con signo · `ctCl(v)` color del control · `ctBd(z,i)` insignia del mapa (`data-pid` = id de zona) · `ctPn(i)` panel de control de la zona; solo lectura
+- v290: `ctUs(i)` títeres de la zona `i` · `ctHas(i)` ¿tiene alguno? · `ctDl(us)` balance diario · `ctSg(d)` texto con signo · `ctCl(v)` color del control · `ctBd(z,i)` insignia informativa del mapa (v292: no se toca; `ctPn` retirada); solo lectura
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -609,7 +609,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v282: `mpSvg`: las zonas dominadas ya no pintan su polígono en verde; acumula en `gb` los trazos de `dmBr` (borde verde grueso solo en la frontera del imperio; no en la zona seleccionada, que lleva su contorno blanco) y los añade con `s+=gb+zb` tras anillos, alcance y líneas de misiones
 - v274: `mpPh(id)` oculta los ids ≥ 4000 si ya no existe el puesto (`dmHas`) y la selección de una zona desvelada solo se oculta con «Rasgos» apagado si tiene rasgo · `mpXY(id)` resuelve 4000 + zona con el centro de la zona · `mpSvg` calcula `dmZ()`: el borde de las zonas dominadas es verde y grueso, las zonas construibles (`dmCand`) son tocables (`data-pid` = id de zona) y añade `dmBd` tras `ivBd` · `mpPanel` devuelve `dmPn` para ids 4000+ y, en una zona desvelada, el panel de rasgo (si lo hay) más `dmZp` · `mpRef` no suelta una zona construible ni los ids 4000+ · `mpSg` incluye `S.sm` y `S.av` · `mpShip` dice «Construyendo puesto» en las misiones `av`
 
-- v290: `mpSvg` pinta `ctBd` y hace tocables las zonas con títeres; `mpPanel` antepone `ctPn`; `mpRef` y `mpPh` no sueltan su selección
+- v290/v292: `mpSvg` pinta `ctBd`; las zonas con títeres no se tocan
 
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
@@ -780,7 +780,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v289: `GUIDE` · «Puerto: saqueos» explica el control de zona, la relación de los títeres y la rebelión; «Imperio: el panel de control» dice que la tarjeta Títeres muestra control y relación, sin cifras
 - v284: `GUIDE` · «Puerto: saqueos» explica la cultura (origen, gasto, devolución y tope) e «Imperio: el panel de control» menciona la tarjeta Cultura, sin cifras
 
-- v291: `GUIDE` · «Puerto: saqueos» e «Imperio: el panel de control» presentan el control como algo de la zona (insignia tocable en el mapa, desplegable por zona), sin cifras
+- v291: `GUIDE` · «Puerto: saqueos» e «Imperio: el panel de control» presentan el control como algo de la zona (insignia en el mapa, desplegable por zona), sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`

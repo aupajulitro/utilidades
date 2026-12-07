@@ -121,4 +121,4 @@ v288: control de zona y rebelión de los títeres (fase 2 y última del plan «C
 
 v289: `godmode`→`LVP` y escribe `S.ct` (botones `c1` y `c10`: control de las zonas con títeres; solo en ejecución, nada nuevo en `S`).
 
-v290: control de zona en la interfaz (solo lectura): `map`→`ctHas`, `ctBd`, `ctPn` (dominion); `raidbar`→`ctSg` (dominion); `stats`→`ctDl`, `ctSg`, `ctCl` (dominion), `ctZ` (rules), `fgGeo` (solo en ejecución).
+v290: control de zona en la interfaz (solo lectura): `map`→`ctBd` (dominion); `raidbar`→`ctSg` (dominion); `stats`→`ctDl`, `ctSg`, `ctCl` (dominion), `ctZ` (rules), `fgGeo` (solo en ejecución).
