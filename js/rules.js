@@ -75,8 +75,8 @@ const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>
 /* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */
 const xfCg=f=>Math.round(Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0)*(SH[t].cg||0),0)*(1+LVP.bc*(S.tech.b||0)));
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
-const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:true;
-const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':'';
+const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:t==='m'?(S.tech.c||0)>=2:true;
+const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':t==='m'?`Se desbloquea con Colonización 2 (tienes ${S.tech.c||0})`:'';
 const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
 const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{const p=Math.max(.1,Math.min(.9,(k==='x'?LVP.xb+LVP.xs*(S.tech.s||0):LVP.cb+LVP.xs*(S.tech.c||0))-LVP.xd*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
 const exEvP=()=>LVP.ev[0]+LVP.ev[1]*(S.tech.s||0);

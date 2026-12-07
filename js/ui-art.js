@@ -44,6 +44,7 @@ o:`<path d="M6 40h36"/><path d="M12 40V28M22 40V20M32 40V14"/><path d="M10 20l10
 j:`<rect x="6" y="14" width="10" height="12" rx="2"/><rect x="19" y="14" width="10" height="12" rx="2"/><rect x="32" y="14" width="10" height="12" rx="2"/><path d="M4 32h40M10 38h4M22 38h4M34 38h4"/>`,
 z:`<circle cx="16" cy="32" r="8"/><path d="M26 22L42 6M30 6h12v12"/>`};
 const SI={e:`<path d="M24 4l6 14v16l-6 6-6-6V18z"/><circle cx="24" cy="20" r="2.5"/><path d="M18 30l-8 6M30 30l8 6"/>`,
+m:`<path d="M24 5l7 12v16l-7 9-7-9V17z"/><path d="M24 14v16M18 22h12"/><path d="M17 33l-8 7M31 33l8 7"/>`,
 c:`<rect x="14" y="10" width="20" height="26" rx="5"/><path d="M14 28l-8 10M34 28l8 10M20 36v6M28 36v6M18 18h12M18 24h12"/>`,
 r:`<path d="M24 6l16 34-16-8-16 8z"/><path d="M24 14v18"/>`,
 f:`<path d="M24 4l8 14v14l-8 10-8-10V18z"/><path d="M16 28l-8 8M32 28l8 8M24 14v16"/>`,

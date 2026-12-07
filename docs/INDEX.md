@@ -38,6 +38,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v267: `LVP.af` = [.2,.02,.03,.04,.04] (probabilidad de que una ruina o anomalía explorada deje un artefacto y, por pieza, bono de producción, reducción del tiempo de investigación, bono de defensa y de botín; `afDrop`, `afN`)
 
 - v274: `LVP.dm` = [[600,400,200]] (metal, cristal y gas por anillo de distancia de la zona de un puesto de avanzada; `dmCo` de dominion.js)
+- v298: `SH.m` Misionero (b {m:200,c:150,g:80}, Astillero 2, sin carga) y `ST.m` = 90; texto de ambientación en `INLS.m` (info.js), a aprobar
 
 ## rules.js
 - `tB(k,L,p)`
@@ -100,6 +101,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v283: rules: `cuRate()` · S.cs · cultura por hora · `cuCoN(n)` coste con `n` zonas dominadas
 - v288: `LVP.ct` = [10,86400,2,4] (control máximo, segundos por paso, pasos máximos por evaluación, niveles de mina por nivel de Parque/Ocio) · rules: `ctZ(i)` control de la zona `i` (10 si no hay entrada) · `ctV(id)` el de la zona de un puesto · `ctM(id)` fracción del tributo (control ÷ máximo; `dmTr` la aplica) · `dmRqN(n)` Parque+Ocio que pide un títere con `n` niveles de mina · `dmRq(id)` lo que pide hoy · `dmRh(id)` lo que tiene (Ocio + Parque) · `dmRl(id)` relación (-1 mala, 0 neutra, 1 buena)
 - v285: rules: `dmBl(id)` · S.sm · niveles {u,o,k} comprados en el títere `id` · `dmCuB(b)` cultura por hora de unos niveles (`LVP.cu`) · `cuRateP()` · S.sm · cultura por hora de todos los títeres (la suma `cuRate`) · `dmBc(x,L)` coste de subir el edificio `x` (u, o, k) del nivel `L` al siguiente: `cost` de `B[x]` × `LVP.dm[3]`
+- v298: `shUn('m')` exige Colonización 2 y `shUnT('m')` lo dice con «(tienes N)»; sin otras fórmulas nuevas (el éxito de civilizar es `exPc('c')` y el coste en cultura `cuCo`)
 
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
@@ -143,6 +145,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v277: `advance` llama a `dmPay(now,dt)` (dominion.js) justo antes de `phTake`
 
 - v283: `advance` llama a `cuPay(dt)` (dominion.js) tras la producción, con `dt` (sin el acelerador temporal)
+- v298: `done(m)` deriva también las misiones con `m.nt` a `dmDone`; en una colonización con éxito sobre un planeta con entrada `S.sm[..].nt` (asimilar) borra esa entrada y lo dice en el aviso y el historial
 
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
@@ -255,6 +258,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v245: `rcFind`, `rcEx` y `rcOpen` aceptan los traslados (`k:'t'`; `RCK.t` «traslado»; texto «Vuelven tus … en T»); `recall` crea la vuelta `k:'b'` con `w:'t'` copiando `n`, `f`, `o`; `rcDone` rama `w:'t'`: devuelve `m.f` a `mOr(m).fl` con aviso «La flota ha vuelto de X»
 - v247: `rcDone` rama `w:'s'` ya no suma `m.n` a `p.fl.s`: las naves de suministros se desguazan al volver (aviso) y la escolta vuelve a `mOr(m).fl`
 - v249: eliminados `rcSe`, `rcSp` y la rama `w:'s'` de `rcDone`
+- v298: `recall` copia `nt` a la vuelta; `rcDone` devuelve el misionero a `mOr(m).fl.m` («El misionero ha vuelto de X»); `rcOpen` y el aviso de cancelar dicen «civilización»/«misionero» si `m.nt`
 
 ## transfer.js
 - `XFM` (estado del modal: destino `to`, origen `o`, cantidades por modelo `f`, carga elegida `r {m,c,g}` y `rr`; no se guarda) · `xfN(f)` total de naves de una flota `{modelo:n}` · `xfNm(t,n)` nombre de modelo en singular o plural (`SH[t].pl` si existe) · `xfTx(m)` texto «1 explorador, 3 corsarios» de una misión con `m.f` · `xfTop(m)` modelo con más naves de la misión (la imagen en Colas y Misiones) · `xfRt(r)` texto «900 de metal, 50 de gas» de una carga (v246) · `xfNet(o,d)` ¿origen y destino están los dos en la red? (v246; entonces no hay carga)
@@ -311,6 +315,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `prep` pone `S.sm` (objetos `{t}` solo de puestos de `S.ru`) y `S.av` (números > 0 con clave `z<n>`); `{}` por defecto
 
 - v283: `prep` pone `S.cu` (número ≥ 0; 0 por defecto)
+- v298: `norm` pone también `p.fl.m` (0); `prep` conserva en `S.sm` las entradas de planetas (`id` < 100, no colonizados) con `nt:1` además de las de puestos rivales (`fu`), con el mismo saneo de `n` y `b`
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
@@ -380,6 +385,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v294: `dmBd(z,i,zt)` · con `zt` y rasgo en la zona pinta la insignia partida (mitad del icono del rasgo y mitad del puesto, `data-pid` = id de la zona); si no, la del puesto centrada (4000 + zona), sin desplazamiento · `dmZt(zid)` tarjeta única del rasgo (`ZT`, `ztZ`, `ztInfo` de zones.js) y del puesto (`dmIm`, `dmDs`); solo lectura
 - v290: `ctUs(i)` títeres de la zona `i` · `ctHas(i)` ¿tiene alguno? · `ctDl(us)` balance diario · `ctSg(d)` texto con signo · `ctCl(v)` color del control · `ctBd(z,i)` insignia informativa del mapa (v292: no se toca; `ctPn` retirada); solo lectura
+- v298: `dmNt(id)` ¿nativo civilizado? · `dmPu()` · S.sm · todos los vasallos (puestos rivales sometidos y nativos) como objetos de `U`; `ctUs`, `ctRun` y `dmPay` los usan (los nativos cuentan en el control de su zona y pagan tributo igual que un títere) · `dmCivZ(id)` ¿zona del planeta dominada? · `dmCivWhy(id)` motivo por el que no se puede civilizar ('' si se puede: colonizable, explorado, zona dominada, hueco de misión, Propulsión, misionero en casa, cultura) · `dmCivOpen(id)` confirmación con `cfOpen` (viaje, éxito `exPc('c')`, coste en cultura repintado por `.dmcu`) · `dmCivGo(id)` · S.cu,S.mis,p.fl · paga la cultura, descuenta el misionero y lanza `{k:'c',to,n:1,pr,end,o,nt:1,cu}` · `dmDone` con `m.nt`: éxito → `S.sm['p'+id]={t,nt:1}`; fallo → se pierde el misionero y vuelve la cultura (`cuBack`); `ctRev` dice «vasallos» si hay nativos entre los perdidos
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -448,6 +454,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v285: `statsCu` añade la fila «De los edificios de tus títeres» (`cuRateP`) y `statsPup` una fila bajo cada títere con Universidad, Ocio, Parque y su cultura si tiene edificios (`dmBl`, `dmCuB`)
 
 - v290: `statsPup` agrupa el desplegable por zona («Por zona») con el control y el balance en la cabecera
+- v298: `statsFl` cuenta `m.n` de las misiones `nt` como Misioneros (no como colonizadores) · `statsPup` usa `dmPu()`, titula «Títeres y pueblos» si hay nativos y pone el icono `native` junto a su nombre
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -481,6 +488,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v258: `INLT.j`, `INET.j` (lotes y reducción de tiempo por nivel) e `INUT.j` (lote que desbloquea el nivel L)
 - v263: `INEB` y `INLB` ganan n, e, b, i, j (efectos con cifras de `LVP.lu`; textos de ambientación a aprobar)
+- v298: `INLS.m` (texto largo, a aprobar) e `infoS` con la línea de éxito del Misionero
 
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
@@ -494,6 +502,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v293: `GLY.culture` (templo) y `GLC.culture` lila `#b9a2ff`, para la cultura en la cabecera
 
 - v274: `GLY.outpost` (bandera sobre una base) y `GLY.puppet` (marioneta), ambos con `GLC` verde `#5be3b0`
+- v298: `GLY.native` (tipi) y `GLC.native` lila `#d6a3ff`
 
 ## ui-art.js
 - `icon(p,c)`
@@ -511,6 +520,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v258: `TI.j` (cadena de montaje: tres cajas sobre una cinta) hasta que exista `img/research/j.webp`
 - v263: `BI` gana n, e, b, i, j (SVG de respaldo; también hacen que `BLD` y `CIT` prueben `img/buildings/<id>.webp` e `img/city/<id>.webp` de los edificios lunares)
+- v298: `SI.m` (SVG de respaldo del Misionero hasta que exista `img/ships/m.webp`)
 
 ## ui-core.js
 - `tabVis(k)` · S.tech · solo condiciona m (Propulsión), r (saqueos), x (comercio) y q (laboratorio), que ahora son sub-pestañas; el resto, siempre visible
@@ -616,6 +626,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v290/v292: `mpSvg` pinta `ctBd`; las zonas con títeres no se tocan
 - v296: `mpSvg` pinta la marca (`mkSh`) y el nombre de cada planeta con los colores de `MKC` (raidbar.js): colonia verde con bolito, puesto rival ámbar con rombo, títere azul acero con bolito, colonizable blanco sin marca; sin la insignia de marioneta
 - v294: `mpSvg` llama a `dmBd(z,i,MPF.zt)` y `ztBd` no pinta si hay puesto; `mpPanel` devuelve `dmZt` en una zona con rasgo y puesto; `mpRef` pasa `MPS` de 1000+zona a 4000+zona (y al revés) al apagar o encender «Rasgos»
+- v298: `mpSvg` pinta los nativos con `mkSh('nat')` y el nombre en `MKC.nat`; `mpShip` dice «Civilizando» (`m.nt`), «Asimilando» o «N misionero(s)»
 
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
@@ -704,6 +715,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v296: `MKC` {col,riv,pup,pla} colores por tipo de planeta y `mkSh(k)` marca (bolito o rombo) en coordenadas 26×26; `rbCard(u,1)` pinta la marca del puesto (rombo ámbar o bolito azul en los títeres, en lugar de la insignia de marioneta) y colorea «Títere» y «Saqueable» con `MKC`
 - v290: la cuarta línea de un títere en `rbCard` es «Relación» y su efecto en la zona (`ctSg`)
+- v298: `MKC.nat` lila `#d6a3ff` y `mkSh('nat')` (cuadrito); arreglo: «Títere» en `rbCard` usa plantilla y aplica `MKC.pup`
 
 ## colbar.js
 - v296: `cbBd(p)` pinta el bolito con `mkSh('col')` y «Colonizado» / «Colonia actual» con `MKC.col` (raidbar.js)
@@ -717,6 +729,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `cbAct` lee `selFl()` (colonizador o explorador de la colonia seleccionada)
 
 - v245: `cbAct(id,k)` casilla `f` (enviar flota; `xfWhy`), `cbTap` abre `xfOpen(id)`, `cbCard` la pinta (icono `ship`) entre ir a la colonia y abandonar, solo si `id!==SP`; la casilla `a` ignora la vuelta de suministros y de traslado, como `abOpen`
+- v298: `cbAct` gana las casillas `n` (Civilizar, icono `native`; `dmCivWhy`) e `i` (Invertir; `dmIvWhy`); `cbTap` las abre (`dmCivOpen`, `dmIvOpen`) y el botón Asimilar de un nativo pasa por `cfOpen` antes de `cvOpen`; `cbCard` de un nativo: marca cuadrada lila (`mkSh('nat')`), «Civilizado», tres minas (nivel/máximo y tributo por hora) y «Relación», casillas Invertir y Asimilar (la Civilizar solo en planetas explorados de zona dominada); `cbLn` usa `rbLn` en un nativo sin misión y dice «Civilizando»/«Asimilando»; las misiones `nt` no cuentan en el hueco de colonias
+
 ## poi.js
 - `PKS` (['ano','rui','res','aba']; la usa `prep`) · `PN` nombres de los cuatro tipos · `PD` descripciones breves (a aprobar)
 - `poU(id)` · S.po · punto de interés como «planeta» para `U` (ids ≥ 3000): `{id,name,dist,rich,dp,po:1,k,pir,z,t}`; `name` = tipo (o «Puesto pirata») + nº; `dp` = `LVP.po.dp` si es puesto pirata (lo suma `rdDef`); si el punto ya no existe devuelve un marcador «Lugar de interés» con `gone:1` · `poXY(id)` · S.po · `[x,y]` en el mapa (lo usa `mpXY`) · `poAmb(now)` · S.po,S.mis · modo dios: convierte en puesto pirata el primer punto sin pirata ni misión en camino (false si no hay) · `poClean()` · S.rl,S.po · borra de `S.rl` las entradas de puntos que ya no existen
@@ -736,6 +750,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v245: `pgView` incluye el Hogar en «Planetas colonizados» (`!u.id||fgVis(u.id)`; antes `u.id&&…`): su ficha no lleva «Abandonar» y, siendo la colonia seleccionada, tampoco «Enviar flota»
 - v274: `pgView` saca los puestos sometidos de Saqueos y los pone en un grupo nuevo, «Puestos sometidos» (clave `m`, icono `puppet`, entre Saqueos y colonizados), con `rbCard(u,1)`
+- v298: `pgView` saca los nativos de «Planetas sin colonizar» y los pone en un grupo nuevo «Pueblos civilizados» (clave `n`, icono `native`, `cbCard(u,1)`) entre Puestos sometidos y Planetas colonizados
 
 ## relics.js
 - `AF` · las 12 piezas `{n,d}` (nombre y texto de ambientación, a aprobar; ids 0-11) · `AFE` · las 4 familias `{n,g,c,t(n)}` (nombre, icono de `GLY`, color y texto del efecto con `n` piezas, con cifras de `LVP.af`): 0 Producción, 1 Investigación, 2 Defensa, 3 Botín; la pieza `i` es de la familia ⌊i/3⌋

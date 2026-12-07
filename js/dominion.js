@@ -3,6 +3,8 @@
  * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `cfOpen`. */
 let DMA=null,DMT=0,DMI=0;{const im=new Image();im.onload=()=>{DMI=1};im.src='img/dominion/outpost.webp'}
 const dmSm=id=>!!(S.sm&&S.sm['p'+id]),dmHas=i=>!!(S.av&&S.av['z'+i]);
+/* v298: nativos civilizados. Viven en `S.sm['p'+id]` (id de planeta < 100) con `nt:1`: son títeres de un planeta colonizable; `dmNt(id)` ¿es nativo civilizado? y `dmPu()` todos los vasallos (puestos rivales sometidos y nativos) como objetos de `U` */
+const dmNt=id=>!!(S.sm&&S.sm['p'+id]&&S.sm['p'+id].nt),dmPu=()=>Object.keys(S.sm||{}).map(k=>U(+k.slice(1))).filter(u=>u&&u.rich);
 /* Zonas contiguas (comparten un tramo de borde en los polígonos de fgGeo): se calcula al leer y se cachea por el objeto de fgGeo; nada se guarda */
 function dmAdj(){const g=fgGeo();if(DMA&&DMA.g===g)return DMA.a;const a=g.z.map(()=>new Set()),
 dp=(p,s,t)=>{const dx=t[0]-s[0],dy=t[1]-s[1],q=Math.max(0,Math.min(1,((p[0]-s[0])*dx+(p[1]-s[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(s[0]+dx*q-p[0],s[1]+dy*q-p[1])};
@@ -53,8 +55,18 @@ if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to))tx=`${u.name}: ya no se puede someter;
 else if(Math.random()<rdPct(fl,u)){S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end-travT(m.to,mOr(m).id)*1000)};S.cx=S.cx.filter(c=>c.from!==m.to);delete m.cu;tx=`${u.name} se somete y pasa a ser un puesto títere: ya no es saqueable ni ataca`}
 else{const lo={},left={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));left[x]=n-lo[x]});m.f=left;m.n=rdN(left);const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);tx=`Sumisión fallida en ${u.name}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.')+cuBack(m)}
 histAdd('r',m.to,tx,0,'rai');toast(tx,null,'r')}
+/* v298: civilizar nativos. Un Misionero (nave `m`) viaja a un planeta colonizable (explorado, no colonizado) de una zona dominada; con éxito (`exPc('c')`) pasa a ser un pueblo civilizado (`S.sm[..]` con `nt:1`, `dmDone`) que se comporta como un títere. Cuesta cultura como una sumisión (`cuCo`; vuelve si falla o se cancela). Asimilarlo es colonizarlo con un colonizador como siempre (engine.js `done` lo quita de `S.sm`) */
+const dmCivZ=id=>{const z=fgGeo().of[id];return z!=null&&dmZ().dom.has(z)};
+function dmCivWhy(id){const u=U(id);if(!u||id<1||id>=100||P(id))return'No es colonizable';if(!S.known.includes(id))return'Explora el planeta primero';if(dmSm(id))return'Ya está civilizado';if(!dmCivZ(id))return'Solo en zonas dominadas';if(S.mis.some(m=>m.to===id))return'Misión en curso';if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(u,SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return(selFl().m||0)<1?'Necesitas un misionero':cuWhy()}
+function dmCivOpen(id){const w=dmCivWhy(id);if(w){toast(w);return}const u=U(id),pc=Math.round(100*exPc('c',id,1));
+cfOpen({t:'Civilizar a los nativos',i:`Envías <b>1 misionero</b> a <b>${u.name}</b> para civilizar a sus nativos: el planeta pasa a ser un pueblo civilizado que, como un puesto títere, produce, te paga tributo y da cultura, con sus minas creciendo solas y la posibilidad de invertir en él. Más adelante podrás asimilarlo y convertirlo en colonia desde cero, perdiendo lo invertido. Viaje ${fmtT(travT(id,SP))}. Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b>. El misionero se gasta al llegar, salga bien o mal.<br>Cultura: <span class=dmcu>${cuLn()}</span> (vuelve si falla)`,g:'Civilizar',f:()=>dmCivGo(id)})}
+function dmCivGo(id){const w=dmCivWhy(id);if(w){toast(w);return}const cu=cuCo();S.cu-=cu;selFl().m--;S.mis.push({k:'c',to:id,n:1,pr:exPc('c',id,1),end:Date.now()+travT(id,SP)*1000,o:SP,nt:1,cu});toast('Misionero en camino a '+U(id).name+' ('+fmtT(travT(id,SP))+')');change()}
 /* Llegada de una misión de puesto de avanzada (`av`) o vuelta de una de someter (`sb`); la llama `done` de engine.js. Sin tocar S.rd, S.wr ni S.cnt */
 function dmDone(m){const u=U(m.to),o=mOr(m);let tx;
+if(m.nt){if(P(m.to)||dmSm(m.to)){o.fl.m=(o.fl.m||0)+(m.n||1);tx=`${u.name} ya no se puede civilizar; el misionero vuelve.`+cuBack(m)}
+else if(Math.random()<m.pr){S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end),nt:1};delete m.cu;tx=`${u.name}: los nativos se civilizan y pasan a ser un pueblo que te paga tributo`}
+else tx=`Civilización fallida en ${u.name}: se pierde el misionero.`+cuBack(m);
+histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
 if(m.av){const i=m.to-1000,nm=(fgGeo().z[i]||u).name,bk=()=>{let w='';if(m.res){for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}return w};S.av=S.av||{};
 if(dmHas(i)){o.fl.c+=m.n||1;tx=`${nm} ya tiene un puesto de avanzada`+bk()+'.'+cuBack(m)}
 else if(Math.random()<m.pr){S.av['z'+i]=m.end;delete m.cu;tx=`Puesto de avanzada construido en ${nm}: la zona queda dominada`}
@@ -93,19 +105,19 @@ for(const x in c)r[x]-=c[x];s.n=(s.n||[0,0,0]).map((x,i)=>x+q[i]);s.b={u:B0.u+b.
 const y=$('#app').scrollTop;change();$('#app').scrollTop=y;if($('#mpo'))mpRef()}
 /* v277: tributo de los títeres al Hogar (o a la red) por los `dt` segundos avanzados, sin pasar del almacén; cada uno cuenta como mucho desde su sumisión y con el nivel de la mitad del tramo. La llama `advance` */
 /* v288: control de zona. Cada zona con títeres lleva `S.ct['z'+i]` = {v,t}: control 0-10 y ms de la última evaluación (empieza en 10). Cada 24 h (como mucho 2 pasos por llamada: 48 h de ausencia) suma la relación de sus títeres (`dmRl`: +1 buena, -1 mala); a 0 la zona se rebela (`ctRev`). La llama `dmPay` */
-function ctRun(now){S.ct=S.ct||{};const g=fgGeo(),zs={};S.ru.forEach(u=>{if(!dmSm(u.id))return;const i=g.of[u.id];if(i!=null)(zs[i]=zs[i]||[]).push(u)});
+function ctRun(now){S.ct=S.ct||{};const g=fgGeo(),zs={};dmPu().forEach(u=>{const i=g.of[u.id];if(i!=null)(zs[i]=zs[i]||[]).push(u)});
 for(const k in S.ct)if(!zs[+k.slice(1)]){delete S.ct[k];dirty=true}
 for(const i in zs){const k='z'+i,p=LVP.ct[1]*1000;let e=S.ct[k];if(!e){S.ct[k]={v:LVP.ct[0],t:now};dirty=true;continue}
 const n=Math.floor((now-e.t)/p);if(n<1)continue;e.t+=n*p;dirty=true;const d=zs[i].reduce((a,u)=>a+dmRl(u.id),0);
 for(let j=Math.min(n,LVP.ct[2]);j>0&&e.v>0;j--)e.v=Math.max(0,Math.min(LVP.ct[0],e.v+d));
 if(e.v<=0)ctRev(+i,zs[i])}}
 /* Rebelión de una zona: sus títeres dejan de serlo (se pierde lo invertido en ellos) y hay que volver a someterlos pagando cultura; el control vuelve a empezar en 10 */
-function ctRev(i,us){const nm=fgGeo().z[i].name,m=us.length>1;us.forEach(u=>{delete S.sm['p'+u.id]});delete S.ct['z'+i];
-const tx=`${nm} se rebela: pierdes ${us.length} puesto${m?'s':''} títere y lo invertido en ${m?'ellos':'él'}. Tendrás que volver a someter${m?'los':'lo'}, pagando cultura.`;histAdd('r',us[0].id,tx,0,'rai');toast(tx,null,'r');dirty=true}
-function dmPay(now,dt){ctRun(now);const h=S.cs[0],r=R(h);S.ru.forEach(u=>{const s=S.sm&&S.sm['p'+u.id];if(!s)return;const sec=Math.min(dt,(now-s.t)/1000);if(!(sec>0))return;
+function ctRev(i,us){const nm=fgGeo().z[i].name,m=us.length>1,nn=us.filter(u=>dmNt(u.id)).length;us.forEach(u=>{delete S.sm['p'+u.id]});delete S.ct['z'+i];
+const tx=nn?`${nm} se rebela: pierdes ${us.length} vasallo${m?'s':''} (puestos títere o pueblos civilizados) y lo invertido en ${m?'ellos':'él'}. Tendrás que recuperar${m?'los':'lo'}, pagando cultura.`:`${nm} se rebela: pierdes ${us.length} puesto${m?'s':''} títere y lo invertido en ${m?'ellos':'él'}. Tendrás que volver a someter${m?'los':'lo'}, pagando cultura.`;histAdd('r',us[0].id,tx,0,'rai');toast(tx,null,'r');dirty=true}
+function dmPay(now,dt){ctRun(now);const h=S.cs[0],r=R(h);dmPu().forEach(u=>{const s=S.sm['p'+u.id];if(!s)return;const sec=Math.min(dt,(now-s.t)/1000);if(!(sec>0))return;
 dmTr(u,s.t,now-sec*500).forEach((v,i)=>{const k='mcg'[i],c=capN(h,k);if(r[k]<c)r[k]=Math.min(c,r[k]+v*sec)})})}
 /* v290: control de zona en el mapa (solo lectura): títeres de una zona, balance diario e insignia (v292: no se toca) */
-const ctUs=i=>S.ru.filter(u=>dmSm(u.id)&&fgGeo().of[u.id]===i),ctHas=i=>ctUs(i).length>0;
+const ctUs=i=>dmPu().filter(u=>fgGeo().of[u.id]===i),ctHas=i=>ctUs(i).length>0;
 const ctDl=us=>us.reduce((a,u)=>a+dmRl(u.id),0),ctSg=d=>d>0?'+'+d:d<0?'−'+(-d):'0';
 const ctCl=v=>v>=7?'#5be3b0':semC(v,7,4);
 function ctBd(z,i){if(!ctHas(i))return'';const v=ctZ(i),c=ctCl(v);

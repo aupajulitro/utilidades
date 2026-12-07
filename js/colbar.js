@@ -5,8 +5,10 @@
 function cbAct(id,k){const u=U(id),kn=S.known.includes(id),bm=rbM(id);
 if(k==='g'||k==='s')return['ok',''];
 if(k==='f'){const w=xfWhy(id);return w?['off',w]:['ok','']}
+if(k==='n'){if(bm)return[bm.nt?'run':'off','Misión en curso'];const w=dmCivWhy(id);return w?['off',w]:['ok','']}
+if(k==='i'){const w=dmIvWhy(id);return w?['off',w]:['ok','']}
 if(k==='a')return S.mis.some(m=>m.to===id&&!(m.k==='b'&&(m.w==='s'||m.w==='t')))?['off','No puedes abandonarla con misiones en curso hacia ella']:['red',''];
-if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u,SP),slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c').length<1+S.tech.c,o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:(kn?selFl().c:selFl().e)<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'';return o?['off',o]:['ok','']}
+if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u,SP),slot=!kn||S.cs.length+S.mis.filter(m=>m.k==='c'&&!m.nt).length<1+S.tech.c,o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:(kn?selFl().c:selFl().e)<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'';return o?['off',o]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}
 function cbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="cbTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22)}</div>`}
 /* Casilla tocada: verde/roja → su acción o modal; amarilla o gris → motivo */
@@ -15,10 +17,13 @@ if(k==='g'){if($('#mpo'))mpClose();selPlanet(id);go('b');return}
 if(k==='s'){if(id!==SP){selPlanet(id);if($('#mpo'))mpRef()}return}
 if(k==='f'){if(s==='ok')xfOpen(id);else toast(w);return}
 if(k==='a'){if(s==='red')abOpen(id);else toast(w);return}
+if(k==='n'){if(s==='ok')dmCivOpen(id);else toast(w);return}
+if(k==='i'){if(s==='ok')dmIvOpen(id);else toast(w);return}
+if(s==='ok'&&dmSm(id)){cfOpen({t:'Asimilar a los nativos',i:`Envías un colonizador para convertir <b>${U(id).name}</b> en una colonia que empieza de cero. Si sale bien, <b>pierdes lo invertido</b> en el pueblo (minas y edificios) y su tributo. Si falla, el pueblo sigue como está. Hace falta un hueco de colonización.`,g:'Elegir colonizador',f:()=>cvOpen(id)});return}
 if(s==='ok'){S.known.includes(id)?cvOpen(id):exOpen(id);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}toast(w)}
 /* Línea de estado de altura fija: misión en curso o «Colonizado» (cuenta atrás con `data-end`, la repinta `tick`) */
-function cbLn(id){if(P(id))return'Colonizado';const bm=rbM(id);return bm?`${{x:'Explorando',c:'Colonizando',b:'Volviendo'}[bm.k]||'En misión'} · <span data-end="${bm.end}"></span>`:''}
+function cbLn(id){if(P(id))return'Colonizado';const bm=rbM(id);if(dmSm(id)&&!bm)return rbLn(id);return bm?`${{x:'Explorando',c:bm.nt?'Civilizando':dmSm(id)?'Asimilando':'Colonizando',b:'Volviendo'}[bm.k]||'En misión'} · <span data-end="${bm.end}"></span>`:''}
 /* Descripción literaria: tres frases (cielo, rareza, cierre) elegidas por hash del id; sin estado, nada se guarda */
 const CBD=[["Un cielo de ceniza cubre llanuras que nadie ha pisado.","Dos lunas pálidas vigilan un horizonte de roca desnuda.","Vientos secos peinan dunas que cambian de forma cada noche.","Un océano helado refleja un sol pequeño y lejano.","Selvas de bruma azul trepan por montañas sin nombre.","Su atmósfera fina tiñe los amaneceres de un rojo antiguo.","Valles de sal brillan bajo un cielo que nunca se apaga.","Grandes cráteres salpican su piel, viejos como la galaxia."],
 ["Los exploradores hablan de ecos que nadie sabe explicar.","En las noches sin luna, el suelo parece susurrar.","Las tormentas llegan sin aviso y se van igual de rápido.","Algo en su silencio invita a quedarse y a olvidar el regreso.","Cicatrices en la roca sugieren que alguien estuvo aquí antes.","Sus mareas, tironeadas por tres lunas, nunca se calman.","La luz de las estrellas llega aquí algo más cálida.","Dicen que sus auroras se ven desde la órbita como cintas vivas."],
@@ -27,11 +32,14 @@ function cbH(id,k){let x=(id*374761393+k*668265263)>>>0;x=Math.imul(x^(x>>>13),1
 function cbDs(id){return CBD.map((a,k)=>a[cbH(id,k)%a.length]).join(' ')}
 /* Punto verde de colonia (abajo a la derecha) e insignias sobre el planeta, como en el mapa: red (cian, arriba a la derecha) y Arca (ámbar, arriba a la izquierda) */
 function cbBd(p){const b=(k,c,x)=>`<span style="position:absolute;top:0;${x}:0;width:22px;height:22px;border-radius:50%;background:#0d1523d9;border:1px solid #2a3b5e;display:flex;align-items:center;justify-content:center">${gly(k,13,c)}</span>`;return`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('col')}</svg>`+(p.nj?b('net','#76d6f2','right'):'')+(arkBn(p)?b('ark','#e8a86a','left'):'')}
-function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),
+function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),nt=dmNt(id),
 dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb),
-zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1');
-return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${MKC.col}">${id===SP?'Colonia actual':'Colonizado'}</b>`:` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${dt(0)}${dt(1)}${dt(2)}</div></div>
+zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1'),
+tl=nt?dmLv(u,S.sm['p'+id].t,Date.now()):0,tv=nt?dmTr(u,S.sm['p'+id].t,Date.now()):0,rl=nt?dmRl(id):0,
+dn=(l,v)=>`<div class=st style="white-space:nowrap;font-size:11px">${l} <b style="font-size:12px">${v}</b></div>`,
+inf=nt?['m','c','g'].map((k,i)=>dn(RN[k],`${tl[i]}/${u.rich[i]} · ${fmt(Math.round(tv[i]*3600))}/h`)).join('')+dn('Relación',`<span style="color:${semC(rl+1,2,1)}">${['mala','neutra','buena'][rl+1]} (${ctSg(rl)} a la zona)</span>`):'';
+return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):mp&&nt?`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('nat')}</svg>`:''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${MKC.col}">${id===SP?'Colonia actual':'Colonizado'}</b>`:nt?` · <b style="color:${MKC.nat}">Civilizado</b>`:` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${nt?inf:dt(0)+dt(1)+dt(2)}</div></div>
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
 ${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>`}
-<div style="display:flex;gap:8px;margin-top:10px">${own?(mp&&id!==SP?sq('s','pin','Cambiar a esta colonia'):'')+sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
+<div style="display:flex;gap:8px;margin-top:10px">${own?(mp&&id!==SP?sq('s','pin','Cambiar a esta colonia'):'')+sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):(nt?sq('i','build','Invertir')+sq('r','planet','Asimilar'):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+(kn&&dmCivZ(id)?sq('n','native','Civilizar'):''))+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${mp&&own?'':cbLn(id)}</div></div>`}

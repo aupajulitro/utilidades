@@ -11,7 +11,7 @@ rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+dist*.35))))})}
 return{t:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
 cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}]}}
 
-function done(m){if(m.k==='b')return rcDone(m);const u=U(m.to);if(m.to>=3000)return poDone(m);if(m.sb||m.av)return dmDone(m);
+function done(m){if(m.k==='b')return rcDone(m);const u=U(m.to);if(m.to>=3000)return poDone(m);if(m.sb||m.av||m.nt)return dmDone(m);
 if(m.k==='x'){const ok=m.n==null||Math.random()<m.pr;if(ok){if(m.to>=1000){if(!S.fg.includes(m.to))S.fg.push(m.to)}else{const kl=m.to>=100?S.rk:S.known;if(!kl.includes(m.to))kl.push(m.to)}}if(m.n==null)mOr(m).fl.e++;EVK='';const ev=ok&&m.n!=null?exEvt(m.to,m.end):'',tx=(ok?(m.to>=1000?fgTx(m.to):'Exploración de '+u.name+' completada'):'Exploración fallida en '+u.name+': se pierde '+(m.n>1?m.n+' exploradores':'el explorador'))+(ev?'. '+ev:'');histAdd('x',m.to,tx,0,ev?EVK:'exp');toast(tx,null,m.to>=100&&m.to<1000?'r':'m')}
 else if(m.k==='r'&&m.to>=2000)ivDone(m);
 else if(m.k==='r'){const fl=mFl(m),ch=rdPct(fl,u),key='p'+m.to,cnt=S.rd[key]||0;
@@ -20,7 +20,7 @@ S.ev=`Saqueo en ${u.name}: botín de ${l.m} de metal, ${l.c} de cristal y ${l.g}
 else{const lo={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));{const f=mOr(m).fl;f[x]=(f[x]||0)+n-lo[x]}});const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);S.ev=`Saqueo fallido en ${u.name}: `+(m.f?(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.'):`pierdes ${lo.r} corsario(s).`);histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r')}}
 else if(m.k==='t')xfDone(m);
 else if(m.n!=null&&Math.random()>=m.pr){let w='';if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}const tx='Colonización fallida en '+u.name+': se pierde '+(m.n>1?m.n+' colonizadores':'el colonizador')+w;histAdd('x',m.to,tx,0,'col');toast(tx,null,'m')}
-else if(S.cs.length<1+S.tech.c){S.cs.push({id:m.to,b:{m:0,c:0,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:150,c:80,g:0}});norm(S.cs[S.cs.length-1]);if(m.res)for(const k in m.res)S.cs[S.cs.length-1].r[k]+=m.res[k];histAdd('x',m.to,'Nueva colonia: '+u.name,0,'col');toast('Nueva colonia: '+u.name,m.to,'b')}
+else if(S.cs.length<1+S.tech.c){S.cs.push({id:m.to,b:{m:0,c:0,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:150,c:80,g:0}});norm(S.cs[S.cs.length-1]);if(m.res)for(const k in m.res)S.cs[S.cs.length-1].r[k]+=m.res[k];{const q=S.sm&&S.sm['p'+m.to],w=q&&q.nt?' (asimilas a sus nativos: empieza de cero)':'';if(w)delete S.sm['p'+m.to];histAdd('x',m.to,'Nueva colonia: '+u.name+w,0,'col');toast('Nueva colonia: '+u.name+w,m.to,'b')}}
 else{mOr(m).fl.c+=m.n||1;let w='';if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}const tx='No hay capacidad para colonizar '+u.name+w;histAdd('x',m.to,tx,0,'col');toast(tx,null,'m')}}
 let SVB=[];
 function visitor(fk){const lvl=S.cs.reduce((a,p)=>a+lv(p,'p'),0);

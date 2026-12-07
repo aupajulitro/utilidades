@@ -57,10 +57,12 @@ z:{n:'Programa de expansión',d:'Abre el bloque Expansión: Propulsión, Coloniz
 const TGR=[{k:'w',n:'Militar',c:'#e8a86a',t:['y','b','a','f','h','r','v']},{k:'o',n:'Economía',c:'#4f93ff',t:['l','q','e','x','n','d']},{k:'z',n:'Expansión',c:'#b07cff',t:['p','c','m','s','i','j']}];
 const SH={e:{n:'Explorador',d:'Revela los recursos de un planeta. Se gasta siempre al llegar, tenga éxito o no.',b:{m:150,c:100,g:40},s:1},
 c:{n:'Colonizador',d:'Funda una colonia en un planeta explorado. Se gasta siempre al llegar, tenga éxito o no.',b:{m:600,c:400,g:250},s:2},
+m:{n:'Misionero',d:'Civiliza a los nativos de un planeta colonizable de una zona dominada: el pueblo pasa a pagarte tributo, a producir y a dar cultura. Se gasta siempre al llegar, tenga éxito o no.',b:{m:200,c:150,g:80},s:2},
+m:{n:'Misionero',d:'Civiliza a los nativos de un planeta colonizable de una zona dominada: el pueblo pasa a pagarte tributo, a producir y a dar cultura. Se gasta siempre al llegar, tenga éxito o no.',b:{m:200,c:150,g:80},s:2},
 r:{n:'Corsario',d:'Nave de combate: saquea planetas explorados y trae botín a tu primera colonia. {s}',b:{m:300,c:200,g:100},s:2,pw:1,cg:300,ls:50},
 f:{n:'Fragata',d:'Nave de combate pesada: más poder y menos pérdidas que el corsario, pero carga menos. {s}',b:{m:600,c:400,g:200},s:2,pw:2,cg:200,ls:40,fm:1},
 k:{n:'Carguero',d:'Casi no combate, pero lleva mucho botín. {s} Puede conseguirse como recompensa al saquear con éxito.',b:{m:500,c:350,g:150},s:2,pw:.5,cg:800,ls:30},
 a:{n:'Acorazado',d:'La nave de saqueo más poderosa. {s}',b:{m:1400,c:950,g:500},s:4,pw:4,cg:600,ls:20}};
 /* Las naves de saqueo (con `pw`) escriben su poder, carga y pérdida base en la descripción desde sus propios campos: el `{s}` de `d` se sustituye aquí. */
 Object.values(SH).forEach(s=>{if(s.pw!==undefined)s.d=s.d.replace('{s}',`Poder ${LVT.n(s.pw)}, carga ${LVT.k(s.cg)}, pérdida base al fallar ${s.ls}%.`)});
-const BT={m:15,c:15,g:15,a:40,s:60,l:60,u:50,d:50,h:60,o:40,k:30,w:40,t:50,p:50,z:40,v:50,r:1800,n:90,e:90,b:100,i:70,j:120},ST={e:30,c:90,r:60,f:90,k:75,a:150,s:75},ef=p=>1+LVP.ee*S.tech.e+LVP.ut*(lv(p,'u')+lv(p,'d'));
+const BT={m:15,c:15,g:15,a:40,s:60,l:60,u:50,d:50,h:60,o:40,k:30,w:40,t:50,p:50,z:40,v:50,r:1800,n:90,e:90,b:100,i:70,j:120},ST={e:30,c:90,m:90,r:60,f:90,k:75,a:150,s:75},ef=p=>1+LVP.ee*S.tech.e+LVP.ut*(lv(p,'u')+lv(p,'d'));

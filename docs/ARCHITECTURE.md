@@ -128,3 +128,5 @@ v293: la cabecera muestra la cultura: `render`→`cuCo` (dominion; solo en ejecu
 v294: insignia partida de rasgo y puesto de avanzada: `dominion`→`ZT`, `ztZ`, `ztR`, `ztInfo` (zones.js) en `dmBd`/`dmZt`; `zones`→`dmHas` (dominion) en `ztBd`; `map`→`dmZt` (solo en ejecución).
 
 v296: colores por tipo de planeta: `map`→`MKC`, `mkSh` (raidbar.js; solo en ejecución) y `colbar`→`MKC`, `mkSh` (raidbar.js se carga antes).
+
+v298: nativos civilizados y Misionero: `dominion`→`dmCivZ`/`dmCivWhy`/`dmCivOpen`/`dmCivGo` y `dmNt`/`dmPu` (vasallos); `ctUs`, `ctRun`, `dmPay` y `stats` recorren `dmPu()` en vez de `S.ru`; `colbar`→`dmCivWhy`, `dmCivOpen`, `dmCivZ`, `dmIvWhy`, `dmIvOpen`, `dmNt`, `rbLn`, `ctSg`, `dmLv`, `dmTr`, `dmRl`, `MKC`, `mkSh` (solo en ejecución); `places`→`dmSm`, `MKC` y `map`→`dmSm` (marca `nat`); `engine`→`dmDone` también con `m.nt`. El Misionero es el modelo `m` de `SH` (data.js), sin cambios de orden de carga ni módulos nuevos.
