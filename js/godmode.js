@@ -1,9 +1,9 @@
 /* godmode.js — Modo dios (solo pruebas, v212): se abre manteniendo pulsada la pastilla del Hogar; contraseña global (hash en Firebase), interruptores (materiales infinitos, obras/investigaciones/naves y viajes instantáneos), forzar sucesos, sumar materiales a la red y volver a ocultar zonas sin colonia (v218).
- * Lee/Escribe: S (recursos, S.net, y lo que escriban evento/visitor/attack al forzarlos; con «Ocultar zonas», una sola vez y tras confirmar: S.fg, S.known, S.rk, S.po, S.iv); Firebase juego_espacial_modo (solo la contraseña, nunca S). Los interruptores viven en variables de módulo: no se guardan.
+ * Lee/Escribe: S (recursos, S.net, S.cu, y lo que escriban evento/visitor/attack al forzarlos; con «Ocultar zonas», una sola vez y tras confirmar: S.fg, S.known, S.rk, S.po, S.iv); Firebase juego_espacial_modo (solo la contraseña, nunca S). Los interruptores viven en variables de módulo: no se guardan.
  * NO debe: guardar nada en S ni en localStorage, definir reglas o fórmulas, ni aparecer en la guía. */
 const GMS={inf:0,ins:0,trv:0},GMB=1e12,GMI=2e5,GMG='background:#26344f;color:var(--tx)';
 const GMO=[['inf','Materiales infinitos'],['ins','Obras, investigaciones y naves instantáneas'],['trv','Viajes instantáneos']];
-const GME=[['storm','Tormenta solar'],['met','Meteorito'],['find','Hallazgo de recursos'],['tech','Hallazgo de tecnología'],['vis','Visitantes'],['rf','Refugiados'],['re0','Ataque rebelde repelido'],['re1','Ataque rebelde con daños'],['cx0','Contraataque rival repelido'],['cx1','Contraataque rival con daños'],['inv','Incursión alienígena'],['ivw','Victoria sobre la incursión'],['po','Señal de interés'],['pa','Emboscada (un punto pasa a puesto pirata)'],['mn','Crear luna (colonia seleccionada)'],['af','Hallazgo de artefacto'],['sm','Someter el puesto más cercano'],['av','Puesto de avanzada más cercano'],['sa','Adelantar títeres 12 h']];
+const GME=[['storm','Tormenta solar'],['met','Meteorito'],['find','Hallazgo de recursos'],['tech','Hallazgo de tecnología'],['vis','Visitantes'],['rf','Refugiados'],['re0','Ataque rebelde repelido'],['re1','Ataque rebelde con daños'],['cx0','Contraataque rival repelido'],['cx1','Contraataque rival con daños'],['inv','Incursión alienígena'],['ivw','Victoria sobre la incursión'],['po','Señal de interés'],['pa','Emboscada (un punto pasa a puesto pirata)'],['mn','Crear luna (colonia seleccionada)'],['af','Hallazgo de artefacto'],['sm','Someter el puesto más cercano'],['av','Puesto de avanzada más cercano'],['sa','Adelantar títeres 12 h'],['cu','Llenar la cultura']];
 let GMU=0,GMH=null,GMT=0,GMF=0,GMX=[0,0];
 const gmOn=()=>GMS.inf||GMS.ins||GMS.trv;
 const gmBd=()=>gmOn()?`<span style="color:#f2c94c">${gly('warn')} Modo dios</span> `:'';
@@ -39,6 +39,7 @@ function gmClamp(){S.cs.forEach(p=>{const r=R(p);for(const k of'mcg')if(r[k]>=GM
 function gmTog(k){if(!GMU||!S||!(k in GMS))return;GMS[k]=GMS[k]?0:1;if(k==='inf'){if(GMS.inf)gmTop();else gmClamp()}gmDraw();change()}
 function gmOff(){if(!GMU||!S)return;const i=GMS.inf;GMS.inf=GMS.ins=GMS.trv=0;if(i)gmClamp();gmDraw();change()}
 function gmEv(k){if(!GMU||!S||!GME.some(e=>e[0]===k))return;if(k==='rf'&&S.rf)return gmNote('Ya hay refugiados pendientes');
+if(k==='cu'){const c=cuCap();if((S.cu||0)>=c)return gmNote('La cultura ya está al tope');S.cu=c;gmNote('Cultura al tope: '+fmt(c));return change()}
 if(k==='sa'){const n=dmAdv(12);if(!n)return gmNote('No tienes puestos títere');gmNote('Títeres adelantados 12 h: '+n);return change()}
 if(k==='sm'||k==='av'){const n=dmForce(k);if(!n)return gmNote(k==='sm'?'No hay puestos explorados al alcance de tus zonas':'No hay zonas descubiertas donde construir');gmNote((k==='sm'?'Sometido: ':'Puesto de avanzada en ')+n);return change()}
 if(k==='vis'||k==='rf')visitor(k);else if(k==='re0'||k==='re1')attack(P(SP),+k[2]);else if(k==='cx0'||k==='cx1')cxHit({from:S.ru[Math.floor(Math.random()*S.ru.length)].id,n:3},+k[2]);

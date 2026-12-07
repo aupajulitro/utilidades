@@ -332,6 +332,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v278: `GME` añade `sa` «Adelantar títeres 12 h»; `gmEv('sa')` llama a `dmAdv(12)` (avisa si no hay títeres)
 - v267: `GME` añade `af` «Hallazgo de artefacto»; `gmEv('af')` · S.af · da un artefacto que falte con `afDrop(1)` (sin tirar la probabilidad), lo anota en el historial (`x`/`exp`) y avisa con `toast`; si ya están los 12, avisa en la ventana
 
+- v284: `GME` añade `cu` «Llenar la cultura»; `gmEv('cu')` · S.cu · lo pone en `cuCap()` (avisa si ya está al tope)
+
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
 - `MR`
@@ -753,6 +755,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v279: `GUIDE` · «Imperio: el panel de control» menciona la tarjeta Títeres de Estadísticas, sin cifras
 - v278: `GUIDE` · «Puerto: saqueos» añade un párrafo sin cifras: el títere crece solo, paga tributo, dónde se ve su ficha y que el puesto de avanzada no produce
 - v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
+
+- v284: `GUIDE` · «Puerto: saqueos» explica la cultura (origen, gasto, devolución y tope) e «Imperio: el panel de control» menciona la tarjeta Cultura, sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
