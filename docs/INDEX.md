@@ -490,6 +490,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v263: `GLY.sun` y `GLC.sun` (ámbar `#e8a86a`), para la pastilla Colonia de la vista de colonia
 - v268: `GLY.relic` (gema facetada) y `GLC.relic` cian `#76d6f2`, para el icono del Archivo de artefactos en la cabecera
 
+- v293: `GLY.culture` (templo) y `GLC.culture` lila `#b9a2ff`, para la cultura en la cabecera
+
 - v274: `GLY.outpost` (bandera sobre una base) y `GLY.puppet` (marioneta), ambos con `GLC` verde `#5be3b0`
 
 ## ui-art.js
@@ -792,7 +794,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `render()` pone o quita la clase `inv` de `<html>` según `ivOn()` y pinta `ivTop()` en la fila del Arca y la red
 
 - v256: `render()` pinta `gly('moon')` en la cabecera, a la derecha de `arkIc(p)`, si `p.mn`; `view` ya no pinta la línea «Esta colonia tiene una luna» de Colonia (ui-views.js)
-- v268: `render()` pinta entre la medalla de recompensas y el 📖 el icono `relic` con el contador `#afn` (N/12, lo pone `tick` con `S.af` y `AF`) y `onclick="afOpen()"` (relics.js)
+- v268: `render()` pinta entre la medalla de recompensas y el 📖 el icono `relic` con `onclick="afOpen()"` (relics.js; sin contador desde v293)
+- v293: `render()` pinta tras el Archivo la cultura (icono `culture` y `#cun`; no se toca) · `tick` · S.cu · escribe «saldo/coste siguiente» en `#cun`, en verde si alcanza · → cuCo,fmt,semC
 - v212: `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`
 
 ## main.js
