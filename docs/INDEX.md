@@ -761,6 +761,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v278: `GUIDE` · «Puerto: saqueos» añade un párrafo sin cifras: el títere crece solo, paga tributo, dónde se ve su ficha y que el puesto de avanzada no produce
 - v271: `GUIDE` · «Rebelión y sucesos» explica el acelerador temporal de los hallazgos de recursos e «Imperio: el panel de control» menciona Mejoras temporales (aceleradores y bonos activos), sin cifras
 
+- v286: `GUIDE` · «Puerto: saqueos» añade que la cultura también sale de los edificios de los títeres y que «Invertir» permite levantar universidad, ocio y parque, sin cifras
 - v284: `GUIDE` · «Puerto: saqueos» explica la cultura (origen, gasto, devolución y tope) e «Imperio: el panel de control» menciona la tarjeta Cultura, sin cifras
 
 ## scroll.js
