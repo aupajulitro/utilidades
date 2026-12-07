@@ -69,10 +69,10 @@ function dmAdv(h){let n=0;for(const k in S.sm||{}){S.sm[k].t-=h*36e5;n++}return 
 /* v285: la inversión admite también niveles de Universidad, Centro de ocio y Parque (`S.sm[..].b`, `dmBl`, `dmBc`, `dmCuB` de rules; dan cultura, `cuRateP`); `dmIvMb`, `dmIvCo(id,q,b)` y `dmIvGo(id,q,b)` los llevan. v280: inversión del jugador: paga niveles de mina de un títere desde el Hogar (o la red); se suman a los que suben por tiempo (`S.sm[..].n`, `dmLv` de rules) con tope `u.rich`. Coste: el de subir tu propia mina ese nivel × `LVP.dm[3]` (`dmIc`). Modal sobre `qtyOpen`, como `dpOpen` de diplomacy.js */
 let DIM=null,DIT=0;
 const dmIvL=id=>dmLv(U(id),S.sm['p'+id].t,Date.now()),dmIvMx=i=>Math.max(0,U(DIM.id).rich[i]-dmIvL(DIM.id)[i]);
-function dmIvWhy(id){if(!dmSm(id))return'No es un títere';const u=U(id),L=dmIvL(id),b=dmBl(id);return u.rich.every((r,i)=>L[i]>=r)&&'uok'.every(x=>b[x]>=B[x].max)?'Todo al máximo':''}
+function dmIvWhy(id){if(!dmSm(id))return'No es un títere';const u=U(id),L=dmIvL(id),b=dmBl(id);return u.rich.every((r,i)=>L[i]>=r)&&'uok'.split('').every(x=>b[x]>=B[x].max)?'Todo al máximo':''}
 /* v285: `b` = niveles de Universidad, Centro de ocio y Parque que se compran ({u,o,k}); `dmIvMb(x)` los que aún caben en el edificio `x` */
 const dmIvMb=x=>Math.max(0,B[x].max-dmBl(DIM.id)[x]);
-function dmIvCo(id,q,b){const L=dmIvL(id),c={m:0,c:0,g:0},B0=dmBl(id);b=b||{};q.forEach((n,i)=>{for(let j=0;j<n;j++){const x=dmIc(i,L[i]+j);for(const k in x)c[k]+=x[k]}});'uok'.forEach(y=>{for(let j=0;j<(b[y]||0);j++){const x=dmBc(y,B0[y]+j);for(const k in x)c[k]+=x[k]}});return c}
+function dmIvCo(id,q,b){const L=dmIvL(id),c={m:0,c:0,g:0},B0=dmBl(id);b=b||{};q.forEach((n,i)=>{for(let j=0;j<n;j++){const x=dmIc(i,L[i]+j);for(const k in x)c[k]+=x[k]}});'uok'.split('').forEach(y=>{for(let j=0;j<(b[y]||0);j++){const x=dmBc(y,B0[y]+j);for(const k in x)c[k]+=x[k]}});return c}
 function dmIvUpd(){if(!DIM||!$('#dmic')){clearInterval(DIT);DIT=0;return}
 const id=DIM.id,u=U(id),t=S.sm['p'+id].t,L=dmIvL(id),q=DIM.q.map((x,i)=>Math.min(x,dmIvMx(i))),bb={u:Math.min(DIM.b.u,dmIvMb('u')),o:Math.min(DIM.b.o,dmIvMb('o')),k:Math.min(DIM.b.k,dmIvMb('k'))},c=dmIvCo(id,q,bb),a=dmTr(u,t,Date.now()),b=dmTrL(L.map((l,i)=>l+q[i])),nm=['m','c','g'],B0=dmBl(id),c0=dmCuB(B0),c1=dmCuB({u:B0.u+bb.u,o:B0.o+bb.o,k:B0.k+bb.k});DIM.q=q;DIM.b=bb;
 $('#dmid').textContent='uok'.split('').map(x=>B[x].n+' '+B0[x]+(bb[x]?' → '+(B0[x]+bb[x]):'')).join(' · ');
