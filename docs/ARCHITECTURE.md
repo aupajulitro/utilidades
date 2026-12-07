@@ -126,3 +126,5 @@ v290: control de zona en la interfaz (solo lectura): `map`→`ctBd` (dominion); 
 v293: la cabecera muestra la cultura: `render`→`cuCo` (dominion; solo en ejecución); `render` ya no usa `AF` (solo `afOpen`).
 
 v294: insignia partida de rasgo y puesto de avanzada: `dominion`→`ZT`, `ztZ`, `ztR`, `ztInfo` (zones.js) en `dmBd`/`dmZt`; `zones`→`dmHas` (dominion) en `ztBd`; `map`→`dmZt` (solo en ejecución).
+
+v296: colores por tipo de planeta: `map`→`MKC`, `mkSh` (raidbar.js; solo en ejecución) y `colbar`→`MKC`, `mkSh` (raidbar.js se carga antes).

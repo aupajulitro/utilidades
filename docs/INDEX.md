@@ -614,6 +614,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `mpPh(id)` oculta los ids ≥ 4000 si ya no existe el puesto (`dmHas`) y la selección de una zona desvelada solo se oculta con «Rasgos» apagado si tiene rasgo · `mpXY(id)` resuelve 4000 + zona con el centro de la zona · `mpSvg` calcula `dmZ()`: el borde de las zonas dominadas es verde y grueso, las zonas construibles (`dmCand`) son tocables (`data-pid` = id de zona) y añade `dmBd` tras `ivBd` · `mpPanel` devuelve `dmPn` para ids 4000+ y, en una zona desvelada, el panel de rasgo (si lo hay) más `dmZp` · `mpRef` no suelta una zona construible ni los ids 4000+ · `mpSg` incluye `S.sm` y `S.av` · `mpShip` dice «Construyendo puesto» en las misiones `av`
 
 - v290/v292: `mpSvg` pinta `ctBd`; las zonas con títeres no se tocan
+- v296: `mpSvg` pinta la marca (`mkSh`) y el nombre de cada planeta con los colores de `MKC` (raidbar.js): colonia verde con bolito, puesto rival ámbar con rombo, títere azul acero con bolito, colonizable blanco sin marca; sin la insignia de marioneta
 - v294: `mpSvg` llama a `dmBd(z,i,MPF.zt)` y `ztBd` no pinta si hay puesto; `mpPanel` devuelve `dmZt` en una zona con rasgo y puesto; `mpRef` pasa `MPS` de 1000+zona a 4000+zona (y al revés) al apagar o encender «Rasgos»
 
 ## moon.js
@@ -701,9 +702,11 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v285: en un títere, `rbCard` añade la cuarta línea «Cultura» (`dmCuB(dmBl(id))` por hora)
 - v277: en un puesto sometido, `rbCard` cambia Defensa, Desgaste y Contraataque por nivel/máximo y tributo por hora de cada mina, y `rbLn` (sin misión) dice a dónde va el tributo y cuándo suben · → dmLv,dmTr
 
+- v296: `MKC` {col,riv,pup,pla} colores por tipo de planeta y `mkSh(k)` marca (bolito o rombo) en coordenadas 26×26; `rbCard(u,1)` pinta la marca del puesto (rombo ámbar o bolito azul en los títeres, en lugar de la insignia de marioneta) y colorea «Títere» y «Saqueable» con `MKC`
 - v290: la cuarta línea de un títere en `rbCard` es «Relación» y su efecto en la zona (`ctSg`)
 
 ## colbar.js
+- v296: `cbBd(p)` pinta el bolito con `mkSh('col')` y «Colonizado» / «Colonia actual» con `MKC.col` (raidbar.js)
 - v272: `cbAct(id,'s')` siempre `ok` · `cbTap('s',id)` · casilla «Cambiar a esta colonia» (icono `pin`; solo con `mp`, colonia propia y `id!==SP`): `selPlanet(id)` y, con el mapa abierto, `mpRef()`; en la colonia actual `cbCard` dice «Colonia actual» en vez de «Colonizado»
 - `cbAct(id,k)` · S.known,S.cs,S.mis,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/colonizar, g ir a la colonia, a abandonar colonia (v229: solo en colonias que no son el Hogar; roja, o gris con «No puedes abandonarla con misiones en curso hacia ella»), c cancelar): mismas condiciones y motivos que los botones anteriores de `mapView` · → rbM,need,rcOff
 - `cbSq(ic,s,k,id,lb)` · casilla de 44 px (estilos `RBS` de raidbar.js) · `cbTap(k,id)` · casilla tocada: verde → `exOpen`/`cvOpen` o `selPlanet`+`go('b')`; roja → `rcOpen` (o, en la casilla `a`, `abOpen(id)` de actions.js, sin cambiar la colonia seleccionada); amarilla o gris → `toast` con el motivo
@@ -787,6 +790,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v291: `GUIDE` · «Puerto: saqueos» e «Imperio: el panel de control» presentan el control como algo de la zona (insignia en el mapa, desplegable por zona), sin cifras
 - v295: `GUIDE` · «Puerto: explorar y colonizar» explica la insignia partida de rasgo y puesto de avanzada y la tarjeta única, sin cifras
+- v297: `GUIDE` · «Puerto: saqueos» dice que el títere se distingue por su color azul (ya no por la marioneta), sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
