@@ -98,6 +98,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v283: `LVP.cu` = [2,1,1,100,1.15,2] (cultura por nivel y hora de Universidad, Ocio y Parque; coste base; factor por zona dominada; tope en veces el coste siguiente)
 - v283: rules: `cuRate()` · S.cs · cultura por hora · `cuCoN(n)` coste con `n` zonas dominadas
+- v285: rules: `dmBl(id)` · S.sm · niveles {u,o,k} comprados en el títere `id` · `dmCuB(b)` cultura por hora de unos niveles (`LVP.cu`) · `cuRateP()` · S.sm · cultura por hora de todos los títeres (la suma `cuRate`) · `dmBc(x,L)` coste de subir el edificio `x` (u, o, k) del nivel `L` al siguiente: `cost` de `B[x]` × `LVP.dm[3]`
 
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
@@ -303,6 +304,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v265: `prep` pone `S.ta` (`+S.ta||0`)
 - v267: `prep` pone `S.af` (enteros 0-11 sin repetir; `[]` por defecto)
 
+- v285: `prep` normaliza `S.sm[..].b` ({u,o,k}, enteros 0..`B[x].max`; `{u:0,o:0,k:0}` si falta o está mal formado)
 - v280: `prep` normaliza `S.sm[..].n` (enteros 0..`u.rich` de cada mina; `[0,0,0]` si falta o está mal formado)
 - v274: `prep` pone `S.sm` (objetos `{t}` solo de puestos de `S.ru`) y `S.av` (números > 0 con clave `z<n>`); `{}` por defecto
 
@@ -370,6 +372,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v276: `dmForce(k)` · S.sm,S.av,S.cx · solo modo dios: `sm` somete el puesto explorado más cercano que cumpla la contigüidad; `av` levanta un puesto de avanzada en la zona construible más cercana; devuelve el nombre o ''. `GME` añade `sm` y `av`
 
 - v283: con `sb`, `openRaid` muestra el coste en cultura (`cuLn`)
+- v285: `dmIvMb(x)` · niveles que aún caben en el edificio `x` del modal · `dmIvWhy` dice «Todo al máximo» si minas y edificios están al tope · `dmIvCo(id,q,b)` suma el coste de los niveles de Universidad, Centro de ocio y Parque (`dmBc`) · `dmIvOpen` añade una fila por edificio con hueco y las líneas `#dmid` (edificios) y `#dmie` (cultura por hora de este títere) · `dmIvGo(id,q,b)` · S.sm,R(Hogar) · paga y suma a `S.sm[..].b`
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -434,6 +437,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v268: `statsBody` ya no llama a `afCard` (retirada; el Archivo se abre desde la cabecera)
 
 - v283: `statsCu()` · S.cu · tarjeta «Cultura» entre Naves y Títeres
+- v285: `statsCu` añade la fila «De los edificios de tus títeres» (`cuRateP`) y `statsPup` una fila bajo cada títere con Universidad, Ocio, Parque y su cultura si tiene edificios (`dmBl`, `dmCuB`)
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -676,6 +680,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `rbAct` gana la casilla `s` («Someter», icono `puppet`; `dmSbWhy`) y marca saquear, diplomacia y tributo como «Es un puesto títere»; `rbTap` abre `openRaid(id,1)`; `rbLn` dice «Sometiendo»; `rbCard` pone «Títere» junto a la distancia, «—» en Desgaste y Contraataque y no pinta las casillas de saquear, diplomacia, tributo y someter en un puesto sometido
 
 - v280: casilla `i` «Invertir» (icono `build`; `dmIvWhy`, `dmIvOpen`) en los puestos sometidos, entre las casillas de la ficha y la de cancelar misión; `rbTap` abre `dmIvOpen`
+- v285: en un títere, `rbCard` añade la cuarta línea «Cultura» (`dmCuB(dmBl(id))` por hora)
 - v277: en un puesto sometido, `rbCard` cambia Defensa, Desgaste y Contraataque por nivel/máximo y tributo por hora de cada mina, y `rbLn` (sin misión) dice a dónde va el tributo y cuándo suben · → dmLv,dmTr
 
 ## colbar.js

@@ -114,3 +114,5 @@ v282: `map`→`dmBr` (dominion; solo en ejecución): el borde verde del mapa sol
 v283 (cultura): fórmulas `cuRate`, `cuCoN` en rules (cifras `LVP.cu`); saldo, tope, pago y devolución (`cu*`) en dominion, que escribe `S.cu` y tiene un `setInterval` propio que repinta los costes `.dmcu` y el botón del panel de zona construible. `engine`→`cuPay`, `raids`→`cuLn`, `recall`→`cuAdd`, `stats`→`cuCap`, `cuN`, `cuLn`, `cuRate` (solo en ejecución).
 
 v284: `godmode`→`cuCap` (dominion; solo en ejecución) y escribe `S.cu` al llenar la cultura.
+
+v285: edificios en los títeres (fase 1 del plan «Control de zonas y edificios en títeres»): `dominion`→`dmBl`, `dmBc`, `dmCuB` (rules) en el modal «Invertir» (`dmIvMb`, `dmIvCo(id,q,b)`, `dmIvGo(id,q,b)`) y escribe además `S.sm[..].b`; `rules`: `cuRate` suma `cuRateP()` (cultura de los edificios de los títeres); `raidbar` y `stats`→`dmBl`, `dmCuB` (solo en ejecución); `storage` sanea `S.sm[..].b` en `prep` con `B[x].max`.
