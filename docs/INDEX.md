@@ -504,7 +504,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v293: `GLY.culture` (templo) y `GLC.culture` lila `#b9a2ff`, para la cultura en la cabecera
 
 - v274: `GLY.outpost` (bandera sobre una base) y `GLY.puppet` (marioneta), ambos con `GLC` verde `#5be3b0`
-- v298: `GLY.native` (tipi) y `GLC.native` lila `#d6a3ff`
+- v298: `GLY.native` (tipi) y `GLC.native` morado `#b57bff`
 
 ## ui-art.js
 - `icon(p,c)`
@@ -717,7 +717,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v296: `MKC` {col,riv,pup,pla} colores por tipo de planeta y `mkSh(k)` marca (bolito o rombo) en coordenadas 26×26; `rbCard(u,1)` pinta la marca del puesto (rombo ámbar o bolito azul en los títeres, en lugar de la insignia de marioneta) y colorea «Títere» y «Saqueable» con `MKC`
 - v290: la cuarta línea de un títere en `rbCard` es «Relación» y su efecto en la zona (`ctSg`)
-- v298: `MKC.nat` lila `#d6a3ff` y `mkSh('nat')` (cuadrito); arreglo: «Títere» en `rbCard` usa plantilla y aplica `MKC.pup`
+- v298: `MKC.nat` morado `#b57bff` y `mkSh('nat')` (bolito como el de colonias y títeres); arreglo: «Títere» en `rbCard` usa plantilla y aplica `MKC.pup`
 
 ## colbar.js
 - v296: `cbBd(p)` pinta el bolito con `mkSh('col')` y «Colonizado» / «Colonia actual» con `MKC.col` (raidbar.js)
@@ -731,7 +731,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `cbAct` lee `selFl()` (colonizador o explorador de la colonia seleccionada)
 
 - v245: `cbAct(id,k)` casilla `f` (enviar flota; `xfWhy`), `cbTap` abre `xfOpen(id)`, `cbCard` la pinta (icono `ship`) entre ir a la colonia y abandonar, solo si `id!==SP`; la casilla `a` ignora la vuelta de suministros y de traslado, como `abOpen`
-- v298: `cbAct` gana las casillas `n` (Civilizar, icono `native`; `dmCivWhy`) e `i` (Invertir; `dmIvWhy`); `cbTap` las abre (`dmCivOpen`, `dmIvOpen`) y el botón Asimilar de un nativo pasa por `cfOpen` antes de `cvOpen`; `cbCard` de un nativo: marca cuadrada lila (`mkSh('nat')`), «Civilizado», tres minas (nivel/máximo y tributo por hora) y «Relación», casillas Invertir y Asimilar (la Civilizar solo en planetas explorados de zona dominada); `cbLn` usa `rbLn` en un nativo sin misión y dice «Civilizando»/«Asimilando»; las misiones `nt` no cuentan en el hueco de colonias
+- v298: `cbAct` gana las casillas `n` (Civilizar, icono `native`; `dmCivWhy`) e `i` (Invertir; `dmIvWhy`); `cbTap` las abre (`dmCivOpen`, `dmIvOpen`) y el botón Asimilar de un nativo pasa por `cfOpen` antes de `cvOpen`; `cbCard` de un nativo: bolito morado (`mkSh('nat')`), «Civilizado», tres minas (nivel/máximo y tributo por hora) y «Relación», casillas Invertir y Asimilar (la Civilizar solo en planetas explorados de zona dominada); `cbLn` usa `rbLn` en un nativo sin misión y dice «Civilizando»/«Asimilando»; las misiones `nt` no cuentan en el hueco de colonias
 
 ## poi.js
 - `PKS` (['ano','rui','res','aba']; la usa `prep`) · `PN` nombres de los cuatro tipos · `PD` descripciones breves (a aprobar)
