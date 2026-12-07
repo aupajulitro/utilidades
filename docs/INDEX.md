@@ -98,6 +98,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v283: `LVP.cu` = [2,1,1,100,1.15,2] (cultura por nivel y hora de Universidad, Ocio y Parque; coste base; factor por zona dominada; tope en veces el coste siguiente)
 - v283: rules: `cuRate()` · S.cs · cultura por hora · `cuCoN(n)` coste con `n` zonas dominadas
+- v288: `LVP.ct` = [10,86400,2,4] (control máximo, segundos por paso, pasos máximos por evaluación, niveles de mina por nivel de Parque/Ocio) · rules: `ctZ(i)` control de la zona `i` (10 si no hay entrada) · `ctV(id)` el de la zona de un puesto · `ctM(id)` fracción del tributo (control ÷ máximo; `dmTr` la aplica) · `dmRqN(n)` Parque+Ocio que pide un títere con `n` niveles de mina · `dmRq(id)` lo que pide hoy · `dmRh(id)` lo que tiene (Ocio + Parque) · `dmRl(id)` relación (-1 mala, 0 neutra, 1 buena)
 - v285: rules: `dmBl(id)` · S.sm · niveles {u,o,k} comprados en el títere `id` · `dmCuB(b)` cultura por hora de unos niveles (`LVP.cu`) · `cuRateP()` · S.sm · cultura por hora de todos los títeres (la suma `cuRate`) · `dmBc(x,L)` coste de subir el edificio `x` (u, o, k) del nivel `L` al siguiente: `cost` de `B[x]` × `LVP.dm[3]`
 
 ## battle.js
@@ -304,6 +305,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v265: `prep` pone `S.ta` (`+S.ta||0`)
 - v267: `prep` pone `S.af` (enteros 0-11 sin repetir; `[]` por defecto)
 
+- v288: `prep` normaliza `S.ct` (claves `z<n>` con `v` y `t` numéricos y `v` > 0, `v` redondeado y acotado a `LVP.ct[0]`; `{}` por defecto)
 - v285: `prep` normaliza `S.sm[..].b` ({u,o,k}, enteros 0..`B[x].max`; `{u:0,o:0,k:0}` si falta o está mal formado)
 - v280: `prep` normaliza `S.sm[..].n` (enteros 0..`u.rich` de cada mina; `[0,0,0]` si falta o está mal formado)
 - v274: `prep` pone `S.sm` (objetos `{t}` solo de puestos de `S.ru`) y `S.av` (números > 0 con clave `z<n>`); `{}` por defecto
@@ -372,6 +374,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v276: `dmForce(k)` · S.sm,S.av,S.cx · solo modo dios: `sm` somete el puesto explorado más cercano que cumpla la contigüidad; `av` levanta un puesto de avanzada en la zona construible más cercana; devuelve el nombre o ''. `GME` añade `sm` y `av`
 
 - v283: con `sb`, `openRaid` muestra el coste en cultura (`cuLn`)
+- v288: `ctRun(now)` · S.ct,S.sm,S.ru · cada 24 h (máx. 2 pasos) suma al control de cada zona con títeres la relación de estos (`dmRl`), crea la entrada en 10 y borra las de zonas sin títeres; con control 0 llama a `ctRev(i,us)` (borra los títeres de la zona y su entrada, `histAdd` `r`/`rai`, `toast`, `dirty`); `dmPay` la llama al empezar · `dmIvUpd` muestra la relación (`#dmif`) y el tributo con `ctM`
 - v285: `dmIvMb(x)` · niveles que aún caben en el edificio `x` del modal · `dmIvWhy` dice «Todo al máximo» si minas y edificios están al tope · `dmIvCo(id,q,b)` suma el coste de los niveles de Universidad, Centro de ocio y Parque (`dmBc`) · `dmIvOpen` añade una fila por edificio con hueco y las líneas `#dmid` (edificios) y `#dmie` (cultura por hora de este títere) · `dmIvGo(id,q,b)` · S.sm,R(Hogar) · paga y suma a `S.sm[..].b`
 
 ## diplomacy.js
@@ -437,6 +440,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v268: `statsBody` ya no llama a `afCard` (retirada; el Archivo se abre desde la cabecera)
 
 - v283: `statsCu()` · S.cu · tarjeta «Cultura» entre Naves y Títeres
+- v288: `statsPup`: «Producen» sin el control (`dmTrL` de los niveles ÷ `LVP.dm[2]`), «Te dan» con él, y una fila por títere con control, relación (pide/tienes) y edificios
 - v285: `statsCu` añade la fila «De los edificios de tus títeres» (`cuRateP`) y `statsPup` una fila bajo cada títere con Universidad, Ocio, Parque y su cultura si tiene edificios (`dmBl`, `dmCuB`)
 
 ## ark.js
@@ -596,6 +600,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v272: `mpCirc(x,y,r)` trazo de un círculo · `mpRange(g,rv,cx,cy,rg)` · LVP.zt,ztR · dibuja el alcance de la colonia actual (la llama `mpSvg` en lugar del círculo fijo): tinte rojo fuera de `rg`, línea verde sólida y, en cada nebulosa desvelada (`ztR`=`neb`), un círculo de `rg − LVP.zt[2]×MPR` recortado a su zona (`clipPath` `mpco`/`mpcn<i>`); solo dibujo · `mpLp()` · S.cs · pulsación larga (`setTimeout` `MPL`, 500 ms, armado en `mpDn`, anulado en `mpMv`/`mpUp`/`mpClose`) sobre una colonia propia: `selPlanet` y marca `MPG.lp`; `mpUp` repinta con `mpRef` al soltar y no abre el panel · `mpSvg` marca la colonia actual (aro verde con halo, nombre en negrita) y el SVG lleva `oncontextmenu` y sin selección · `mpIn` empieza por «Desde <colonia>»
 - v260: `mpSvg` (círculo de alcance) y `mpIn` («Alcance N») suman `lmB(SP)`; `pgView` (places.js) también en «Alcance actual»
+- v288: `mpSvg`: el borde verde de una zona dominada pasa a `semC(control,7,4)` si `ctZ(i)` < 7; `mpSg` incluye `S.ct`
 - v282: `mpSvg`: las zonas dominadas ya no pintan su polígono en verde; acumula en `gb` los trazos de `dmBr` (borde verde grueso solo en la frontera del imperio; no en la zona seleccionada, que lleva su contorno blanco) y los añade con `s+=gb+zb` tras anillos, alcance y líneas de misiones
 - v274: `mpPh(id)` oculta los ids ≥ 4000 si ya no existe el puesto (`dmHas`) y la selección de una zona desvelada solo se oculta con «Rasgos» apagado si tiene rasgo · `mpXY(id)` resuelve 4000 + zona con el centro de la zona · `mpSvg` calcula `dmZ()`: el borde de las zonas dominadas es verde y grueso, las zonas construibles (`dmCand`) son tocables (`data-pid` = id de zona) y añade `dmBd` tras `ivBd` · `mpPanel` devuelve `dmPn` para ids 4000+ y, en una zona desvelada, el panel de rasgo (si lo hay) más `dmZp` · `mpRef` no suelta una zona construible ni los ids 4000+ · `mpSg` incluye `S.sm` y `S.av` · `mpShip` dice «Construyendo puesto» en las misiones `av`
 
@@ -680,6 +685,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `rbAct` gana la casilla `s` («Someter», icono `puppet`; `dmSbWhy`) y marca saquear, diplomacia y tributo como «Es un puesto títere»; `rbTap` abre `openRaid(id,1)`; `rbLn` dice «Sometiendo»; `rbCard` pone «Títere» junto a la distancia, «—» en Desgaste y Contraataque y no pinta las casillas de saquear, diplomacia, tributo y someter en un puesto sometido
 
 - v280: casilla `i` «Invertir» (icono `build`; `dmIvWhy`, `dmIvOpen`) en los puestos sometidos, entre las casillas de la ficha y la de cancelar misión; `rbTap` abre `dmIvOpen`
+- v288: la cuarta línea de un títere en `rbCard` es «Control N/10 · mala/neutra/buena» (`ctV`, `dmRl`, `semC`), no «Cultura»
 - v285: en un títere, `rbCard` añade la cuarta línea «Cultura» (`dmCuB(dmBl(id))` por hora)
 - v277: en un puesto sometido, `rbCard` cambia Defensa, Desgaste y Contraataque por nivel/máximo y tributo por hora de cada mina, y `rbLn` (sin misión) dice a dónde va el tributo y cuándo suben · → dmLv,dmTr
 
