@@ -721,6 +721,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v298: `MKC.nat` morado `#b57bff` y `mkSh('nat')` (bolito como el de colonias y títeres); arreglo: «Títere» en `rbCard` usa plantilla y aplica `MKC.pup`
 
 ## colbar.js
+- v300: `cbSq` pinta el icono con `currentColor` (el color de su estado, no el de `GLC`)
 - v296: `cbBd(p)` pinta el bolito con `mkSh('col')` y «Colonizado» / «Colonia actual» con `MKC.col` (raidbar.js)
 - v272: `cbAct(id,'s')` siempre `ok` · `cbTap('s',id)` · casilla «Cambiar a esta colonia» (icono `pin`; solo con `mp`, colonia propia y `id!==SP`): `selPlanet(id)` y, con el mapa abierto, `mpRef()`; en la colonia actual `cbCard` dice «Colonia actual» en vez de «Colonizado»
 - `cbAct(id,k)` · S.known,S.cs,S.mis,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/colonizar, g ir a la colonia, a abandonar colonia (v229: solo en colonias que no son el Hogar; roja, o gris con «No puedes abandonarla con misiones en curso hacia ella»), c cancelar): mismas condiciones y motivos que los botones anteriores de `mapView` · → rbM,need,rcOff
