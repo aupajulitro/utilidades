@@ -120,3 +120,5 @@ v285: edificios en los títeres (fase 1 del plan «Control de zonas y edificios 
 v288: control de zona y rebelión de los títeres (fase 2 y última del plan «Control de zonas y edificios en títeres»): `dominion`→`ctRun`/`ctRev` (escriben `S.ct` y `S.sm`, `dirty`; las llama `dmPay`, y esta `advance`, así que engine.js no cambia) y usa `dmRl`, `dmRqN`, `ctV`, `ctM` (rules); `rules`→`fgGeo` (fog.js; solo en ejecución) en `ctV`; `raidbar`, `stats`→`ctV`, `dmRl`, `dmRq`, `dmRh`; `map`→`ctZ` (rules; borde de la zona dominada según el control); `storage` sanea `S.ct` en `prep` con `LVP.ct`.
 
 v289: `godmode`→`LVP` y escribe `S.ct` (botones `c1` y `c10`: control de las zonas con títeres; solo en ejecución, nada nuevo en `S`).
+
+v290: control de zona en la interfaz (solo lectura): `map`→`ctHas`, `ctBd`, `ctPn` (dominion); `raidbar`→`ctSg` (dominion); `stats`→`ctDl`, `ctSg`, `ctCl` (dominion), `ctZ` (rules), `fgGeo` (solo en ejecución).

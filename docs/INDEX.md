@@ -378,6 +378,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v288: `ctRun(now)` · S.ct,S.sm,S.ru · cada 24 h (máx. 2 pasos) suma al control de cada zona con títeres la relación de estos (`dmRl`), crea la entrada en 10 y borra las de zonas sin títeres; con control 0 llama a `ctRev(i,us)` (borra los títeres de la zona y su entrada, `histAdd` `r`/`rai`, `toast`, `dirty`); `dmPay` la llama al empezar · `dmIvUpd` muestra la relación (`#dmif`) y el tributo con `ctM`
 - v285: `dmIvMb(x)` · niveles que aún caben en el edificio `x` del modal · `dmIvWhy` dice «Todo al máximo» si minas y edificios están al tope · `dmIvCo(id,q,b)` suma el coste de los niveles de Universidad, Centro de ocio y Parque (`dmBc`) · `dmIvOpen` añade una fila por edificio con hueco y las líneas `#dmid` (edificios) y `#dmie` (cultura por hora de este títere) · `dmIvGo(id,q,b)` · S.sm,R(Hogar) · paga y suma a `S.sm[..].b`
 
+- v290: `ctUs(i)` títeres de la zona `i` · `ctHas(i)` ¿tiene alguno? · `ctDl(us)` balance diario · `ctSg(d)` texto con signo · `ctCl(v)` color del control · `ctBd(z,i)` insignia del mapa (`data-pid` = id de zona) · `ctPn(i)` panel de control de la zona; solo lectura
+
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
 - `dpLack(k,v,p)` · coste de un recurso como texto; con `lack` en rojo, «en (tiempo)», «sin producción» o «mejora el almacén» si no se paga con `R(p)` · → fmt,fmtT,prodN,capN
@@ -443,6 +445,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v283: `statsCu()` · S.cu · tarjeta «Cultura» entre Naves y Títeres
 - v288: `statsPup`: «Producen» sin el control (`dmTrL` de los niveles ÷ `LVP.dm[2]`), «Te dan» con él, y una fila por títere con control, relación (pide/tienes) y edificios
 - v285: `statsCu` añade la fila «De los edificios de tus títeres» (`cuRateP`) y `statsPup` una fila bajo cada títere con Universidad, Ocio, Parque y su cultura si tiene edificios (`dmBl`, `dmCuB`)
+
+- v290: `statsPup` agrupa el desplegable por zona («Por zona») con el control y el balance en la cabecera
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -605,6 +609,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v282: `mpSvg`: las zonas dominadas ya no pintan su polígono en verde; acumula en `gb` los trazos de `dmBr` (borde verde grueso solo en la frontera del imperio; no en la zona seleccionada, que lleva su contorno blanco) y los añade con `s+=gb+zb` tras anillos, alcance y líneas de misiones
 - v274: `mpPh(id)` oculta los ids ≥ 4000 si ya no existe el puesto (`dmHas`) y la selección de una zona desvelada solo se oculta con «Rasgos» apagado si tiene rasgo · `mpXY(id)` resuelve 4000 + zona con el centro de la zona · `mpSvg` calcula `dmZ()`: el borde de las zonas dominadas es verde y grueso, las zonas construibles (`dmCand`) son tocables (`data-pid` = id de zona) y añade `dmBd` tras `ivBd` · `mpPanel` devuelve `dmPn` para ids 4000+ y, en una zona desvelada, el panel de rasgo (si lo hay) más `dmZp` · `mpRef` no suelta una zona construible ni los ids 4000+ · `mpSg` incluye `S.sm` y `S.av` · `mpShip` dice «Construyendo puesto» en las misiones `av`
 
+- v290: `mpSvg` pinta `ctBd` y hace tocables las zonas con títeres; `mpPanel` antepone `ctPn`; `mpRef` y `mpPh` no sueltan su selección
+
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
 - `moonBd(p)` · p.mn · HTML del icono de la luna para la vista de colonia (círculo de 14 % del lienzo, arriba a la derecha de `#cit`, fuera del terreno; imagen o icono `moon`; `onclick="moonOpen()"`); '' si la colonia no tiene luna; lo añade `ciHtml` de city.js · `moonOpen()` · P(SP),LVP · tarjeta sobre `#md` (no abre si ya hay otra modal): foto, «Luna de X», ambientación y «Mejoras de la luna» (escombros `LVP.de[3]` frente a `de[0]`, defensa `de[4]`, mina lunar con `lmP`, viajes `LVP.lm[1]`), con «Cerrar» · → P,U,LVP,lmP,gly,closeM
@@ -689,6 +695,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v288: la cuarta línea de un títere en `rbCard` es «Control N/10 · mala/neutra/buena» (`ctV`, `dmRl`, `semC`), no «Cultura»
 - v285: en un títere, `rbCard` añade la cuarta línea «Cultura» (`dmCuB(dmBl(id))` por hora)
 - v277: en un puesto sometido, `rbCard` cambia Defensa, Desgaste y Contraataque por nivel/máximo y tributo por hora de cada mina, y `rbLn` (sin misión) dice a dónde va el tributo y cuándo suben · → dmLv,dmTr
+
+- v290: la cuarta línea de un títere en `rbCard` es «Relación» y su efecto en la zona (`ctSg`)
 
 ## colbar.js
 - v272: `cbAct(id,'s')` siempre `ok` · `cbTap('s',id)` · casilla «Cambiar a esta colonia» (icono `pin`; solo con `mp`, colonia propia y `id!==SP`): `selPlanet(id)` y, con el mapa abierto, `mpRef()`; en la colonia actual `cbCard` dice «Colonia actual» en vez de «Colonizado»
