@@ -14,7 +14,7 @@ const LVMX='<span style="display:flex;align-items:center;width:fit-content;box-s
 const LVOK=n=>`<div class=st>Nivel ${n} exige:</div><span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #6fcf97;border-radius:10px;font-size:12px;color:#6fcf97">✓ Cumple todos los requisitos</span>`;
 /* Requisitos que faltan para el siguiente nivel; `RQ` da «Almacén 5», y el «(tienes N)» se saca de los niveles (edificios, con lo encolado) o de las tecnologías */
 function lvReq(p,k,rs){if(p.dm.includes(k))return lvSl(`<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c">${gly('warn')} ${dmTx(p,k)}</span>`,rs);const b=vb(p),L=b[k];if(L>=maxL(p,k))return lvSl(rs?LVMX:'',rs);const q=RQ(p,k,L+1,b);if(!q.length)return lvSl(rs?LVOK(L+1):'',rs);
-return lvSl(`<div class=st>Nivel ${L+1} exige:</div>${q.map(x=>{const m=/^(.*) (\d+)$/.exec(x);let h=null,g=null;if(m){const e=Object.keys(B).find(j=>B[j].n===m[1]);if(e){h=b[e]||0;g=['b',e]}else{const j=Object.keys(T).find(j=>T[j].n===m[1]);if(j){h=S.tech[j]||0;g=['t',j]}}}return lvCp(x,h,g)}).join('')}`,rs)}
+return lvSl(`<div class=st>Nivel ${L+1} exige:</div>${q.map(x=>{const m=/^(?:Rama [^:]+: )?(.*) (\d+)$/.exec(x);let h=null,g=null;if(m){const e=Object.keys(B).find(j=>B[j].n===m[1]);if(e){h=b[e]||0;g=['b',e]}else{const j=Object.keys(T).find(j=>T[j].n===m[1]);if(j){h=S.tech[j]||0;g=['t',j]}}}return lvCp(x,h,g)}).join('')}`,rs)}
 /* Casillas, tiempo de la obra en curso y requisitos que faltan (HTML para el parámetro `extra` de `card`) */
 function lvBar(p,k){const L=p.b[k],Lq=vb(p)[k],mx=maxL(p,k),w=lvWhy(p,k),cur=p.q&&p.q.k===k,dm=p.dm.includes(k),qi={},
 bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
@@ -43,7 +43,7 @@ function lvCancel(k,n){const p=P(SP);if(p.q&&p.q.k===k&&n===p.b[k]+1){cancelB();
 function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=rqN(p))return`Cola llena (${rqUsed(p)}/${rqN(p)})`;return''}
 /* Requisitos que faltan para el siguiente nivel, en amarillo: tecnologías (con «tienes»), Laboratorio, requisitos propios (saqueos, niveles de edificios), otra colonia y cola llena */
 function rsReq(p,k,rs){const L=rqL(p,k);if(L>=T[k].max)return lvSl(rs?LVMX:'',rs);const lb=lv(p,'l'),n=rqLab(k,L),c=[];
-trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} ${x}`,h,['t',j]))});
+const gk=tgOf(k);if(!(gk&&!tgOn(gk)))trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} ${x}`,h,['t',j]))});
 if(lb<n)c.push(lvCp(`Laboratorio ${n}`,lb,['b','l']));
 trS(k,L).forEach(x=>c.push(lvCp(x)));
 if(rqOt(p,k))c.push(lvCp('Ya se investiga en otro planeta'));

@@ -26,6 +26,8 @@ const cuRate=()=>S.cs.reduce((a,p)=>a+LVP.cu[0]*lv(p,'u')+LVP.cu[1]*lv(p,'o')+LV
 const arkDone=()=>'smchwa'.split('').every(k=>((S.ark||{})[k]||0)>=5),arkBn=p=>arkDone()&&(!p.id||lv(p,'r')>0);
 const rbT=p=>Math.max(LVP.rm,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-LVP.oc*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?LVP.ak[1]:0)));
 const dfPw=p=>rdPw(p.fl||{})*(1+LVP.ar*(S.tech.a||0)),dfD=p=>Math.max(dfPw(p),LVP.dd[0]*(lv(p,'w')+lv(p,'t')))*(1+LVP.w*lv(p,'w')+LVP.t*lv(p,'t'))*(p.mn?1+LVP.de[4]:1)*(1+LVP.af[3]*afN(2)),dfS=p=>Math.max(1,Object.keys(p.b).reduce((a,k)=>a+(B[k]&&B[k].lu?0:p.b[k]||0),0)/LVP.rs),dfA=p=>Math.max(LVP.rm,p.rb)/100*dfS(p),dfC=c=>rdDef(U(c.from)),defRed=(p,a)=>{const D=dfD(p);return D/((a==null?dfA(p):a)+D)},rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
+/* rqTk(j,n): texto del requisito «tecnología j nivel n»; si j es de un bloque cerrado, pide la rama (su tecnología de acceso) en vez de j. */
+const rqTk=(j,n)=>{const g=tgOf(j);return g&&!tgOn(g)?`Rama ${g.n}: ${T[g.k].n} 1`:`${T[j].n} ${n}`};
 const RQ=(p,k,tL,b=p.b)=>{const o=[],nd=(x,n)=>{if((b[x]||0)<n)o.push(`${B[x].n} ${n}`)};
 if(B[k].lu){if(!p.mn)o.push('Luna');return o}
 if(!'zok'.includes(k))nd('z',tL-2);
@@ -36,8 +38,8 @@ if(k==='p'){nd('a',4);nd('s',2)}
 if(k==='w')nd('m',3);
 if(k==='v')nd('l',2);
 if(k==='r'&&(!p.id||!arkDone()))o.push('Arca completa (solo en colonias)');
-if((k==='w'||k==='t')&&tL>2*(S.tech.d||0))o.push(`Ingeniería defensiva ${Math.ceil(tL/2)}`);
-if((k==='a'||k==='d')&&tL>2*(S.tech.l||0))o.push(`Logística ${Math.ceil(tL/2)}`);
+if((k==='w'||k==='t')&&tL>2*(S.tech.d||0))o.push(rqTk('d',Math.ceil(tL/2)));
+if((k==='a'||k==='d')&&tL>2*(S.tech.l||0))o.push(rqTk('l',Math.ceil(tL/2)));
 if(k==='t'){nd('l',4);nd('w',tL)}
 return o};
 const reqTxt=k=>(!'zok'.includes(k)&&!B[k].lu?' Máx. nivel: Centro de mando + 2.':'')+(B[k].lu?' Solo en colonias con luna.':'')+({m:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',c:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',g:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',l:' Máx. nivel: Universidad + 2.',h:' Requiere Almacén 5 y Astillero 1.',v:' Requiere Laboratorio 2.',p:' Requiere Almacén 4 y Astillero 2.',w:' Requiere Mina de metal 3. Máx. nivel: el doble de Ingeniería defensiva.',a:' Máx. nivel: el doble de Logística.',d:' Máx. nivel: el doble de Logística.',t:' Requiere Laboratorio 4 y nivel igual o menor que las Murallas. Máx. nivel: el doble de Ingeniería defensiva.',r:' Solo en colonias y con el Arca completa.'}[k]||'');
@@ -69,7 +71,7 @@ const trM=(k,n)=>trDe(k,n-1).filter(([j,x])=>(S.tech[j]||0)<x).map(([j,x])=>`${T
 /* Bloques de tecnología: tgOf(k) = bloque de k (null si k es una tecnología de acceso), tgOn(g) = ¿está investigada la tecnología de acceso del bloque g? */
 const tgOf=k=>TGR.find(g=>g.t.includes(k))||null,tgOn=g=>(S.tech[g.k]||0)>=1;
 const trS=(k,L)=>{const o=[];{const g=tgOf(k);if(g&&!tgOn(g))o.push(T[g.k].n)}if(k==='f'&&S.cnt.sac<3*(L+1))o.push(`${3*(L+1)} saqueos exitosos (llevas ${S.cnt.sac})`);if(k==='r'&&S.cnt.sacT.length<L+2)o.push(`haber saqueado con éxito ${L+2} planetas rivales distintos (llevas ${S.cnt.sacT.length})`);if(k==='h'&&mtL()<[30,60,90,110][L])o.push(`${[30,60,90,110][L]} niveles de edificios en una colonia, sin contar las minas (llevas ${mtL()})`);return o};
-const trq=(k,L)=>{const o=trS(k,L),m=trM(k,L+1);if(m)o.push(m);return o.length?'Requiere '+o.join(', '):''};
+const trq=(k,L)=>{const o=trS(k,L),m=trM(k,L+1),g=tgOf(k);if(m&&!(g&&!tgOn(g)))o.push(m);return o.length?'Requiere '+o.join(', '):''};
 const trN=()=>trM('v',1);
 const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0),0),rdPw=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].pw,0),rdCg=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].cg,0);
 /* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */

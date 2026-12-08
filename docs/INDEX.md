@@ -102,6 +102,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v283: rules: `cuRate()` · S.cs · cultura por hora · `cuCoN(n)` coste con `n` zonas dominadas
 - v288: `LVP.ct` = [10,86400,2,4] (control máximo, segundos por paso, pasos máximos por evaluación, niveles de mina por nivel de Parque/Ocio) · rules: `ctZ(i)` control de la zona `i` (10 si no hay entrada) · `ctV(id)` el de la zona de un puesto · `ctM(id)` fracción del tributo (control ÷ máximo; `dmTr` la aplica) · `dmRqN(n)` Parque+Ocio que pide un títere con `n` niveles de mina · `dmRq(id)` lo que pide hoy · `dmRh(id)` lo que tiene (Ocio + Parque) · `dmRl(id)` relación (-1 mala, 0 neutra, 1 buena)
 - v285: rules: `dmBl(id)` · S.sm · niveles {u,o,k} comprados en el títere `id` · `dmCuB(b)` cultura por hora de unos niveles (`LVP.cu`) · `cuRateP()` · S.sm · cultura por hora de todos los títeres (la suma `cuRate`) · `dmBc(x,L)` coste de subir el edificio `x` (u, o, k) del nivel `L` al siguiente: `cost` de `B[x]` × `LVP.dm[3]`
+- v311: `rqTk(j,n)` · S.tech · texto del requisito «tecnología j nivel n»: «Nombre n» o, si j es de un bloque cerrado, «Rama X: <acceso> 1»; `RQ` la usa para Logística e Ingeniería defensiva · `trq` no añade las dependencias de `TDEP` si el bloque de `k` está cerrado (solo sale la rama, de `trS`)
 - v298: `shUn('m')` exige Colonización 2 y `shUnT('m')` lo dice con «(tienes N)»; sin otras fórmulas nuevas (el éxito de civilizar es `exPc('c')` y el coste en cultura `cuCo`)
 
 ## battle.js
@@ -698,6 +699,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rsTap(k,n)` · casilla tocada: amarilla → `rsAsk`; la siguiente → `toast` con el motivo, `toast` si faltan recursos o `research(k)` · `rsAsk(k,n)` · confirmación (`cfOpen`) · `rsCancel(k,n)` · `cancelR()` o `cancelRQ(i)`; `revalR` cancela solo lo que deja de ser posible
 
 - v263: `rsWhy` usa `rqN(p)` en vez de `RQN`
+- v311: `lvReq` admite el prefijo «Rama X: » en los textos de `RQ` · `rsReq` no lista las dependencias de `TDEP` si el bloque de la tecnología está cerrado
 - v306: `rcSt(p,c,g,n,cu)` · R(p),S.cu · atributos HTML (`data-rc` coste, `data-rcu` cultura, `data-rg` estilo verde, `data-rn` estilo gris, y el `style` inicial según se pague con `R(p)`) de una casilla o botón que solo es verde si hay materiales; `lvBar` y `rsBar` lo usan en la casilla del siguiente nivel; `tick` (render.js) lo repinta cada segundo
 
 ## techgroups.js
