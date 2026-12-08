@@ -418,7 +418,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## objectives.js
 - `lvM(k)` · S.cs · p.b
 - `OB` · S.known,S.cs,S.tech,S.cnt · p.nj,p.rb · 7 categorías; la última, Maestría (`mae`), tiene 6 niveles de fin de partida
-- `obOk(o)`
+- `obOk(o)` · v308: el objetivo «Explora un planeta» (`OB.exp`) cuenta `S.known` más `S.rk`
 - `rwd(i,id)` · recompensa del nivel `i`; la categoría `mae` tiene tabla propia (60-180 min de producción, aceleradores y escudo)
 - `rwAmt(i,id)` · S.cs · → rwd,prod
 - `obReady()` · S.ob
@@ -637,6 +637,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v296: `mpSvg` pinta la marca (`mkSh`) y el nombre de cada planeta con los colores de `MKC` (raidbar.js): colonia verde con bolito, puesto rival ámbar con rombo, títere azul acero con bolito, colonizable blanco sin marca; sin la insignia de marioneta
 - v294: `mpSvg` llama a `dmBd(z,i,MPF.zt)` y `ztBd` no pinta si hay puesto; `mpPanel` devuelve `dmZt` en una zona con rasgo y puesto; `mpRef` pasa `MPS` de 1000+zona a 4000+zona (y al revés) al apagar o encender «Rasgos»
 - v304: `mpPanel` (zona con niebla) añade `fgAdjWhy` como último motivo del botón «Explorar zona»
+- v308: `mpSvg` solo pinta el rombo (`mkSh`) de un puesto rival si está explorado (`vis`)
 - v298: `mpSvg` pinta los nativos con `mkSh('nat')` y el nombre en `MKC.nat`; `mpShip` dice «Civilizando» (`m.nt`), «Asimilando» o «N misionero(s)»
 
 ## moon.js
@@ -732,6 +733,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v296: `MKC` {col,riv,pup,pla} colores por tipo de planeta y `mkSh(k)` marca (bolito o rombo) en coordenadas 26×26; `rbCard(u,1)` pinta la marca del puesto (rombo ámbar o bolito azul en los títeres, en lugar de la insignia de marioneta) y colorea «Títere» y «Saqueable» con `MKC`
 - v290: la cuarta línea de un títere en `rbCard` es «Relación» y su efecto en la zona (`ctSg`)
 - v298: `MKC.nat` morado `#b57bff` y `mkSh('nat')` (bolito como el de colonias y títeres); arreglo: «Títere» en `rbCard` usa plantilla y aplica `MKC.pup`
+- v308: `rbCard(u,1)` solo pinta la marca (`mkSh`) si el puesto está explorado o sometido
 - v302: `sqAdd` avisa si falta cultura o supera el tope; `sqAsk` dice que se recupera
 
 ## colbar.js
