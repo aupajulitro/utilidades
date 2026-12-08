@@ -2,6 +2,8 @@
  * Lee: P(SP), p.b, p.q, p.bq, p.dm, dmTx, B, T, S.tech, RQ, vb, maxL, used, slots, cost, afford, R. Escribe: nada directo; construye con `build(k)` y cancela con `cancelB()` / `cancelQ(i)`; investiga con `research(k)` y cancela con `cancelR()` / `cancelRQ(i)` (actions.js) tras confirmar.
  * NO debe: mutar S, tocar colas por su cuenta, guardado ni fórmulas. Sin estado propio.
  */
+/* v306: atributos de una casilla o botón «verde» que depende de los materiales: coste en `data-rc` (y cultura en `data-rcu`), estilo verde en `data-rg` y gris en `data-rn`; sale verde solo si se paga con `R(p)` (y hay cultura) y `tick` (render.js) lo cambia cada segundo sin repintar la vista */
+function rcSt(p,c,g,n,cu){const ok=afford(R(p),c)&&(!cu||(S.cu||0)>=cu);return` data-rc='${JSON.stringify(c)}'${cu?` data-rcu=${cu}`:''} data-rg='${g}' data-rn='${n}' style="${ok?g:n}"`}
 /* Por qué no se puede subir el siguiente nivel de k ('' si se puede): mismas condiciones que `build`, menos los recursos */
 function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
 const lvCp=(t,h)=>`<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c">✗ ${t}${h==null?'':` (tienes ${h})`}</span>`;
@@ -21,7 +23,7 @@ if(dm)s+=`<div style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c
 else if(n<=L)s+=`<div style="${bs}background:#6fcf97;color:#0b1220;border:2px solid #6fcf97">${n}</div>`;
 else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
-else if(n===Lq+1&&!w)s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer">${n}</div>`;
+else if(n===Lq+1&&!w)s+=`<div${oc(n)}${rcSt(p,cost(B[k].b,B[k].f,Lq),bs+'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer',bs+'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58;cursor:pointer')}>${n}</div>`;
 else s+=`<div${n===Lq+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lq+1?';cursor:pointer':''}">${n}</div>`}
 return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${dm?(p.q&&p.q.rep&&p.q.k===k?`Reparándose · <span data-end="${p.q.end}"></span>`:(p.bq||[]).some(it=>it.rep&&it.k===k)?'En cola de reparación':''):cur?`Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span>`:''}</div>${lvReq(p,k,1)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → construir (o motivo / falta de recursos) */
@@ -53,7 +55,7 @@ for(let n=1;n<=mx;n++){
 if(n<=L)s+=`<div style="${bs}background:#6fcf97;color:#0b1220;border:2px solid #6fcf97">${n}</div>`;
 else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
-else if(n===Lr+1&&!w)s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer">${n}</div>`;
+else if(n===Lr+1&&!w)s+=`<div${oc(n)}${rcSt(p,cost(T[k].b,T[k].f,Lr),bs+'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer',bs+'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58;cursor:pointer')}>${n}</div>`;
 else s+=`<div${n===Lr+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lr+1?';cursor:pointer':''}">${n}</div>`}
 return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur||rs?`<div class=st style="margin-top:6px${rs?';height:17px;overflow:hidden;white-space:nowrap':''}">${cur?`Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span>`:''}</div>`:''}${rsReq(p,k,rs)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → investigar o encolar (o motivo / falta de recursos) */

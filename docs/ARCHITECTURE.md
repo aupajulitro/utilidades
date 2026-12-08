@@ -136,3 +136,5 @@ v301: `dominion`→`exDf` (rules) y `qtyOpen` en el modal de civilizar (solo en 
 v302: `actions`→`cuAdd`, `shipq`→`cuCap`, `ui-views` e `info`→`cuCh` (dominion; solo en ejecución).
 
 v304: `fog`→`dmAdj` (dominion.js; solo en ejecución) en `fgAdjWhy`; `map`, `expedition` y `actions`→`fgAdjWhy` (solo en ejecución): solo se explora una zona con niebla contigua a una desvelada.
+
+v306: `techgroups` y `shipq`→`rcSt` (levels.js; solo en ejecución); `render` (`tick`) repinta los `[data-rc]` con `afford`, `R` y `S.cu`. El verde de casillas y botones depende de requisitos y de materiales.

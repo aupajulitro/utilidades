@@ -14,11 +14,11 @@ function sqBn(t){const l=sbN(),i=l.indexOf(sqN(t));SQB[t]=l[(i+1)%l.length];rend
 /* Fila de casillas (amarilla llena = en obra, borde amarillo = en cola, «×N» = lote elegido, «+» verde = se puede encolar, gris = no) y línea de tiempo de altura fija (HTML para el parámetro `extra` de `card`; v299: termina con `sqReq`, los requisitos que faltan) */
 function sqBar(p,t){const cur=p.sq&&p.sq.t===t,w=sqWhy(p,t),ic=gly('ship',16),n=sqN(t),
 bs='min-width:30px;height:30px;padding:0 3px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 18px system-ui,sans-serif;cursor:pointer;',
-fs=x=>`font:700 ${String(x).length>3?10:12}px system-ui,sans-serif;`,cl=x=>x>1?`×${x}`:ic,cf=x=>x>1?fs(x):'';let s='';
+fs=x=>`font:700 ${String(x).length>3?10:12}px system-ui,sans-serif;`,cl=x=>x>1?`×${x}`:ic,cf=x=>x>1?fs(x):'';let s='';const gs=bs+'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788',ns=bs+'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58',cu=(SH[t].cu||0)*n;
 if(cur)s+=`<div onclick="sqTap('${t}',-1)" style="${bs}${cf(p.sq.n||1)}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c">${cl(p.sq.n||1)}</div>`;
 (p.sqq||[]).forEach((it,i)=>{if(it.t===t)s+=`<div onclick="sqTap('${t}',${i})" style="${bs}${cf(it.n||1)}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c">${cl(it.n||1)}</div>`});
 if(sbN().length>1)s+=`<div onclick="sqBn('${t}')" style="${bs}${fs(n)}background:#1d2b49;color:#8fa3c8;border:1px solid #2c3a58">×${n}</div>`;
-s+=w?`<div onclick="sqAdd('${t}')" style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58">+</div>`:`<div onclick="sqAdd('${t}')" style="${bs}background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788">+</div>`;
+s+=w?`<div onclick="sqAdd('${t}')" style="${ns}">+</div>`:`<div onclick="sqAdd('${t}')"${rcSt(p,n>1?sbC(SH[t].b,n):SH[t].b,gs,ns,cu)}>+</div>`;
 return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${cur?`Construyendo · <span data-end="${p.sq.end}"></span>`:''}</div>${sqReq(p,t)}`}
 /* «+»: motivo si no se puede, aviso si faltan recursos, o `ship(t,n)` (empieza o encola el lote elegido) */
 function sqAdd(t){const p=P(SP),w=sqWhy(p,t),n=sqN(t);if(w){toast(w);return}

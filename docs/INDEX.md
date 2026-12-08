@@ -693,6 +693,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `rsTap(k,n)` · casilla tocada: amarilla → `rsAsk`; la siguiente → `toast` con el motivo, `toast` si faltan recursos o `research(k)` · `rsAsk(k,n)` · confirmación (`cfOpen`) · `rsCancel(k,n)` · `cancelR()` o `cancelRQ(i)`; `revalR` cancela solo lo que deja de ser posible
 
 - v263: `rsWhy` usa `rqN(p)` en vez de `RQN`
+- v306: `rcSt(p,c,g,n,cu)` · R(p),S.cu · atributos HTML (`data-rc` coste, `data-rcu` cultura, `data-rg` estilo verde, `data-rn` estilo gris, y el `style` inicial según se pague con `R(p)`) de una casilla o botón que solo es verde si hay materiales; `lvBar` y `rsBar` lo usan en la casilla del siguiente nivel; `tick` (render.js) lo repinta cada segundo
 
 ## techgroups.js
 - (al cargarse) añade a `GLY` los iconos `tgw` (Militar), `tgo` (Economía) y `tgz` (Expansión); se pintan con `gly('tg'+g.k,tamaño,g.c)` (tree.js y guide.js también)
@@ -700,6 +701,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `lbAcc(g,tc)` · TGR,S.tech · bloque `g`: cabecera (icono, nombre, «N tecnologías», «· bloqueado» si su acceso no está investigado y, a la derecha, «Al máximo: x/y» = tecnologías del bloque con `S.tech[k]` ≥ `T[k].max`, v232) tocable, y debajo, plegable y cerrado al entrar: bloqueado → la tarjeta grande de su tecnología de acceso (`tgBig`); desbloqueado → sus tarjetas `tc(k)` · → tgOn,gly,tgBig,lbCs,P
 - `tgSt(k,p)` · p.rq,p.rqq · estado de la tecnología de acceso `k` en la colonia `p`: `cur` en curso aquí, `qd` en cola, `go` se puede (`rsWhy` vacío), `no` · `tgBtn(k,p,f)` · botón «Desbloquear» (verde / amarillo lleno con cuenta atrás `data-end` / borde amarillo «En cola» / gris), `f` = onclick · `tgBig(k,p,f,cf)` · S.cs,S.tech · interior de la tarjeta grande de una tecnología de acceso bloqueada: imagen (`prg` si se investiga en alguna colonia), nombre, texto de ambientación `INLT[k]` (si falta, `T[k].d`), costes (`cf()`, no salen en curso ni en cola), `rsReq` y `tgBtn`; solo lectura; la usan `lbAcc` y `trBig` de tree.js · `lbCs(k,p)` · costes de la tarjeta grande en Laboratorio (`chips` y tiempo)
 - `lbTog(k)` · abre o cierra el acordeón en sitio (sin repintar la vista)
+- v306: `tgBtn` pinta «Desbloquear» en verde solo si se paga con `R(p)` (`rcSt` de levels.js); si no, gris
 
 ## shipq.js
 - `sqWhy(p,t)` · p.sq,p.sqq,S.tech · motivo por el que no se puede encolar la nave `t` ('' si se puede; sin los recursos): modelo bloqueado (`shUnT`), cola llena (`sUsed`/`slots`) o astillero bajo; mismas condiciones y orden que `ship` · → shUn,shUnT,sUsed,slots,lv
@@ -709,6 +711,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v299: `sqReq(p,t)` · p.b,S.cnt,S.un,S.tech · bloque «Construirla exige:» bajo la fila de casillas (lo añade `sqBar`): chips amarillos con `lvCp` (modelo bloqueado con `shUnT`, que ya lleva su «tienes/llevas»; «Astillero N (tienes M)») o etiqueta verde «✓ Cumple todos los requisitos», en hueco fijo `lvSl(…,1)` (levels.js, solo en ejecución); sin cola llena (la dice el «+»); solo lectura
 - v258: `SQB` (lote elegido por modelo, `{t:n}`; solo de sesión) · `sqN(t)` lote actual (1 si no hay `j` o ya no está disponible) · `sqBn(t)` rota al siguiente lote desbloqueado y repinta (`render`) · `sqBar` pinta, solo con `sbN().length>1`, la casilla «×N» antes del «+» y pone «×N» en las casillas amarilla y de cola de un lote (`min-width` 30 px, mismo alto) · `sqAdd` comprueba el coste del lote y llama a `ship(t,n)` · `sqAsk` dice «este lote de N naves»
+- v306: `sqBar` pinta el «+» en verde solo si se paga con `R(p)` (lote ×N con `sbC`) y hay cultura (`SH[t].cu`×N); si no, gris (`rcSt` de levels.js)
+
 ## raidbar.js
 - `RBS` estilos de casilla (ok verde, off gris, run amarilla, red) · `rbM(id)` · S.mis · misión hacia el puesto `id`
 - `rbAct(id,k)` · S.mis,S.rk,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/saquear, d diplomacia, t tributo, c cancelar): mismas condiciones y motivos que los botones de `raidView`, `dpEx`, `tbEx` y `rcEx` · → need,rdN,cxPct,cxN,tbWhy,rcOff
@@ -837,6 +841,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v256: `render()` pinta `gly('moon')` en la cabecera, a la derecha de `arkIc(p)`, si `p.mn`; `view` ya no pinta la línea «Esta colonia tiene una luna» de Colonia (ui-views.js)
 - v268: `render()` pinta entre la medalla de recompensas y el 📖 el icono `relic` con `onclick="afOpen()"` (relics.js; sin contador desde v293)
 - v293: `render()` pinta tras el Archivo la cultura (icono `culture` y `#cun`; no se toca) · `tick` · S.cu · escribe «saldo/coste siguiente» en `#cun`, en verde si alcanza · → cuCo,fmt,semC
+- v306: `tick` recorre `[data-rc]` (casillas y botones de `rcSt`, levels.js) y pone su estilo verde o gris según `afford(R(p),coste)` y la cultura (`data-rcu`)
 - v212: `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`
 
 ## main.js
