@@ -21,7 +21,7 @@ code{background:#16213a;padding:1px 4px;border-radius:4px}
 <p><input type="file" id="f" accept=".json,application/json"> <button class="b" id="go" disabled>Ejecutar</button></p>
 <div id="sum"></div><div id="out"></div><div id="fr"></div>
 <script>
-const TABS=[["go('b')",'Colonia'],["go('i')",'Laboratorio'],["go('f')",'Astillero'],["go('m')",'Puerto · Colonización'],["go('r')",'Puerto · Saqueos'],["go('p');subGo('p','m')",'Puerto · Misiones'],["go('e');subGo('e','s')",'Imperio · Estadísticas'],["go('e');subGo('e','h')",'Imperio · Eventos'],["go('x')",'Imperio · Comercio'],["go('q')",'Imperio · Colas']];
+const TABS=[["go('b')",'Colonia'],["go('i')",'Laboratorio'],["go('f')",'Astillero'],["go('m')",'Puerto · Colonización'],["go('r')",'Puerto · Saqueos'],["go('p');subGo('p','m')",'Puerto · Misiones'],["go('e');subGo('e','s')",'Imperio · Estadísticas'],["go('e');subGo('e','h')",'Imperio · Eventos'],["go('k')",'Mercado'],["go('q')",'Imperio · Colas']];
 const LS=['je_code','je_v','je_sp'];let saved=null,txt='';
 const lsOut=()=>{if(saved)LS.forEach(k=>saved[k]==null?localStorage.removeItem(k):localStorage.setItem(k,saved[k]));saved=null};
 addEventListener('pagehide',lsOut);

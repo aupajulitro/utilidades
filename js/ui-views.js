@@ -1,4 +1,4 @@
-/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Astillero/Puerto/Imperio), portView (sub-pestañas Astillero, Lugares y Misiones; v228, v313), shipView (Astillero, v313), empireView, mapView, missionsView, tradeView, queueView, raidView.
+/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Puerto/Mercado/Imperio), portView (sub-pestañas Astillero, Lugares y Misiones; v228, v313), shipView (Astillero, v313), empireView, mapView, missionsView, tradeView, queueView, raidView.
  * Lee: S. Solo genera HTML con botones onclick hacia actions/raids/trade.
  * NO debe: mutar S directamente.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
@@ -27,9 +27,9 @@ return h}
 function portView(p,ev){const ss=[];if(tabAct('f',p))ss.push(['f','Astillero']);if(tabVis('m')||tabVis('r'))ss.push(['c','Lugares']);ss.push(['m','Misiones en curso']);
 if(!ss.some(([k])=>k===SUBP))SUBP=ss[0][0];
 return `<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="mpOpen()">${gly('map')}Abrir mapa</button>`+(ev||'')+subTabs('p',ss,SUBP)+(SUBP==='f'?shipView(p):SUBP==='c'?pgView():missionsView())}
-function empireView(p){const ss=[['s','Estadísticas'],['h','Eventos']];if(tabVis('x'))ss.push(['x','Comercio']);if(tabVis('q'))ss.push(['q','Colas']);
+function empireView(p){const ss=[['s','Estadísticas'],['h','Eventos']];if(tabVis('q'))ss.push(['q','Colas']);
 if(!ss.some(([k])=>k===SUBE))SUBE=ss[ss.length-1][0];
-return subTabs('e',ss,SUBE)+(SUBE==='x'?tradeView(p):SUBE==='q'?queueView():SUBE==='h'?histView():statsView())}
+return subTabs('e',ss,SUBE)+(SUBE==='q'?queueView():SUBE==='h'?histView():statsView())}
 function view(p){if(!tabVis(V)||!tabAct(V,p))V='b';if(V!=='i')LBA={};if(V!=='b'||!p.mn)CMA={};if(V!=='p'||SUBP!=='c')PGA={};const ev=(V==='b'&&p.st>Date.now()?`<div class=card>${gly('storm')} Tormenta solar: las minas van al ${LVT.p(LVP.ts[0])}% (<span data-end="${p.st}"></span>)</div>`:'');let h=(V==='e'?ev:'')+(V==='i'?`<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="trOpen()">${gly('tree')}Árbol de tecnologías</button>`:'')+(V==='i'?qBlock(`Cola de investigación ${rqUsed(p)}/${rqN(p)}`,p.rq?T[p.rq.k].n:'vacía',p.rq?p.rq.end:0,(p.rq?qc(`Investigando ${T[p.rq.k].n} (nivel ${S.tech[p.rq.k]+1})`,p.rq.end,'cancelR()'):'')+rqList(p))+ev:'');
 if(V==='b'){h+=`<div class=btr><button class=go style="background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="ciOpen()">${gly('city')}Ver colonia</button>${p.id?`<button class=go style="background:#ff8a8a" onclick="abOpen()">Abandonar colonia</button>`:arkBtn()}</div>`;h+=ztLn(p.id);h+=qBlock(`Cola de construcción ${used(p)}/${slots()}`,p.q?`${p.q.rep?'Reparando ':''}${B[p.q.k].n}`:'vacía',p.q?p.q.end:0,(p.q?qc(p.q.rep?`Reparando ${B[p.q.k].n}`:`Construyendo ${B[p.q.k].n} (nivel ${p.b[p.q.k]+1})`,p.q.end,'cancelB()'):'')+bqList(p));h+=ev}
 if(V==='b'){const bl=ks=>{let h='';for(const k of ks){if(k==='r'&&!(p.id&&arkDone()))continue;const L=p.b[k],mx=maxL(p,k),i=IDX[k],vbb=vb(p),Lq=vbb[k];let d=B[k].d+(i!==undefined?` Ahora: ${prod(p,i).toFixed(1)}/s. Este planeta limita la mina al nivel ${mx}. Más nivel, más rebelión.`:'');
@@ -42,5 +42,5 @@ const cq=Lq<mx?cost(B[k].b,B[k].f,Lq):null;
 h+=card(B[k].n,`Nivel ${L}/${mx}${Lq>L?` (→${Lq})`:''}`,d,cq,'','','',p.q&&p.q.k===k?prg(bic(k,Math.max(L,1),false),p.q.end,tB(k,L,p)):bic(k,L,false),Lq<mx?tB(k,Lq,p):0,undefined,undefined,lvBar(p,k)+dbEx(p,k),`infoB('${k}')`,1,1)}return h};const kp=Object.keys(B).filter(k=>!B[k].lu);if(!p.mn)h+=bl(kp);else h+=cmAcc('p','Planeta','planet','#76d6f2',kp.filter(k=>k!=='r'||(p.id&&arkDone())).length,'',bl(kp))+cmAcc('l','Luna','moon','#8fa3c8',LUK.length,`Construidos: ${LUK.filter(k=>p.b[k]>0).length}/${LUK.length}`,bl(LUK))}
 else if(V==='i'){const tc=k=>{const L=S.tech[k],Lr=rqL(p,k),mx=T[k].max;
 return card(T[k].n,`Nivel ${L}/${mx}${Lr>L?` (→${Lr})`:''}`,T[k].d,Lr<mx?cost(T[k].b,T[k].f,Lr):null,'','','',(c=>c?prg(tic(k),c.rq.end,tT(k,L,c)):tic(k))(S.cs.find(c=>c.rq&&c.rq.k===k)),Lr<mx?tT(k,Lr,p):0,undefined,undefined,rsBar(p,k,1),TGR.some(g=>g.k===k)?undefined:`infoT('${k}')`,1,1)};h+=TGR.map(g=>lbAcc(g,tc)).join('')}
-else if(V==='p'){h+=portView(p,ev)}else if(V==='e'){h+=empireView(p)}
+else if(V==='p'){h+=portView(p,ev)}else if(V==='k'){h+=tradeView(p)}else if(V==='e'){h+=empireView(p)}
 return h}

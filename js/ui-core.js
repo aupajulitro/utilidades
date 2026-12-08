@@ -2,7 +2,7 @@
  * localStorage: escribe je_v (go) y je_sp (selPlanet, goTo, toast).
  * NO debe: definir fórmulas; las acciones reales están en actions.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
-const tabVis=k=>({m:()=>S.tech.p>=1,r:()=>S.tech.y>=1,x:()=>S.tech.x>=1,q:()=>S.tech.l>=1}[k]||(()=>true))();
+const tabVis=k=>({m:()=>S.tech.p>=1,r:()=>S.tech.y>=1,k:()=>S.tech.x>=1,q:()=>S.tech.l>=1}[k]||(()=>true))();
 const tabAct=(k,p)=>k==='i'?p.b.l>=1:k==='f'?p.b.s>=1:k==='p'?S.cs.some(c=>c.b.s>=1):true;
 const warn=p=>p.rb>=40||(p.dm&&p.dm.length>0);
 const chips=c=>Object.entries(c).map(([k,v])=>`<i class="ch ${k}" data-k="${k}" data-n="${v}">${fmt(v)} ${RN[k]}</i>`).join('');

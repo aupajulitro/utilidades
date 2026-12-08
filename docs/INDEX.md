@@ -887,3 +887,13 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `sim.html` · simulador de ritmo: abre `../index.html` en un iframe oculto, quita `je_*` de localStorage (y los restaura), anula `save`/`seClaim`/`seCheck`/`checkNew`/`autoBackup`/`toast`/`render`/`tick` y sustituye `Date.now` (reloj simulado) y `Math.random` (semilla) dentro del iframe; inyecta el script `#bot` como `<script>` en línea del documento del iframe (no con `eval`, que la CSP de `index.html` prohíbe) (`SIM`: `init`, `run(n)`, `report`) que parte de `newGame()`+`prep()` o de un JSON exportado y avanza con `advance` en pasos de 60 s (por debajo de los 120 s que exigen ataques y contraataques) · el bot voraz (`bot`) usa solo funciones globales del juego: `build`/`lvWhy`, `research`/`rsWhy` (abre antes los bloques con `w`, `o`, `z`), `ship`, `send` (explorar zonas, planetas y puestos; colonizar), `raid`, `dpPay`, `repair` (en la cola de obras, o `p.rr` si el código es anterior a v153), `refugee(1)` y `arkBuy` (con `SP` en el Hogar); no encola, no usa aceleradores, objetivos, comercio, suministros ni escudo · informa de hitos con su hora (`hits`), una fila por día (`row`), motivos de atasco (`why`, solo cuando no hay nada en marcha ni acción) y acciones bloqueadas (`nb`), y de los fallos del bot (`ER`) · no toca el juego, Firebase ni archivos · v243: el bot usa la flota del Hogar (`S.cs[0].fl`), construye las naves solo en el Hogar, envía desde él (`need(u,SP)`) y la tabla suma `flSum`; ya no lee `S.fleet`
 - v305: `exT` solo lista zonas con niebla que cumplan `fgAdjWhy` (contiguas a una desvelada); sin eso, `send` las rechazaba sin avisar al bot
 - v316: la cabecera ya no escribe «Red interplanetaria» junto al icono de red
+
+## v318 (sustituye a lo que digan las secciones anteriores)
+- state.js: `V` admite `k` (Mercado); `TABMAP.x` = `['k']`
+- ui-core.js: `tabVis('k')` (Tácticas comerciales) sustituye a `tabVis('x')`
+- ui-views.js: `view` pinta `tradeView` con `V==='k'`; `empireView` sin Comercio
+- render.js: menú con Mercado; `tick` ya no escribe «ataque cada ~…»
+- events.js: `exEvt` llama a `afDrop()` en anomalía y ruinas · → afDrop
+- data.js: `LVP.af[0]` = .35
+- dominion.js: `dmZ()` la zona 0 siempre en `dom`; `anc` = `dom` (sin zonas con colonia)
+- v319: `GUIDE` (guide.js) al día con v318 (Mercado; punto de partida para someter y construir)

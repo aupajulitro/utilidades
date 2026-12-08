@@ -10,18 +10,18 @@ function dmAdj(){const g=fgGeo();if(DMA&&DMA.g===g)return DMA.a;const a=g.z.map(
 dp=(p,s,t)=>{const dx=t[0]-s[0],dy=t[1]-s[1],q=Math.max(0,Math.min(1,((p[0]-s[0])*dx+(p[1]-s[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(s[0]+dx*q-p[0],s[1]+dy*q-p[1])};
 g.z.forEach((z,i)=>z.po.forEach((p,k)=>{const q=z.po[(k+1)%z.po.length];if(Math.hypot(q[0]-p[0],q[1]-p[1])<1)return;const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];
 g.z.forEach((y,j)=>{if(j===i||a[i].has(j))return;if(y.po.some((s,l)=>dp(m,s,y.po[(l+1)%y.po.length])<.5)){a[i].add(j);a[j].add(i)}})}));DMA={g,a};return a}
-/* Zonas dominadas (todos sus puestos rivales sometidos, o puesto de avanzada; la central sin puestos cuenta) y zonas ancla (la 0, las dominadas y las que tienen una colonia): desde una ancla o su contigua se puede someter y construir */
+/* Zonas dominadas (todos sus puestos rivales sometidos, o puesto de avanzada; la central cuenta siempre, v318) y zonas ancla (las dominadas; las colonias ya no cuentan): desde una ancla o su contigua se puede someter y construir */
 function dmZ(){const g=fgGeo(),dom=new Set(),anc=new Set([0]),pc=g.z.map(()=>[0,0]);
 S.ru.forEach(u=>{const i=g.of[u.id];if(i==null)return;pc[i][0]++;if(dmSm(u.id))pc[i][1]++});
-g.z.forEach((z,i)=>{if(dmHas(i)||(pc[i][0]?pc[i][0]===pc[i][1]:i===0))dom.add(i)});
-dom.forEach(i=>anc.add(i));S.cs.forEach(p=>{const i=g.of[p.id];if(i!=null)anc.add(i)});return{dom,anc}}
+g.z.forEach((z,i)=>{if(i===0||dmHas(i)||pc[i][0]&&pc[i][0]===pc[i][1])dom.add(i)});
+dom.forEach(i=>anc.add(i));return{dom,anc}}
 /* v282: tramos del borde de la zona `i` que dan al exterior del imperio, es decir, los que NO comparte con una zona dominada (`dom`, de dmZ); los que dan al borde del mapa también cuentan. Se calcula al leer y se cachea por el objeto de fgGeo (como dmAdj); devuelve el trazo SVG ('' si no hay) */
 let DMB=null;
 const dmDp=(p,s,t)=>{const dx=t[0]-s[0],dy=t[1]-s[1],q=Math.max(0,Math.min(1,((p[0]-s[0])*dx+(p[1]-s[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(s[0]+dx*q-p[0],s[1]+dy*q-p[1])};
 function dmBr(i,dom){const g=fgGeo();if(!DMB||DMB.g!==g)DMB={g,e:[]};
 if(!DMB.e[i]){const z=g.z[i],a=dmAdj()[i];DMB.e[i]=z.po.map((p,k)=>{const q=z.po[(k+1)%z.po.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];return{p,q,n:[...a].filter(j=>g.z[j].po.some((s,l)=>dmDp(m,s,g.z[j].po[(l+1)%g.z[j].po.length])<.5))}})}
 let d='',x=null;DMB.e[i].forEach(o=>{if(o.n.some(j=>dom.has(j)))return;d+=(x===o.p?'L':'M'+o.p[0].toFixed(1)+' '+o.p[1].toFixed(1)+'L')+o.q[0].toFixed(1)+' '+o.q[1].toFixed(1);x=o.q});return d}
-function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada o con colonia'}
+function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada'}
 const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i);
 /* v283: cultura. Saldo en `S.cu`; N = zonas dominadas sin la central; el saldo no pasa de `cuCap` (las devoluciones tampoco, y nunca se resta saldo por el tope). Se paga al enviar (`m.cu`) y vuelve si la misión falla o se cancela */
 const cuN=()=>[...dmZ().dom].filter(i=>i>0).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>LVP.cu[5]*cuCo();
