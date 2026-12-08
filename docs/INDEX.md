@@ -533,6 +533,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v298: `SI.m` (SVG de respaldo del Misionero hasta que exista `img/ships/m.webp`)
 
 ## ui-core.js
+- v310: `goReq(kind,k)` · P(SP),V,CMA,LBA,TRB,TRS · lleva al edificio (`b`: Colonia, acordeón Planeta/Luna) o la tecnología (`t`: Laboratorio con su bloque abierto; con el árbol abierto, `trBl`/`trRef`) de un aviso amarillo y llama a `hlCard(e)` (centra y resalta 1,6 s con la clase `.hl`); avisa con `toast` si falta Laboratorio · → tgOf,tabAct,trBl,trRef,trClose
 - `tabVis(k)` · S.tech · solo condiciona m (Propulsión), r (saqueos), x (comercio) y q (laboratorio), que ahora son sub-pestañas; el resto, siempre visible
 - `tabAct(k,p)` · S.cs · p.b · i: la colonia tiene Laboratorio; f: tiene Astillero; p: alguna colonia tiene Astillero
 - `warn(p)` · p.rb,p.dm
@@ -683,6 +684,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v263: `trRq` y la cabecera del árbol usan `rqN(p)` en vez de `RQN`
 
 ## levels.js
+- v310: `lvCp(t,h,g)` · `g` = `[tipo,clave]` opcional: el chip se toca y llama a `goReq`; lo pasan `lvReq` (edificio o tecnología por su nombre), `rsReq` (tecnologías y Laboratorio) y `sqReq` (Astillero)
 (edificios de Colonia, `lv*`, e investigaciones de Laboratorio y árbol, `rs*`)
 - `lvWhy(p,k)` · p.b,p.q,p.bq · motivo por el que no se puede subir el siguiente nivel ('' si se puede; mismas condiciones que `build`, sin los recursos): nivel máximo, requisitos (`RQ`) o cola llena · → vb,maxL,RQ,used,slots
 - `lvCp(t,h)` etiqueta amarilla «✗ texto (tienes N)» · `lvSl(h,rs)` hueco del bloque «Nivel N exige:» (con `rs`, `min-height` 44 px siempre; sin `rs`, solo si `h` no está vacío) · `LVMX` etiqueta verde «✓ Nivel máximo alcanzado» de 44 px de alto (las dos filas del hueco, v180) · `LVOK(n)` título «Nivel n exige:» y etiqueta verde «✓ Cumple todos los requisitos», del tamaño de las amarillas (v179) · `lvReq(p,k,rs)` · p.b,p.q,p.bq,p.dm,p.dc,S.tech · (edificio dañado, v205: en vez de los requisitos, la causa del daño con `dmTx` en una etiqueta amarilla) bloque «Nivel N exige:» con solo los requisitos de `RQ` que faltan (con `rs`: hueco fijo; `LVOK(L+1)` si no falta ninguno; `LVMX` en nivel máximo; `lvBar` lo pasa siempre); el «(tienes N)» sale del nivel del edificio (con lo encolado) o de la tecnología por su nombre · → vb,maxL,RQ

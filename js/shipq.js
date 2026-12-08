@@ -7,7 +7,7 @@ const sqN=t=>{const n=SQB[t];return n&&sbN().includes(n)?n:1};
 /* Por qué no se puede encolar la nave t ('' si se puede; sin los recursos): mismas condiciones y orden que `ship` */
 function sqWhy(p,t){const d=SH[t];if(!shUn(t))return shUnT(t);if(sUsed(p)>=slots())return`Cola llena (${sUsed(p)}/${slots()})`;if(lv(p,'s')<d.s)return`Requiere astillero nivel ${d.s}`;return''}
 /* Requisitos que faltan para construir la nave t (v299), en amarillo como en Colonia y Laboratorio: el modelo bloqueado (`shUnT`, ya lleva su «(tienes N)») y el astillero con «(tienes N)»; si no falta ninguno, etiqueta verde. Hueco de altura fija (`lvSl`); la cola llena no sale aquí: la dice el motivo del «+» */
-function sqReq(p,t){const d=SH[t],c=[];if(!shUn(t))c.push(lvCp(shUnT(t)));if(lv(p,'s')<d.s)c.push(lvCp(`Astillero ${d.s}`,lv(p,'s')));
+function sqReq(p,t){const d=SH[t],c=[];if(!shUn(t))c.push(lvCp(shUnT(t)));if(lv(p,'s')<d.s)c.push(lvCp(`Astillero ${d.s}`,lv(p,'s'),['b','s']));
 return lvSl(`<div class=st>Construirla exige:</div>${c.length?c.join(''):'<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #6fcf97;border-radius:10px;font-size:12px;color:#6fcf97">✓ Cumple todos los requisitos</span>'}`,1)}
 /* Casilla «×N»: pasa al siguiente lote desbloqueado (solo repinta; no se guarda) */
 function sqBn(t){const l=sbN(),i=l.indexOf(sqN(t));SQB[t]=l[(i+1)%l.length];render()}

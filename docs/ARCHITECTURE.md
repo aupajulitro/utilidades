@@ -138,3 +138,5 @@ v302: `actions`→`cuAdd`, `shipq`→`cuCap`, `ui-views` e `info`→`cuCh` (domi
 v304: `fog`→`dmAdj` (dominion.js; solo en ejecución) en `fgAdjWhy`; `map`, `expedition` y `actions`→`fgAdjWhy` (solo en ejecución): solo se explora una zona con niebla contigua a una desvelada.
 
 v306: `techgroups` y `shipq`→`rcSt` (levels.js; solo en ejecución); `render` (`tick`) repinta los `[data-rc]` con `afford`, `R` y `S.cu`. El verde de casillas y botones depende de requisitos y de materiales.
+
+v310: `ui-core`→`goReq`/`hlCard` (avisos tocables); `goReq`→`tgOf` (rules), `CMA` (moon), `LBA` (techgroups), `TRB`, `TRS`, `trBl`, `trRef`, `trClose` (tree) y `levels`/`shipq`→`goReq` desde `lvCp` (solo en ejecución).

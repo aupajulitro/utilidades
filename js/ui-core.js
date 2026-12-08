@@ -43,3 +43,12 @@ function tabGo(v){if(v==='p')SUBP=tabVis('m')||tabVis('r')?'c':'m';else if(v==='
 function selPlanet(id){QO=false;SP=id;localStorage.setItem('je_sp',id);render()}
 const subTabs=(g,l,c)=>`<div class=tabs style="margin-bottom:8px">${l.map(([k,n])=>`<button class="tab ${k===c?'on':''}" onclick="subGo('${g}','${k}')">${n}</button>`).join('')}</div>`;
 function subGo(g,k){QO=false;if(g==='p')SUBP=k;else SUBE=k;render()}
+/* v310: tocar un aviso amarillo «✗ X (tienes N)» lleva a la tarjeta de X. kind `b` edificio (Colonia, con el acordeón Planeta o Luna abierto) o `t` tecnología (Laboratorio con su bloque abierto; con el árbol abierto, selecciona su nodo). La tarjeta se centra y se resalta 1,6 s (`hlCard`). Sin estado ni reglas */
+function hlCard(e){if(!e)return;e.scrollIntoView({block:'center'});e.classList.remove('hl');void e.offsetWidth;e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),1600)}
+function goReq(kind,k){const p=P(SP),tr=!!$('#tro');
+if(kind==='t'&&tr){const g=tgOf(k),i=TGR.findIndex(x=>g?x===g:x.k===k);if(i<0)return;if(i!==TRB)trBl(i);if(g){TRS=k;trRef()}return}
+if(tr)trClose();QO=false;
+if(kind==='b'){V='b';localStorage.setItem('je_v','b');if(p.mn)CMA[B[k]&&B[k].lu?'l':'p']=true;render();hlCard((document.querySelector(`#app [onclick="infoB('${k}')"]`)||{closest:()=>null}).closest('.card'));return}
+if(!tabAct('i',p)){toast('Necesitas un Laboratorio en esta colonia');return}
+const g=tgOf(k)||TGR.find(x=>x.k===k);V='i';localStorage.setItem('je_v','i');if(g)LBA[g.k]=true;render();
+const c=document.querySelector(`#app [onclick="infoT('${k}')"]`);hlCard(c?c.closest('.card'):g&&$('#lbb'+g.k)&&$('#lbb'+g.k).querySelector('.card'))}

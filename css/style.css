@@ -141,3 +141,4 @@ html.inv [style*="26344f"],html.inv [style*="1d2b49"]{background:#4a2231!importa
 html.inv [style*="1a2336"]{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important}
 html.inv #mpo .mpf button,html.inv #mpo .mpz button{background:#291621e6}
 .tab[data-pid="0"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hl{animation:hl 1.6s ease-out}@keyframes hl{0%,60%{box-shadow:0 0 0 3px #f2c94c,0 0 14px #f2c94c}100%{box-shadow:0 0 0 0 #f2c94c00}}
