@@ -648,6 +648,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v294: `mpSvg` llama a `dmBd(z,i,MPF.zt)` y `ztBd` no pinta si hay puesto; `mpPanel` devuelve `dmZt` en una zona con rasgo y puesto; `mpRef` pasa `MPS` de 1000+zona a 4000+zona (y al revés) al apagar o encender «Rasgos»
 - v304: `mpPanel` (zona con niebla) añade `fgAdjWhy` como último motivo del botón «Explorar zona»
 - v308: `mpSvg` solo pinta el rombo (`mkSh`) de un puesto rival si está explorado (`vis`)
+- v317: `MPF`/`MPFL` con pastillas Pueblos (`nat`), Títeres (`pup`) e Incursión (`inv`) en Lugares y Civilizar (`nt`), Someter (`sm`) y Avanzada (`av`) en Misiones · `mpKy(m)` clave de pastilla de una misión (`sb`→`sm`, `av`→`av`, `nt`→`nt`; las vueltas siguen a `w`); `mpSm`, las líneas y las naves la usan y `MPK` gana `sm`, `av`, `nt` · `mpPh` separa rivales de títeres (`dmSm`), planetas de nativos e incursión (2000-2999) · `mpSvg` solo pinta `ivBd` con `MPF.inv`
 - v312: `mpWy(w)` · línea amarilla de alto fijo (2 líneas, `data-why`) con el motivo de un botón gris; la usan `mpPanel` (zona con niebla; el botón ya no lleva «· motivo»), `poPn`, `ivPn` y `dmZp`; solo dibujo
 - v298: `mpSvg` pinta los nativos con `mkSh('nat')` y el nombre en `MKC.nat`; `mpShip` dice «Civilizando» (`m.nt`), «Asimilando» o «N misionero(s)»
 
