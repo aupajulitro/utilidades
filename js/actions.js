@@ -23,7 +23,7 @@ if(a&&p){const pool=R(p);for(const k in f.c)pool[k]=Math.max(0,pool[k]-f.c[k]);p
 function cancelB(){const p=P(SP);if(!p.q)return;for(const x in p.q.c)R(p)[x]+=p.q.c[x];delete p.q;startNext(p,Date.now());change()}
 function cancelR(){const h=P(SP);if(!h.rq)return;for(const x in h.rq.c)R(h)[x]+=h.rq.c[x];delete h.rq;startNextR(h,Date.now());change()}
 function cancelS(){const p=P(SP);if(!p.sq)return;for(const x in p.sq.c)R(p)[x]+=p.sq.c[x];if(p.sq.cu)cuAdd(p.sq.cu);delete p.sq;nextShip(p,Date.now());change()}
-function send(k,to,res,n){const u=U(to),f=selFl();let rs=null;if(S.tech.p<need(u,SP)||S.mis.length>=1+S.tech.m)return;n=Math.max(1,n|0);
+function send(k,to,res,n){const u=U(to),f=selFl();let rs=null;if(S.tech.p<need(u,SP)||S.mis.length>=1+S.tech.m||(k==='x'&&to>=1000&&to<2000&&fgAdjWhy(to)))return;n=Math.max(1,n|0);
 if(k==='x'){if(f.e<n)return;f.e-=n}
 else{if(f.c<n||S.cs.length+S.mis.filter(m=>m.k==='c').length>=1+S.tech.c)return;rs=cvTake(res);f.c-=n}
 const ms={k,to,end:Date.now()+travT(to,SP)*1000,n,pr:exPc(k,to,n),o:SP};if(rs)ms.res=rs;S.mis.push(ms);change()}

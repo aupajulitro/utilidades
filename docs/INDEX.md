@@ -199,6 +199,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v258: `nextShip(p,t)` pasa `n` de la entrada de `p.sqq` a `p.sq` (solo si > 1) y usa `tSn` · `ship(t,n)` (n opcional, 1 por defecto; debe estar en `sbN()`) paga `sbC(SH[t].b,n)` y crea `{t,c,n?}` en `p.sq` o `p.sqq`; ocupa un solo hueco
 - v263: `research` usa `rqN(p)` en vez de `RQN` (rules.js)
+- v304: `send('x',to…)` con `to` 1000-1999 rechaza (`fgAdjWhy`) las zonas no contiguas a una desvelada
 - v302: `ship` exige y descuenta `SH[t].cu`×n de `S.cu` y la anota en `cu` de la entrada; `nextShip` la copia; `cancelS`/`cancelSQ` la devuelven con `cuAdd`
 
 ## dismantle.js
@@ -280,6 +281,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `exSend()` · → closeM,send
 - v215: `exLn`/`exOpen` distinguen los ids ≥ 3000 (lugar de interés: sin texto de zona ni línea de hallazgo `exEvP`) y limitan los textos de zona a los ids < 2000
 - v238: `exOpen` toma el máximo de exploradores de `selFl().e`
+- v304: `exOpen` con `to` 1000-1999 avisa con `toast(fgAdjWhy(to))` y no abre si la zona no es contigua a una desvelada
 
 ## storage.js
 - `DB`
@@ -576,6 +578,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `fgGeo()` · S.u,S.ru · `{z,of}`: `z[i]` = `{id:1000+i,name,po (polígono),c (centro),dist (anillos del borde de la zona más cercano al Hogar; 0 la central)}` y `of[id planeta]` = zona del planeta (semilla más cercana a su posición); semillas: la 0 en el Hogar y `round(MPM×1,5)−1` en espiral con azar fijo (`rng(4242)`); cada zona es la celda de Voronoi de su semilla recortada al círculo del mapa · → mpPos,MPM,MPR,rng
 - `fgRv()` · S.fg,S.known,S.rk,S.cs · conjunto de zonas desveladas (índices): las de `S.fg` y las que contienen una colonia o un planeta o puesto explorado · → fgGeo
 - `fgVis(id)` · ¿se ve el planeta o puesto `id`? Sí si su zona está desvelada o hay una misión hacia él · `fgZ(id)` · la zona `id` como «planeta» `{id,name,dist,rich:[0,0,0],zn:1}` (lo usa `U`) · `fgIs(id)` · ¿zona desvelada? · `fgC(id)` · centro de la zona
+- v304: `fgAdjWhy(id)` · S.fg,S.known,S.rk,S.cs · motivo por el que no se puede explorar la zona `id` (1000-1999): '' si está desvelada, `FGON`=0 o es contigua (`dmAdj`, dominion.js) a una desvelada (`fgRv`); si no, «Requiere una zona contigua a una explorada»; la usan `mpPanel`, `exOpen` y `send`
 - `fgN(rv)` · planetas (rv=0) o puestos rivales (rv=1) ocultos · `fgZN()` · zonas con niebla · `fgNote(rv,sep)` · frase «Sin descubrir: N …» para las listas ('' si no hay) · `fgAu(id)` · S.tech,S.u,S.ru · ids de los planetas y puestos de la zona `id` con `exDf` ≤ `exAu()` (solo calcula) · `fgTx(id)` · texto del resultado de explorar una zona («Zona 3 explorada: aparecen 2 planetas y 1 puesto rival» o «está vacía»)
 
 ## zones.js
@@ -633,6 +636,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v290/v292: `mpSvg` pinta `ctBd`; las zonas con títeres no se tocan
 - v296: `mpSvg` pinta la marca (`mkSh`) y el nombre de cada planeta con los colores de `MKC` (raidbar.js): colonia verde con bolito, puesto rival ámbar con rombo, títere azul acero con bolito, colonizable blanco sin marca; sin la insignia de marioneta
 - v294: `mpSvg` llama a `dmBd(z,i,MPF.zt)` y `ztBd` no pinta si hay puesto; `mpPanel` devuelve `dmZt` en una zona con rasgo y puesto; `mpRef` pasa `MPS` de 1000+zona a 4000+zona (y al revés) al apagar o encender «Rasgos»
+- v304: `mpPanel` (zona con niebla) añade `fgAdjWhy` como último motivo del botón «Explorar zona»
 - v298: `mpSvg` pinta los nativos con `mkSh('nat')` y el nombre en `MKC.nat`; `mpShip` dice «Civilizando» (`m.nt`), «Asimilando» o «N misionero(s)»
 
 ## moon.js

@@ -134,3 +134,5 @@ v298: nativos civilizados y Misionero: `dominion`→`dmCivZ`/`dmCivWhy`/`dmCivOp
 v301: `dominion`→`exDf` (rules) y `qtyOpen` en el modal de civilizar (solo en ejecución).
 
 v302: `actions`→`cuAdd`, `shipq`→`cuCap`, `ui-views` e `info`→`cuCh` (dominion; solo en ejecución).
+
+v304: `fog`→`dmAdj` (dominion.js; solo en ejecución) en `fgAdjWhy`; `map`, `expedition` y `actions`→`fgAdjWhy` (solo en ejecución): solo se explora una zona con niebla contigua a una desvelada.

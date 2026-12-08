@@ -78,7 +78,7 @@ function mpPanel(){if(MPN!==null){const m=mpMis(MPN);if(m)return mpShip(m)}if(MP
 if(u.iv)return ivPn(u);
 if(u.po)return poPn(u);
 if(u.zn&&fgIs(u.id))return dmHas(u.id-1000)&&ztZ(u.id)?dmZt(u.id):(ztZ(u.id)?ztPn(u.id):'')+dmZp(u.id);
-if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u,SP),secs=travT(u.id,SP),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':'';
+if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u,SP),secs=travT(u.id,SP),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':fgAdjWhy(u.id);
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">${off?`Explorar zona · ${off}`:`Explorar zona (${fmtT(secs)})`}</button>${bm?rcEx(bm):''}</div></div>`}
 return u.id>=100?rbCard(u,1):cbCard(u,1)}
 const mpIn=()=>{const n=fgZN();return`Desde ${U(SP).name} · Alcance ${2+2*S.tech.p+lmB(SP)} · Misiones ${S.mis.length}/${1+S.tech.m} · Colonias ${S.cs.length}/${1+S.tech.c}${n?` · Zonas con niebla ${n}`:''}${ivOn()?` · Incursión ${S.iv.pts.length}`:''}${(S.po||[]).length?` · Lugares de interés ${S.po.length}`:''}`};

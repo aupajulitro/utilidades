@@ -20,6 +20,8 @@ function fgRv(){const g=fgGeo(),sg=(S.fg||[]).join()+'|'+S.known.join()+'|'+S.rk
 const v=new Set((S.fg||[]).map(id=>id-1000));[...S.known,...S.rk,...S.cs.map(c=>c.id)].forEach(id=>{if(g.of[id]!=null)v.add(g.of[id])});FGV={s:sg,g,v};return v}
 const fgVis=id=>{if(!FGON||id>=1000)return true;const g=fgGeo();return g.of[id]==null||fgRv().has(g.of[id])||S.mis.some(m=>m.to===id)};
 const fgZ=id=>{const z=fgGeo().z[id-1000];return z&&{id,name:z.name,dist:z.dist,rich:[0,0,0],zn:1}};
+/* v304: motivo por el que no se puede explorar la zona `id` (1000-1999): solo se explora una zona con niebla contigua a una desvelada ('' si se puede); la contigüidad es dmAdj de dominion.js (solo en ejecución) */
+const fgAdjWhy=id=>{if(!FGON||id<1000||id>=2000||fgRv().has(id-1000))return'';const a=dmAdj()[id-1000],r=fgRv();return a&&[...a].some(j=>r.has(j))?'':'Requiere una zona contigua a una explorada'};
 const fgIs=id=>fgRv().has(id-1000),fgC=id=>(fgGeo().z[id-1000]||{}).c;
 const fgN=rv=>FGON?(rv?S.ru:S.u).filter(u=>u.id&&!fgVis(u.id)).length:0;
 const fgZN=()=>FGON?fgGeo().z.filter((z,i)=>!fgRv().has(i)).length:0;
