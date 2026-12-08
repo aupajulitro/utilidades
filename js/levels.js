@@ -6,6 +6,8 @@
 function rcSt(p,c,g,n,cu){const ok=afford(R(p),c)&&(!cu||(S.cu||0)>=cu);return` data-rc='${JSON.stringify(c)}'${cu?` data-rcu=${cu}`:''} data-rg='${g}' data-rn='${n}' style="${ok?g:n}"`}
 /* Por qué no se puede subir el siguiente nivel de k ('' si se puede): mismas condiciones que `build`, menos los recursos */
 function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
+/* v312: ¿se cumple todo (nivel, requisitos) y solo falta hueco en la cola? (las casillas lo pintan en verde con borde discontinuo; mismas condiciones y orden que `lvWhy`) */
+function lvQf(p,k){const b=vb(p),L=b[k];return L<maxL(p,k)&&!RQ(p,k,L+1,b).length&&used(p)>=slots()}
 /* v310: `g` = [tipo,clave] opcional (`b` edificio, `t` tecnología): el aviso se puede tocar y `goReq` (ui-core.js) lleva a su tarjeta */
 const lvCp=(t,h,g)=>`<span${g?` onclick="goReq('${g[0]}','${g[1]}')"`:''} style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c${g?';cursor:pointer':''}">✗ ${t}${h==null?'':` (tienes ${h})`}</span>`;
 /* Hueco del bloque «Nivel N exige:» (v179): con `rs` se reserva siempre una altura fija (título + una línea de chips) para que la ficha no crezca al cambiar los requisitos; sin `rs`, solo se pinta si hay algo. `LVMX` = etiqueta verde «✓ Nivel máximo alcanzado» de la altura de las dos filas del hueco (44 px) en nivel máximo; `LVOK(n)` = mismo título y una etiqueta verde con ✓ (como `lvCp`, pero en verde) cuando no falta nada */
@@ -25,6 +27,7 @@ else if(n<=L)s+=`<div style="${bs}background:#6fcf97;color:#0b1220;border:2px so
 else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(n===Lq+1&&!w)s+=`<div${oc(n)}${rcSt(p,cost(B[k].b,B[k].f,Lq),bs+'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer',bs+'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58;cursor:pointer')}>${n}</div>`;
+else if(n===Lq+1&&lvQf(p,k))s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px dashed #6fcf97;cursor:pointer">${n}</div>`;
 else s+=`<div${n===Lq+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lq+1?';cursor:pointer':''}">${n}</div>`}
 return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${dm?(p.q&&p.q.rep&&p.q.k===k?`Reparándose · <span data-end="${p.q.end}"></span>`:(p.bq||[]).some(it=>it.rep&&it.k===k)?'En cola de reparación':''):cur?`Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span>`:''}</div>${lvReq(p,k,1)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → construir (o motivo / falta de recursos) */
@@ -41,6 +44,8 @@ function lvCancel(k,n){const p=P(SP);if(p.q&&p.q.k===k&&n===p.b[k]+1){cancelB();
 /* ===== Investigaciones (Laboratorio y árbol): mismo patrón, cola de `rqN(p)` (RQN = 3: 1 en curso + 2 en cola; +1 con el Laboratorio lunar) por colonia ===== */
 /* Por qué no se puede investigar el siguiente nivel de k en la colonia p ('' si se puede; sin los recursos): mismas condiciones y orden que `research` y el árbol */
 function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=rqN(p))return`Cola llena (${rqUsed(p)}/${rqN(p)})`;return''}
+/* v312: como `lvQf` pero para investigar: todo cumplido y solo falta hueco en la cola (mismas condiciones y orden que `rsWhy`) */
+function rsQf(p,k){const L=rqL(p,k);return L<T[k].max&&lv(p,'l')>=1&&!trq(k,L)&&lv(p,'l')>=rqLab(k,L)&&!rqOt(p,k)&&rqUsed(p)>=rqN(p)}
 /* Requisitos que faltan para el siguiente nivel, en amarillo: tecnologías (con «tienes»), Laboratorio, requisitos propios (saqueos, niveles de edificios), otra colonia y cola llena */
 function rsReq(p,k,rs){const L=rqL(p,k);if(L>=T[k].max)return lvSl(rs?LVMX:'',rs);const lb=lv(p,'l'),n=rqLab(k,L),c=[];
 const gk=tgOf(k);if(!(gk&&!tgOn(gk)))trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} ${x}`,h,['t',j]))});
@@ -57,6 +62,7 @@ if(n<=L)s+=`<div style="${bs}background:#6fcf97;color:#0b1220;border:2px solid #
 else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
 else if(n===Lr+1&&!w)s+=`<div${oc(n)}${rcSt(p,cost(T[k].b,T[k].f,Lr),bs+'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer',bs+'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58;cursor:pointer')}>${n}</div>`;
+else if(n===Lr+1&&rsQf(p,k))s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px dashed #6fcf97;cursor:pointer">${n}</div>`;
 else s+=`<div${n===Lr+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lr+1?';cursor:pointer':''}">${n}</div>`}
 return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur||rs?`<div class=st style="margin-top:6px${rs?';height:17px;overflow:hidden;white-space:nowrap':''}">${cur?`Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span>`:''}</div>`:''}${rsReq(p,k,rs)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → investigar o encolar (o motivo / falta de recursos) */
