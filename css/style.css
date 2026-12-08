@@ -61,6 +61,8 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 .big{display:flex;justify-content:center;margin-bottom:8px}.big .ic{width:min(60vw,200px);height:min(60vw,200px);border-radius:16px}.big .ic svg{width:60%;height:60%}
 /* Botón ✕ de cierre de las modales (lo pone index.html): pegado arriba a la derecha de la tarjeta, sin ocupar alto */
 .mxw{position:sticky;top:-4px;height:0;text-align:right;z-index:2}.card button.mx{width:28px;height:28px;padding:0;border-radius:50%;background:#26344f;color:var(--tx);font-size:14px;font-weight:400;line-height:1;position:relative;top:-6px;right:-6px}
+/* v307: una modal más alta que la pantalla se desplaza dentro de su tarjeta (antes #md no hacía scroll y los botones quedaban fuera); la ✕ pegada baja 6 px para que el borde de scroll no la recorte */
+#md>.card{max-height:100%;overflow-y:auto;overflow-x:hidden}#md>.card>.mxw{top:6px}
 /* Mapa a pantalla completa (map.js): capa propia #mpo bajo #md (z 20); el toast pasa por encima mientras está abierto */
 #mpo{position:fixed;inset:0;z-index:12;background:#070c16;overscroll-behavior:contain;touch-action:none;overflow:hidden}
 #mpmap{position:absolute;inset:0}
