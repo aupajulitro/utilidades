@@ -14,7 +14,7 @@ function cbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="
 /* Casilla tocada: verde/roja → su acción o modal; amarilla o gris → motivo */
 function cbTap(k,id){const[s,w]=cbAct(id,k),bm=rbM(id);
 if(k==='g'){if($('#mpo'))mpClose();selPlanet(id);go('b');return}
-if(k==='s'){if(id!==SP){selPlanet(id);if($('#mpo'))mpRef()}return}
+if(k==='s'){if(!$('#mpo'))mpGo(id);else if(id!==SP){selPlanet(id);mpRef()}return}
 if(k==='f'){if(s==='ok')xfOpen(id);else toast(w);return}
 if(k==='a'){if(s==='red')abOpen(id);else toast(w);return}
 if(k==='n'){if(s==='ok')dmCivOpen(id);else toast(w);return}
@@ -40,6 +40,7 @@ dn=(l,v)=>`<div class=st style="white-space:nowrap;font-size:11px">${l} <b style
 inf=nt?['m','c','g'].map((k,i)=>dn(RN[k],`${tl[i]}/${u.rich[i]} · ${fmt(Math.round(tv[i]*3600))}/h`)).join('')+dn('Relación',`<span style="color:${semC(rl+1,2,1)}">${['mala','neutra','buena'][rl+1]} (${ctSg(rl)} a la zona)</span>`):'';
 return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):mp&&nt?`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('nat')}</svg>`:''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${MKC.col}">${id===SP?'Colonia actual':'Colonizado'}</b>`:nt?` · <b style="color:${MKC.nat}">Civilizado</b>`:` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${nt?inf:dt(0)+dt(1)+dt(2)}</div></div>
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
+${nt?rbBl(id):''}
 ${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>`}
-<div style="display:flex;gap:8px;margin-top:10px">${own?(mp&&id!==SP?sq('s','pin','Cambiar a esta colonia'):'')+sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):(nt?sq('i','build','Invertir')+sq('r','planet','Asimilar'):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+(kn&&dmCivZ(id)?sq('n','native','Civilizar'):''))+sq('c','recall','Cancelar misión')}</div>
+<div style="display:flex;gap:8px;margin-top:10px">${own?(mp&&id!==SP?sq('s','pin',$('#mpo')?'Cambiar a esta colonia':'Ver en el mapa'):'')+sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):(nt?sq('i','build','Invertir')+sq('r','planet','Asimilar'):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+(kn&&dmCivZ(id)?sq('n','native','Civilizar'):''))+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${mp&&own?'':cbLn(id)}</div></div>`}

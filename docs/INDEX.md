@@ -368,6 +368,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v274: `raid` rechaza los puestos sometidos (`dmSm`); `openRaid(id,sb)`: con `sb` el título es «Someter X», solo muestra el % de éxito (`MR.sb`; `mUpd` no pinta botín) y `sendRaid` llama a `dmGo` en vez de `raid` y no anota `S.rl`
 
 ## dominion.js
+- v314: `ctCl(v)` = `semC(v,6,3)`; `dmIvUpd` colorea el control; `dmBd` sin texto
 - v283: `cuN()` zonas dominadas sin la central · `cuCo()` coste siguiente · `cuCap()` tope · `cuAdd(x)` · S.cu · suma sin pasar del tope ni restar · `cuPay(dt)` · `cuBack(m)` · devuelve `m.cu` y lo borra; da la frase · `cuWhy()` motivo ('' si alcanza) · `cuLn()` coste en HTML con `lack` y tiempo que falta · intervalo propio de 1 s (`.dmcu`, `[data-dmzp]`) · `dmSbWhy`/`dmAvWhy` incluyen `cuWhy`; `dmGo`/`dmAvGo` pagan y guardan `m.cu`; `dmGo` avisa con `toast` si ya no se puede; `dmArr`/`dmDone` devuelven al fallar
 - `DMA` (caché de contigüidad por objeto de `fgGeo`) · `DMT` (intervalo de repintado del coste del modal) · `DMI` (1 si carga `img/dominion/outpost.webp`); no se guardan · `dmSm(id)` ¿puesto sometido? (`S.sm`) · `dmHas(i)` ¿puesto de avanzada en la zona `i`? (`S.av`)
 - `dmAdj()` · fgGeo · conjuntos de zonas contiguas (comparten un tramo de borde; el punto medio de una arista de una zona está en una arista de la otra) · `dmZ()` · S.ru,S.sm,S.av,S.cs · `{dom,anc}`: zonas dominadas (con puestos rivales y todos sometidos, o con puesto de avanzada; la central sin puestos cuenta) y zonas ancla (la 0, las dominadas y las que tienen una colonia) · `dmCan(i)` · '' si la zona `i` es ancla o contigua a una; si no, el motivo · `dmFree(i)` zona sin puestos rivales · `dmCand(i)` · S.fg · zona desvelada, no central, sin puestos rivales y sin puesto de avanzada
@@ -588,6 +589,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `fgN(rv)` · planetas (rv=0) o puestos rivales (rv=1) ocultos · `fgZN()` · zonas con niebla · `fgNote(rv,sep)` · frase «Sin descubrir: N …» para las listas ('' si no hay) · `fgAu(id)` · S.tech,S.u,S.ru · ids de los planetas y puestos de la zona `id` con `exDf` ≤ `exAu()` (solo calcula) · `fgTx(id)` · texto del resultado de explorar una zona («Zona 3 explorada: aparecen 2 planetas y 1 puesto rival» o «está vacía»)
 
 ## zones.js
+- v314: `ztBd` sin texto
 - (al cargarse) añade a `GLY` los iconos `ztast` (cinturón de asteroides), `ztgas` (nube de gas) y `ztneb` (nebulosa) y prueba `img/zones/<rasgo>.webp` (`ZTI`, rasgos con imagen cargada; si falta, se usa el icono) · `ZTC` (caché del rasgo de cada zona); ninguno se guarda
 - `ZT` · rasgos `{n nombre, c color, e() efecto con las cifras de LVP, l texto de ambientación (a aprobar)}` con claves `ast`, `gas`, `neb`
 - `ztR(i)` · rasgo de la zona de índice `i` (null si no tiene; la central, la 0, nunca; con `FGON=0` tampoco): `rng(9100+i)`, probabilidad `LVP.zr[0]` y reparto por `LVP.zr[1]`/`zr[2]`; una semilla por zona, sin estado: nada en `S` · `ztZ(zid)` · rasgo de la zona con id 1000+i · `ztP(id)` · rasgo de la zona de un planeta o puesto (esté desvelada o no; lo usan las reglas) · `ztS(id)` · lo mismo, pero solo si la zona está desvelada (lo que se muestra) · → fgGeo,fgRv
@@ -597,6 +599,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `ztInfo(k)` · tarjeta del rasgo sobre `infoOpen` de info.js: imagen o icono, nombre, texto, «Efecto» y «Zonas descubiertas con este rasgo» (nombres de las zonas desveladas con él) · → fgGeo,fgRv,infoOpen,infoBx,ztIm
 - v294: `ztBd(z,i)` devuelve '' si la zona tiene puesto de avanzada (`dmHas`; lo pinta la insignia partida de `dmBd`)
 ## invasion.js
+- v314: `ivBd` sin texto
 - `ivOn()` · S.iv · ¿hay incursión activa? · `ivHas(id)` · ¿existe el punto de incursión con ese id (2000 + zona)? · `ivNm(z)` nombre de la zona `z` (`fgZ(1000+z)`) · `ivU(id)` · punto de incursión como «planeta» para `U` (`{…fgZ, id, name:'Incursión · Zona N', zn:0, iv:1}`)
 - `ivB(id,i)` · S.iv · multiplicador de producción de la colonia `id`: `1 − LVP.iv[4]` si su zona (`fgGeo().of[id]`) tiene un punto activo, 1 si no; lo usa `prod` de rules · `ivIc(p)` icono `alien` si `ivB(p.id,0)<1` (lo usa `statsBody`) · `ivTop()` icono con el nº de puntos en la cabecera, tocable (`histOpen`; lo pinta `render`)
 - `ivRun(now,dt)` · S.iv,S.ev,S.hist · la llama `advance`: cada `LVP.iv[0]` s, con probabilidad `LVP.iv[1]`, si no hay incursión, `FGON` y al menos `LVP.iv[3][0]` zonas descubiertas aparte de la central (`fgRv`); no si `dt>120`; elige `n` zonas distintas (zonas ÷ `LVP.iv[2]`, entre `LVP.iv[3]`), las pone en `S.iv.pts`, anota `histAdd('i',…,'inv')`, abre `evShow('inv',…)` y pone `dirty` · → fgRv,histAdd,evShow
@@ -608,6 +611,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `ivDone` devuelve la flota y las supervivientes a `mOr(m).fl`; el estado de la casilla de atacar usa `selFl()`
 
 ## map.js
+- v314: `mpGo(id)` abre el mapa centrado en `id` con su panel (muestra las colonias si estaban ocultas) · `mpPnX()` `mpPanel` con una ✕ encima (la usan `mpOpen` y `mpRef`) · `mpX()` cierra la tarjeta · borde de zona dominada: verde azulado desde control 6, si no `ctCl`
 - `MPR` (34, unidades por anillo) · `MPGS` (escala actual de los elementos que crecen con el zoom; la fija `mpApply` y la usa `mpSh`) · `MPH` (medio lado del viewBox, 300 como mínimo; crece con el planeta más lejano) · `MPM` (distancia máxima de todos los planetas, mínimo 8: nº de anillos) · `MPK` colores por tipo de misión · `MPV` (vista `{x,y,z}`, zoom 1-5) · `MPS` (planeta tocado) · `MPN` (nave en vuelo tocada: clave `to_end` de su misión; elegir una quita el planeta y al revés) · `MPF` (pastillas de filtro: 1 se dibuja, 0 oculto; `col` colonias, `pla` planetas no colonizados, `riv` puestos rivales, `x`/`c`/`r`/`s` tipos de misión) y `MPFL` (los dos grupos, `v` Lugares y `m` Misiones, cada uno con sus pastillas: clave, texto y color) · `MPFO` (grupo desplegado: `v`, `m` o null) · `MPT` (intervalo) · `MPC` (caché de posiciones) · `MPQ` (firma de lo pintado) · `MPG`/`MPP` (gesto y punteros activos) · `MPB` (caché del fondo, por semilla y `MPH`); ninguno se guarda
 - `mpBg()` · S.u · fondo por código sin teselas (cacheado en `MPB`): 5 capas de estrellas como puntos propios (trazos redondos de longitud 0 en `<path>`; tamaño y brillo distintos, 2 capas de color; hasta ±3×`MPH`) y 7 nebulosas de 4 lóbulos con degradados radiales; la semilla sale de los planetas de `S.u` (cada partida, un fondo) · → rng · `mpBd(x,e)` insignia redonda con un emoji en la esquina de un planeta (🔗 red, 🛸 Arca) · `MPIC` icono SVG del botón de centrar
 - `mpXY(id)` · posición de un planeta o, si es una zona, su centro (`fgC`) · `mpPos()` · S.u,S.ru · posición `[x,y]` de cada planeta: anillo = `dist`, ángulo desde `rng(id*104729+17)` y reparto para que no se pisen (Hogar en el centro); se recalcula solo si cambia el nº de planetas, y con él `MPM` y `MPH` · → rng
@@ -726,6 +730,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v306: `sqBar` pinta el «+» en verde solo si se paga con `R(p)` (lote ×N con `sbC`) y hay cultura (`SH[t].cu`×N); si no, gris (`rcSt` de levels.js)
 
 ## raidbar.js
+- v314: `rbBl(id)` · S.sm · fila Universidad / Ocio / Parque (nivel/máximo) de un títere o pueblo; la pintan `rbCard` y `cbCard` · → dmBl
 - `RBS` estilos de casilla (ok verde, off gris, run amarilla, red) · `rbM(id)` · S.mis · misión hacia el puesto `id`
 - `rbAct(id,k)` · S.mis,S.rk,S.fleet,S.tech · `[estado,motivo]` de la casilla `k` (r explorar/saquear, d diplomacia, t tributo, c cancelar): mismas condiciones y motivos que los botones de `raidView`, `dpEx`, `tbEx` y `rcEx` · → need,rdN,cxPct,cxN,tbWhy,rcOff
 - `rbSq(ic,s,k,id,lb)` · casilla cuadrada de 44 px con icono (`gly`) · `rbTap(k,id)` · casilla tocada: verde → `openRaid`/`exOpen`/`dpOpen`/`tbOpen`; roja → `rcOpen`; amarilla o gris → `toast` con el motivo
@@ -748,6 +753,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v302: `sqAdd` avisa si falta cultura o supera el tope; `sqAsk` dice que se recupera
 
 ## colbar.js
+- v314: `cbTap('s',id)` sin mapa abierto llama a `mpGo(id)`; `cbCard` de un pueblo añade `rbBl`
 - v300: `cbSq` pinta el icono con `currentColor` (el color de su estado, no el de `GLC`)
 - v296: `cbBd(p)` pinta el bolito con `mkSh('col')` y «Colonizado» / «Colonia actual» con `MKC.col` (raidbar.js)
 - v272: `cbAct(id,'s')` siempre `ok` · `cbTap('s',id)` · casilla «Cambiar a esta colonia» (icono `pin`; solo con `mp`, colonia propia y `id!==SP`): `selPlanet(id)` y, con el mapa abierto, `mpRef()`; en la colonia actual `cbCard` dice «Colonia actual» en vez de «Colonizado»
@@ -763,6 +769,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v298: `cbAct` gana las casillas `n` (Civilizar, icono `native`; `dmCivWhy`) e `i` (Invertir; `dmIvWhy`); `cbTap` las abre (`dmCivOpen`, `dmIvOpen`) y el botón Asimilar de un nativo pasa por `cfOpen` antes de `cvOpen`; `cbCard` de un nativo: bolito morado (`mkSh('nat')`), «Civilizado», tres minas (nivel/máximo y tributo por hora) y «Relación», casillas Invertir y Asimilar (la Civilizar solo en planetas explorados de zona dominada); `cbLn` usa `rbLn` en un nativo sin misión y dice «Civilizando»/«Asimilando»; las misiones `nt` no cuentan en el hueco de colonias
 
 ## poi.js
+- v314: `poBd` sin texto
 - `PKS` (['ano','rui','res','aba']; la usa `prep`) · `PN` nombres de los cuatro tipos · `PD` descripciones breves (a aprobar)
 - `poU(id)` · S.po · punto de interés como «planeta» para `U` (ids ≥ 3000): `{id,name,dist,rich,dp,po:1,k,pir,z,t}`; `name` = tipo (o «Puesto pirata») + nº; `dp` = `LVP.po.dp` si es puesto pirata (lo suma `rdDef`); si el punto ya no existe devuelve un marcador «Lugar de interés» con `gone:1` · `poXY(id)` · S.po · `[x,y]` en el mapa (lo usa `mpXY`) · `poAmb(now)` · S.po,S.mis · modo dios: convierte en puesto pirata el primer punto sin pirata ni misión en camino (false si no hay) · `poClean()` · S.rl,S.po · borra de `S.rl` las entradas de puntos que ya no existen
 - `poTick(now,f)` · con `f` (modo dios) crea uno ya, sin mirar `S.pn` ni caducidades ni tocar `S.pn` (false si no cabe) · S.po,S.pn,S.pi,S.mis · la llama `advance` justo después de `ivRun`: caducan los puntos de más de `LVP.po.cd` horas sin misión en camino; si `now ≥ S.pn`, reprograma `S.pn` (`LVP.po.pn`) y crea un punto en una zona desvelada (`fgRv`) con menos de `LVP.po.mx`: tipo al azar, posición dentro de la zona (hacia un vértice del polígono de `fgGeo`), `dist` = anillos al centro, `rich` de `rng`; solo uno por llamada · → fgGeo,fgRv,rng,toast
@@ -814,6 +821,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v302: la ficha del Astillero pasa `cuCh` (coste en cultura del lote) a `card`
 
 ## guide.js
+- v315: textos al día con v313-v314 (página «Puerto: astillero») · `gdGo(v,s)` va a la sub-pestaña `s` si Lugares es visible (`tabVis('m')` o `tabVis('r')`); si no, `tabGo`
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
 - v248: la página «Red y suministros» pasa a «Red y traslados» (envío de flota con carga) y «Astillero: naves» ya no menciona la nave de suministros
 - `GUIDE` · las 10 páginas (la 5, «Puerto: explorar y colonizar», explica los rasgos de zona con sus tres iconos de `ZT`) `{t,v,b,g?}`: título, visual (función que devuelve HTML con `bic`, `tic`, `sic`, `planet`), texto y botón opcional `g` = `{l,v,s?}` (ir a la pestaña `v`, sub-pestaña `s`) o `{l,f}` (código a ejecutar); textos cualitativos, sin cifras de reglas · → bic,tic,sic,planet,RN
