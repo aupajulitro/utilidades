@@ -33,6 +33,8 @@ Desde v302: la cultura la paga el Misionero al construirse: las entradas de `p.s
 
 Desde v320: `p.pl` = {k,t} política de la colonia (`k` = i Industrial, c Científica, m Militar, o Ocio o `''` sin política; `t` = ms del último cambio, 0 si nunca ha cambiado: la primera elección es gratis y no activa el enfriamiento de `LVP.pl.cd`); `{k:'',t:0}` por defecto en `norm`, que descarta lo mal formado; los efectos se calculan al leer (`plM` de rules.js), no se guardan.
 
+Desde v322: cada muestra de `S.ph` puede llevar `cu` = cultura por hora del imperio (`cuRate()` en ese instante, redondeada a 2 decimales; número ≥ 0); `prep` la quita si no es un número ≥ 0 y no la rellena en las muestras antiguas (sin valor por defecto: la gráfica de Producciones dibuja la cultura solo cuando hay 2 muestras con `cu`).
+
 ## Reglas de compatibilidad (obligatorias)
 1. Nunca renombrar ni borrar campos de `S` o de `p`.
 2. Campo nuevo ⇒ valor por defecto en `prep()` (global) o `norm()` (por colonia) en `storage.js`.

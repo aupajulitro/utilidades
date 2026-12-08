@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smoke test · Colonias Estelares</title>
 <!-- Smoke test: abre ../index.html en un iframe, le inyecta una partida exportada (JSON),
-     recorre colonias × 5 pestañas (10 vistas con sus sub-pestañas) + modal de Objetivos y avisa de errores de JS, pestañas vacías y textos con undefined/NaN.
+     recorre colonias × 5 pestañas (12 vistas con sus sub-pestañas) + modal de Objetivos y avisa de errores de JS, pestañas vacías y textos con undefined/NaN.
      También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis.
      Sin eval (CSP de index.html): ejecuta código en el iframe inyectando una etiqueta script en línea.
      Lee/escribe: solo el iframe y localStorage (je_code/je_v/je_sp, que restaura al acabar). No entra en MODS.
@@ -21,7 +21,7 @@ code{background:#16213a;padding:1px 4px;border-radius:4px}
 <p><input type="file" id="f" accept=".json,application/json"> <button class="b" id="go" disabled>Ejecutar</button></p>
 <div id="sum"></div><div id="out"></div><div id="fr"></div>
 <script>
-const TABS=[["go('b')",'Colonia'],["go('i')",'Laboratorio'],["go('f')",'Astillero'],["go('m')",'Puerto · Colonización'],["go('r')",'Puerto · Saqueos'],["go('p');subGo('p','m')",'Puerto · Misiones'],["go('e');subGo('e','s')",'Imperio · Estadísticas'],["go('e');subGo('e','h')",'Imperio · Eventos'],["go('k')",'Mercado'],["go('q')",'Imperio · Colas']];
+const TABS=[["go('b')",'Colonia'],["go('i')",'Laboratorio'],["go('f')",'Astillero'],["go('m')",'Puerto · Colonización'],["go('r')",'Puerto · Saqueos'],["go('p');subGo('p','m')",'Puerto · Misiones'],["go('e');subGo('e','s')",'Imperio · Producciones'],["go('e');subGo('e','f')",'Imperio · Flota'],["go('e');subGo('e','o')",'Imperio · Otros'],["go('e');subGo('e','h')",'Imperio · Eventos'],["go('k')",'Mercado'],["go('q')",'Imperio · Colas']];
 const LS=['je_code','je_v','je_sp'];let saved=null,txt='';
 const lsOut=()=>{if(saved)LS.forEach(k=>saved[k]==null?localStorage.removeItem(k):localStorage.setItem(k,saved[k]));saved=null};
 addEventListener('pagehide',lsOut);
@@ -78,7 +78,7 @@ async function run(){
   else for(const r of await scan(mods)){if(r[1]==='ko')bad++;rows.push(r)}
   fr.remove();lsOut();
   const wa=rows.filter(r=>r[1]==='wa').length;
-  sum.innerHTML=bad?'<span class=ko>✗ '+bad+' fallo(s)</span>':'<span class=ok>✓ Todo bien</span>'+(wa?' <span class=wa>· '+wa+' aviso(s)</span>':'')+' <span style="font-weight:400">· '+n+' colonia(s) × 10 vistas + 1 modal + 2 búsquedas</span>';
+  sum.innerHTML=bad?'<span class=ko>✗ '+bad+' fallo(s)</span>':'<span class=ok>✓ Todo bien</span>'+(wa?' <span class=wa>· '+wa+' aviso(s)</span>':'')+' <span style="font-weight:400">· '+n+' colonia(s) × 12 vistas + 1 modal + 2 búsquedas</span>';
   const show=rows.filter(r=>r[1]!=='ok');
   out.innerHTML=show.length?'<table><tr><th>Paso</th><th>Resultado</th></tr>'+show.map(r=>'<tr><td>'+r[0]+'</td><td class='+r[1]+'>'+(r[1]==='ko'?'✗ ':'⚠ ')+r[2]+'</td></tr>').join('')+'</table>':'';
   go.disabled=false;

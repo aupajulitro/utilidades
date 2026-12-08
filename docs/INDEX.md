@@ -151,6 +151,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v283: `advance` llama a `cuPay(dt)` (dominion.js) tras la producción, con `dt` (sin el acelerador temporal)
 - v298: `done(m)` deriva también las misiones con `m.nt` a `dmDone`; en una colonización con éxito sobre un planeta con entrada `S.sm[..].nt` (asimilar) borra esa entrada y lo dice en el aviso y el historial
 
+- v322: `phTake` añade `cu` = `cuRate()` (redondeada a 2 decimales) a cada muestra de `S.ph` → cuRate
+
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
 - `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.dc,p.b · el meteorito anota la causa `m` · el hallazgo de tecnología solo elige tecnologías de bloques abiertos (`tgOf`/`tgOn`, v158) · usa `LVP.ts` (tormenta: factor, duración y duración con preaviso), `LVP.ea` (umbrales del tipo de evento) y `LVP.ei` (intervalo y hallazgo de recursos) · → warnP,prod,toast,histAdd
@@ -326,6 +328,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v298: `norm` pone también `p.fl.m` (0); `prep` conserva en `S.sm` las entradas de planetas (`id` < 100, no colonizados) con `nt:1` además de las de puestos rivales (`fu`), con el mismo saneo de `n` y `b`
 
 - v320: `norm` pone `p.pl` = {k,t} (`k` clave de `LVP.pl.f` o ''; `t` ms ≥ 0; por defecto `{k:'',t:0}`)
+- v322: `prep` quita `cu` de las muestras de `S.ph` donde no sea un número ≥ 0 (las antiguas no la tienen; sin valor por defecto)
+
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -442,6 +446,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `histView()` · S.hist · HTML de la lista (5 últimos por tipo: n, v, a, c, r saqueos, x exploración y colonización, s suministros) para la sub-pestaña Eventos de Imperio, cada entrada con su miniatura (`evIm(hk(e))`, clase `.hv` de style.css, v208) · → U,fmtT,evIm,EVT · `histOpen()` · pone `SUBE='h'` y va a Imperio · → go
 - v210: `HLBL.i` «Incursión alienígena», `HK.i` = `inv`; `histAdd` guarda hasta 10 entradas del tipo `'i'` (5 el resto); `histView` pone `ivSt()` y `blk('i')` al principio (sección especial)
 
+- v322: `HVA` (acordeones abiertos `{tipo:true}`; solo de sesión; `view` lo vacía al salir de Imperio → Eventos) · `hvTog(k)` abre o cierra en sitio · `histView` sin el aviso inicial y con un acordeón por tipo (cabecera con icono de `EVT`, nombre, nº de entradas y ▴/▾), cerrados al entrar
+
 ## stats.js
 - `SK` (['m','c','g']) · `statsTm` (intervalo de repintado; global de módulo, no va en S)
 - `statsFill(h,cp,q)` · texto y color («Almacén lleno» / «Sin producción» / «Se llena en X») con `semC(min,120,30)` · → semC,fmtT
@@ -471,6 +477,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v290: `statsPup` agrupa el desplegable por zona («Por zona») con el control y el balance en la cabecera
 - v298: `statsFl` cuenta `m.n` de las misiones `nt` como Misioneros (no como colonizadores) · `statsPup` usa `dmPu()`, titula «Títeres y pueblos» si hay nativos y pone el icono `native` junto a su nombre
+
+- v322: Imperio en cinco sub-pestañas y `statsBody` repartido por `SUBE`: `statsProd()` (`s` Producciones: tabla sin leyenda, `statsChart`, `statsCu`, `statsBox` de la red y de las colonias sueltas, `statsPup`), `statsFleet()` (`f` Flota: `statsShips` sin notas + `statsCol()`, una tarjeta por colonia con una fila por modelo desbloqueado o con naves, también a 0) y `statsTmp()` (`o` Otros) · `statsGoFl(id)` · P(id) · tocar el nombre de una colonia en Flota: `selPlanet`, `SUBP='f'` y `go('p')`; sin Astillero (`tabAct('f',p)`), `toast` · `statsChart` añade la cultura por hora (`S.ph[..].cu`, eje derecho propio en el color de `GLC.culture`; solo con 2 muestras con `cu` y alguna > 0) y une todas las muestras con línea continua, sin nota · `statsPup`: el nombre de cada títere o pueblo llama a `mpGo(id)`, sin texto final · `statsCu` y `statsTmp` sin notas · retirados `statsByCol`, `statsFt`, `statsFo` · `statsLive` se repinta con `SUBE` en s, f u o
 
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
@@ -830,6 +838,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v302: la ficha del Astillero pasa `cuCh` (coste en cultura del lote) a `card`
 
 - v320: `view` (Colonia) añade `plBar(p)` (policy.js) justo tras `ztLn(p.id)`
+- v322: `empireView` con cinco sub-pestañas (`s` Producciones, `f` Flota, `h` Eventos, `q` Colas si `tabVis('q')`, `o` Otros; sin sub-pestaña válida va a la primera) y `statsView` para s, f y o · `queueView`: las misiones dicen «Misión · desde X» (`mOr(m)`) · `view` vacía `HVA` al salir de Imperio → Eventos
+
 ## guide.js
 - v315: textos al día con v313-v314 (página «Puerto: astillero») · `gdGo(v,s)` va a la sub-pestaña `s` si Lugares es visible (`tabVis('m')` o `tabVis('r')`); si no, `tabGo`
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
@@ -867,6 +877,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## totop.js
 - `ttOk()` · V,SUBP,SUBE · ¿es una vista con botón de subir? (Colonia, Laboratorio, Puerto → Astillero y Lugares, Imperio → Estadísticas y Eventos) · `ttUp()` sube `#app` al inicio con scroll suave · `ttRef()` muestra u oculta `#tt` (scroll de `#app` > 300, `ttOk`, sin modal abierta); la llama el `scroll` de `#app` y un `setInterval` de 400 ms · botón `#tt` creado al cargar en `<body>`; solo lectura, nada se guarda
 
+- v322: `ttOk()` devuelve siempre true: el botón ▴ sale en todas las vistas (solo con el scroll de `#app` > 300 y sin modal)
+
 ## render.js
 - `render()` · guarda `#app.scrollTop` antes de repintar y lo restaura al final (v174; el scroll no se mueve solo) · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · cabecera: `v${BUILD}` junto al estado de guardado (v155) · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
@@ -889,6 +901,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## test/smoke.html (herramienta aparte; no es un módulo ni entra en `MODS`)
 - (script inline) `run()` · abre `../index.html` en un iframe (el código se ejecuta dentro con `ev(c,v)`, que inyecta una etiqueta `script` en línea; no usa `eval`, que la CSP prohíbe), anula `fetch`/`save`/`seClaim`/`seCheck`/`checkNew`/`autoBackup` dentro de él, inyecta el JSON elegido en `S` (`prep`, `norm` por colonia, `advance`) y recorre colonias × pestañas (`selPlanet`, `go`, `tick`) y el modal `openObj` · localStorage: guarda, borra y restaura `je_code`,`je_v`,`je_sp` · informa de errores de JS, pestañas vacías y textos con undefined/NaN · `scan(mods)` (async, solo lectura): con `fetch` (sin caché: `cache:'no-store'` y `?t=` con la hora) lee `../js/<m>.js` de cada módulo de `MODS` del iframe y busca por línea `confirm(`/`alert(`/`prompt(` y los emojis (mismo rango que CONVENTIONS); cada búsqueda es un paso más, en ✗ con `archivo.js:línea` y fragmento si hay coincidencias o no se puede leer un archivo · `esc(s)` escapa HTML para los fragmentos
+
+- v322: `TABS` añade Imperio · Flota e Imperio · Otros (Estadísticas pasa a Producciones): 12 vistas por colonia
 
 ## tools/strips.html, strips2.html, convert.html y sim.html (herramientas aparte; no son módulos ni entran en `MODS`)
 - `strips.html` · arrastras las variantes (1.png, 2.png…) de UN edificio y descarga la tira `<id>.webp` (cada variante recortada al centro a 128×128, en orden alfabético del nombre) · no toca el juego ni localStorage
