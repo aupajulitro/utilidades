@@ -57,8 +57,7 @@ z:{n:'Programa de expansión',d:'Abre el bloque Expansión: Propulsión, Coloniz
 const TGR=[{k:'w',n:'Militar',c:'#e8a86a',t:['y','b','a','f','h','r','v']},{k:'o',n:'Economía',c:'#4f93ff',t:['l','q','e','x','n','d']},{k:'z',n:'Expansión',c:'#b07cff',t:['p','c','m','s','i','j']}];
 const SH={e:{n:'Explorador',d:'Revela los recursos de un planeta. Se gasta siempre al llegar, tenga éxito o no.',b:{m:150,c:100,g:40},s:1},
 c:{n:'Colonizador',d:'Funda una colonia en un planeta explorado. Se gasta siempre al llegar, tenga éxito o no.',b:{m:600,c:400,g:250},s:2},
-m:{n:'Misionero',d:'Civiliza a los nativos de un planeta colonizable de una zona dominada: el pueblo pasa a pagarte tributo, a producir y a dar cultura. Se gasta siempre al llegar, tenga éxito o no.',b:{m:200,c:150,g:80},s:2},
-m:{n:'Misionero',d:'Civiliza a los nativos de un planeta colonizable de una zona dominada: el pueblo pasa a pagarte tributo, a producir y a dar cultura. Se gasta siempre al llegar, tenga éxito o no.',b:{m:200,c:150,g:80},s:2},
+m:{n:'Misionero',d:'Civiliza a los nativos de un planeta colonizable de una zona dominada: el pueblo pasa a pagarte tributo, a producir y a dar cultura. Se gasta siempre al llegar, tenga éxito o no.',b:{m:200,c:150,g:80},s:2,cu:10},
 r:{n:'Corsario',d:'Nave de combate: saquea planetas explorados y trae botín a tu primera colonia. {s}',b:{m:300,c:200,g:100},s:2,pw:1,cg:300,ls:50},
 f:{n:'Fragata',d:'Nave de combate pesada: más poder y menos pérdidas que el corsario, pero carga menos. {s}',b:{m:600,c:400,g:200},s:2,pw:2,cg:200,ls:40,fm:1},
 k:{n:'Carguero',d:'Casi no combate, pero lleva mucho botín. {s} Puede conseguirse como recompensa al saquear con éxito.',b:{m:500,c:350,g:150},s:2,pw:.5,cg:800,ls:30},

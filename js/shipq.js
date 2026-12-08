@@ -22,10 +22,11 @@ s+=w?`<div onclick="sqAdd('${t}')" style="${bs}background:#1a2336;color:#7d8fb5;
 return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${cur?`Construyendo · <span data-end="${p.sq.end}"></span>`:''}</div>${sqReq(p,t)}`}
 /* «+»: motivo si no se puede, aviso si faltan recursos, o `ship(t,n)` (empieza o encola el lote elegido) */
 function sqAdd(t){const p=P(SP),w=sqWhy(p,t),n=sqN(t);if(w){toast(w);return}
+const cu=(SH[t].cu||0)*n;if(cu&&(S.cu||0)<cu){toast(cu>cuCap()?`${n>1?`El lote ×${n}`:'La nave'} pide ${fmt(cu)} de cultura y tu tope es ${fmt(Math.floor(cuCap()))}`:`Cultura insuficiente (llevas ${fmt(Math.floor(S.cu||0))}/${fmt(cu)})`);return}
 if(!afford(R(p),n>1?sbC(SH[t].b,n):SH[t].b)){toast(`Faltan recursos para ${n>1?`el lote ×${n} de `:''}${SH[t].n.toLowerCase()} (mira el coste en rojo)`);return}ship(t,n)}
 /* Casilla tocada: i = -1 la que se construye, i ≥ 0 el índice en `p.sqq`; si ya no es de ese modelo (la cola avanzó), no hace nada */
 function sqTap(t,i){const p=P(SP);if(i<0?!(p.sq&&p.sq.t===t):!((p.sqq||[])[i]&&p.sqq[i].t===t))return;sqAsk(t,i)}
 function sqAsk(t,i){const p=P(SP),cu=i<0,it=cu?p.sq:(p.sqq||[])[i],n=it&&it.n||1;
-cfOpen({t:cu?`Detener la construcción: ${SH[t].n}${n>1?` ×${n}`:''}`:`Quitar de la cola: ${SH[t].n}${n>1?` ×${n}`:''}`,i:`Recuperas <b>todos los materiales</b> de ${n>1?`este lote de ${n} naves`:'esta nave'}.${cu&&(p.sqq||[]).length?' La siguiente de la cola empieza al momento.':''}`,g:cu?'Detener construcción':'Quitar de la cola',c:'#ff8a8a',f:()=>sqCancel(t,i)})}
+cfOpen({t:cu?`Detener la construcción: ${SH[t].n}${n>1?` ×${n}`:''}`:`Quitar de la cola: ${SH[t].n}${n>1?` ×${n}`:''}`,i:`Recuperas <b>todos los materiales</b> de ${n>1?`este lote de ${n} naves`:'esta nave'}${it&&it.cu?` y la <b>cultura</b> (${fmt(it.cu)}, sin pasar del tope)`:''}.${cu&&(p.sqq||[]).length?' La siguiente de la cola empieza al momento.':''}`,g:cu?'Detener construcción':'Quitar de la cola',c:'#ff8a8a',f:()=>sqCancel(t,i)})}
 /* Acción real, sin preguntar: `cancelS` (en obra) o `cancelSQ` (en cola) */
 function sqCancel(t,i){const p=P(SP);if(i<0){if(p.sq&&p.sq.t===t)cancelS();return}const it=(p.sqq||[])[i];if(it&&it.t===t)cancelSQ(i)}

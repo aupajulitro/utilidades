@@ -39,6 +39,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v274: `LVP.dm` = [[600,400,200]] (metal, cristal y gas por anillo de distancia de la zona de un puesto de avanzada; `dmCo` de dominion.js)
 - v298: `SH.m` Misionero (b {m:200,c:150,g:80}, Astillero 2, sin carga) y `ST.m` = 90; texto de ambientación en `INLS.m` (info.js), a aprobar
+- v302: `SH.m.cu` = 10 (cultura por nave al construirla, aparte de `b`)
 
 ## rules.js
 - `tB(k,L,p)`
@@ -198,6 +199,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v258: `nextShip(p,t)` pasa `n` de la entrada de `p.sqq` a `p.sq` (solo si > 1) y usa `tSn` · `ship(t,n)` (n opcional, 1 por defecto; debe estar en `sbN()`) paga `sbC(SH[t].b,n)` y crea `{t,c,n?}` en `p.sq` o `p.sqq`; ocupa un solo hueco
 - v263: `research` usa `rqN(p)` en vez de `RQN` (rules.js)
+- v302: `ship` exige y descuenta `SH[t].cu`×n de `S.cu` y la anota en `cu` de la entrada; `nextShip` la copia; `cancelS`/`cancelSQ` la devuelven con `cuAdd`
 
 ## dismantle.js
 - `DSP`
@@ -387,7 +389,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v294: `dmBd(z,i,zt)` · con `zt` y rasgo en la zona pinta la insignia partida (mitad del icono del rasgo y mitad del puesto, `data-pid` = id de la zona); si no, la del puesto centrada (4000 + zona), sin desplazamiento · `dmZt(zid)` tarjeta única del rasgo (`ZT`, `ztZ`, `ztInfo` de zones.js) y del puesto (`dmIm`, `dmDs`); solo lectura
 - v290: `ctUs(i)` títeres de la zona `i` · `ctHas(i)` ¿tiene alguno? · `ctDl(us)` balance diario · `ctSg(d)` texto con signo · `ctCl(v)` color del control · `ctBd(z,i)` insignia informativa del mapa (v292: no se toca; `ctPn` retirada); solo lectura
 - v298 (modo dios): `dmForce('nt')` civiliza el planeta explorado, sin colonizar y de zona dominada más cercano (sin misión ni cultura)
-- v298: `dmNt(id)` ¿nativo civilizado? · `dmPu()` · S.sm · todos los vasallos (puestos rivales sometidos y nativos) como objetos de `U`; `ctUs`, `ctRun` y `dmPay` los usan (los nativos cuentan en el control de su zona y pagan tributo igual que un títere) · `dmCivZ(id)` ¿zona del planeta dominada? · `dmCivWhy(id)` motivo por el que no se puede civilizar ('' si se puede: colonizable, explorado, zona dominada, hueco de misión, Propulsión, misionero en casa, cultura) · `dmCivOpen(id)` confirmación con `cfOpen` (viaje, éxito `exPc('c')`, coste en cultura repintado por `.dmcu`) · `dmCivGo(id)` · S.cu,S.mis,p.fl · paga la cultura, descuenta el misionero y lanza `{k:'c',to,n:1,pr,end,o,nt:1,cu}` · `dmDone` con `m.nt`: éxito → `S.sm['p'+id]={t,nt:1}`; fallo → se pierde el misionero y vuelve la cultura (`cuBack`); `ctRev` dice «vasallos» si hay nativos entre los perdidos
+- v298: `dmNt(id)` ¿nativo civilizado? · `dmPu()` · S.sm · todos los vasallos (puestos rivales sometidos y nativos) como objetos de `U`; `ctUs`, `ctRun` y `dmPay` los usan (los nativos cuentan en el control de su zona y pagan tributo igual que un títere) · `dmCivZ(id)` ¿zona del planeta dominada? · `dmCivWhy(id)` motivo por el que no se puede civilizar ('' si se puede: colonizable, explorado, zona dominada, hueco de misión, Propulsión, misionero en casa, cultura) · `DCM` (estado del modal `{id,n}`; no se guarda) · `dmCivOpen(id)` modal sobre `qtyOpen` (v301; cantidad inicial 1, viaje, éxito `dmCivPc`/`dmCivUpd` con `exPc('c',id,n)` y dificultad, coste en cultura repintado por `.dmcu`) · `dmCivSend()` · `dmCivGo(id,n)` · S.cu,S.mis,p.fl · paga la cultura una vez, descuenta `n` Misioneros y lanza `{k:'c',to,n,pr,end,o,nt:1,cu}` · `dmDone` con `m.nt`: éxito → `S.sm['p'+id]={t,nt:1}`; fallo → se pierde el misionero y vuelve la cultura (`cuBack`); `ctRev` dice «vasallos» si hay nativos entre los perdidos
+- v302: `cuChT(v)`, `cuCh(v)` chip del coste en cultura (rojo si no alcanza; lo repinta el intervalo de 1 s) · `dmCivWhy`, `dmCivOpen` y `dmCivGo` ya no piden ni cobran cultura
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -491,6 +494,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v258: `INLT.j`, `INET.j` (lotes y reducción de tiempo por nivel) e `INUT.j` (lote que desbloquea el nivel L)
 - v263: `INEB` y `INLB` ganan n, e, b, i, j (efectos con cifras de `LVP.lu`; textos de ambientación a aprobar)
 - v298: `INLS.m` (texto largo, a aprobar) e `infoS` con la línea de éxito del Misionero
+- v302: `infoS` muestra el coste en cultura (`cuCh`) junto a los materiales
 
 ## icons.js
 - `GLY` · tabla nombre → trazos SVG (viewBox 24, trazo 2, `currentColor`): city, map, tree, build, repair, research, ship, queue, raid, planet, cargo, scout, reward, guide, storm, shield, accel, anomaly, ark, net, warn, lock, unlock, pin, clock, refugee, fog, repeat, abandon (v229: edificio con una ✕; casilla roja de abandonar colonia), shipm (nave de perfil con el morro a la derecha, ángulo 0; la usa `mpSvg` de map.js para las misiones en vuelo)
@@ -565,6 +569,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `EVT` añade `inv` (modal de lanzamiento, con texto de ambientación nuevo, a aprobar) e `ivp` (solo miniatura del historial)
 - v215: `EVT` añade `res` y `aba` (restos de batalla y puesto abandonado, textos a aprobar; sus imágenes `img/events/res.webp` y `aba.webp` son nuevas) · `evInn(k)` devuelve solo el interior de la imagen del tipo (imagen o icono `GLY`, sin el `.qi` de `evIm`), para envolverlo con `prg` (la usa `poCard`)
 - v219: `EVT` añade `ivw` (modal de victoria de la incursión, «Incursión aplastada», texto de ambientación nuevo, a aprobar; su imagen `img/events/ivw.webp` es nueva); el subtipo `ivw` lo admite `hk()` de history.js
+- v302: `card` admite un 16.º parámetro `xc` (HTML de chips extra tras los materiales)
 
 ## fog.js
 - `FGON` (1; 0 apaga la niebla) · `FGG` (zonas; caché por `MPM` y nº de planetas) · `FGV` (zonas desveladas; caché por contenido de `S.fg`, `S.known`, `S.rk` y colonias); no se guardan
@@ -719,6 +724,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v296: `MKC` {col,riv,pup,pla} colores por tipo de planeta y `mkSh(k)` marca (bolito o rombo) en coordenadas 26×26; `rbCard(u,1)` pinta la marca del puesto (rombo ámbar o bolito azul en los títeres, en lugar de la insignia de marioneta) y colorea «Títere» y «Saqueable» con `MKC`
 - v290: la cuarta línea de un títere en `rbCard` es «Relación» y su efecto en la zona (`ctSg`)
 - v298: `MKC.nat` morado `#b57bff` y `mkSh('nat')` (bolito como el de colonias y títeres); arreglo: «Títere» en `rbCard` usa plantilla y aplica `MKC.pup`
+- v302: `sqAdd` avisa si falta cultura o supera el tope; `sqAsk` dice que se recupera
 
 ## colbar.js
 - v300: `cbSq` pinta el icono con `currentColor` (el color de su estado, no el de `GLC`)
@@ -784,6 +790,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v258: la ficha del Astillero (`view`) muestra coste (`sbC`) y tiempo (`tSn`) del lote elegido (`sqN`) y el progreso de la nave en obra con `tSn(t,p,p.sq.n||1)`; `queueView` pone « ×N» y usa `tSn` en el progreso
 - v263: `view` (Colonia): con luna (`p.mn`), la lista de edificios sale en dos acordeones, Planeta (`kp`, los de siempre) y Luna (`LUK`, con «Construidos: x/y»), con `cmAcc`; el bucle de edificios es ahora `bl(ks)` (mismo código, recibe la lista de claves); sin luna, igual · la cabecera de la cola de investigación usa `rqN(p)` · `view` vacía `CMA` al salir de Colonia o sin luna
+- v302: la ficha del Astillero pasa `cuCh` (coste en cultura del lote) a `card`
 
 ## guide.js
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
@@ -811,6 +818,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v295: `GUIDE` · «Puerto: explorar y colonizar» explica la insignia partida de rasgo y puesto de avanzada y la tarjeta única, sin cifras
 - v297: `GUIDE` · «Puerto: saqueos» dice que el títere se distingue por su color azul (ya no por la marioneta), sin cifras
 - v298: `GUIDE` · «Astillero: naves» nombra al misionero y «Puerto: saqueos» explica los nativos civilizados (Civilizar, Pueblos civilizados, Invertir, control de zona y asimilar), sin cifras
+- v303: `GUIDE` · «Astillero: naves» explica el coste en cultura del misionero y «Puerto: saqueos» el envío de varios misioneros y que la misión ya no cuesta cultura, sin cifras
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
