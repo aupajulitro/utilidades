@@ -262,6 +262,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v245: `rcFind`, `rcEx` y `rcOpen` aceptan los traslados (`k:'t'`; `RCK.t` «traslado»; texto «Vuelven tus … en T»); `recall` crea la vuelta `k:'b'` con `w:'t'` copiando `n`, `f`, `o`; `rcDone` rama `w:'t'`: devuelve `m.f` a `mOr(m).fl` con aviso «La flota ha vuelto de X»
 - v247: `rcDone` rama `w:'s'` ya no suma `m.n` a `p.fl.s`: las naves de suministros se desguazan al volver (aviso) y la escolta vuelve a `mOr(m).fl`
 - v249: eliminados `rcSe`, `rcSp` y la rama `w:'s'` de `rcDone`
+- v312: `rcEx` ya no mete «· Ya está de vuelta» en el botón: lo pone en una línea amarilla bajo él
 - v298: `recall` copia `nt` a la vuelta; `rcDone` devuelve el misionero a `mOr(m).fl.m` («El misionero ha vuelto de X»); `rcOpen` y el aviso de cancelar dicen «civilización»/«misionero» si `m.nt`
 
 ## transfer.js
@@ -396,6 +397,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v302: `cuChT(v)`, `cuCh(v)` chip del coste en cultura (rojo si no alcanza; lo repinta el intervalo de 1 s) · `dmCivWhy`, `dmCivOpen` y `dmCivGo` ya no piden ni cobran cultura
 
 - v309: `cuFly()` · S.mis · ¿hay una misión de cultura sin resolver? (`av`, o `sb` sin `rs`); `cuWhy` la comprueba antes que el saldo, así que `dmSbWhy`, `dmAvWhy`, `dmGo` y `dmAvGo` solo dejan una a la vez
+- v312: `dmZp` deja el botón con su texto fijo y pone el motivo (`dmAvWhy`) en la línea `mpWy`; el intervalo de 1 s repinta esa línea y el `disabled` del botón
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -642,7 +644,10 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v294: `mpSvg` llama a `dmBd(z,i,MPF.zt)` y `ztBd` no pinta si hay puesto; `mpPanel` devuelve `dmZt` en una zona con rasgo y puesto; `mpRef` pasa `MPS` de 1000+zona a 4000+zona (y al revés) al apagar o encender «Rasgos»
 - v304: `mpPanel` (zona con niebla) añade `fgAdjWhy` como último motivo del botón «Explorar zona»
 - v308: `mpSvg` solo pinta el rombo (`mkSh`) de un puesto rival si está explorado (`vis`)
+- v312: `mpWy(w)` · línea amarilla de alto fijo (2 líneas, `data-why`) con el motivo de un botón gris; la usan `mpPanel` (zona con niebla; el botón ya no lleva «· motivo»), `poPn`, `ivPn` y `dmZp`; solo dibujo
 - v298: `mpSvg` pinta los nativos con `mkSh('nat')` y el nombre en `MKC.nat`; `mpShip` dice «Civilizando» (`m.nt`), «Asimilando» o «N misionero(s)»
+
+- v312: `poPn` e `ivPn` dejan «Explorar»/«Atacar» sin motivo en el botón y lo ponen en `mpWy` (map.js)
 
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
