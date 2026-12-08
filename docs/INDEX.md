@@ -41,6 +41,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v298: `SH.m` Misionero (b {m:200,c:150,g:80}, Astillero 2, sin carga) y `ST.m` = 90; texto de ambientación en `INLS.m` (info.js), a aprobar
 - v302: `SH.m.cu` = 10 (cultura por nave al construirla, aparte de `b`)
 
+- v320: `LVP.pl` = {cd:86400, h:2, f:{i:{p:1.1,t:1.15},c:{t:.9,p:.95},m:{d:1.15,s:.9,r:3},o:{r:-3,u:1.25,p:.95}}} (enfriamiento en segundos, horas de producción que cuesta cambiar y factores por política: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura, r rebelión que se suma) · `PL` = {i,c,m,o} con `n` nombre, `g` icono de `GLY` (build, research, shield, culture) y `d` frase de ambientación (a aprobar); la usa policy.js
 ## rules.js
 - `tB(k,L,p)`
 - `tT(k,L,p)`
@@ -105,6 +106,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v311: `rqTk(j,n)` · S.tech · texto del requisito «tecnología j nivel n»: «Nombre n» o, si j es de un bloque cerrado, «Rama X: <acceso> 1»; `RQ` la usa para Logística e Ingeniería defensiva · `trq` no añade las dependencias de `TDEP` si el bloque de `k` está cerrado (solo sale la rama, de `trS`)
 - v298: `shUn('m')` exige Colonización 2 y `shUnT('m')` lo dice con «(tienes N)»; sin otras fórmulas nuevas (el éxito de civilizar es `exPc('c')` y el coste en cultura `cuCo`)
 
+- v320: `plM(p,x)` · p.pl · factor de la política de la colonia `p` (x: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura; r = puntos de rebelión, aditivo): 1 (0 en r) sin política · `plC(p)` · p.pl,R(p) · precio de cambiar de política: `LVP.pl.h` horas de producción de la colonia por recurso, sin pasar de `capN`, sin entradas a 0 · `prod` × `plM(p,'p')` · `tT` × `plM(p,'t')` · `tS` × `plM(p,'s')` · `rbT` + `plM(p,'r')` (antes del suelo `LVP.rm`) · `dfD` × `plM(p,'d')` · `cuRate` multiplica cada colonia por `plM(p,'u')` (no los títeres) · `tB` sin factor
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
@@ -323,6 +325,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v283: `prep` pone `S.cu` (número ≥ 0; 0 por defecto)
 - v298: `norm` pone también `p.fl.m` (0); `prep` conserva en `S.sm` las entradas de planetas (`id` < 100, no colonizados) con `nt:1` además de las de puestos rivales (`fu`), con el mismo saneo de `n` y `b`
 
+- v320: `norm` pone `p.pl` = {k,t} (`k` clave de `LVP.pl.f` o ''; `t` ms ≥ 0; por defecto `{k:'',t:0}`)
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -798,6 +801,11 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `afIm(i,ok,s)` imagen de la pieza (o icono de su familia), oscurecida con «?» si no está conseguida · `afCell(i)` casilla tocable de la cuadrícula · `afDraw()` · S.af · pinta en `#afb` la cuadrícula de 3 columnas × 4 filas (una fila por familia, con n/3) o, con `AFS` ≥ 0, la ficha (imagen grande, nombre, familia, efecto, texto largo, un solo botón «Volver»; la ✕ común cierra el Archivo); se repinta al cargar una imagen · `afSel(i)` abre una ficha o vuelve (-1) · `afOpen()` · ventana sobre `#md` (card con `#afb` dentro, para no borrar la ✕ común); la llama el icono de la cabecera de `render`; solo lectura · → gly,afN,closeM
 - v268: sin `afCard` (la tarjeta de Estadísticas se retira)
 
+## policy.js
+- v320: `plTx(k)` · LVP.pl · `{b,m}` listas de frases de bonus y malus de la política `k`, generadas de `LVP.pl.f` (nada escrito a mano) · `plLn(k)` frase «Bonus: … Malus: …» en HTML · `plW(p)` · p.pl · ms que faltan para poder cambiar (0 si ya se puede)
+- `plBar(p)` · p.pl · tarjeta «Política: X» de Colonia (icono de `PL[k].g`, bonus y malus, botón «Elegir política» / «Cambiar política»; botón siempre activo, el aviso de enfriamiento sale al tocarlo); la pinta `view` tras `ztLn` · → gly
+- `plOpen()` · P(SP),p.pl · con enfriamiento activo, `toast` con lo que falta; si no, modal sobre `#md` con una opción por política (la actual con borde ámbar) y Cancelar · `plAsk(k)` · confirmación con `cfOpen` (cancelar vuelve a `plOpen`): primera elección gratis; cambio con el coste en `chips` (el rojo `lack` lo repinta `tick` si los chips llevan `data-k`/`data-n`) y el aviso del enfriamiento en `<b>` · → plC,cfOpen,chips
+- `plSet(k)` · P(SP),p.pl,R(p) · acción real: comprueba enfriamiento y `afford`, descuenta `plC(p)` de `R(p)` (sin coste si no había política), pone `p.pl={k,t}` (`t`=ahora al cambiar; 0 en la primera elección), `toast` y `change()` conservando el scroll · → plW,plC,afford,toast,change
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
 - `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rq,p.rqq,p.sq,p.bq,p.sqq · obras, reparaciones, investigaciones, naves y misiones llevan su imagen (`bic`, `tic`, `sic`, en `.qi` de 52 px) en lugar del icono: en curso con `prg` (`tB`/`tT`/`tS`, `repT`, `mpDur` en misiones), en cola oscurecida y sin progreso; las misiones usan la imagen de una tecnología (explorar → Espionaje `s`, colonizar → Colonización `c`, saquear → Rutas de saqueo `r`) o de la nave de suministros (`sic('s')`); las de vuelta (`k:'b'`) usan la de su tipo original (`m.w`) sin progreso, porque no se conoce su duración total · → goTo,mTx,spTx,exTx,prg,bic,tic,sic,tB,tT,tS,repT,mpDur
@@ -821,6 +829,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v263: `view` (Colonia): con luna (`p.mn`), la lista de edificios sale en dos acordeones, Planeta (`kp`, los de siempre) y Luna (`LUK`, con «Construidos: x/y»), con `cmAcc`; el bucle de edificios es ahora `bl(ks)` (mismo código, recibe la lista de claves); sin luna, igual · la cabecera de la cola de investigación usa `rqN(p)` · `view` vacía `CMA` al salir de Colonia o sin luna
 - v302: la ficha del Astillero pasa `cuCh` (coste en cultura del lote) a `card`
 
+- v320: `view` (Colonia) añade `plBar(p)` (policy.js) justo tras `ztLn(p.id)`
 ## guide.js
 - v315: textos al día con v313-v314 (página «Puerto: astillero») · `gdGo(v,s)` va a la sub-pestaña `s` si Lugares es visible (`tabVis('m')` o `tabVis('r')`); si no, `tabGo`
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
@@ -851,6 +860,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v305: `GUIDE` · «Puerto: explorar y colonizar» dice que solo se explora una zona con niebla si toca otra ya descubierta, sin cifras
 - v303: `GUIDE` · «Astillero: naves» explica el coste en cultura del misionero y «Puerto: saqueos» el envío de varios misioneros y que la misión ya no cuesta cultura, sin cifras
 
+- v320: `GUIDE` · «Colonia: construir» explica las políticas de colonia (tarjeta «Política», primera gratis, cambio con coste y enfriamiento), sin cifras
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
