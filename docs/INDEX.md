@@ -803,7 +803,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## policy.js
 - v320: `plTx(k)` · LVP.pl · `{b,m}` listas de frases de bonus y malus de la política `k`, generadas de `LVP.pl.f` (nada escrito a mano) · `plLn(k)` frase «Bonus: … Malus: …» en HTML · `plW(p)` · p.pl · ms que faltan para poder cambiar (0 si ya se puede)
-- `plBar(p)` · p.pl · tarjeta «Política: X» de Colonia (icono de `PL[k].g`, bonus y malus, botón «Elegir política» / «Cambiar política»; botón siempre activo, el aviso de enfriamiento sale al tocarlo); la pinta `view` tras `ztLn` · → gly
+- `plBar(p)` · p.pl · tarjeta «Política: X» de Colonia, toda ella tocable (`plOpen`; sin botón, v321): icono de `PL[k].g`, título y dos líneas fijas de una sola fila con «…» (Bonus y Malus; sin política, «Toca para elegir una política.» y una línea vacía), así que todas miden lo mismo; el aviso de enfriamiento sale al tocarla; la pinta `view` tras `ztLn` · → gly,plTx
 - `plOpen()` · P(SP),p.pl · con enfriamiento activo, `toast` con lo que falta; si no, modal sobre `#md` con una opción por política (la actual con borde ámbar) y Cancelar · `plAsk(k)` · confirmación con `cfOpen` (cancelar vuelve a `plOpen`): primera elección gratis; cambio con el coste en `chips` (el rojo `lack` lo repinta `tick` si los chips llevan `data-k`/`data-n`) y el aviso del enfriamiento en `<b>` · → plC,cfOpen,chips
 - `plSet(k)` · P(SP),p.pl,R(p) · acción real: comprueba enfriamiento y `afford`, descuenta `plC(p)` de `R(p)` (sin coste si no había política), pone `p.pl={k,t}` (`t`=ahora al cambiar; 0 en la primera elección), `toast` y `change()` conservando el scroll · → plW,plC,afford,toast,change
 ## ui-views.js

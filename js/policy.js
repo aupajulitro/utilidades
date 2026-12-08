@@ -1,4 +1,4 @@
-/* policy.js — Políticas de colonia (v320): cada colonia puede adoptar una (Industrial, Científica, Militar, Ocio) con un bonus y un malus pasivos; la tarjeta «Política» de Colonia, el modal de elegir y la acción de cambiar.
+/* policy.js — Políticas de colonia (v320): cada colonia puede adoptar una (Industrial, Científica, Militar, Ocio) con un bonus y un malus pasivos; la tarjeta «Política» de Colonia (toda ella tocable, altura fija), el modal de elegir y la acción de cambiar.
  * Lee: P(SP), p.pl = {k,t}, PL y LVP.pl (data.js), plM/plC (rules.js). Escribe: p.pl y los recursos de la colonia seleccionada al cambiar (plSet).
  * NO debe: definir fórmulas (viven en rules.js), tocar colas, engine, otras colonias ni localStorage. Sin estado de sesión. */
 const plTx=k=>{const f=LVP.pl.f[k],g=x=>Math.round(Math.abs(x-1)*100),b=[],m=[],a=(ok,t)=>(ok?b:m).push(t);
@@ -11,8 +11,8 @@ if(f.r!=null)a(f.r<0,`rebelión ${f.r>0?'+':'−'}${Math.abs(f.r)}`);
 return{b,m}},
 plLn=k=>{const t=plTx(k);return`<b>Bonus:</b> ${t.b.join(', ')||'ninguno'}. <b>Malus:</b> ${t.m.join(', ')||'ninguno'}.`},
 plW=p=>Math.max(0,p.pl.t+LVP.pl.cd*1000-Date.now());
-function plBar(p){const k=p.pl.k,e=PL[k];
-return`<div class=card><div class=row><div class=pl><span style="display:flex;color:${e?'#e8a86a':'#8fa3c8'}">${gly(e?e.g:'build',22)}</span><div><b>Política: ${e?e.n:'sin política'}</b><div class=st style="min-height:2.6em">${e?plLn(k):'Elige una política para dar carácter a esta colonia.'}</div></div></div></div><button class="go nw" style="margin-top:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="plOpen()">${e?'Cambiar política':'Elegir política'}</button></div>`}
+function plBar(p){const k=p.pl.k,e=PL[k],t=e?plTx(k):0,ln=x=>`<div class=st style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x}</div>`;
+return`<div class=card role=button style="cursor:pointer" onclick="plOpen()"><div class=row><div class=pl style="min-width:0;flex:1"><span style="display:flex;flex:none;color:${e?'#e8a86a':'#8fa3c8'}">${gly(e?e.g:'build',22)}</span><div style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Política: ${e?e.n:'sin política'}</b>${e?ln(`<b>Bonus:</b> ${t.b.join(', ')||'ninguno'}`)+ln(`<b>Malus:</b> ${t.m.join(', ')||'ninguno'}`):ln('Toca para elegir una política.')+ln('&nbsp;')}</div></div><span class=st style="flex:none">▾</span></div></div>`}
 function plOpen(){const p=P(SP),w=plW(p);if(w>0){toast(`Podrás cambiar de política en ${fmtT(Math.ceil(w/1000))}`);return}
 const m=$('#md');m.style.display='flex';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Política de ${U(p.id).name}</b><p class=st>${p.pl.k?`Cambiar cuesta ${LVP.pl.h} h de la producción de esta colonia y tiene un enfriamiento de ${fmtT(LVP.pl.cd)}.`:'La primera política es gratis y no activa el enfriamiento.'}</p>${Object.keys(PL).map(k=>`<button class=go style="margin-top:8px;text-align:left;background:#1d2b49;color:var(--tx);border:1px solid ${k===p.pl.k?'#e8a86a':'var(--ln)'}" onclick="plAsk('${k}')">${gly(PL[k].g,18)} <b>${PL[k].n}</b>${k===p.pl.k?' · actual':''}<div class=st>${PL[k].d}</div><div class=st>${plLn(k)}</div></button>`).join('')}<button class=go style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button></div>`}
