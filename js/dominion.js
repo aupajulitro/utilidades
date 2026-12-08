@@ -28,7 +28,9 @@ const cuN=()=>[...dmZ().dom].filter(i=>i>0).length,cuCo=()=>cuCoN(cuN()),cuCap=(
 function cuAdd(x){const v=S.cu||0;S.cu=Math.max(v,Math.min(cuCap(),v+x))}
 const cuPay=dt=>cuAdd(cuRate()*dt/3600);
 function cuBack(m){if(!m.cu)return'';cuAdd(m.cu);delete m.cu;return' Recuperas la cultura (sin pasar del tope).'}
-const cuWhy=()=>(S.cu||0)<cuCo()?`Cultura insuficiente (llevas ${fmt(Math.floor(S.cu||0))}/${fmt(cuCo())})`:'';
+/* v309: solo una misión de cultura a la vez. Cuenta una sumisión hasta que llega (`rs`) y un puesto de avanzada hasta que se resuelve; las canceladas (vueltas `k:'b'`) ya no llevan la marca */
+const cuFly=()=>S.mis.some(m=>m.av||m.sb&&!m.rs);
+const cuWhy=()=>cuFly()?'Otra misión de cultura en camino':(S.cu||0)<cuCo()?`Cultura insuficiente (llevas ${fmt(Math.floor(S.cu||0))}/${fmt(cuCo())})`:'';
 function cuLn(){const c=cuCo(),v=S.cu||0,r=cuRate(),ok=v>=c;return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(c)} de cultura (tienes ${fmt(Math.floor(v))})${ok?'':r>0?' en '+fmtT(Math.ceil((c-v)/r*3600)):' · sin producción'}</span>`}
 /* v302: chip del coste en cultura de una nave (ficha del Astillero e ⓘ): en rojo si no alcanza, con el tiempo que falta; lo repinta el intervalo de abajo (`data-cuch`) */
 function cuChT(v){const h=S.cu||0,r=cuRate(),ok=h>=v;return`${gly('culture',12,ok?undefined:'currentColor')} ${fmt(v)} Cultura${ok?'':v>cuCap()?' · supera el tope':r>0?' en '+fmtT(Math.ceil((v-h)/r*3600)):' · sin producción'}`}
