@@ -480,6 +480,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v322: Imperio en cinco sub-pestañas y `statsBody` repartido por `SUBE`: `statsProd()` (`s` Producciones: tabla sin leyenda, `statsChart`, `statsCu`, `statsBox` de la red y de las colonias sueltas, `statsPup`), `statsFleet()` (`f` Flota: `statsShips` sin notas + `statsCol()`, una tarjeta por colonia con una fila por modelo desbloqueado o con naves, también a 0) y `statsTmp()` (`o` Otros) · `statsGoFl(id)` · P(id) · tocar el nombre de una colonia en Flota: `selPlanet`, `SUBP='f'` y `go('p')`; sin Astillero (`tabAct('f',p)`), `toast` · `statsChart` añade la cultura por hora (`S.ph[..].cu`, eje derecho propio en el color de `GLC.culture`; solo con 2 muestras con `cu` y alguna > 0) y une todas las muestras con línea continua, sin nota · `statsPup`: el nombre de cada títere o pueblo llama a `mpGo(id)`, sin texto final · `statsCu` y `statsTmp` sin notas · retirados `statsByCol`, `statsFt`, `statsFo` · `statsLive` se repinta con `SUBE` en s, f u o
 
+- v324: sin sub-pestaña Otros: `statsBody` solo reparte `s` (`statsProd`) y `f` (`statsFleet`); `statsProd` pinta tabla, `statsCu`, `statsChart`, `statsTmp`, almacenes y `statsPup` por este orden; `statsLive` con `SUBE` en s o f
+
 ## ark.js
 - `ARKIMG` (`let`; false hasta que carga `img/ark/ark.webp`, que se prueba al arrancar) · `AKC` coste por nivel (igual para todas las partes: 120k/90k/60k, 240k/180k/120k, 480k/360k/240k, 960k/720k/480k, 1,92M/1,44M/960k de metal/cristal/gas) · `AK` las 6 partes `{k,n,i,d,l}` (s Superestructura, m Motores, c Criogenia, h Hábitat, w Coraza, a Armamento; 5 niveles con nombre cada una; la parte i exige Superestructura i)
 - `arkV(b)` · `AKV` iconos SVG de las 6 partes (`s`,`m`,`c`,`h`,`w`,`a`), 36 px en 48×48, que pinta la cabecera de `arkCard`; el emoji `i` de `AK` ya no se muestra
@@ -871,6 +873,10 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v303: `GUIDE` · «Astillero: naves» explica el coste en cultura del misionero y «Puerto: saqueos» el envío de varios misioneros y que la misión ya no cuesta cultura, sin cifras
 
 - v320: `GUIDE` · «Colonia: construir» explica las políticas de colonia (tarjeta «Política», primera gratis, cambio con coste y enfriamiento), sin cifras
+- v323: `GUIDE` · «Imperio: el panel de control» describe las cinco sub-pestañas de Imperio (Producciones, Flota, Eventos, Colas, Otros) con el Archivo de artefactos en párrafo aparte, sin cifras
+
+- v324: `GUIDE` · «Imperio: el panel de control» sin Otros: las mejoras temporales pasan al párrafo de Producciones, tras la gráfica
+
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 

@@ -27,7 +27,7 @@ return h}
 function portView(p,ev){const ss=[];if(tabAct('f',p))ss.push(['f','Astillero']);if(tabVis('m')||tabVis('r'))ss.push(['c','Lugares']);ss.push(['m','Misiones en curso']);
 if(!ss.some(([k])=>k===SUBP))SUBP=ss[0][0];
 return `<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="mpOpen()">${gly('map')}Abrir mapa</button>`+(ev||'')+subTabs('p',ss,SUBP)+(SUBP==='f'?shipView(p):SUBP==='c'?pgView():missionsView())}
-function empireView(p){const ss=[['s','Producciones'],['f','Flota'],['h','Eventos']];if(tabVis('q'))ss.push(['q','Colas']);ss.push(['o','Otros']);
+function empireView(p){const ss=[['s','Producciones'],['f','Flota'],['h','Eventos']];if(tabVis('q'))ss.push(['q','Colas']);
 if(!ss.some(([k])=>k===SUBE))SUBE=ss[0][0];
 return subTabs('e',ss,SUBE)+(SUBE==='q'?queueView():SUBE==='h'?histView():statsView())}
 function view(p){if(!tabVis(V)||!tabAct(V,p))V='b';if(V!=='i')LBA={};if(V!=='b'||!p.mn)CMA={};if(V!=='p'||SUBP!=='c')PGA={};if(V!=='e'||SUBE!=='h')HVA={};const ev=(V==='b'&&p.st>Date.now()?`<div class=card>${gly('storm')} Tormenta solar: las minas van al ${LVT.p(LVP.ts[0])}% (<span data-end="${p.st}"></span>)</div>`:'');let h=(V==='e'?ev:'')+(V==='i'?`<button class=go style="margin-bottom:8px;background:#1d2b49;color:var(--tx);border:1px solid var(--ln)" onclick="trOpen()">${gly('tree')}Árbol de tecnologías</button>`:'')+(V==='i'?qBlock(`Cola de investigación ${rqUsed(p)}/${rqN(p)}`,p.rq?T[p.rq.k].n:'vacía',p.rq?p.rq.end:0,(p.rq?qc(`Investigando ${T[p.rq.k].n} (nivel ${S.tech[p.rq.k]+1})`,p.rq.end,'cancelR()'):'')+rqList(p))+ev:'');
