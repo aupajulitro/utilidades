@@ -841,11 +841,13 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `plBar(p)` · p.pl · tarjeta «Política: X» de Colonia, toda ella tocable (`plOpen`; sin botón, v321): icono de `PL[k].g`, título y dos líneas fijas de una sola fila con «…» (Bonus y Malus; sin política, «Toca para elegir una política.» y una línea vacía), así que todas miden lo mismo; el aviso de enfriamiento sale al tocarla; la pinta `view` tras `ztLn` · → gly,plTx
 - `plOpen()` · P(SP),p.pl · con enfriamiento activo, `toast` con lo que falta; si no, modal sobre `#md` con una opción por política (la actual con borde ámbar) y Cancelar · `plAsk(k)` · confirmación con `cfOpen` (cancelar vuelve a `plOpen`): primera elección gratis; cambio con el coste en `chips` (el rojo `lack` lo repinta `tick` si los chips llevan `data-k`/`data-n`) y el aviso del enfriamiento en `<b>` · → plC,cfOpen,chips
 - `plSet(k)` · P(SP),p.pl,R(p) · acción real: comprueba enfriamiento y `afford`, descuenta `plC(p)` de `R(p)` (sin coste si no había política), pone `p.pl={k,t}` (`t`=ahora al cambiar; 0 en la primera elección), `toast` y `change()` conservando el scroll · → plW,plC,afford,toast,change
+- v345: `plBar` · p.pl · con enfriamiento (`plW` > 0) pinta a la derecha, en vez del ▾, «No cambiable · tiempo» en rojo (`data-cd` = fin, `data-end` interior); altura sin cambios · `plOpen` sigue avisando con `toast`
 ## staff.js
 - v325: `gvA(p)` · p.gv · tareas asignadas que cuentan (las primeras `gvCap(p)`) · `gvW(p)` · p.gv · ms que faltan para poder cambiar una asignación (0 si ya se puede) · `gvTx(k)` frase del efecto de la tarea `k`, generada de `LVP.gv.f` · `gvNo(w)` `toast` del enfriamiento
 - `gvBar(p)` · p.gv,p.b · tarjeta «Gobernadores: n/cupo» de Colonia, toda ella tocable (`gvOpen`) y de altura fija (título y dos líneas de una sola fila con «…»: Tareas y Efecto; sin cupo, «Requiere Centro de mando 5 (tienes N)»); la pinta `view` tras `plBar` · → gly,gvCap,gvA,gvTx
 - `gvOpen()` · P(SP),p.gv · sin cupo, `toast` con el requisito; si no, modal sobre `#md` con una sección por gobernador (cada tarea como botón: actual con borde ámbar, «en uso» deshabilitada si la tiene el otro) y «Quitar gobernador» en los ocupados · `gvAsk(i,k)` · puesto vacante: llama a `gvSet` sin confirmar (gratis); ocupado: `toast` si hay enfriamiento o confirmación con `cfOpen` (cancelar vuelve a `gvOpen`) · `k` = '' quita
 - `gvSet(i,k)` · P(SP),p.gv · acción real: comprueba cupo, tarea válida y no repetida y enfriamiento (solo al cambiar o quitar), pone `p.gv = {a,t}` (`t` = ahora solo al cambiar o quitar; ocupar un vacante no lo toca), `closeM`, `toast` y `change()` conservando el scroll · → gvCap,gvA,gvW,closeM,toast,change
+- v345: `gvBar` pinta lo mismo que `plBar` si `gvW` > 0 y hay algún gobernador · `gvOpen` se abre siempre (con cupo): los puestos ocupados con enfriamiento llevan «No cambiable · tiempo» en rojo (`data-cd`/`data-end`) y sus botones (otras tareas y Quitar) deshabilitados; los vacantes siguen libres; la tarjeta lleva `id=gvm` y conserva su scroll al repintar · `gvSet` ya no llama a `closeM()`: tras `change()` vuelve a llamar a `gvOpen()` (también tras confirmar con `cfOpen`)
 
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
@@ -936,6 +938,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v293: `render()` pinta tras el Archivo la cultura (icono `culture` y `#cun`; no se toca) · `tick` · S.cu · escribe «saldo/coste siguiente» en `#cun`, en verde si alcanza · → cuCo,fmt,semC
 - v306: `tick` recorre `[data-rc]` (casillas y botones de `rcSt`, levels.js) y pone su estilo verde o gris según `afford(R(p),coste)` y la cultura (`data-rcu`)
 - v212: `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`
+- v345: `tick(skip)` · si, sin `skip`, algún `[data-cd]` (enfriamiento en rojo de policy.js/staff.js) ha vencido, llama a `render()` y, si la modal `#gvm` estaba abierta, a `gvOpen()`
 
 ## main.js
 - (arranque) setInterval(()=>tick(),1000);
