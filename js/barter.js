@@ -1,21 +1,28 @@
 /* barter.js — Comercio por misión (v337): destinos (puestos rivales explorados, títeres y pueblos civilizados al alcance), fichas con la tasa, modal con sliders enlazados y lanzamiento de la misión k:'q' (ida y vuelta con Cargueros); el Mercado negro (trade.js) no cambia.
- * Lee: S.ru, S.rk, S.u, S.sm, S.mis, S.tech, p.fl (Cargueros `k`), R(p). Escribe: al lanzar, R(origen), p.fl.k y S.mis; al llegar (bzDone), R(origen), p.fl.k y S.cnt.trd. Estado propio de sesión, no se guarda: BZM y SUBK (sub-pestaña de Mercado).
+ * Lee: S.ru, S.rk, S.u, S.sm, S.mis, S.tech, p.fl (Cargueros `k`), R(p). Escribe: al lanzar, R(origen), p.fl.k y S.mis; al llegar (bzDone), R(origen), p.fl.k y S.cnt.trd. Estado propio de sesión, no se guarda: BZM, SUBK (sub-pestaña de Mercado) y BZS (recurso que das / recibes elegidos en Intercambios, -1 = cualquiera).
  * NO debe: definir fórmulas (están en rules: bzE, bzP, bzRel, bzR, bzBm, bzCap), tocar colas ni guardado. Acoplamientos: toast, change, closeM, qtyOpen. */
-let BZM=null,SUBK='c';
+let BZM=null,SUBK='c',BZS={a:-1,b:-1};
 const bzK=['m','c','g'],bzF=x=>String(Math.round(x*100)/100).replace('.',','),
 bzTx=m=>{const n=(m.f||{}).k||m.n||1,g=Object.keys(m.res||{})[0],r=Object.keys(m.gt||{})[0];return`${n} carguero${n>1?'s':''}`+(g&&r?` · ${fmt(m.res[g])} de ${RN[g]} por ${fmt(m.gt[r])} de ${RN[r]}`:g?` · ${fmt(m.res[g])} de ${RN[g]} que vuelven`:'')},
 bzDs=()=>[...S.ru.filter(u=>S.rk.includes(u.id)&&fgVis(u.id)),...S.u.filter(u=>u.id&&!P(u.id)&&((S.sm||{})['p'+u.id]||{}).nt)].filter(u=>need(u,SP)<=S.tech.p).sort((a,b)=>a.dist-b.dist),
-bzBest=u=>{let b=null;for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===j)continue;const r=bzR(u,i,j),q=r/bzBm(i,j);if(!b||q>b.q)b={i,j,r,q}}return b},
+bzBest=(u,a,c)=>{let b=null;for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===j||(a>=0&&i!==a)||(c>=0&&j!==c))continue;const r=bzR(u,i,j),q=r/bzBm(i,j);if(!b||q>b.q)b={i,j,r,q}}return b},
+bzSl=(f,c)=>`<button class="tab ${c<0?'on':''}" onclick="${f}(-1)">Cualquiera</button>`+bzCh(f,c),
 bzCh=(f,c)=>bzK.map((k,i)=>`<button class="tab ${i===c?'on':''}" onclick="${f}(${i})"><span class="${k}">${RN[k]}</span></button>`).join('');
 /* Sub-pestañas de Mercado (v338): Contrabando (c, trade.js) e Intercambios (i, este módulo); `SUBK` solo de sesión, `tabGo` la pone en c al entrar desde el menú */
 const bzTabs=()=>`<div class=tabs style="margin-bottom:8px">${[['c','Contrabando'],['i','Intercambios']].map(([k,n])=>`<button class="tab ${k===SUBK?'on':''}" onclick="bzTab('${k}')">${n}</button>`).join('')}</div>`;
 function bzTab(k){SUBK=k;render()}
+/* Filtros de Intercambios: recurso que das (a) y que recibes (b); -1 = cualquiera; elegir el mismo en los dos quita el otro */
+function bzSa(i){BZS.a=i;if(i>=0&&BZS.b===i)BZS.b=-1;render()}
+function bzSb(i){BZS.b=i;if(i>=0&&BZS.a===i)BZS.a=-1;render()}
 /* Ficha de un destino: relación, mejor cambio en grande y, debajo, lo que darían en contrabando por ese mismo par; al tocarla, el modal se abre con esos recursos marcados; sin relación, gris y sin clic */
 function bzCard(u){const rl=bzRel(u),ch=bzK.map((k,i)=>[bzE(u,i),i]).sort((a,b)=>b[0]-a[0])[0],
 hd=`<div class=row><div class=pl><span style="flex:none;display:flex">${planet(u.id,34)}</span><div><b>${u.name}</b><div class=st>Distancia ${u.dist} · ${rl.tx}${ch[0]>.03?' · barato: '+RN[bzK[ch[1]]]:''}</div></div></div></div>`;
 if(!rl.ok)return`<div class=card style="opacity:.5">${hd}<div class=st style="margin-top:8px;min-height:2.6em;color:#f2c94c">No quiere comerciar contigo.</div></div>`;
-const b=bzBest(u);return`<div class=card style="cursor:pointer" onclick="bzOpen(${u.id},${b.i},${b.j})">${hd}<div style="margin-top:8px;font-size:20px;font-weight:700;color:${semC(b.q,1.1,1)}">1 ${RN[bzK[b.i]]} → ${bzF(b.r)} ${RN[bzK[b.j]]}</div><div class=st>Contrabando: 1 ${RN[bzK[b.i]]} → ${bzF(bzBm(b.i,b.j))} ${RN[bzK[b.j]]}</div></div>`}
-function bzView(p){const ds=bzDs();return(ds.length?ds.map(bzCard).join(''):'<p class=st>No hay nadie explorado a tu alcance con quien comerciar.</p>')}
+const b=bzBest(u,BZS.a,BZS.b);return`<div class=card style="cursor:pointer" onclick="bzOpen(${u.id},${b.i},${b.j})">${hd}<div style="margin-top:8px;font-size:20px;font-weight:700;color:${semC(b.q,1.1,1)}">1 ${RN[bzK[b.i]]} → ${bzF(b.r)} ${RN[bzK[b.j]]}</div><div class=st>Contrabando: 1 ${RN[bzK[b.i]]} → ${bzF(bzBm(b.i,b.j))} ${RN[bzK[b.j]]}</div></div>`}
+/* Con algún filtro, las fichas salen ordenadas por la mejor tasa para esa combinación (las que no comercian, al final) */
+function bzView(p){const ds=bzDs();if(!ds.length)return'<p class=st>No hay nadie explorado a tu alcance con quien comerciar.</p>';
+if(BZS.a>=0||BZS.b>=0){const v=u=>bzRel(u).ok?bzBest(u,BZS.a,BZS.b).q:-1;ds.sort((x,y)=>v(y)-v(x))}
+return`<div class=st>Das</div><div class=tabs style="margin-bottom:6px">${bzSl('bzSa',BZS.a)}</div><div class=st>Recibes</div><div class=tabs style="margin-bottom:8px">${bzSl('bzSb',BZS.b)}</div>`+ds.map(bzCard).join('')}
 /* Motivo por el que no se puede lanzar ('' si se puede) */
 function bzWhy(id,a,b,n,g){const p=P(SP),u=U(id),f=selFl();if(a===b||!bzRel(u).ok)return'Esta gente no comercia contigo';if(S.tech.p<need(u,SP))return`Requiere Propulsión ${need(u,SP)} (tienes ${S.tech.p})`;if(S.mis.length>=1+S.tech.m)return`Sin hueco de misión (${S.mis.length}/${1+S.tech.m})`;if(!(f.k>=n&&n>=1))return'Faltan Cargueros en esta colonia';g=Math.floor(g);const t=Math.floor(g*bzR(u,a,b)+1e-9),cap=bzCap(n);if(g<1)return'Indica una cantidad';if(t<1)return`Con esa cantidad no recibes ni 1 de ${RN[bzK[b]]}`;if(g>Math.floor(R(p)[bzK[a]]))return`No tienes suficiente ${RN[bzK[a]]}`;if(g>cap||t>cap)return'Supera la carga de los Cargueros';return''}
 function bzMx(){const p=P(SP),u=U(BZM.id),r=bzR(u,BZM.a,BZM.b),cap=bzCap(BZM.n),B=bzK[BZM.b],rm=Math.max(0,Math.min(cap,Math.floor(capN(p,B)-R(p)[B]))),g=Math.max(0,Math.min(Math.floor(R(p)[bzK[BZM.a]]),cap,Math.floor(rm/r+1e-9)));return{r,cap,g,t:Math.min(rm,Math.floor(g*r+1e-9))}}
@@ -26,8 +33,9 @@ rows:[{h:'<b>Cargueros</b>',mn:1,mx:()=>selFl().k,mt:1,get:()=>BZM.n,set:v=>{BZM
 {h:`<b>Das</b> <span class="${A}">${RN[A]}</span>`,mn:0,mx:()=>bzMx().g,mt:1,st:10,fm:fmt,get:()=>BZM.g,set:v=>{BZM.g=Math.max(0,Math.min(bzMx().g,v|0))}},
 {h:`<b>Recibes</b> <span class="${B}">${RN[B]}</span>`,mn:0,mx:()=>bzMx().t,mt:1,st:10,fm:fmt,get:()=>Math.floor(BZM.g*bzMx().r+1e-9),set:v=>{const m=bzMx();BZM.g=Math.min(m.g,Math.max(0,Math.ceil(v/m.r-1e-9)))}}],
 post:'<div id=bzx style="margin-top:6px"></div>',gt:'Enviar Cargueros',go:'bzSend()',gid:'bzs',
-u:()=>{const m=bzMx(),rl=bzRel(u),g=BZM.g,t=Math.floor(g*m.r+1e-9),bm=bzBm(BZM.a,BZM.b),q=m.r/bm,w=bzWhy(BZM.id,BZM.a,BZM.b,BZM.n,g),e=$('#bzx');
-if(e)e.innerHTML=`<div style="font-size:20px;font-weight:700;color:${semC(q,1.1,1)}">1 ${RN[A]} → ${bzF(m.r)} ${RN[B]}</div><div class=st>Contrabando: 1 ${RN[A]} → ${bzF(bm)} ${RN[B]} (<b style="color:${semC(q,1.1,1)}">${q>=1?'+':'−'}${Math.abs(Math.round((q-1)*100))} %</b>) · Margen <b style="color:${semC(rl.mg*100,10,20)}">${Math.round(rl.mg*100)} %</b> · ${rl.tx}</div><div class=st>Carga ${fmt(Math.max(g,t))} / ${fmt(m.cap)} · Ida y vuelta ${fmtT(2*travT(BZM.id,SP))}</div>${w&&g>0?`<div class=st style="color:#f2c94c">${w}</div>`:''}`;
+u:()=>{const p=P(SP),m=bzMx(),g=BZM.g,bm=bzBm(BZM.a,BZM.b),q=m.r/bm,sc=semC(q,1.1,1),e=$('#bzx');let w=bzWhy(BZM.id,BZM.a,BZM.b,BZM.n,g);
+if(!(m.g>=1)||!(g>0)){if(Math.floor(R(p)[A])<1)w=`No tienes ${RN[A]}`;else if(Math.floor(capN(p,B)-R(p)[B])<1)w=`El almacén de ${RN[B]} está lleno`}
+if(e)e.innerHTML=`<div style="font-size:20px;font-weight:700;color:${sc}">1 ${RN[A]} → ${bzF(m.r)} ${RN[B]}</div><div class=st>Contrabando: 1 ${RN[A]} → ${bzF(bm)} ${RN[B]}</div>${w&&(g>0||m.g<1)?`<div class=st style="color:#f2c94c">${w}</div>`:''}`;
 const s=$('#bzs');if(s)s.style.opacity=w?.5:1}})}
 function bzA(i){if(BZM.b===i)BZM.b=[0,1,2].find(x=>x!==i);BZM.a=i;BZM.g=Math.min(BZM.g,bzMx().g);bzDraw()}
 function bzB(i){if(BZM.a===i)BZM.a=[0,1,2].find(x=>x!==i);BZM.b=i;BZM.g=Math.min(BZM.g,bzMx().g);bzDraw()}
