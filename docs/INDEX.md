@@ -434,15 +434,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `tbTx(g)` · texto de recursos «1.200 metal, 800 cristal» · `tbWhy(id)` · S.fleet,S.tb · motivo por el que no se puede exigir tributo ('' si se puede: «Sin naves de saqueo en casa» o «Disponible en X») · `tbEx(id)` · botón «Exigir tributo» (gris con «· motivo» si hay motivo; no deshabilitado, para que el aviso no se quede viejo hasta repintar) · `tbOpen(id)` · modal de confirmación con `cfOpen`: % de éxito con `semC(pc,70,40)`, lo que da, riesgo antes → después y enfriamiento; si hay motivo, `toast` · `tbDo(id)` · S.tb,S.rv · R(p) · tirada con `tbPct`, anota `{t,n}` (n sube solo si sale bien; si sale bien, además reinicia `S.rv`), suma `tbG` a la colonia seleccionada sin pasar de `capN`, `toast` y `change()` conservando el scroll; no toca `S.cnt`, `S.rd` ni `S.tr` · → tbWhy,tbG,tbPct,tbRk,tbN,cxN,cxPct,capN,R,P,U,toast,change
 
 ## trade.js
-- `TF`
-- `W`
-- `comm()` · S.tech · comisión de los mercaderes, `LVP.cm[0]-LVP.cm[1]×Tácticas`
-- `tf(k)` · → render
-- `tt(k)` · → render
-- `tin(v)`
-- `tmax()` · → render
-- `tp()`
-- `trade()` · S.cnt · avisos separados: sin cantidad, sin materiales (con lo que hay en `R(p)`) y cantidad que no da ni 1 · → toast,change,fmt
+- `TF`, `TT`, `TA` (dar, recibir, cantidad que das; solo de sesión) · `BMI` (1 si carga `img/market/blackmarket.webp`) · `W` · `comm()` · S.tech · comisión de los mercaderes, `LVP.cm[0]-LVP.cm[1]×Tácticas` · `tq()` tasa por unidad · `tR(a)` lo que recibirías por `a` · `rate()`
+- v341: `tMx()` · R(p),capN · `{h,fr,g,t,w}`: lo que tienes, hueco del almacén, máximo que puedes dar (mín. de ambos), lo que recibirías con él y aviso · `tf(k)`, `tt(k)` · `tin(v)`, `tmax()` · `tSl(w,v)`, `tSt(w,d)` sliders enlazados (`d` das, `r` recibes) · `tUp()` repinta en sitio (números, ranges, aviso `#tcw`, opacidad de `#tcb`) · `tWarn(m)` caja amarilla con icono · `tRow` fila de slider · `tcView(p)` tarjeta de Contrabando (la llama `tradeView`) · `bmInfo()` · P(SP) · ⓘ sobre `infoOpen`: imagen, ambientación (a aprobar) y cifras de `LVP`/`W` · → infoOpen,infoBx,comm
+- `trade()` · S.cnt · avisos separados: sin cantidad, sin materiales, cantidad que no da ni 1 y (v341) sin hueco en el almacén · → toast,change,fmt
 
 ## barter.js
 - v337: `BZM` (estado del modal `{id,a,b,n,g}`: destino, recurso que das y que recibes (0 metal, 1 cristal, 2 gas), Cargueros y cantidad que das; solo de sesión) · `bzK` · `bzF(x)` número con coma · `bzTx(m)` texto «2 cargueros · 500 de metal por 410 de cristal» de una misión `q` · `bzDs()` · S.ru,S.rk,S.u,S.sm · destinos al alcance (`need` ≤ Propulsión): puestos rivales explorados y visibles y pueblos civilizados · `bzBest(u)` mejor par de recursos frente al Mercado negro · `bzCh(f,c)` pestañas de recurso
@@ -987,6 +981,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - ui-views.js: `tradeView` pinta `bzTabs()` y, según `SUBK`, `bzView(p)` o la tarjeta del comercio de siempre (titulada «Contrabando en …»); `queueView` pone `SUBK='i'` al tocar una misión de comercio
 - ui-core.js: `tabGo('k')` pone `SUBK='c'` (primera sub-pestaña, como manda CONVENTIONS)
 - index.html: BUILD 338
+
+## v341 (Contrabando)
+- trade.js: ver sección trade.js (sliders enlazados, tasa en grande, aviso de almacén, ⓘ `bmInfo`); ui-views.js: `tradeView` = `bzTabs()` + `bzView(p)` o `tcView(p)`; index.html: BUILD 341
 
 ## v339 (Intercambios)
 - barter.js: `bzView(p)` ya no pinta la tarjeta explicativa (solo las fichas o el aviso de que no hay nadie al alcance); `bzCard` pone debajo solo «Contrabando: 1 X → Y Z» y su `onclick` es `bzOpen(id,i,j)` con el mejor par; `bzOpen(id,a,b)` abre el modal con esos recursos (por defecto metal → cristal)
