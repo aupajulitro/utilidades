@@ -981,3 +981,9 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - ui-core.js: `stripL` dice «Comerciando con»
 - ui-views.js: `tradeView` pasa a «Mercado negro» (texto: instantáneo, sin Cargueros) y añade `bzView(p)`; `queueView` y `missionsView` pintan las misiones `q` con la imagen del Carguero, icono `cargo` y `bzTx`; en Colas llevan a Mercado; `msSq` acepta `q`
 - index.html: `barter` en `MODS` tras `trade`; BUILD 337
+
+## v338 (Mercado en dos sub-pestañas)
+- barter.js: `SUBK` ('c' Contrabando, 'i' Intercambios; solo de sesión, no se guarda) · `bzTabs()` fila de sub-pestañas · `bzTab(k)` cambia y repinta; la tarjeta de `bzView` se titula «Intercambios»
+- ui-views.js: `tradeView` pinta `bzTabs()` y, según `SUBK`, `bzView(p)` o la tarjeta del comercio de siempre (titulada «Contrabando en …»); `queueView` pone `SUBK='i'` al tocar una misión de comercio
+- ui-core.js: `tabGo('k')` pone `SUBK='c'` (primera sub-pestaña, como manda CONVENTIONS)
+- index.html: BUILD 338
