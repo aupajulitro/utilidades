@@ -32,8 +32,9 @@ const rbT=p=>Math.max(LVP.rm,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-LVP.oc*(
 const dfPw=p=>rdPw(p.fl||{})*(1+LVP.ar*(S.tech.a||0)),dfD=p=>Math.max(dfPw(p),LVP.dd[0]*(lv(p,'w')+lv(p,'t')))*(1+LVP.w*lv(p,'w')+LVP.t*lv(p,'t'))*(p.mn?1+LVP.de[4]:1)*(1+LVP.af[3]*afN(2))*plM(p,'d')*gvM(p,'d'),dfS=p=>Math.max(1,Object.keys(p.b).reduce((a,k)=>a+(B[k]&&B[k].lu?0:p.b[k]||0),0)/LVP.rs),dfA=p=>Math.max(LVP.rm,p.rb)/100*dfS(p),dfC=c=>rdDef(U(c.from)),defRed=(p,a)=>{const D=dfD(p);return D/((a==null?dfA(p):a)+D)},rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
 /* rqTk(j,n): texto del requisito «tecnología j nivel n»; si j es de un bloque cerrado, pide la rama (su tecnología de acceso) en vez de j. */
 const rqTk=(j,n)=>{const g=tgOf(j);return g&&!tgOn(g)?`Rama ${g.n}: ${T[g.k].n} 1`:`${T[j].n} ${n}`};
+const lxN=p=>Math.min(LVP.lx.length,Math.max(0,Math.floor(+(p.lx&&p.lx.n)||0))),lxDone=p=>lxN(p)>=LVP.lx.length;
 const RQ=(p,k,tL,b=p.b)=>{const o=[],nd=(x,n)=>{if((b[x]||0)<n)o.push(`${B[x].n} ${n}`)};
-if(B[k].lu){if(!p.mn)o.push('Luna');return o}
+if(B[k].lu){if(!p.mn)o.push('Luna');else if(!lxDone(p))o.push('Expedición lunar');return o}
 if(!'zok'.includes(k))nd('z',tL-2);
 if(k in IDX&&tL>1&&(b.a||0)<10)nd('a',Math.ceil(tL/2));
 if(k==='l')nd('u',tL-2);

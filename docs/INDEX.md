@@ -44,6 +44,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v320: `LVP.pl` = {cd:86400, h:2, f:{i:{p:1.1,t:1.15},c:{t:.9,p:.95},m:{d:1.15,s:.9,r:3},o:{r:-3,u:1.25,p:.95}}} (enfriamiento en segundos, horas de producción que cuesta cambiar y factores por política: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura, r rebelión que se suma) · `PL` = {i,c,m,o} con `n` nombre, `g` icono de `GLY` (build, research, shield, culture) y `d` frase de ambientación (a aprobar); la usa policy.js
 - v325: `LVP.gv` = {cd:43200,c:[5,10],f:{p:1.05,b:.9,d:1.1}} (enfriamiento en segundos, niveles de Centro de mando que dan cada cupo y factor por tarea: p producción, b tiempo de obras, d defensa) · `GV` = {p,b,d} con `n` nombre, `g` icono de `GLY` (cargo, build, shield) y `d` frase de ambientación (a aprobar); la usa staff.js
+- v331: `LVP.lx` = [[600,200,150,50],[1800,300,220,80],[3600,400,300,100],[7200,500,400,150]] (segundos, metal, cristal y gas de cada paso de la expedición lunar) · `LX` = [{n,d}] nombres y descripciones de los 4 pasos (a aprobar); declarada tras `LUK`
 ## rules.js
 - `tB(k,L,p)`
 - `tT(k,L,p)`
@@ -110,6 +111,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v320: `plM(p,x)` · p.pl · factor de la política de la colonia `p` (x: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura; r = puntos de rebelión, aditivo): 1 (0 en r) sin política · `plC(p)` · p.pl,R(p) · precio de cambiar de política: `LVP.pl.h` horas de producción de la colonia por recurso, sin pasar de `capN`, sin entradas a 0 · `prod` × `plM(p,'p')` · `tT` × `plM(p,'t')` · `tS` × `plM(p,'s')` · `rbT` + `plM(p,'r')` (antes del suelo `LVP.rm`) · `dfD` × `plM(p,'d')` · `cuRate` multiplica cada colonia por `plM(p,'u')` (no los títeres) · `tB` sin factor
 - v325: `gvCap(p)` · p.b · cupo de gobernadores: cuántos umbrales de `LVP.gv.c` alcanza `p.b.z` (0, 1 o 2) · `gvM(p,x)` · p.gv · factor `LVP.gv.f[x]` de la tarea `x` (p, b, d) si está entre las primeras `gvCap(p)` de `p.gv.a`; 1 si no (o sin `p`) · `prod` × `gvM(p,'p')` · `dfD` × `gvM(p,'d')` · `tB` × `gvM(p,'b')` (primer factor de `tB`; las obras en curso no cambian, guardan su `end`)
+- v331: `lxN(p)` · p.lx · pasos de la expedición lunar hechos (0 a `LVP.lx.length`) · `lxDone(p)` ¿cadena completa? · `RQ` de un edificio `lu` con luna pero sin cadena completa devuelve «Expedición lunar» (`build` lo rechaza; las tarjetas ni se pintan)
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
@@ -156,6 +158,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v322: `phTake` añade `cu` = `cuRate()` (redondeada a 2 decimales) a cada muestra de `S.ph` → cuRate
 
+- v331: `advance` llama a `lxRun(now)` (moon.js) justo antes de `dmPay`
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso `min(LVP.vg[1], LVP.vg[0] × nivel de Estación)` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
 - `evento(now,dt)` · S.ne,S.ev,S.cs,S.tech · p.st,p.dm,p.dc,p.b · el meteorito anota la causa `m` · el hallazgo de tecnología solo elige tecnologías de bloques abiertos (`tgOf`/`tgOn`, v158) · usa `LVP.ts` (tormenta: factor, duración y duración con preaviso), `LVP.ea` (umbrales del tipo de evento) y `LVP.ei` (intervalo y hallazgo de recursos) · → warnP,prod,toast,histAdd
@@ -334,6 +337,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v322: `prep` quita `cu` de las muestras de `S.ph` donde no sea un número ≥ 0 (las antiguas no la tienen; sin valor por defecto)
 
 - v325: `norm` pone `p.gv` = {a,t} (`a` = tareas de `LVP.gv.f` sin repetir, recortadas al cupo máximo `LVP.gv.c.length`; `t` ms ≥ 0; por defecto `{a:[],t:0}`)
+- v331: `norm` pone `p.lx` = {n,t} (`n` entero 0..`LVP.lx.length`, `t` ms ≥ 0; por defecto `{n:0,t:0}`; si hay luna y algún edificio `lu` ya construido, `n` = total; con `n` completo `t` = 0)
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -681,6 +685,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v263: `CIV` (0 Colonia, 1 Luna; solo de sesión; vuelve a 0 al abrir) y `MNB` (¿existe `img/moon/moonbg.webp`?) · `moonSet(v)` cambia la vista y repinta · `moonTabs(p)` pastillas Colonia (icono `sun`) y Luna, solo con luna · `moonBg(p)` luna de fondo (`moonbg.webp`, si falta `moon.webp`, si falta un dibujo) · `moonBd(p)` ahora es el botón ⓘ de la vista Luna (antes el icono de la luna en la ciudad, que se quita) · `cmAcc(k,t,ic,c,n,x,inner)` y `cmTog(k)` acordeón de la pestaña Colonia (Planeta / Luna) con estado `CMA` (no se guarda) · `moonOpen` dice `lmB(p.id)` anillos
 
+- v331 (expedición lunar): `lxC(n)` coste {m,c,g} del paso `n` · `lxWhy(p)` motivo por el que no se puede iniciar el paso («Completa», «Expedición en curso», «Requiere un explorador en casa», «Faltan recursos»; '' si se puede) · `lxCard(p,b)` · p.lx,R(p) · tarjeta «Expedición lunar» (estilo `arkPart`): lista de pasos con ✓ amarilla, paso siguiente con chips de coste `data-k`/`data-n` (rojo con `lack` lo pone `tick`), duración, cuenta atrás `data-end` y botón «Iniciar paso N · motivo»; con `b` va sin `.card` · `lxCity(p)` resumen tocable en el centro de la vista Luna · `lxOpen()` modal sobre `#md` (`#lxb`; `lxLive` la repinta cada segundo solo si cambia `lxSg`, se para sola; `LXT`, `LXQ` de sesión) · `lxGo()` · p.lx,p.fl.e,R(p) · acción real: paga el paso, gasta 1 explorador, fija `p.lx.t` = ahora + duración, `toast` y `change()` conservando el scroll · `lxRun(now)` · S.cs · p.lx,p.fl.e · termina los pasos con `t` ≤ ahora: suma 1 a `p.lx.n`, `t` = 0, devuelve el explorador y avisa (la llama `advance`)
 ## city.js
 - `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)
@@ -693,6 +698,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v263: `ciPos` + `ciLp` (5 huecos de los edificios lunares, anillo de radio 100 desde −90° cada 72°) · `ciTile` usa `ciPos[k]||ciLp[k]` · `ciHtml` con `CIV`: la vista Luna pinta `moonBg` y `LUK`; `ciSg` incluye `MNB` y la vista · `ciOpen` pone `CIV=0`
 
+- v331: `ciHtml` con luna y vista Luna y la cadena sin completar (`!lxDone(p)`) no pinta los edificios lunares sino `lxCity(p)`; `ciSg` incluye `p.lx`
 ## tree.js
 - `TRN` (posición `[columna, fila]` de cada nodo, a mano, con medias columnas y filas; la raíz de cada bloque va con la clave de su acceso `w`, `o`, `z`; una tecnología nueva se coloca aquí además de en `T` y `TGR`, y si falta sale en una fila extra) · `TRX`/`TRY`/`TRD`/`TRG`/`TRO` (separación de columnas y de filas, diámetro del nodo, margen y distancia del centro a la que acaba cada línea) · `TRB` (índice del bloque que se ve, 0 Militar; no se guarda) y `trCols()` (las tecnologías de `TGR[TRB].t` si su acceso está investigado; si no, solo el acceso) · `trBl(i)` cambia de bloque (pastillas de arriba), quita el nodo tocado, ajusta el zoom con `trFit` y vuelve al inicio del lienzo · `TRK` (color de cada recurso) · `TRS` (tecnología tocada, la del panel; no se guarda) · `TRL` (intervalo) · `TRQ` (firma de lo pintado) · `TRZ` (zoom actual, continuo de 0,3 a 1,6) · `TRW`/`TRH` (tamaño del lienzo sin zoom) · `TRP` (punteros activos) · `TRM` (cuánto se ha movido el gesto; si pasa de 8, se descarta el clic) · `TRCSS` (estilos de la capa: nodos redondos, etiquetas, aro, panel inferior); ninguno se guarda
 - `trWhy(k,p)` · atajo de `rsWhy` (levels.js) · → rsWhy
@@ -857,6 +863,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v322: `empireView` con cinco sub-pestañas (`s` Producciones, `f` Flota, `h` Eventos, `q` Colas si `tabVis('q')`, `o` Otros; sin sub-pestaña válida va a la primera) y `statsView` para s, f y o · `queueView`: las misiones dicen «Misión · desde X» (`mOr(m)`) · `view` vacía `HVA` al salir de Imperio → Eventos
 
 - v325: `view` (Colonia) añade `gvBar(p)` (staff.js) justo tras `plBar(p)`
+- v331: `view` (Colonia, acordeón Luna): con la cadena sin completar, el contenido es `lxCard(p)` y la cabecera dice «Expedición N/total»; completa, los edificios `bl(LUK)` de siempre
 ## guide.js
 - v315: textos al día con v313-v314 (página «Puerto: astillero») · `gdGo(v,s)` va a la sub-pestaña `s` si Lugares es visible (`tabVis('m')` o `tabVis('r')`); si no, `tabGo`
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
