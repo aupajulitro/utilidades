@@ -916,6 +916,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v334: `GUIDE` · «Rebelión y sucesos» añade las señales lunares (explorarlas con un explorador, recursos, artefacto en los restos de nave, desaparecen), sin cifras
 - v335: `GUIDE` · «Objetivos y El Arca» explica los desafíos de hoy (metas cortas posibles, se renuevan cada día, recursos y acelerador extra), sin cifras
 - v342: `GUIDE` · la primera página explica las dos sub-pestañas de Mercado (Contrabando e Intercambios) y la ⓘ del Contrabando, sin cifras
+- v344: `GUIDE` · «Imperio: el panel de control» dice que la relación de cada títere sale en rojo, amarillo o verde, sin cifras
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
