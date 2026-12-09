@@ -341,6 +341,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v331: `norm` pone `p.lx` = {n,t} (`n` entero 0..`LVP.lx.length`, `t` ms ≥ 0; por defecto `{n:0,t:0}`; si hay luna y algún edificio `lu` ya construido, `n` = total; con `n` completo `t` = 0)
 - v333: `norm` pone `p.lp` = {k,t,e,n} (`k` clave de `LP` o ''; `t`, `e`, `n` ms ≥ 0; por defecto `{k:'',t:0,e:0,n:0}`; con `k` vacío `t` y `e` valen 0)
 - v335: `prep` pone `S.dc` (`{d,ch}`; `ch` filtrado por `DC`, `b` numérico, `m` entero 1-999, `r` 0/1; máx. 3; `{d:0,ch:[]}` por defecto)
+- v347: `prep` pone `S.wc` (`{w,ch}`; `ch` filtrado por `DC`, `b` numérico, `m` entero 1-999, `r` 0/1; máx. 3; `{w:0,ch:[]}` por defecto)
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -372,6 +373,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v332: `GME` añade `lx` «Terminar el paso lunar en curso»; `gmEv('lx')` · p.lx · pone `p.lx.t` = ahora y llama a `lxRun` (avisa si no hay paso en curso) · `gmRush` con «Obras, investigaciones y naves instantáneas» también adelanta `p.lx.t`
 - v334: `GME` añade `lp` «Señal lunar (colonia seleccionada)»; `gmEv('lp')` · p.lp · crea una señal al azar (`LPK`) en la colonia seleccionada (avisa si no hay luna con la cadena completa o ya hay señal) · `gmRush` con «Obras, investigaciones y naves instantáneas» también adelanta `p.lp.e`
 - v335: `GME` añade `dc` «Completar los desafíos de hoy» (pone `b` de cada `S.dc.ch` para que el progreso llegue al objetivo; hay que reclamarlos) y `dn` «Nuevos desafíos de hoy» (`dcNew`, sal aleatoria)
+- v347: `GME` añade `wc` «Completar los retos de la semana» (pone `b` de cada `S.wc.ch` para que el progreso llegue al objetivo; hay que reclamarlos) y `wn` «Nuevos retos de la semana» (`wcNew`, sal aleatoria)
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
 - `MR`
@@ -459,6 +461,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v335 (desafíos diarios): `DC` · 7 plantillas `{k,ms,v(),x(m),av()}`: `v` contador acumulado (zon `S.fg.length`, pla `S.known`+`S.rk`, sac `S.cnt.sac`, trd `S.cnt.trd`, edi niveles de edificios sumados, inv niveles de tecnología sumados, nav `S.cnt.cor`), `x` texto, `av` cuántos caben ahora (0 = no se ofrece; usa `tabVis`, `fgAdjWhy`, `need`, `lvWhy`, `rsWhy`, `sqWhy`, `tB`, `tT`) · `DCD()` día local · `dcV(k)` · `dcP(e)` progreso acotado · `dcReady()` · `dcGen(d,x)` elige hasta 3 con LCG propio (`x` = sal opcional) · `dcChk()` · S.dc · genera si cambia el día (o si no hay ninguno, cada 60 s como mucho); no regenera con el reloj atrás; `dirty=true` · `dcNew()` (modo dios) · `claimDc(i)` · S.dc,S.acc,R(Hogar) · cobra `rwAmt(0,'dc')` (10 min de producción) y +1 acelerador al reclamar todos (mínimo 2) · `dcRow`, `dcCard()` tarjeta «Desafíos de hoy» con `data-end` (v336: con todos reclamados, solo la fila «completados ✓») · `obReady` llama a `dcChk` y suma `dcReady` · `openObj` llama a `dcChk` y pinta `dcCard`
 
+- v347 (retos semanales): `WCD()` semana local (lunes a domingo) · `WCB` = {min:60,acc:2,sh:2} (minutos de producción por reto; aceleradores y horas de escudo al reclamar todos) · `WC` 7 plantillas `{k,ms}` con los mismos tipos que `DC` y objetivos mayores · `wcAmt()` recompensa por reto (`WCB.min` × producción) · `wcReady()` · `wcGen(w,x)` elige hasta 3 entre los tipos con `av()` > 0 de `DC` (zonas y planetas acotados a 2 × lo que cabe ahora; `x` = sal opcional) · `wcChk()` · S.wc · genera si cambia la semana (o si no hay ninguno, cada 60 s como mucho); no regenera con el reloj atrás; `dirty=true` · `wcNew()` (modo dios) · `claimWc(i)` · S.wc,S.acc,S.sh,R(Hogar) · cobra `wcAmt()` y, al reclamar todos (mínimo 2), +`WCB.acc` aceleradores y `WCB.sh` h de escudo · `wcRow`, `wcCard()` tarjeta «Retos de la semana» con `data-end` · `obReady` llama a `wcChk` y suma `wcReady` · `openObj` pinta `dcCard`, `wcCard`, la línea de aceleradores y escudo y los objetivos, por este orden
 ## history.js
 - `HLBL`
 - `histAdd(k,pid,x,f,e)` · S.hist · guarda una entrada (`k` n/v/a/c/r/x/s) y deja las 5 últimas de ese tipo; `f` marca refugiados sin decidir; `e` (v208, opcional) = subtipo = clave de imagen de `EVT` (storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui, exp, col, rai, sup); lo pasan `evento` (`kd`), `visitor`, `attack`, `cxHit` y `done`/`supDone` de engine (en una exploración con evento, `EVK`) · `HK` (imagen genérica por `k` para entradas antiguas sin `e`) y `hk(e)` (clave de imagen de una entrada; solo acepta claves propias de `EVT`)
@@ -921,6 +924,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v335: `GUIDE` · «Objetivos y El Arca» explica los desafíos de hoy (metas cortas posibles, se renuevan cada día, recursos y acelerador extra), sin cifras
 - v342: `GUIDE` · la primera página explica las dos sub-pestañas de Mercado (Contrabando e Intercambios) y la ⓘ del Contrabando, sin cifras
 - v344: `GUIDE` · «Imperio: el panel de control» dice que la relación de cada títere sale en rojo, amarillo o verde, sin cifras
+- v347: `GUIDE` · «Objetivos y El Arca» explica los retos de la semana (metas más largas, se renuevan cada lunes, aceleradores y escudo al completarlos todos), sin cifras
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
