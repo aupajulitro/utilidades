@@ -1,6 +1,6 @@
 /* dominion.js — Dominio de zonas (v274, fase 1): contigüidad de zonas, puestos rivales sometidos (títeres, `S.sm`), puesto de avanzada en zonas sin puestos rivales (`S.av`), cultura que cuesta ambas cosas (`S.cu`, v283), zona dominada con el borde verde en el mapa y ficha del puesto de avanzada.
  * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277; pago de niveles de mina, dmIvGo, v280), y S.sm[..].n (niveles comprados, v280); estado de sesión propio DMA, DMB, DMV, DMT, DIM, DIT, DCM (no se guarda).
- * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `cfOpen`. */
+ * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `qtyOpen` (v328). */
 let DMA=null,DMT=0,DMI=0;{const im=new Image();im.onload=()=>{DMI=1};im.src='img/dominion/outpost.webp'}
 const dmSm=id=>!!(S.sm&&S.sm['p'+id]),dmHas=i=>!!(S.av&&S.av['z'+i]);
 /* v298: nativos civilizados. Viven en `S.sm['p'+id]` (id de planeta < 100) con `nt:1`: son títeres de un planeta colonizable; `dmNt(id)` ¿es nativo civilizado? y `dmPu()` todos los vasallos (puestos rivales sometidos y nativos) como objetos de `U` */
@@ -49,12 +49,20 @@ const dmCo=i=>{const d=fgGeo().z[i].dist,b=LVP.dm[0];return{m:b[0]*d,c:b[1]*d,g:
 function dmAvWhy(i){const to=1000+i;if(!dmCand(i))return'No se puede construir aquí';if(S.mis.some(m=>m.to===to))return'Misión en curso hacia la zona';const w=dmCan(i);if(w)return w;if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(U(to),SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return selFl().c<1?'Necesitas un colonizador':cuWhy()}
 /* Coste con `lack` en rojo recurso a recurso (CONVENTIONS); lo repinta cada segundo el intervalo DMT mientras el modal está abierto */
 function dmCs(i){const c=dmCo(i),p=P(SP),r=R(p);return[['m','metal'],['c','cristal'],['g','gas']].map(([k,n])=>{const v=c[k],ok=r[k]>=v,s=ok?0:avT(p,{[k]:v}),w=ok?'':s>0?' en '+fmtT(s):s===-1?' · mejora el almacén':' · sin producción';return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(v)} ${n}${w}</span>`}).join(' · ')}
-function dmAvOpen(i){const w=dmAvWhy(i);if(w){toast(w);return}const Z=fgGeo().z[i],to=1000+i,pc=Math.round(100*exPc('c',to,1));
-cfOpen({t:'Construir puesto de avanzada',i:`Envías <b>1 colonizador</b> a <b>${Z.name}</b> para levantar un puesto de avanzada: la zona pasa a estar dominada y podrás expandirte a las contiguas. Viaje ${fmtT(travT(to,SP))}. Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b>. El colonizador se gasta al llegar, salga bien o mal; el coste solo se gasta si sale bien (si falla, vuelve a ${U(SP).name}).<br>Coste: <span id=dmc>${dmCs(i)}</span><br>Cultura: <span class=dmcu>${cuLn()}</span> (vuelve si falla)`,g:'Construir',f:()=>dmAvGo(i)});
+/* v328: uno o varios colonizadores (suben el éxito, como colonizar y civilizar); el coste en recursos y cultura se paga una sola vez y los colonizadores se gastan todos al llegar. Modal sobre `qtyOpen`; estado de sesión `DAM` */
+let DAM=null;
+function dmAvPc(){const pc=Math.round(100*exPc('c',1000+DAM.i,DAM.n));return`Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b> · dificultad ${exDf(1000+DAM.i)}/5`}
+function dmAvUpd(){const e=$('#dap');if(DAM&&e)e.innerHTML=dmAvPc()}
+function dmAvOpen(i){const w=dmAvWhy(i);if(w){toast(w);return}const Z=fgGeo().z[i],to=1000+i;DAM={i,n:1};
+qtyOpen({t:'Construir puesto de avanzada',i:`Envías colonizadores a <b>${Z.name}</b> para levantar un puesto de avanzada: la zona pasa a estar dominada y podrás expandirte a las contiguas. Viaje ${fmtT(travT(to,SP))}. Cuantos más envíes, más probable es el éxito. Se gastan todos al llegar, salga bien o mal; el coste solo se gasta si sale bien (si falla, vuelve a ${U(SP).name}).`,
+pre:`<div class=st id=dap>${dmAvPc()}</div><div class=st>Coste (una sola vez): <span id=dmc>${dmCs(i)}</span><br>Cultura: <span class=dmcu>${cuLn()}</span> (vuelve si falla)</div>`,
+rows:[{mn:1,mt:1,h:'Colonizadores',mx:()=>selFl().c,get:()=>DAM.n,set:v=>{DAM.n=Math.max(1,Math.min(selFl().c,Math.floor(+v||1)))},fm:n=>String(n)}],
+gt:'Construir',go:'dmAvSend()',u:dmAvUpd});
 clearInterval(DMT);DMT=setInterval(()=>{const e=$('#dmc');if(!e){clearInterval(DMT);DMT=0;return}e.innerHTML=dmCs(i)},1000)}
+function dmAvSend(){const d=DAM;if(!d)return;DAM=null;closeM();dmAvGo(d.i,d.n)}
 /* Acción real: paga el coste de R(colonia seleccionada), gasta el colonizador y lanza la misión `k:'c'` con `av:1` a la zona */
-function dmAvGo(i){const to=1000+i,w=dmAvWhy(i);if(w){toast(w);return}const p=P(SP),c=dmCo(i);if(!afford(R(p),c)){toast('Faltan recursos para el puesto de avanzada');dmAvOpen(i);return}
-const r=R(p),cu=cuCo();for(const k in c)r[k]-=c[k];S.cu-=cu;selFl().c--;S.mis.push({k:'c',to,n:1,pr:exPc('c',to,1),end:Date.now()+travT(to,SP)*1000,res:{...c},o:SP,av:1,cu});toast('Colonizador en camino a '+fgGeo().z[i].name+' ('+fmtT(travT(to,SP))+')');change()}
+function dmAvGo(i,n){const to=1000+i,w=dmAvWhy(i);if(w){toast(w);return}const p=P(SP),c=dmCo(i);n=Math.max(1,Math.min(selFl().c,Math.floor(+n||1)));if(!afford(R(p),c)){toast('Faltan recursos para el puesto de avanzada');dmAvOpen(i);return}
+const r=R(p),cu=cuCo();for(const k in c)r[k]-=c[k];S.cu-=cu;selFl().c-=n;S.mis.push({k:'c',to,n,pr:exPc('c',to,n),end:Date.now()+travT(to,SP)*1000,res:{...c},o:SP,av:1,cu});toast((n>1?n+' colonizadores':'Colonizador')+' en camino a '+fgGeo().z[i].name+' ('+fmtT(travT(to,SP))+')');change()}
 /* v275: la sumisión se resuelve al llegar la flota al puesto (la llama `advance`); `m.rs` la marca resuelta y la vuelta solo trae las naves */
 function dmArr(m){const u=U(m.to),fl=mFl(m);let tx;m.rs=1;
 if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to))tx=`${u.name}: ya no se puede someter; la flota vuelve.`+cuBack(m);

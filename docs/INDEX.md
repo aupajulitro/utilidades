@@ -12,6 +12,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `semC(v,g,y)` · color semántico (verde `#6fcf97` / amarillo `#f2c94c` / rojo `#ff8a8a`): con `g>y` más alto es mejor (≥g verde, ≥y amarillo), con `g<y` más bajo es mejor (<g verde, <y amarillo); lo usan `raidView` (desgaste), `mUpd` (éxito de saqueo), `tick` (rebelión, `semC(rb,40,50)`) `exLn` (éxito de explorar/colonizar, `semC(pc,70,40)`), `statsShips` e `infoS` (éxito por unidad de explorador y colonizador, mismos umbrales)
 
 ## state.js
+- v328: `SUBP` arranca en `f` (Astillero) si no hay sub-pestaña explícita en `je_v`; `portView` cae a la primera visible si la colonia no tiene Astillero
 - `S` · localStorage getItem:je_v,getItem:je_code · también `V` (pestaña: b Colonia · i Laboratorio · f Astillero · p Puerto · e Imperio), `SUBP`/`SUBE` (al arrancar: c y s; sub-pestaña de Puerto: c Lugares, con acordeones desde v230 (v228: antes Colonización y Saqueos; v229: se llama Lugares, antes Planetas), m Misiones; de Imperio: s Estadísticas, x Comercio, q Colas; no se guardan) y `TABMAP` (ids antiguos m,r,x,q → [pestaña, sub-pestaña]; lo usan state al leer `je_v` y `go`)
 - `P(id)` · S.cs,S.u,S.ru · `U(id)` también resuelve ids ≥ 1000 como zona con `fgZ` (fog.js)
 - `R(p)` · S.net,S.cs · p.nj,p.r
@@ -409,6 +410,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v309: `cuFly()` · S.mis · ¿hay una misión de cultura sin resolver? (`av`, o `sb` sin `rs`); `cuWhy` la comprueba antes que el saldo, así que `dmSbWhy`, `dmAvWhy`, `dmGo` y `dmAvGo` solo dejan una a la vez
 - v312: `dmZp` deja el botón con su texto fijo y pone el motivo (`dmAvWhy`) en la línea `mpWy`; el intervalo de 1 s repinta esa línea y el `disabled` del botón
+- v328: `DAM` (modal del puesto de avanzada `{i,n}`; solo de sesión) · `dmAvPc()` éxito y dificultad con `exPc('c',1000+i,n)` · `dmAvUpd()` · `dmAvOpen(i)` ahora sobre `qtyOpen` (fila «Colonizadores» 1..`selFl().c`, coste y cultura en `pre`, repintados cada segundo) · `dmAvSend()` · `dmAvGo(i,n)` paga recursos y cultura una vez, gasta `n` colonizadores y lanza `{k:'c',to,n,pr,…,av:1,cu}`; `dmDone` sin cambios (ya usa `m.n`)
 - v327: `dmZy(w)` · devuelve '' si el motivo empieza por «Cultura insuficiente» (ya lo dice la línea roja `cuLn` del panel) y el motivo tal cual en el resto; lo usan `dmZp` y el intervalo de 1 s para la línea `mpWy`; el botón sigue deshabilitado con `dmAvWhy`
 
 ## diplomacy.js
