@@ -987,3 +987,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - ui-views.js: `tradeView` pinta `bzTabs()` y, según `SUBK`, `bzView(p)` o la tarjeta del comercio de siempre (titulada «Contrabando en …»); `queueView` pone `SUBK='i'` al tocar una misión de comercio
 - ui-core.js: `tabGo('k')` pone `SUBK='c'` (primera sub-pestaña, como manda CONVENTIONS)
 - index.html: BUILD 338
+
+## v339 (Intercambios)
+- barter.js: `bzView(p)` ya no pinta la tarjeta explicativa (solo las fichas o el aviso de que no hay nadie al alcance); `bzCard` pone debajo solo «Contrabando: 1 X → Y Z» y su `onclick` es `bzOpen(id,i,j)` con el mejor par; `bzOpen(id,a,b)` abre el modal con esos recursos (por defecto metal → cristal)
+- index.html: BUILD 339
