@@ -18,8 +18,8 @@ return s+'</svg>'}
 function ciTile(p,k){const q=ciPos[k]||ciLp[k],L=p.b[k]||0,dm=p.dm.includes(k),z=k==='z',ob=p.q&&!p.q.rep&&p.q.k===k,rp=p.q&&p.q.rep&&p.q.k===k,im=rp?prg(ciBic(k,L,false),p.q.end,repT(p,k)):ob?prg(ciBic(k,Math.max(L,1),false),p.q.end,tB(k,L,p)):ciBic(k,L,dm);
 return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${z?19:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}')">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
 function ciHtml(p){const lu=p.mn&&CIV,lx=lu&&!lxDone(p),ks=lx?[]:lu?LUK:['z',...CI1,...CI2].filter(k=>k!=='r'||(p.id&&arkDone()));
-return`<div id=cit>${lu?moonBg(p):ciSvg(p)}${ks.map(k=>ciTile(p,k)).join('')}${lx?lxCity(p):''}${lu?moonBd(p):''}</div><div class=cii><b>${lu?'Luna de ':''}${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button>${moonTabs(p)}`}
-const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!(p.id&&arkDone()),Object.keys(CIT).length,p.mn,p.mr,MNI,MNB,p.mn&&CIV,p.lx]);
+return`<div id=cit>${lu?moonBg(p):ciSvg(p)}${ks.map(k=>ciTile(p,k)).join('')}${lx?lxCity(p):''}${lu?moonBd(p):''}${lu&&!lx&&p.lp.k?lpBd(p):''}</div><div class=cii><b>${lu?'Luna de ':''}${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button>${moonTabs(p)}`}
+const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!(p.id&&arkDone()),Object.keys(CIT).length,p.mn,p.mr,MNI,MNB,p.mn&&CIV,p.lx,p.lp]);
 function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;CIQ=ciSg(p);o.innerHTML=ciHtml(p);prgUpd()}
 function ciOpen(){if(!S||!P(SP))return;CIV=0;let o=$('#cio');if(!o){o=document.createElement('div');o.id='cio';document.body.appendChild(o)}ciRef();if(!CIL)CIL=setInterval(ciLive,1000)}
 function ciClose(){const o=$('#cio');if(o)o.remove()}

@@ -45,6 +45,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v320: `LVP.pl` = {cd:86400, h:2, f:{i:{p:1.1,t:1.15},c:{t:.9,p:.95},m:{d:1.15,s:.9,r:3},o:{r:-3,u:1.25,p:.95}}} (enfriamiento en segundos, horas de producción que cuesta cambiar y factores por política: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura, r rebelión que se suma) · `PL` = {i,c,m,o} con `n` nombre, `g` icono de `GLY` (build, research, shield, culture) y `d` frase de ambientación (a aprobar); la usa policy.js
 - v325: `LVP.gv` = {cd:43200,c:[5,10],f:{p:1.05,b:.9,d:1.1}} (enfriamiento en segundos, niveles de Centro de mando que dan cada cupo y factor por tarea: p producción, b tiempo de obras, d defensa) · `GV` = {p,b,d} con `n` nombre, `g` icono de `GLY` (cargo, build, shield) y `d` frase de ambientación (a aprobar); la usa staff.js
 - v331: `LVP.lx` = [[600,200,150,50],[1800,300,220,80],[3600,400,300,100],[7200,500,400,150]] (segundos, metal, cristal y gas de cada paso de la expedición lunar) · `LX` = [{n,d}] nombres y descripciones de los 4 pasos (a aprobar); declarada tras `LUK`
+- v333: `LVP.lp` = {pn:[1800,1800],cd:48,ex:1200,mn:[20,5],rw:{vet:[2,1,0],cue:[0,1,2],res:[1,1,1]}} (segundos mínimos y aleatorios entre señales lunares, horas que duran, segundos de exploración, minutos de producción base y por nivel de Espionaje y reparto m/c/g por tipo) · `LP` = {vet,cue,res} con `n`, `d` (a aprobar), `g` icono de `GLY` y `c` color · `LPK` = sus claves; declaradas tras `LX`
 ## rules.js
 - `tB(k,L,p)`
 - `tT(k,L,p)`
@@ -338,6 +339,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v325: `norm` pone `p.gv` = {a,t} (`a` = tareas de `LVP.gv.f` sin repetir, recortadas al cupo máximo `LVP.gv.c.length`; `t` ms ≥ 0; por defecto `{a:[],t:0}`)
 - v331: `norm` pone `p.lx` = {n,t} (`n` entero 0..`LVP.lx.length`, `t` ms ≥ 0; por defecto `{n:0,t:0}`; si hay luna y algún edificio `lu` ya construido, `n` = total; con `n` completo `t` = 0)
+- v333: `norm` pone `p.lp` = {k,t,e,n} (`k` clave de `LP` o ''; `t`, `e`, `n` ms ≥ 0; por defecto `{k:'',t:0,e:0,n:0}`; con `k` vacío `t` y `e` valen 0)
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -367,6 +369,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v298: `GME` añade `nt` «Civilizar el planeta más cercano»; `gmEv('nt')` llama a `dmForce('nt')` (avisa si no hay planetas candidatos)
 
 - v332: `GME` añade `lx` «Terminar el paso lunar en curso»; `gmEv('lx')` · p.lx · pone `p.lx.t` = ahora y llama a `lxRun` (avisa si no hay paso en curso) · `gmRush` con «Obras, investigaciones y naves instantáneas» también adelanta `p.lx.t`
+- v334: `GME` añade `lp` «Señal lunar (colonia seleccionada)»; `gmEv('lp')` · p.lp · crea una señal al azar (`LPK`) en la colonia seleccionada (avisa si no hay luna con la cadena completa o ya hay señal) · `gmRush` con «Obras, investigaciones y naves instantáneas» también adelanta `p.lp.e`
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
 - `MR`
@@ -687,6 +690,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v263: `CIV` (0 Colonia, 1 Luna; solo de sesión; vuelve a 0 al abrir) y `MNB` (¿existe `img/moon/moonbg.webp`?) · `moonSet(v)` cambia la vista y repinta · `moonTabs(p)` pastillas Colonia (icono `sun`) y Luna, solo con luna · `moonBg(p)` luna de fondo (`moonbg.webp`, si falta `moon.webp`, si falta un dibujo) · `moonBd(p)` ahora es el botón ⓘ de la vista Luna (antes el icono de la luna en la ciudad, que se quita) · `cmAcc(k,t,ic,c,n,x,inner)` y `cmTog(k)` acordeón de la pestaña Colonia (Planeta / Luna) con estado `CMA` (no se guarda) · `moonOpen` dice `lmB(p.id)` anillos
 
 - v331 (expedición lunar): `lxC(n)` coste {m,c,g} del paso `n` · `lxWhy(p)` motivo por el que no se puede iniciar el paso («Completa», «Expedición en curso», «Requiere un explorador en casa», «Faltan recursos»; '' si se puede) · `lxCard(p,b)` · p.lx,R(p) · tarjeta «Expedición lunar» (estilo `arkPart`): lista de pasos con ✓ amarilla, paso siguiente con chips de coste `data-k`/`data-n` (rojo con `lack` lo pone `tick`), duración, cuenta atrás `data-end` y botón «Iniciar paso N · motivo»; con `b` va sin `.card` · `lxCity(p)` resumen tocable en el centro de la vista Luna · `lxOpen()` modal sobre `#md` (`#lxb`; `lxLive` la repinta cada segundo solo si cambia `lxSg`, se para sola; `LXT`, `LXQ` de sesión) · `lxGo()` · p.lx,p.fl.e,R(p) · acción real: paga el paso, gasta 1 explorador, fija `p.lx.t` = ahora + duración, `toast` y `change()` conservando el scroll · `lxRun(now)` · S.cs · p.lx,p.fl.e · termina los pasos con `t` ≤ ahora: suma 1 a `p.lx.n`, `t` = 0, devuelve el explorador y avisa (la llama `advance`)
+- v333 (señales lunares): `lpT()` ms hasta el próximo intento de aparición (`LVP.lp.pn`) · `lxIn(p,b)` contenido de la modal: `lxCard` con la cadena sin completar y `lpCard` con ella completa · `lpWhy(p)` motivo por el que no se puede explorar la señal («Exploración en curso», «Requiere un explorador en casa»; '' si se puede) · `lpCard(p,b)` · p.lp · tarjeta «Señal lunar: tipo» (texto, duración, «Desaparece en» con `data-end`, botón «Explorar · motivo» o «Explorando · cuenta atrás»; '' sin señal salvo con `b`, que pone un texto) · `lpBd(p)` insignia tocable de la señal en la vista Luna (abre `lxOpen`) · `lpGo()` · p.lp,p.fl.e · acción real: gasta 1 explorador y pone `p.lp.e` = ahora + `LVP.lp.ex`; sin recursos ni misión · `lpPay(p,q)` · R(p),S.af · paga `prod`×60×minutos×reparto sin pasar de `capN`, `afDrop()` si son restos de nave, `histAdd` y `toast` · `lpRun(now)` · S.cs · p.lp,p.fl.e · la llama `lxRun`: paga las exploraciones terminadas y devuelve el explorador, caduca las señales sin explorar (`LVP.lp.cd` h) y, cuando `now` ≥ `p.lp.n`, crea una al azar (solo con luna y cadena completa; como mucho una por luna); `lxSg` incluye `p.lp`
 ## city.js
 - `CI1` (anillo interior: a s l u d h) · `CI2` (anillo exterior: m c g o k p v w t r) · `CIT` (objeto `id → nº de variantes` de las tiras `img/city/<id>.webp` cargadas) · `CITN` (pruebas terminadas; con todas y con la ciudad abierta, repinta) · `CIL` (intervalo) · `CIQ` (firma de lo pintado); ninguno se guarda · se prueban al arrancar las 17 claves de `BI`
 - `ciPos` · huecos `[x,y]` en un lienzo de 400×400 centrado en 0 (z en medio, anillo interior de 6 a 84 y exterior de 10 a 146)
@@ -700,6 +704,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v263: `ciPos` + `ciLp` (5 huecos de los edificios lunares, anillo de radio 100 desde −90° cada 72°) · `ciTile` usa `ciPos[k]||ciLp[k]` · `ciHtml` con `CIV`: la vista Luna pinta `moonBg` y `LUK`; `ciSg` incluye `MNB` y la vista · `ciOpen` pone `CIV=0`
 
 - v331: `ciHtml` con luna y vista Luna y la cadena sin completar (`!lxDone(p)`) no pinta los edificios lunares sino `lxCity(p)`; `ciSg` incluye `p.lx`
+- v333: `ciHtml` pinta `lpBd(p)` en la vista Luna con la cadena completa y una señal activa; `ciSg` incluye `p.lp`
 ## tree.js
 - `TRN` (posición `[columna, fila]` de cada nodo, a mano, con medias columnas y filas; la raíz de cada bloque va con la clave de su acceso `w`, `o`, `z`; una tecnología nueva se coloca aquí además de en `T` y `TGR`, y si falta sale en una fila extra) · `TRX`/`TRY`/`TRD`/`TRG`/`TRO` (separación de columnas y de filas, diámetro del nodo, margen y distancia del centro a la que acaba cada línea) · `TRB` (índice del bloque que se ve, 0 Militar; no se guarda) y `trCols()` (las tecnologías de `TGR[TRB].t` si su acceso está investigado; si no, solo el acceso) · `trBl(i)` cambia de bloque (pastillas de arriba), quita el nodo tocado, ajusta el zoom con `trFit` y vuelve al inicio del lienzo · `TRK` (color de cada recurso) · `TRS` (tecnología tocada, la del panel; no se guarda) · `TRL` (intervalo) · `TRQ` (firma de lo pintado) · `TRZ` (zoom actual, continuo de 0,3 a 1,6) · `TRW`/`TRH` (tamaño del lienzo sin zoom) · `TRP` (punteros activos) · `TRM` (cuánto se ha movido el gesto; si pasa de 8, se descarta el clic) · `TRCSS` (estilos de la capa: nodos redondos, etiquetas, aro, panel inferior); ninguno se guarda
 - `trWhy(k,p)` · atajo de `rsWhy` (levels.js) · → rsWhy
@@ -865,6 +870,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v325: `view` (Colonia) añade `gvBar(p)` (staff.js) justo tras `plBar(p)`
 - v331: `view` (Colonia, acordeón Luna): con la cadena sin completar, el contenido es `lxCard(p)` y la cabecera dice «Expedición N/total»; completa, los edificios `bl(LUK)` de siempre
+- v333: `view` (Colonia, acordeón Luna): con la cadena completa pone `lpCard(p)` sobre los edificios y «· Señal lunar» en la cabecera si hay señal
 ## guide.js
 - v315: textos al día con v313-v314 (página «Puerto: astillero») · `gdGo(v,s)` va a la sub-pestaña `s` si Lugares es visible (`tabVis('m')` o `tabVis('r')`); si no, `tabGo`
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
@@ -902,6 +908,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v325: `GUIDE` · «Colonia: construir» explica los gobernadores (cupo por Centro de mando, tareas, una por tarea, enfriamiento al cambiar), sin cifras
 - v332: `GUIDE` · «Rebelión y sucesos» explica la expedición lunar antes de la base lunar (cadena de pasos en lugar de los edificios, un explorador por paso), sin cifras
+- v334: `GUIDE` · «Rebelión y sucesos» añade las señales lunares (explorarlas con un explorador, recursos, artefacto en los restos de nave, desaparecen), sin cifras
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
