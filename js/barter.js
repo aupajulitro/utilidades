@@ -33,9 +33,10 @@ rows:[{h:'<b>Cargueros</b>',mn:1,mx:()=>selFl().k,mt:1,get:()=>BZM.n,set:v=>{BZM
 {h:`<b>Das</b> <span class="${A}">${RN[A]}</span>`,mn:0,mx:()=>bzMx().g,mt:1,st:10,fm:fmt,get:()=>BZM.g,set:v=>{BZM.g=Math.max(0,Math.min(bzMx().g,v|0))}},
 {h:`<b>Recibes</b> <span class="${B}">${RN[B]}</span>`,mn:0,mx:()=>bzMx().t,mt:1,st:10,fm:fmt,get:()=>Math.floor(BZM.g*bzMx().r+1e-9),set:v=>{const m=bzMx();BZM.g=Math.min(m.g,Math.max(0,Math.ceil(v/m.r-1e-9)))}}],
 post:'<div id=bzx style="margin-top:6px"></div>',gt:'Enviar Cargueros',go:'bzSend()',gid:'bzs',
-u:()=>{const p=P(SP),m=bzMx(),g=BZM.g,bm=bzBm(BZM.a,BZM.b),q=m.r/bm,sc=semC(q,1.1,1),e=$('#bzx');let w=bzWhy(BZM.id,BZM.a,BZM.b,BZM.n,g);
-if(!(m.g>=1)||!(g>0)){if(Math.floor(R(p)[A])<1)w=`No tienes ${RN[A]}`;else if(Math.floor(capN(p,B)-R(p)[B])<1)w=`El almacén de ${RN[B]} está lleno`}
-if(e)e.innerHTML=`<div style="font-size:20px;font-weight:700;color:${sc}">1 ${RN[A]} → ${bzF(m.r)} ${RN[B]}</div><div class=st>Contrabando: 1 ${RN[A]} → ${bzF(bm)} ${RN[B]}</div>${w&&(g>0||m.g<1)?`<div class=st style="color:#f2c94c">${w}</div>`:''}`;
+u:()=>{const p=P(SP),m=bzMx(),g=BZM.g,bm=bzBm(BZM.a,BZM.b),q=m.r/bm,sc=semC(q,1.1,1),e=$('#bzx'),hv=Math.floor(R(p)[A]),fr=Math.floor(capN(p,B)-R(p)[B]),ws=[];let w=bzWhy(BZM.id,BZM.a,BZM.b,BZM.n,g),cw='';
+if(hv<1)cw=`No tienes ${RN[A]}`;else if(fr<1)cw=`El almacén de ${RN[B]} está lleno`;else if(fr<m.cap&&Math.floor(fr/m.r+1e-9)<Math.min(hv,m.cap))cw=`El almacén de ${RN[B]} está casi lleno: solo caben ${fmt(fr)} más`;
+if(cw)ws.push(cw);if(w&&w!==cw&&(g>0||m.g<1)&&!(cw&&m.g<1))ws.push(w);if(cw&&m.g<1)w=cw;
+if(e)e.innerHTML=`<div style="font-size:20px;font-weight:700;color:${sc}">1 ${RN[A]} → ${bzF(m.r)} ${RN[B]}</div><div class=st>Contrabando: 1 ${RN[A]} → ${bzF(bm)} ${RN[B]}</div>`+ws.map(x=>`<div style="margin-top:10px">${tWarn({w:x})}</div>`).join('');
 const s=$('#bzs');if(s)s.style.opacity=w?.5:1}})}
 function bzA(i){if(BZM.b===i)BZM.b=[0,1,2].find(x=>x!==i);BZM.a=i;BZM.g=Math.min(BZM.g,bzMx().g);bzDraw()}
 function bzB(i){if(BZM.a===i)BZM.a=[0,1,2].find(x=>x!==i);BZM.b=i;BZM.g=Math.min(BZM.g,bzMx().g);bzDraw()}

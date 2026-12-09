@@ -444,6 +444,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `bzWhy(id,a,b,n,g)` motivo por el que no se puede lanzar ('' si se puede): relación, Propulsión, hueco de misión, Cargueros, cantidad, recursos y carga · `bzMx()` límites del modal: `r` tasa, `cap` carga de los Cargueros, `g` máximo que das (lo que tienes, la carga y lo que cabe en el almacén al volver), `t` máximo que recibes · `bzOpen(id)` · `bzDraw()` modal sobre `qtyOpen` con tres filas (Cargueros, das, recibes; las dos últimas enlazadas) y la tasa, la diferencia con el Mercado negro, la carga y el tiempo en `#bzx` · `bzA(i)`, `bzB(i)` cambian de recurso (si coinciden, intercambian) · `bzSend()` valida con `bzWhy`
 - `bzGo(to,a,b,n,g)` · S.mis,p.fl,R(origen) · acción real: paga lo que das, saca `n` Cargueros y añade `{k:'q',to,end,n,f:{k:n},o,res,gt}` (2 × `travT`); `toast` y `change()` conservando el scroll · `bzDone(m)` · R(origen),p.fl,S.cnt · la llama `done` (engine): cobra `m.gt` sin pasar de `capN`, devuelve los Cargueros, suma `S.cnt.trd` y avisa
 
+- v346: `bzDraw` (`u`) pinta los avisos del modal con `tWarn` de trade.js (caja amarilla con icono, una por aviso): recurso a 0, almacén lleno, almacén casi lleno («solo caben N más», nuevo, cuando el hueco limita lo que recibes) y el motivo de `bzWhy` si bloquea el envío; solo dibujo
+
 ## objectives.js
 - `lvM(k)` · S.cs · p.b
 - `OB` · S.known,S.cs,S.tech,S.cnt · p.nj,p.rb · 7 categorías; la última, Maestría (`mae`), tiene 6 niveles de fin de partida
