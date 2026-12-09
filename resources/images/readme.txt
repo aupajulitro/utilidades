@@ -190,10 +190,17 @@ plate 	Fragmento de coraza	a curved armor plate of unknown alloy with a hexagon 
 prism 	Prisma de fase	a triangular prism splitting a beam of starlight into amber and cyan rays
 
 
-
-IMÁGENES NUEVAS (img/dominion)
+(img/dominion)
 
 Prompt de estilo común: flat vector icon, single centered object, soft light from the top left, navy / steel blue / amber #e8a86a palette with cyan accents, background #111c31, no text, no border, readable at 34 px, square 1:1.
 
 Id	Nombre	Motivo
 outpost (nueva)	Puesto de avanzada	small fortified forward outpost on a rocky base with a flag and a signal antenna
+
+
+MERCADO: img/market
+
+Prompt de estilo común: flat vector icon, single centered object, soft light from the top-left, navy blue / steel blue / amber #e8a86a palette with cyan accents, background #111c31, no text, no border, readable at 34 px, square 1:1.
+
+Id	Nombre	Motivo
+blackmarket (nueva)	Contrabando	A shadowy cargo crate half-open on a dim dock, with a hooded smuggler silhouette and a faint amber lantern glow

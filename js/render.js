@@ -20,7 +20,7 @@ document.querySelectorAll('[data-cost]').forEach(b=>{if(!b.dataset.off){const c=
 document.querySelectorAll('[data-rc]').forEach(e=>{const ok=afford(R(rp),JSON.parse(e.dataset.rc))&&(!e.dataset.rcu||(S.cu||0)>=+e.dataset.rcu),s=ok?e.dataset.rg:e.dataset.rn;if(e.getAttribute('style')!==s)e.setAttribute('style',s)});
 document.querySelectorAll('.ch[data-n]').forEach(e=>{const k=e.dataset.k,n=+e.dataset.n,miss=n-R(rp)[k];let t=`${fmt(n)} ${RN[k]}`;
 if(miss>0){if(n>capN(rp,k))t+=' · mejora el almacén';else{const pr=prodN(rp,IDX[k]);t+=pr>0?` · en ${fmtT(Math.ceil(miss/pr))}`:' · sin producción'}}
-e.textContent=t;e.classList.toggle('lack',miss>0)});tp();
+e.textContent=t;e.classList.toggle('lack',miss>0)});
 document.querySelectorAll('[data-end]').forEach(e=>e.textContent=fmtT(Math.max(0,Math.ceil((e.dataset.end-Date.now())/1000))));prgUpd()}
 const avTx=s=>s<60?Math.ceil(s)+' s':s<3600?Math.ceil(s/60)+' min':Math.ceil(s/3600)+' h';
 function avSet(b,c,p){if(b.children.length||!/^(build|research|ship)\(/.test(b.getAttribute('onclick')||''))return;if(b.dataset.t0===undefined)b.dataset.t0=b.textContent;let x='';if(b.disabled){const t=avT(p,c);x=t===-1?'Sube el Almacén':t===-2?'Sin producción':t>0?'en '+avTx(t):''}const s=x?b.dataset.t0+' · '+x:b.dataset.t0;if(b.textContent!==s)b.textContent=s}
