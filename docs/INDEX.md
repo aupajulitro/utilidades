@@ -366,6 +366,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v289: `GME` añade `c1` «Bajar el control de las zonas a 1» y `c10` «Subir el control de las zonas a 10»; `gmEv` · S.ct · pone `v` (1 o `LVP.ct[0]`) en cada entrada existente de `S.ct` (con `c1`, además adelanta `t` un paso de `LVP.ct[1]` para que `ctRun` evalúe en el siguiente avance); avisa si no hay zonas con títeres
 - v298: `GME` añade `nt` «Civilizar el planeta más cercano»; `gmEv('nt')` llama a `dmForce('nt')` (avisa si no hay planetas candidatos)
 
+- v332: `GME` añade `lx` «Terminar el paso lunar en curso»; `gmEv('lx')` · p.lx · pone `p.lx.t` = ahora y llama a `lxRun` (avisa si no hay paso en curso) · `gmRush` con «Obras, investigaciones y naves instantáneas» también adelanta `p.lx.t`
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
 - `MR`
@@ -900,6 +901,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v324: `GUIDE` · «Imperio: el panel de control» sin Otros: las mejoras temporales pasan al párrafo de Producciones, tras la gráfica
 
 - v325: `GUIDE` · «Colonia: construir» explica los gobernadores (cupo por Centro de mando, tareas, una por tarea, enfriamiento al cambiar), sin cifras
+- v332: `GUIDE` · «Rebelión y sucesos» explica la expedición lunar antes de la base lunar (cadena de pasos en lugar de los edificios, un explorador por paso), sin cifras
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
