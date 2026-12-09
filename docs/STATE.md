@@ -33,6 +33,7 @@ Desde v302: la cultura la paga el Misionero al construirse: las entradas de `p.s
 
 Desde v320: `p.pl` = {k,t} política de la colonia (`k` = i Industrial, c Científica, m Militar, o Ocio o `''` sin política; `t` = ms del último cambio, 0 si nunca ha cambiado: la primera elección es gratis y no activa el enfriamiento de `LVP.pl.cd`); `{k:'',t:0}` por defecto en `norm`, que descarta lo mal formado; los efectos se calculan al leer (`plM` de rules.js), no se guardan.
 
+Desde v325: `p.gv` = {a,t} gobernadores de la colonia (`a` = tareas asignadas, claves `p` producción, `b` obras y `d` defensa, sin repetir, en orden de gobernador; `t` = ms del último cambio o quitar, 0 si nunca; ocupar un puesto vacante no lo toca); `{a:[],t:0}` por defecto en `norm`, que descarta claves no válidas y repetidas y recorta a `LVP.gv.c.length`. Firebase descarta los arrays vacíos: al cargar puede faltar `a`, y `norm` lo repone. El cupo (`gvCap`, de `p.b.z`) y los efectos (`gvM`) se calculan al leer, no se guardan; si el cupo baja, solo cuentan las primeras `gvCap(p)` entradas.
 Desde v322: cada muestra de `S.ph` puede llevar `cu` = cultura por hora del imperio (`cuRate()` en ese instante, redondeada a 2 decimales; número ≥ 0); `prep` la quita si no es un número ≥ 0 y no la rellena en las muestras antiguas (sin valor por defecto: la gráfica de Producciones dibuja la cultura solo cuando hay 2 muestras con `cu`).
 
 ## Reglas de compatibilidad (obligatorias)

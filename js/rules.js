@@ -2,7 +2,7 @@
  * Lee: S (y, solo en ejecución, mpXY y MPR de map.js para la distancia desde una colonia, v241). Escribe: nada. Sin DOM.
  * NO debe: mutar S, llamar a toast/render ni tocar storage.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
-const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)));
+const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')));
 const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)*(1-LVP.af[2]*afN(1))*plM(p,'t')));
 const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)*plM(p,'s')));
 /* Producción en serie (v258): lotes de naves. `sbN()` = tamaños que se pueden elegir ([1] sin la tecnología `j`), `sbD(n)` = reducción de tiempo del lote, `sbC(c,n)` = coste de un lote y `tSn(t,p,n)` = segundos de un lote de n naves (con n=1, igual que `tS`). */
@@ -11,7 +11,7 @@ const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.ro
 const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a));
 /* Artefactos (v267, relics.js): afN(f) = piezas conseguidas de la familia f (0 producción, 1 investigación, 2 defensa, 3 botín; ids 3f a 3f+2); cifras en LVP.af = [probabilidad de caída, producción, investigación, defensa, botín] por pieza. */
 const afN=f=>(S.af||[]).filter(i=>Math.floor(i/3)===f).length;
-const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?LVP.ts[0]:1)*(S.bo>Date.now()?1+LVP.bo:1)*(arkBn(p)?1+LVP.ak[0]:1)*(1+LVP.af[1]*afN(0))*ztB(p.id,i)*ivB(p.id,i)*lmP(p,i)*plM(p,'p')};
+const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?LVP.ts[0]:1)*(S.bo>Date.now()?1+LVP.bo:1)*(arkBn(p)?1+LVP.ak[0]:1)*(1+LVP.af[1]*afN(0))*ztB(p.id,i)*ivB(p.id,i)*lmP(p,i)*plM(p,'p')*gvM(p,'p')};
 /* Base lunar (v263): edificios de `B` con `lu:1` (`LUK`), de un nivel y solo en colonias con luna; cifras en `LVP.lu` = [puntos extra de la mina lunar, anillos extra del muelle, fracción del robo que frena el búnker, preaviso extra del radar, huecos extra de investigación del laboratorio lunar]. `lmP` (mina), `lmB` (muelle) y `rqN` (laboratorio) los leen aquí; búnker en battle.js y radar en events.js. Luna (v260): `lmP(p,i)` multiplicador de producción de la mina lunar (1 + % del recurso `i`; 1 sin luna) y `lmB(o)` anillos que resta la luna de la colonia `o` a la distancia de las misiones que salen de ella (`LVP.lm[1]`; 0 sin luna o sin origen) */
 const lmP=(p,i)=>p.mn&&p.mr?1+(Math.max(0,Math.min(LVP.lm[0],+p.mr['mcg'[i]]||0))+(lv(p,'n')?LVP.lu[0]:0))/100:1,lmB=o=>{const p=o!=null?P(o):0;return p&&p.mn?LVP.lm[1]+(lv(p,'e')?LVP.lu[1]:0):0};
 const lv=(p,k)=>p.dm&&p.dm.includes(k)?0:p.b[k];
@@ -25,9 +25,11 @@ const ctZ=i=>{const e=i!=null&&S.ct&&S.ct['z'+i];return e?e.v:LVP.ct[0]},ctV=id=
 const cuRate=()=>S.cs.reduce((a,p)=>a+(LVP.cu[0]*lv(p,'u')+LVP.cu[1]*lv(p,'o')+LVP.cu[2]*lv(p,'k'))*plM(p,'u'),0)+cuRateP(),cuCoN=n=>Math.ceil(LVP.cu[3]*Math.pow(LVP.cu[4],n));
 /* Políticas de colonia (v320, policy.js): `plM(p,x)` factor que aplica la política de la colonia `p` (x: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura; r = puntos de rebelión, que se suman): 1 (0 en r) si no tiene política; `plC(p)` precio de cambiar de política = `LVP.pl.h` horas de la producción de cada recurso de la colonia, sin pasar de su almacén. Cifras en `LVP.pl` */
 const plM=(p,x)=>{const f=p&&p.pl&&LVP.pl.f[p.pl.k];return f&&f[x]!=null?f[x]:(x==='r'?0:1)},plC=p=>Object.fromEntries([0,1,2].map(i=>{const k='mcg'[i];return[k,Math.min(Math.floor(capN(p,k)),Math.round(prod(p,i)*3600*LVP.pl.h))]}).filter(e=>e[1]>0));
+/* Gobernadores (v325, staff.js): `gvCap(p)` cupo de la colonia según su Centro de mando (`LVP.gv.c`: 5 → 1, 10 → 2; se lee de `p.b.z`, no se guarda) y `gvM(p,x)` factor de `LVP.gv.f` de la tarea `x` (p producción, b tiempo de obras, d defensa) si algún gobernador de `p.gv.a` (solo los `gvCap(p)` primeros) la tiene; 1 si no. Se multiplica junto a `plM` en `prod` y `dfD` y, nuevo, en `tB` */
+const gvCap=p=>LVP.gv.c.filter(x=>(p.b.z||0)>=x).length,gvM=(p,x)=>p&&p.gv&&p.gv.a&&p.gv.a.slice(0,gvCap(p)).includes(x)?LVP.gv.f[x]:1;
 const arkDone=()=>'smchwa'.split('').every(k=>((S.ark||{})[k]||0)>=5),arkBn=p=>arkDone()&&(!p.id||lv(p,'r')>0);
 const rbT=p=>Math.max(LVP.rm,Math.min(100,p.rb0+1.5*(p.b.m+p.b.c+p.b.g)-LVP.oc*(lv(p,'o')+lv(p,'k'))-(arkBn(p)?LVP.ak[1]:0)+plM(p,'r')));
-const dfPw=p=>rdPw(p.fl||{})*(1+LVP.ar*(S.tech.a||0)),dfD=p=>Math.max(dfPw(p),LVP.dd[0]*(lv(p,'w')+lv(p,'t')))*(1+LVP.w*lv(p,'w')+LVP.t*lv(p,'t'))*(p.mn?1+LVP.de[4]:1)*(1+LVP.af[3]*afN(2))*plM(p,'d'),dfS=p=>Math.max(1,Object.keys(p.b).reduce((a,k)=>a+(B[k]&&B[k].lu?0:p.b[k]||0),0)/LVP.rs),dfA=p=>Math.max(LVP.rm,p.rb)/100*dfS(p),dfC=c=>rdDef(U(c.from)),defRed=(p,a)=>{const D=dfD(p);return D/((a==null?dfA(p):a)+D)},rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
+const dfPw=p=>rdPw(p.fl||{})*(1+LVP.ar*(S.tech.a||0)),dfD=p=>Math.max(dfPw(p),LVP.dd[0]*(lv(p,'w')+lv(p,'t')))*(1+LVP.w*lv(p,'w')+LVP.t*lv(p,'t'))*(p.mn?1+LVP.de[4]:1)*(1+LVP.af[3]*afN(2))*plM(p,'d')*gvM(p,'d'),dfS=p=>Math.max(1,Object.keys(p.b).reduce((a,k)=>a+(B[k]&&B[k].lu?0:p.b[k]||0),0)/LVP.rs),dfA=p=>Math.max(LVP.rm,p.rb)/100*dfS(p),dfC=c=>rdDef(U(c.from)),defRed=(p,a)=>{const D=dfD(p);return D/((a==null?dfA(p):a)+D)},rebWin=p=>Math.max(.05,Math.min(.95,.5+(p.rb-50)/100+(p.b.m+p.b.c+p.b.g)/100))*(1-defRed(p));
 /* rqTk(j,n): texto del requisito «tecnología j nivel n»; si j es de un bloque cerrado, pide la rama (su tecnología de acceso) en vez de j. */
 const rqTk=(j,n)=>{const g=tgOf(j);return g&&!tgOn(g)?`Rama ${g.n}: ${T[g.k].n} 1`:`${T[j].n} ${n}`};
 const RQ=(p,k,tL,b=p.b)=>{const o=[],nd=(x,n)=>{if((b[x]||0)<n)o.push(`${B[x].n} ${n}`)};

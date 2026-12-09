@@ -42,6 +42,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v302: `SH.m.cu` = 10 (cultura por nave al construirla, aparte de `b`)
 
 - v320: `LVP.pl` = {cd:86400, h:2, f:{i:{p:1.1,t:1.15},c:{t:.9,p:.95},m:{d:1.15,s:.9,r:3},o:{r:-3,u:1.25,p:.95}}} (enfriamiento en segundos, horas de producción que cuesta cambiar y factores por política: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura, r rebelión que se suma) · `PL` = {i,c,m,o} con `n` nombre, `g` icono de `GLY` (build, research, shield, culture) y `d` frase de ambientación (a aprobar); la usa policy.js
+- v325: `LVP.gv` = {cd:43200,c:[5,10],f:{p:1.05,b:.9,d:1.1}} (enfriamiento en segundos, niveles de Centro de mando que dan cada cupo y factor por tarea: p producción, b tiempo de obras, d defensa) · `GV` = {p,b,d} con `n` nombre, `g` icono de `GLY` (cargo, build, shield) y `d` frase de ambientación (a aprobar); la usa staff.js
 ## rules.js
 - `tB(k,L,p)`
 - `tT(k,L,p)`
@@ -107,6 +108,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v298: `shUn('m')` exige Colonización 2 y `shUnT('m')` lo dice con «(tienes N)»; sin otras fórmulas nuevas (el éxito de civilizar es `exPc('c')` y el coste en cultura `cuCo`)
 
 - v320: `plM(p,x)` · p.pl · factor de la política de la colonia `p` (x: p producción, t tiempo de investigación, s tiempo de naves, d defensa, u cultura; r = puntos de rebelión, aditivo): 1 (0 en r) sin política · `plC(p)` · p.pl,R(p) · precio de cambiar de política: `LVP.pl.h` horas de producción de la colonia por recurso, sin pasar de `capN`, sin entradas a 0 · `prod` × `plM(p,'p')` · `tT` × `plM(p,'t')` · `tS` × `plM(p,'s')` · `rbT` + `plM(p,'r')` (antes del suelo `LVP.rm`) · `dfD` × `plM(p,'d')` · `cuRate` multiplica cada colonia por `plM(p,'u')` (no los títeres) · `tB` sin factor
+- v325: `gvCap(p)` · p.b · cupo de gobernadores: cuántos umbrales de `LVP.gv.c` alcanza `p.b.z` (0, 1 o 2) · `gvM(p,x)` · p.gv · factor `LVP.gv.f[x]` de la tarea `x` (p, b, d) si está entre las primeras `gvCap(p)` de `p.gv.a`; 1 si no (o sin `p`) · `prod` × `gvM(p,'p')` · `dfD` × `gvM(p,'d')` · `tB` × `gvM(p,'b')` (primer factor de `tB`; las obras en curso no cambian, guardan su `end`)
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
 - `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
@@ -330,6 +332,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v320: `norm` pone `p.pl` = {k,t} (`k` clave de `LVP.pl.f` o ''; `t` ms ≥ 0; por defecto `{k:'',t:0}`)
 - v322: `prep` quita `cu` de las muestras de `S.ph` donde no sea un número ≥ 0 (las antiguas no la tienen; sin valor por defecto)
 
+- v325: `norm` pone `p.gv` = {a,t} (`a` = tareas de `LVP.gv.f` sin repetir, recortadas al cupo máximo `LVP.gv.c.length`; `t` ms ≥ 0; por defecto `{a:[],t:0}`)
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -816,6 +819,12 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `plBar(p)` · p.pl · tarjeta «Política: X» de Colonia, toda ella tocable (`plOpen`; sin botón, v321): icono de `PL[k].g`, título y dos líneas fijas de una sola fila con «…» (Bonus y Malus; sin política, «Toca para elegir una política.» y una línea vacía), así que todas miden lo mismo; el aviso de enfriamiento sale al tocarla; la pinta `view` tras `ztLn` · → gly,plTx
 - `plOpen()` · P(SP),p.pl · con enfriamiento activo, `toast` con lo que falta; si no, modal sobre `#md` con una opción por política (la actual con borde ámbar) y Cancelar · `plAsk(k)` · confirmación con `cfOpen` (cancelar vuelve a `plOpen`): primera elección gratis; cambio con el coste en `chips` (el rojo `lack` lo repinta `tick` si los chips llevan `data-k`/`data-n`) y el aviso del enfriamiento en `<b>` · → plC,cfOpen,chips
 - `plSet(k)` · P(SP),p.pl,R(p) · acción real: comprueba enfriamiento y `afford`, descuenta `plC(p)` de `R(p)` (sin coste si no había política), pone `p.pl={k,t}` (`t`=ahora al cambiar; 0 en la primera elección), `toast` y `change()` conservando el scroll · → plW,plC,afford,toast,change
+## staff.js
+- v325: `gvA(p)` · p.gv · tareas asignadas que cuentan (las primeras `gvCap(p)`) · `gvW(p)` · p.gv · ms que faltan para poder cambiar una asignación (0 si ya se puede) · `gvTx(k)` frase del efecto de la tarea `k`, generada de `LVP.gv.f` · `gvNo(w)` `toast` del enfriamiento
+- `gvBar(p)` · p.gv,p.b · tarjeta «Gobernadores: n/cupo» de Colonia, toda ella tocable (`gvOpen`) y de altura fija (título y dos líneas de una sola fila con «…»: Tareas y Efecto; sin cupo, «Requiere Centro de mando 5 (tienes N)»); la pinta `view` tras `plBar` · → gly,gvCap,gvA,gvTx
+- `gvOpen()` · P(SP),p.gv · sin cupo, `toast` con el requisito; si no, modal sobre `#md` con una sección por gobernador (cada tarea como botón: actual con borde ámbar, «en uso» deshabilitada si la tiene el otro) y «Quitar gobernador» en los ocupados · `gvAsk(i,k)` · puesto vacante: llama a `gvSet` sin confirmar (gratis); ocupado: `toast` si hay enfriamiento o confirmación con `cfOpen` (cancelar vuelve a `gvOpen`) · `k` = '' quita
+- `gvSet(i,k)` · P(SP),p.gv · acción real: comprueba cupo, tarea válida y no repetida y enfriamiento (solo al cambiar o quitar), pone `p.gv = {a,t}` (`t` = ahora solo al cambiar o quitar; ocupar un vacante no lo toca), `closeM`, `toast` y `change()` conservando el scroll · → gvCap,gvA,gvW,closeM,toast,change
+
 ## ui-views.js
 - `aR(a,r)` · antepone la acción al motivo de un botón deshabilitado («Encolar nivel 3 · Requiere Almacén 2»); '' si no hay motivo; helper declarado junto a `DW`
 - `queueView()` · (misiones a zonas: nombre de la zona y enlace a Puerto) S.cs,S.tech,S.mis,S.rk · p.q,p.b,p.rq,p.rqq,p.sq,p.bq,p.sqq · obras, reparaciones, investigaciones, naves y misiones llevan su imagen (`bic`, `tic`, `sic`, en `.qi` de 52 px) en lugar del icono: en curso con `prg` (`tB`/`tT`/`tS`, `repT`, `mpDur` en misiones), en cola oscurecida y sin progreso; las misiones usan la imagen de una tecnología (explorar → Espionaje `s`, colonizar → Colonización `c`, saquear → Rutas de saqueo `r`) o de la nave de suministros (`sic('s')`); las de vuelta (`k:'b'`) usan la de su tipo original (`m.w`) sin progreso, porque no se conoce su duración total · → goTo,mTx,spTx,exTx,prg,bic,tic,sic,tB,tT,tS,repT,mpDur
@@ -842,6 +851,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v320: `view` (Colonia) añade `plBar(p)` (policy.js) justo tras `ztLn(p.id)`
 - v322: `empireView` con cinco sub-pestañas (`s` Producciones, `f` Flota, `h` Eventos, `q` Colas si `tabVis('q')`, `o` Otros; sin sub-pestaña válida va a la primera) y `statsView` para s, f y o · `queueView`: las misiones dicen «Misión · desde X» (`mOr(m)`) · `view` vacía `HVA` al salir de Imperio → Eventos
 
+- v325: `view` (Colonia) añade `gvBar(p)` (staff.js) justo tras `plBar(p)`
 ## guide.js
 - v315: textos al día con v313-v314 (página «Puerto: astillero») · `gdGo(v,s)` va a la sub-pestaña `s` si Lugares es visible (`tabVis('m')` o `tabVis('r')`); si no, `tabGo`
 - `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
@@ -877,6 +887,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v324: `GUIDE` · «Imperio: el panel de control» sin Otros: las mejoras temporales pasan al párrafo de Producciones, tras la gráfica
 
+- v325: `GUIDE` · «Colonia: construir» explica los gobernadores (cupo por Centro de mando, tareas, una por tarea, enfriamiento al cambiar), sin cifras
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 
