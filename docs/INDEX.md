@@ -409,6 +409,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v309: `cuFly()` · S.mis · ¿hay una misión de cultura sin resolver? (`av`, o `sb` sin `rs`); `cuWhy` la comprueba antes que el saldo, así que `dmSbWhy`, `dmAvWhy`, `dmGo` y `dmAvGo` solo dejan una a la vez
 - v312: `dmZp` deja el botón con su texto fijo y pone el motivo (`dmAvWhy`) en la línea `mpWy`; el intervalo de 1 s repinta esa línea y el `disabled` del botón
+- v327: `dmZy(w)` · devuelve '' si el motivo empieza por «Cultura insuficiente» (ya lo dice la línea roja `cuLn` del panel) y el motivo tal cual en el resto; lo usan `dmZp` y el intervalo de 1 s para la línea `mpWy`; el botón sigue deshabilitado con `dmAvWhy`
 
 ## diplomacy.js
 - `DPM` (estado del modal: puesto y nº de saqueos a olvidar; no se guarda) · `DPT` (intervalo de repintado; se para solo al cerrar)
@@ -665,6 +666,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v304: `mpPanel` (zona con niebla) añade `fgAdjWhy` como último motivo del botón «Explorar zona»
 - v308: `mpSvg` solo pinta el rombo (`mkSh`) de un puesto rival si está explorado (`vis`)
 - v317: `MPF`/`MPFL` con pastillas Pueblos (`nat`), Títeres (`pup`) e Incursión (`inv`) en Lugares y Civilizar (`nt`), Someter (`sm`) y Avanzada (`av`) en Misiones · `mpKy(m)` clave de pastilla de una misión (`sb`→`sm`, `av`→`av`, `nt`→`nt`; las vueltas siguen a `w`); `mpSm`, las líneas y las naves la usan y `MPK` gana `sm`, `av`, `nt` · `mpPh` separa rivales de títeres (`dmSm`), planetas de nativos e incursión (2000-2999) · `mpSvg` solo pinta `ivBd` con `MPF.inv`
+- v327: `mpSg` añade a la firma `selFl().m` (misioneros en casa), `cuFly()`, `S.cu` ≥ `cuCo()` y las marcas `sb`/`av`/`nt`/`rs` de cada misión, para que `mpLive` repinte las casillas de Someter, Civilizar y Construir cuando cambia su motivo (dominion.js, solo en ejecución)
 - v312: `mpWy(w)` · línea amarilla de alto fijo (2 líneas, `data-why`) con el motivo de un botón gris; la usan `mpPanel` (zona con niebla; el botón ya no lleva «· motivo»), `poPn`, `ivPn` y `dmZp`; solo dibujo
 - v298: `mpSvg` pinta los nativos con `mkSh('nat')` y el nombre en `MKC.nat`; `mpShip` dice «Civilizando» (`m.nt`), «Asimilando» o «N misionero(s)»
 
