@@ -340,6 +340,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v325: `norm` pone `p.gv` = {a,t} (`a` = tareas de `LVP.gv.f` sin repetir, recortadas al cupo máximo `LVP.gv.c.length`; `t` ms ≥ 0; por defecto `{a:[],t:0}`)
 - v331: `norm` pone `p.lx` = {n,t} (`n` entero 0..`LVP.lx.length`, `t` ms ≥ 0; por defecto `{n:0,t:0}`; si hay luna y algún edificio `lu` ya construido, `n` = total; con `n` completo `t` = 0)
 - v333: `norm` pone `p.lp` = {k,t,e,n} (`k` clave de `LP` o ''; `t`, `e`, `n` ms ≥ 0; por defecto `{k:'',t:0,e:0,n:0}`; con `k` vacío `t` y `e` valen 0)
+- v335: `prep` pone `S.dc` (`{d,ch}`; `ch` filtrado por `DC`, `b` numérico, `m` entero 1-999, `r` 0/1; máx. 3; `{d:0,ch:[]}` por defecto)
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
 - `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
@@ -370,6 +371,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v332: `GME` añade `lx` «Terminar el paso lunar en curso»; `gmEv('lx')` · p.lx · pone `p.lx.t` = ahora y llama a `lxRun` (avisa si no hay paso en curso) · `gmRush` con «Obras, investigaciones y naves instantáneas» también adelanta `p.lx.t`
 - v334: `GME` añade `lp` «Señal lunar (colonia seleccionada)»; `gmEv('lp')` · p.lp · crea una señal al azar (`LPK`) en la colonia seleccionada (avisa si no hay luna con la cadena completa o ya hay señal) · `gmRush` con «Obras, investigaciones y naves instantáneas» también adelanta `p.lp.e`
+- v335: `GME` añade `dc` «Completar los desafíos de hoy» (pone `b` de cada `S.dc.ch` para que el progreso llegue al objetivo; hay que reclamarlos) y `dn` «Nuevos desafíos de hoy» (`dcNew`, sal aleatoria)
 ## raids.js
 - `raid(to,f)` · S.tech,S.fleet,S.mis · `f` = {modelo:cantidad}; la misión guarda `n` (total) y `f` · → change,need,rdN,rdTy
 - `MR`
@@ -452,6 +454,8 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `claim(id)` · S.ob,S.cs,S.acc,S.sh · → toast,render
 - `obCard(c)` · S.ob · → fmt,rwd,rwAmt
 - `openObj()` · S.acc,S.sh · → fmtT,closeM
+
+- v335 (desafíos diarios): `DC` · 7 plantillas `{k,ms,v(),x(m),av()}`: `v` contador acumulado (zon `S.fg.length`, pla `S.known`+`S.rk`, sac `S.cnt.sac`, trd `S.cnt.trd`, edi niveles de edificios sumados, inv niveles de tecnología sumados, nav `S.cnt.cor`), `x` texto, `av` cuántos caben ahora (0 = no se ofrece; usa `tabVis`, `fgAdjWhy`, `need`, `lvWhy`, `rsWhy`, `sqWhy`, `tB`, `tT`) · `DCD()` día local · `dcV(k)` · `dcP(e)` progreso acotado · `dcReady()` · `dcGen(d,x)` elige hasta 3 con LCG propio (`x` = sal opcional) · `dcChk()` · S.dc · genera si cambia el día (o si no hay ninguno, cada 60 s como mucho); no regenera con el reloj atrás; `dirty=true` · `dcNew()` (modo dios) · `claimDc(i)` · S.dc,S.acc,R(Hogar) · cobra `rwAmt(0,'dc')` (10 min de producción) y +1 acelerador al reclamar todos (mínimo 2) · `dcRow`, `dcCard()` tarjeta «Desafíos de hoy» con `data-end` · `obReady` llama a `dcChk` y suma `dcReady` · `openObj` llama a `dcChk` y pinta `dcCard`
 
 ## history.js
 - `HLBL`
@@ -909,6 +913,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v325: `GUIDE` · «Colonia: construir» explica los gobernadores (cupo por Centro de mando, tareas, una por tarea, enfriamiento al cambiar), sin cifras
 - v332: `GUIDE` · «Rebelión y sucesos» explica la expedición lunar antes de la base lunar (cadena de pasos en lugar de los edificios, un explorador por paso), sin cifras
 - v334: `GUIDE` · «Rebelión y sucesos» añade las señales lunares (explorarlas con un explorador, recursos, artefacto en los restos de nave, desaparecen), sin cifras
+- v335: `GUIDE` · «Objetivos y El Arca» explica los desafíos de hoy (metas cortas posibles, se renuevan cada día, recursos y acelerador extra), sin cifras
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo` (v136): `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0` · ya no hay interruptor `SCON`
 

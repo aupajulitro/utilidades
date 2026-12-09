@@ -1,6 +1,6 @@
 /* objectives.js — Objetivos y recompensas: OB, obOk, rwd, rwAmt, obReady, claim, obCard, openObj, lvM.
- * Escribe: S.ob, S.acc, S.sh y recursos de la primera colonia (vía claim).
- * NO debe: tocar colas ni guardado.
+ * Escribe: S.ob, S.acc, S.sh y recursos de la primera colonia (vía claim); S.dc (desafíos diarios, v335: dcChk los genera al cambiar el día y claimDc los cobra).
+ * NO debe: tocar colas ni guardado (solo `dirty`). Los desafíos diarios solo piden cosas posibles y buenas: nunca daños, reparaciones ni derrotas.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const lvM=k=>Math.max(...S.cs.map(p=>p.b[k]||0)),minM=()=>Math.max(...S.cs.map(p=>Math.min(p.b.m,p.b.c,p.b.g)));
 const OB=[
@@ -14,9 +14,32 @@ const OB=[
 const obOk=o=>{const[v,m]=o.v();return v>=m};
 const rwd=(i,id)=>id==='mae'?{min:[60,75,90,120,150,180][i]||180,acc:[1,1,1,2,2,3][i]||3,sh:[0,0,2,0,3,4][i]||0}:({min:[10,15,20,30,45][i]||45,acc:[0,1,0,1,1][i]||0,sh:[0,0,1,0,2][i]||0});
 const rwAmt=(i,id)=>{const r=rwd(i,id),o={};['m','c','g'].forEach((k,j)=>{o[k]=Math.round(r.min*60*S.cs.reduce((a,p)=>a+prod(p,j),0))});return o};
-const obReady=()=>OB.some(c=>{const o=c.l[S.ob[c.id]];return o&&obOk(o)});
+const obReady=()=>{dcChk();return OB.some(c=>{const o=c.l[S.ob[c.id]];return o&&obOk(o)})||dcReady()};
+/* Desafíos diarios (v335): S.dc={d,ch:[{k,b,m,r}]}; d = día local, b = valor al generarlo, m = objetivo en incrementos, r = cobrado. Se eligen 3 con semilla del día entre los que son posibles ahora (av() > 0 = cuántos caben) */
+const DCD=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+let DCT=0;
+const dcPr=()=>S.tech.p||0,dcLs=()=>S.cs.reduce((a,p)=>a+Object.keys(p.b).reduce((x,k)=>x+(p.b[k]||0),0),0);
+const DC=[
+{k:'zon',ms:[1,2],v:()=>S.fg.length,x:m=>'Explora '+m+(m>1?' zonas nuevas':' zona nueva'),av:()=>!tabVis('m')||!FGON?0:fgGeo().z.filter(z=>!fgIs(z.id)&&!fgAdjWhy(z.id)&&need(U(z.id),SP)<=dcPr()).length},
+{k:'pla',ms:[1,2,3],v:()=>S.known.length+S.rk.length,x:m=>'Explora '+m+(m>1?' planetas o puestos':' planeta o puesto'),av:()=>(tabVis('m')?S.u.filter(u=>!S.known.includes(u.id)&&fgVis(u.id)&&need(u,SP)<=dcPr()).length:0)+(tabVis('r')?S.ru.filter(u=>!S.rk.includes(u.id)&&fgVis(u.id)&&need(u,SP)<=dcPr()).length:0)},
+{k:'sac',ms:[1,2],v:()=>S.cnt.sac,x:m=>'Saquea con éxito '+m+(m>1?' veces':' vez'),av:()=>tabVis('r')&&S.cs.some(p=>tabAct('f',p))&&shUn('r')&&S.ru.some(u=>S.rk.includes(u.id)&&!dmSm(u.id)&&need(u,SP)<=dcPr())?2:0},
+{k:'trd',ms:[2,3],v:()=>S.cnt.trd,x:m=>'Haz '+m+' intercambios',av:()=>tabVis('k')?3:0},
+{k:'edi',ms:[2,3],v:dcLs,x:m=>'Sube '+m+' niveles de edificios',av:()=>S.cs.some(p=>Object.keys(B).some(k=>!B[k].lu&&lvWhy(p,k)===''&&tB(k,(p.b[k]||0)+1,p)<=21600))?3:0},
+{k:'inv',ms:[1,2],v:()=>Object.keys(T).reduce((a,k)=>a+(S.tech[k]||0),0),x:m=>'Investiga '+m+(m>1?' niveles':' nivel')+' de tecnología',av:()=>S.cs.some(p=>p.b.l>0&&Object.keys(T).some(k=>rsWhy(p,k)===''&&tT(k,(S.tech[k]||0)+1,p)<=21600))?2:0},
+{k:'nav',ms:[1,2],v:()=>S.cnt.cor,x:m=>'Construye '+m+(m>1?' corsarios':' corsario'),av:()=>S.cs.some(p=>tabAct('f',p)&&sqWhy(p,'r')==='')?2:0}];
+const dcV=k=>{try{return DC.find(t=>t.k===k).v()}catch(e){return 0}};
+const dcP=e=>Math.max(0,Math.min(e.m,dcV(e.k)-e.b)),dcReady=()=>!!S.dc&&S.dc.ch.some(e=>!e.r&&dcP(e)>=e.m);
+function dcGen(d,x){let s=(d*2654435761+(x||0)*40503+97)>>>0;const rn=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,f=[],ch=[];
+for(const t of DC){let a=0;try{a=t.av()||0}catch(e){}if(a>0)f.push({t,a})}
+while(ch.length<3&&f.length){const o=f.splice(Math.floor(rn()*f.length),1)[0],m=Math.min(o.a,o.t.ms[Math.floor(rn()*o.t.ms.length)]);ch.push({k:o.t.k,b:dcV(o.t.k),m,r:0})}
+return ch}
+function dcChk(){if(!S||!S.dc)return;const d=DCD(),n=Date.now();if(S.dc.d>d||(S.dc.d===d&&(S.dc.ch.length||n-DCT<6e4)))return;DCT=n;const ch=dcGen(d);if(ch.length||S.dc.d!==d){S.dc={d,ch};dirty=true}}
+function dcNew(){const d=DCD();S.dc={d,ch:dcGen(d,1+Math.floor(Math.random()*1e6))};dirty=true;return S.dc.ch.length}
+function claimDc(i){const e=S.dc.ch[i];if(!e||e.r||dcP(e)<e.m)return;const a=rwAmt(0,'dc'),h=R(S.cs[0]);for(const k in a)h[k]+=a[k];e.r=1;let t='Desafío completado';if(S.dc.ch.length>=2&&S.dc.ch.every(x=>x.r)){S.acc+=1;t+=': +1 acelerador por completarlos todos'}toast(t);dirty=true;openObj(1);render()}
+const dcRow=(e,i)=>{const v=dcP(e),ok=v>=e.m,a=rwAmt(0,'dc');return`<div style="border-top:1px solid var(--ln);padding-top:8px;margin-top:8px"><p style="margin:0 0 6px;color:var(--tx)">${DC.find(t=>t.k===e.k).x(e.m)}</p><div style="height:6px;background:var(--bg);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(100*v/e.m)}%;background:var(--ok)"></div></div><div class=st style="margin:2px 0 6px">${v}/${e.m}</div><div class=chs>${Object.entries(a).map(([k,x])=>`<i class="ch ${k}">+${fmt(x)} ${RN[k]}</i>`).join('')}</div><button class=go ${ok&&!e.r?'':'disabled'} onclick="claimDc(${i})">${e.r?'Reclamado ✓':ok?'Reclamar':'En curso'}</button></div>`};
+const dcCard=()=>{const c=S.dc.ch,end=(S.dc.d+1)*864e5+new Date().getTimezoneOffset()*6e4;return`<div class=card style="margin-bottom:10px"><div class=row><b>Desafíos de hoy</b><span class=lv>${c.filter(e=>e.r).length}/${c.length}</span></div><p class=st>Se renuevan en <span data-end=${end}>${fmtT(Math.max(0,Math.ceil((end-Date.now())/1000)))}</span></p>${c.length?c.map(dcRow).join('')+(c.length>1?`<p class=st style="margin-top:8px">${gly('accel')} Reclama todos y ganas un acelerador extra.</p>`:''):'<p class=st>Hoy no hay desafíos que se puedan cumplir. Cuando avances, aparecerán.</p>'}</div>`};
 function claim(id){const c=OB.find(x=>x.id===id),i=S.ob[id],o=c.l[i];if(!o||!obOk(o))return;const r=rwd(i,id),a=rwAmt(i,id),h=R(S.cs[0]);for(const k in a)h[k]+=a[k];S.acc+=r.acc;S.sh+=r.sh*3.6e6;S.ob[id]=i+1;toast('Recompensa reclamada: '+c.n);dirty=true;openObj(1);render()}
 const obCard=c=>{const i=S.ob[c.id],o=c.l[i];if(!o)return`<div class=card><div class=row><b>${c.n}</b><span class=lv>completada ✓</span></div></div>`;
 const[v0,m]=o.v(),v=Math.min(Math.max(0,v0),m),ok=v0>=m,a=rwAmt(i,c.id),r=rwd(i,c.id);
 return`<div class=card style="margin-bottom:10px"><div class=row><b>${c.n}</b><span class=lv>${i+1}/${c.l.length}</span></div><p style="margin:4px 0 6px;color:var(--tx)">${o.t}</p><div style="height:6px;background:var(--bg);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(100*v/m)}%;background:var(--ok)"></div></div><div class=st style="margin:2px 0 6px">${v}/${m}</div><div class=chs>${Object.entries(a).map(([k,x])=>`<i class="ch ${k}">+${fmt(x)} ${RN[k]}</i>`).join('')}${r.acc?`<i class=ch>${gly('accel')} ${r.acc} acelerador</i>`:''}${r.sh?`<i class=ch>${gly('shield')} ${r.sh} h sin ataques</i>`:''}</div><button class=go ${ok?'':'disabled'} onclick="claim('${c.id}')">${ok?'Reclamar':'En curso'}</button></div>`};
-function openObj(keep){const m=$('#md'),t=keep&&m.firstElementChild?m.firstElementChild.scrollTop:0;m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=row><b style="font-size:18px">${gly('reward',20,'#e8a86a')} Objetivos</b></div><p class=st>Aceleradores: ${S.acc} · ${S.sh>0?'escudo '+fmtT(Math.round(S.sh/1000)):'sin escudo'}</p>${OB.map(obCard).join('')}<button class=go style="background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;if(t)m.firstElementChild.scrollTop=t}
+function openObj(keep){dcChk();const m=$('#md'),t=keep&&m.firstElementChild?m.firstElementChild.scrollTop:0;m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=row><b style="font-size:18px">${gly('reward',20,'#e8a86a')} Objetivos</b></div><p class=st>Aceleradores: ${S.acc} · ${S.sh>0?'escudo '+fmtT(Math.round(S.sh/1000)):'sin escudo'}</p>${dcCard()}${OB.map(obCard).join('')}<button class=go style="background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;if(t)m.firstElementChild.scrollTop=t}
