@@ -34,7 +34,7 @@ nav button{flex:1;background:none;border:0;color:var(--mu);padding:14px 0;font-s
 nav button:disabled{background:none!important;opacity:.35}
 nav button.on{color:var(--ok);font-weight:700}
 input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit;margin:10px 0}
-#toast{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:616px;margin:auto;background:var(--ok);color:#06231a;border-radius:10px;padding:10px 12px;font-weight:600;z-index:11;display:none;align-items:center;gap:10px}
+#toast{position:fixed;top:calc(var(--sat) + 8px);left:12px;right:12px;max-width:616px;margin:auto;background:var(--ok);color:#06231a;border-radius:10px;padding:10px 12px;font-weight:600;z-index:25;display:none;align-items:center;gap:10px}
 .pl{display:flex;gap:10px;align-items:center}.pl .orb{width:34px;height:34px}
 .tag{font-size:12px;color:var(--ok)}
 .ch.lack{border-color:#ff8a8a;background:#3a1d24}
@@ -63,7 +63,7 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 .mxw{position:sticky;top:-4px;height:0;text-align:right;z-index:2}.card button.mx{width:28px;height:28px;padding:0;border-radius:50%;background:#26344f;color:var(--tx);font-size:14px;font-weight:400;line-height:1;position:relative;top:-6px;right:-6px}
 /* v307: una modal más alta que la pantalla se desplaza dentro de su tarjeta (antes #md no hacía scroll y los botones quedaban fuera); la ✕ pegada baja 6 px para que el borde de scroll no la recorte */
 #md>.card{max-height:100%;overflow-y:auto;overflow-x:hidden}#md>.card>.mxw{top:6px}
-/* Mapa a pantalla completa (map.js): capa propia #mpo bajo #md (z 20); el toast pasa por encima mientras está abierto */
+/* Mapa a pantalla completa (map.js): capa propia #mpo bajo #md (z 20); el toast (arriba, z 25) pasa siempre por encima */
 #mpo{position:fixed;inset:0;z-index:12;background:#070c16;overscroll-behavior:contain;touch-action:none;overflow:hidden}
 #mpmap{position:absolute;inset:0}
 #mpsvg text{font-family:'Chakra Petch',system-ui,sans-serif;pointer-events:none;user-select:none;-webkit-user-select:none}#mpsvg [data-pid]{cursor:pointer}
@@ -81,7 +81,6 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
 #mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
-body:has(#mpo) #toast,body:has(#cio) #toast,body:has(#tro) #toast{z-index:25}
 /* Vista de colonia a pantalla completa (city.js): capa propia #cio bajo #md (z 20); lienzo cuadrado centrado con el terreno en SVG y los edificios en HTML por porcentajes */
 #cio{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden;overscroll-behavior:contain;touch-action:none}
 #cio #cit{position:absolute;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);transform:translate(-50%,-50%)}
