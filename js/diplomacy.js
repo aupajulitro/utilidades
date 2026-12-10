@@ -1,4 +1,4 @@
-/* diplomacy.js — Diplomacia con puestos rivales: botón en Saqueos y modal para pagar un tributo que «hace olvidar» saqueos al puesto y baja el riesgo de contraataque (cxPct en rules.js); además, «Exigir tributo»: cobra un tributo a un puesto con la flota de saqueo que hay en casa (tbEx, tbOpen, tbDo; fórmulas en rules.js).
+/* diplomacy.js — Diplomacia con puestos rivales: casilla en la ficha del puesto y modal para pagar un tributo que «hace olvidar» saqueos al puesto y baja el riesgo de contraataque (cxPct en rules.js); además, «Exigir tributo»: cobra un tributo a un puesto con la flota de saqueo que hay en casa (tbOpen, tbDo; fórmulas en rules.js).
  * Lee: S.rd, S.tr, S.tb, S.tech, p.fl y los recursos de la colonia seleccionada (R(P(SP))). Escribe: S.tr, S.rv y esos recursos (en dpPay), S.tb, S.rv y esos recursos (en tbDo). Estado propio: DPM.
  * NO debe: tocar S.rd, S.cx ni colas; guardado; fórmulas (las de rules.js).
  */

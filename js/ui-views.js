@@ -1,4 +1,4 @@
-/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Puerto/Mercado/Imperio), portView (sub-pestañas Astillero, Lugares y Misiones; v228, v313), shipView (Astillero, v313), empireView, mapView, missionsView, tradeView, queueView, raidView.
+/* ui-views.js — Vistas de cada pestaña: view (Colonia/Laboratorio/Puerto/Mercado/Imperio), portView (sub-pestañas Astillero, Lugares y Misiones; v228, v313), shipView (Astillero, v313), empireView, missionsView, tradeView, queueView.
  * Lee: S. Solo genera HTML con botones onclick hacia actions/raids/trade.
  * NO debe: mutar S directamente.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
