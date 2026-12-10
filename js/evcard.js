@@ -17,6 +17,7 @@ inv:{g:'alien',t:'Incursión alienígena',l:'De la oscuridad entre galaxias lleg
 ivw:{g:'shield',t:'Incursión aplastada',l:'El último foco se apaga y el silencio vuelve a las zonas que dabas por perdidas. Los invasores se repliegan a la oscuridad de la que salieron y tu flota regresa con los cascos chamuscados y la cabeza alta. Hoy el espacio vuelve a ser vuestro.'},
 res:{g:'warn',t:'Restos de batalla',l:'Cascos partidos y chatarra a la deriva: lo que quedó de una batalla que nadie recuerda. Aún se puede rapiñar algo.'},
 aba:{g:'pin',t:'Puesto abandonado',l:'Una instalación sin luces ni respuesta por radio. Sus antiguos habitantes se fueron con prisa, y quizá no se lo llevaron todo.'},
+er:{g:'puppet',t:'Encargo de un vasallo',l:'Un enviado de tus vasallos espera en el umbral con el gesto cansado. Piden ayuda y prometen no olvidarlo: la voluntad de un pueblo sometido se compra con favores.'},
 /* Solo para las miniaturas del historial (v208); nunca se abren en modal */
 exp:{g:'scout',t:'Exploración',l:''},col:{g:'planet',t:'Colonización',l:''},rai:{g:'raid',t:'Saqueo',l:''},sup:{g:'cargo',t:'Suministros',l:''},ivp:{g:'alien',t:'Punto de incursión',l:''}};
 const EVQ=[],EVI=new Set();let EVK='';
@@ -35,9 +36,10 @@ return `<div style="margin:8px 0;font-size:13px;color:var(--tx)">${r.rp!=null?`<
 function evShow(k,pid,x,r){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x,r});evNext()}
 const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));
 function evNext(){if(!S||LOG)return;const md=$('#md'),open=md.style.display==='flex',c=open&&$('#evc');
-if(c){if(c.dataset.k==='rf'){const t=$('#evt');if(!S.rf)closeM();else if(t)t.textContent=evLeft()}return}
+if(c){if(c.dataset.k==='rf'){const t=$('#evt');if(!S.rf)closeM();else if(t)t.textContent=evLeft()}else if(c.dataset.k==='er')erUpd();return}
 if(open)return;
 const f=S.rf;if(f&&f.exp>Date.now()&&P(f.pid)){const r=P(f.pid);evOpen('rf',f.pid,`Aceptarlos cuesta ${f.c.m} de metal, ${f.c.c} de cristal y ${f.c.g} de gas, pero reduce la rebelión del planeta (−${LVP.rg[0]}% ahora${r.rb0>0?' y −'+LVP.rg[1]+'% de forma permanente en su base':''}). Si no respondes, se marchan: <span id=evt>${evLeft()}</span>.`);return}
+if(S.er&&ERX!==S.er.exp&&S.sm&&S.sm['p'+S.er.id]){erOpen();return}
 const e=EVQ.shift();if(e)evOpen(e.k,e.pid,e.x,e.r)}
 function evOpen(k,pid,x,r){const e=EVT[k],rf=k==='rf',m=$('#md');m.style.display='flex';
 m.innerHTML=`<div class="card${rf?' evx':''}" id=evc data-k=${k} style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div><b style="font-size:18px">${e.t}</b>${pid!=null&&U(pid)?`<div class=st>${U(pid).name}</div>`:''}<p style="font-style:italic">${e.l}</p>${r?bcFicha(r):`<p style="color:var(--tx)">${x}</p>`}${rf?`<div class=row><button class=go onclick="evRf(1)">Aceptar</button><button class=go style="background:#ff8a8a" onclick="evRf(0)">Rechazar</button></div>`:`<button class=go onclick="evOk()">Entendido</button>`}</div>`}
