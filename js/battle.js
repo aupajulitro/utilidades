@@ -13,5 +13,5 @@ const la=a*D/(a+D)*SH.r.ls/100;for(const k in SH.r.b)v[k]+=SH.r.b[k]*la;
 if(ls.length)t+=` Pierdes ${ls.join(', ')}.`;
 const g={},e={};let any=0;for(const k of['m','c','g']){g[k]=Math.floor(v[k]*LVP.de[p.mn?3:0]);e[k]=0;if(g[k]>0){any=1;const o=pool[k];pool[k]=Math.max(pool[k],Math.min(capN(p,k),pool[k]+g[k]));e[k]=Math.round(pool[k]-o)}}
 if(any){t+=` Los escombros dan ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;if(!p.mn&&Math.random()<LVP.de[1]){p.mn=1;mn=1;p.mr=moonMine(Math.random);t+=' Los restos forman una luna.'}}
-const r={st,g:e,n};if(dm)r.dm=dm;if(ls.length)r.ls=lo;if(mn)r.mn=1;
+const r={rp:Math.round((1-q)*100),st,g:e,n};if(dm)r.dm=dm;if(ls.length)r.ls=lo;if(mn)r.mn=1;
 return{st,t,q,r}}

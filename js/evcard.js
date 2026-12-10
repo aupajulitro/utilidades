@@ -24,12 +24,14 @@ Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='
 function evRet(k,pid,x){EVK=k;evShow(k,pid,x);return x}
 function evInn(k){const e=EVT[k];return EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}
 function evIm(k){const e=EVT[k];return `<div class=qi>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div>`}
-/* Informe de combate: balance por material y daños, a partir del `r` de btRun (modal e historial) */
+/* Informe de combate: % repelido, edificio, naves perdidas y balance por material, a partir del `r` de btRun (modal e historial) */
 function bcFicha(r){const sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v)),K=['m','c','g'],
-ls=Object.entries(r.ls||{}).map(([k,v])=>`${v} ${(v>1&&SH[k].pl?SH[k].pl:SH[k].n).toLowerCase()}`).join(', '),
-td=(x,s='')=>`<td style="text-align:right;padding:3px 0 3px 4px;${s}">${x}</td>`,
-tr=(t,c,col)=>`<tr style="border-top:1px solid var(--ln)"><td class=st style="padding:3px 0">${t}</td>${K.map(k=>td(sg(c(k)),col?`font-weight:700;color:${semC(c(k),1,0)}`:'')).join('')}</tr>`;
-return `<div style="margin:8px 0;font-size:12px;color:var(--tx)"><table style="width:100%;border-collapse:collapse"><tr class=st><td></td>${['Metal','Cristal','Gas'].map(x=>td(x)).join('')}</tr>${tr('Te roban',k=>-r.st[k])}${tr('Naves perdidas',k=>-r.n[k])}${tr('Escombros',k=>r.g[k])}${tr('<b>Balance</b>',k=>r.g[k]-r.st[k]-r.n[k],1)}</table><div style="margin-top:6px">Naves perdidas: ${ls||'ninguna'}.<br>Edificio dañado: ${r.dm?B[r.dm].n:'ninguno'}.${r.mn?'<br>Los restos han formado una luna.':''}</div></div>`}
+ls=Object.entries(r.ls||{}),
+td=(x,s='')=>`<td style="text-align:right;padding:4px 0 4px 6px;${s}">${x}</td>`,
+tb=h=>`<table style="width:100%;border-collapse:collapse;margin-top:10px">${h}</table>`,
+ln='border-top:1px solid var(--ln)',
+tr=(t,c,big)=>`<tr style="${ln}"><td style="padding:4px 0;${big?'font-size:16px;font-weight:700':''}">${t}</td>${K.map(k=>{const v=c(k);return td(sg(v),(v?`color:${semC(v,1,0)};`:'')+(big?'font-size:16px;font-weight:700':''))}).join('')}</tr>`;
+return `<div style="margin:8px 0;font-size:13px;color:var(--tx)">${r.rp!=null?`<div><b>Ataque repelido en un ${r.rp} %</b></div>`:''}<div>${r.dm?'Edificio dañado: '+B[r.dm].n:'Ningún edificio dañado'}</div>${r.mn?'<div>Los restos han formado una luna</div>':''}${ls.length?tb(`<tr class=st><td>Nave</td>${td('Perdidas')}</tr>`+ls.map(([k,v])=>`<tr style="${ln}"><td style="padding:4px 0">${SH[k].n}</td>${td(v,'color:'+semC(-v,1,0))}</tr>`).join('')):'<div>Ninguna nave perdida</div>'}${tb(`<tr><td></td>${K.map((k,i)=>td(`<span class=${k}><b>${['Metal','Cristal','Gas'][i]}</b></span>`)).join('')}</tr>${tr('Te roban',k=>-r.st[k])}${tr('Coste de naves',k=>-r.n[k])}${tr('Escombros',k=>r.g[k])}${tr('Balance',k=>r.g[k]-r.st[k]-r.n[k],1)}`)}</div>`}
 function evShow(k,pid,x,r){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x,r});evNext()}
 const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));
 function evNext(){if(!S||LOG)return;const md=$('#md'),open=md.style.display==='flex',c=open&&$('#evc');
@@ -38,7 +40,7 @@ if(open)return;
 const f=S.rf;if(f&&f.exp>Date.now()&&P(f.pid)){const r=P(f.pid);evOpen('rf',f.pid,`Aceptarlos cuesta ${f.c.m} de metal, ${f.c.c} de cristal y ${f.c.g} de gas, pero reduce la rebelión del planeta (−${LVP.rg[0]}% ahora${r.rb0>0?' y −'+LVP.rg[1]+'% de forma permanente en su base':''}). Si no respondes, se marchan: <span id=evt>${evLeft()}</span>.`);return}
 const e=EVQ.shift();if(e)evOpen(e.k,e.pid,e.x,e.r)}
 function evOpen(k,pid,x,r){const e=EVT[k],rf=k==='rf',m=$('#md');m.style.display='flex';
-m.innerHTML=`<div class="card${rf?' evx':''}" id=evc data-k=${k} style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div><b style="font-size:18px">${e.t}</b>${pid!=null&&U(pid)?`<div class=st>${U(pid).name}</div>`:''}<p style="font-style:italic">${e.l}</p><p style="color:var(--tx)">${x}</p>${r?bcFicha(r):''}${rf?`<div class=row><button class=go onclick="evRf(1)">Aceptar</button><button class=go style="background:#ff8a8a" onclick="evRf(0)">Rechazar</button></div>`:`<button class=go onclick="evOk()">Entendido</button>`}</div>`}
+m.innerHTML=`<div class="card${rf?' evx':''}" id=evc data-k=${k} style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div><b style="font-size:18px">${e.t}</b>${pid!=null&&U(pid)?`<div class=st>${U(pid).name}</div>`:''}<p style="font-style:italic">${e.l}</p>${r?bcFicha(r):`<p style="color:var(--tx)">${x}</p>`}${rf?`<div class=row><button class=go onclick="evRf(1)">Aceptar</button><button class=go style="background:#ff8a8a" onclick="evRf(0)">Rechazar</button></div>`:`<button class=go onclick="evOk()">Entendido</button>`}</div>`}
 function evOk(){closeM();evNext()}
 function evRf(a){closeM();refugee(a)}
 setInterval(evNext,1000);
