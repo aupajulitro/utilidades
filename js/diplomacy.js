@@ -19,10 +19,8 @@ function dpPay(id,n){const r=R(P(SP)),c=dpCost(U(id),n);if(n<1||n>cxN(id)||!affo
 for(const k in c)r[k]-=c[k];S.tr['p'+id]=(S.tr['p'+id]||0)+n;S.rv['p'+id]=Date.now();
 toast(`Tributo pagado a ${U(id).name}: ${n} ${n>1?'saqueos olvidados':'saqueo olvidado'}. Riesgo de contraataque ${a}% → ${Math.round(100*cxPct(cxN(id)+1))}%`);
 const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
-function dpEx(id){const off=cxPct(cxN(id)+1)>0?'':'Sin riesgo de contraataque';return `<button class=go style="margin-top:8px;${off?'background:#26344f;color:var(--tx)':'background:#6fcf97'}" ${off?'disabled':''} onclick="dpOpen(${id})">${off?`Diplomacia · ${off}`:'Diplomacia'}</button>`+tbEx(id)}
 const tbTx=g=>Object.keys(g).filter(k=>g[k]>0).map(k=>fmt(g[k])+' '+RN[k].toLowerCase()).join(', ');
 function tbWhy(id){return rdN(tbFl())<1?'Sin naves de saqueo en casa':tbW(id)>0?'Disponible en '+fmtT(Math.ceil(tbW(id)/1000)):''}
-function tbEx(id){const w=tbWhy(id);return `<button class=go style="margin-top:8px;${w?'background:#26344f;color:var(--tx)':'background:#e8a86a'}" onclick="tbOpen(${id})">${w?`Exigir tributo · ${w}`:'Exigir tributo'}</button>`}
 function tbOpen(id){const w=tbWhy(id);if(w){toast(w);return}const u=U(id),pc=Math.round(100*tbPct(id)),[a,b]=tbRk(id).map(x=>Math.round(100*x));
 cfOpen({t:`Exigir tributo a ${u.name}`,i:`Tu flota de saqueo en casa presiona al puesto. Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b>. Si sale bien recibes <b>${tbTx(tbG(u))}</b> en la colonia seleccionada (sin pasar de su almacén); si falla, no ganas nada. No se gasta ni se pierde ninguna nave. Cada dos tributos cobrados cuentan como un saqueo para el contraataque: riesgo <b>${a===b?a+'%, sin cambio con este':a+'% → '+b+'%'}</b>. No podrás volver a exigírselo hasta dentro de <b>${fmtT(TBK[1]/1000)}</b>.`,g:'Exigir tributo',f:()=>tbDo(id)})}
 function tbDo(id){if(tbWhy(id))return;const u=U(id),p=P(SP),r=R(p),g=tbG(u),ok=Math.random()<tbPct(id),a=Math.round(100*tbRk(id)[0]);
