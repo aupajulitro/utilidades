@@ -102,7 +102,9 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 /* Scroll propio (scroll.js, SCON=1): #app es lo único que se desplaza; el documento queda fijo y nada se ve bajo la hora. Sin la clase `sc` en <html>, todo queda como antes. */
 html.sc,html.sc body{height:100%;overflow:hidden}
 html.sc body{padding:0}
-html.sc #app{position:fixed;top:0;bottom:0;left:0;right:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 12px calc(76px + env(safe-area-inset-bottom))}
+/* v349: #app ocupa todo el ancho y centra su contenido (616 px) con el relleno: Safari de iPad recorta lo position:fixed que lleva dentro (el menú) al ancho del contenedor */
+html.sc #app{position:fixed;top:0;bottom:0;left:0;right:0;max-width:none;margin:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 max(12px,calc(50% - 308px)) calc(76px + env(safe-area-inset-bottom))}
+nav{padding-left:max(0px,calc(50% - 320px));padding-right:max(0px,calc(50% - 320px))}
 html.sc #app::before{content:'';display:block;height:12px}
 html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 /* Progreso en la imagen (prg, ui-art.js): capa oscura que se abre en sentido horario desde las 12 según --p, con el % en el centro */
