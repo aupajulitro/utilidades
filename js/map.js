@@ -32,12 +32,12 @@ const mpSh=(e,d)=>{e.dataset.x=d[0].toFixed(1);e.dataset.y=d[1].toFixed(1);e.dat
 const mpBg=()=>{let h=7;S.u.forEach(u=>{h=(h*31+u.id*13+u.dist*7+u.rich[0]*3+u.rich[1]*5+u.rich[2]*11)|0});const k=h+'_'+MPH;if(MPB&&MPB.k===k)return MPB.s;
 const r=rng(Math.abs(h)+11),q=MPH/300,H=(r()*360)|0,f=v=>Math.round(v*2)/2;
 const dots=(n,E,w,col,op)=>{let d='';for(let i=0;i<n;i++)d+=`M${f((r()*2-1)*E)} ${f((r()*2-1)*E)}h0`;return`<path d="${d}" stroke="${col}" stroke-width="${(w*q).toFixed(2)}" stroke-opacity="${op}" stroke-linecap="round" fill="none"/>`};
-let nd='',nb='';
+/* v349: las nebulosas se pintan una sola vez en un lienzo y van como imagen: 28 degradados SVG a pantalla completa en cada movimiento atascaban el iPad */
+const S2=1024,E=MPH*3.4,cv=document.createElement('canvas');cv.width=cv.height=S2;const cx2=cv.getContext('2d');cx2.scale(S2/(2*E),S2/(2*E));cx2.translate(E,E);
 for(let i=0;i<7;i++){const hu=(H+i*47+r()*30)%360,cx=(r()*2-1)*MPH*1.8,cy=(r()*2-1)*MPH*1.8,sp=MPH*(.35+r()*.4);
-for(let j=0;j<4;j++){const hh=((hu+r()*50-25+360)%360)|0,x=(cx+(r()*2-1)*sp)|0,y=(cy+(r()*2-1)*sp)|0,rx=(MPH*(.3+r()*.5))|0,ry=(rx*(.4+r()*.45))|0,id='mpn'+i+'_'+j;
-nd+=`<radialGradient id="${id}"><stop offset="0" stop-color="hsl(${hh} 70% 45%)" stop-opacity=".3"/><stop offset=".55" stop-color="hsl(${hh} 65% 30%)" stop-opacity=".13"/><stop offset="1" stop-color="hsl(${hh} 60% 20%)" stop-opacity="0"/></radialGradient>`;
-nb+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${(r()*180)|0} ${x} ${y})" fill="url(#${id})"/>`}}
-const s=`<defs>${nd}</defs><g pointer-events="none">${nb}${dots(2600,MPH*2.2,1.1,'#cfd9ee',.35)}${dots(700,MPH*3,1.7,'#e8eefb',.6)}${dots(120,MPH*3,2.6,'#fff',.85)}${dots(70,MPH*3,2.2,`hsl(${H} 70% 80%)`,.8)}${dots(60,MPH*3,2.2,`hsl(${(H+150)%360} 70% 80%)`,.8)}</g>`;MPB={k,s};return s};
+for(let j=0;j<4;j++){const hh=((hu+r()*50-25+360)%360)|0,x=(cx+(r()*2-1)*sp)|0,y=(cy+(r()*2-1)*sp)|0,rx=(MPH*(.3+r()*.5))|0,ry=(rx*(.4+r()*.45))|0;
+cx2.save();cx2.translate(x,y);cx2.rotate(((r()*180)|0)*Math.PI/180);cx2.scale(rx,ry);const gr=cx2.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,`hsla(${hh},70%,45%,.3)`);gr.addColorStop(.55,`hsla(${hh},65%,30%,.13)`);gr.addColorStop(1,`hsla(${hh},60%,20%,0)`);cx2.fillStyle=gr;cx2.beginPath();cx2.arc(0,0,1,0,6.2832);cx2.fill();cx2.restore()}}
+const s=`<g pointer-events="none"><image href="${cv.toDataURL()}" x="${-E}" y="${-E}" width="${2*E}" height="${2*E}"/>${dots(2600,MPH*2.2,1.1,'#cfd9ee',.35)}${dots(700,MPH*3,1.7,'#e8eefb',.6)}${dots(120,MPH*3,2.6,'#fff',.85)}${dots(70,MPH*3,2.2,`hsl(${H} 70% 80%)`,.8)}${dots(60,MPH*3,2.2,`hsl(${(H+150)%360} 70% 80%)`,.8)}</g>`;MPB={k,s};return s};
 /* Insignia redonda con un icono de `GLY` (net = red, ark = Arca) en la esquina de un planeta; vive dentro del grupo escalado, así que crece con el zoom. */
 const mpBd=(x,k,c)=>`<circle cx="${x}" cy="-12" r="6.5" fill="#0d1523" fill-opacity=".85" stroke="#2a3b5e"/><svg x="${x-4.5}" y="-16.5" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLY[k]}</svg>`;
 /* Icono del botón de centrar: mira en azul acero con punto ámbar. */
@@ -106,21 +106,24 @@ function mpPnX(){const h=mpPanel();return h?`<div style="display:flex;justify-co
 function mpX(){MPS=null;MPN=null;mpRef()}
 function mpSel(id){MPS=id===MPS?null:id;MPN=null;mpRef()}
 function mpSelN(k){MPN=k===MPN?null:k;MPS=null;mpRef()}
-function mpApply(){const e=$('#mpsvg');if(!e)return;const w=e.clientWidth||innerWidth,hh=e.clientHeight||innerHeight,u=2*MPH/MPV.z/Math.min(w,hh),pr=7+8*Math.min(1,(MPV.z-1)/4),gs=u*pr/9;MPGS=gs;
+function mpApply(){const e=$('#mpsvg');if(!e)return;const w=e.clientWidth||innerWidth,hh=e.clientHeight||innerHeight,u=2*MPH/MPV.z/Math.min(w,hh),pr=7+8*Math.min(1,(MPV.z-1)/4),gs=u*pr/9,k=MPV.z+'_'+w+'_'+hh;MPGS=gs;
 e.setAttribute('viewBox',`${(MPV.x-w*u/2).toFixed(1)} ${(MPV.y-hh*u/2).toFixed(1)} ${(w*u).toFixed(1)} ${(hh*u).toFixed(1)}`);
+if(e.dataset.k===k)return;e.dataset.k=k;/* al arrastrar solo cambia el viewBox */
 e.querySelectorAll('[data-t]').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${gs.toFixed(4)})`));
 e.querySelectorAll('.mpt').forEach(t=>{t.style.display=MPV.z<1.8?'none':''});
 e.querySelectorAll('[data-d]').forEach(c=>mpSh(c,[+c.dataset.x,+c.dataset.y,+c.dataset.a]))}
 const mpCl=()=>{const e=$('#mpsvg'),w=e?e.clientWidth||innerWidth:innerWidth,hh=e?e.clientHeight||innerHeight:innerHeight;MPV.z=Math.max(1,Math.min(5,MPV.z));const u=2*MPH/MPV.z/Math.min(w,hh),f=Math.min(1,MPV.z-1),bx=Math.max(0,MPH-w*u/2),by=Math.max(0,MPH-hh*u/2),lx=bx+(MPH-bx)*f,ly=by+(MPH-by)*f;MPV.x=Math.max(-lx,Math.min(lx,MPV.x));MPV.y=Math.max(-ly,Math.min(ly,MPV.y))};
+/* Como mucho un repintado por fotograma durante los gestos (v349) */
+let MPA=0;const mpSoon=()=>{if(!MPA)MPA=requestAnimationFrame(()=>{MPA=0;mpApply()})};
 function mpZ(f){MPV.z*=f;mpCl();mpApply()}
 function mpCen(){const q=MPS!==null&&mpXY(MPS);if(q){MPV.z=Math.max(MPV.z,2.5);MPV.x=q[0];MPV.y=q[1]}else MPV={x:0,y:0,z:1};mpCl();mpApply()}
 /* Punteros: un dedo arrastra, dos dedos hacen zoom, un toque sin mover selecciona el planeta o la nave de debajo. */
 const mpD=()=>{const a=[...MPP.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1};
 function mpDn(e){MPP.set(e.pointerId,[e.clientX,e.clientY]);if(MPP.size===1){const t=e.target.closest('[data-mn],[data-pid]'),n=t&&t.dataset.mn||null;MPG={pid:t&&!n?+t.dataset.pid:null,mn:n,x:e.clientX,y:e.clientY,mv:0};clearTimeout(MPL);if(MPG.pid!==null&&S.cs.some(c=>c.id===MPG.pid))MPL=setTimeout(mpLp,500)}else{clearTimeout(MPL);MPG={pid:null,mn:null,mv:1,d:mpD()}}}
 function mpMv(e){const o=MPP.get(e.pointerId);if(!o||!MPG)return;MPP.set(e.pointerId,[e.clientX,e.clientY]);
-if(MPP.size>1){const d=mpD();if(MPG.d)mpZ(d/MPG.d);MPG.d=d;return}
+if(MPP.size>1){const d=mpD();if(MPG.d){MPV.z*=d/MPG.d;mpCl();mpSoon()}MPG.d=d;return}
 if(!MPG.mv){if(Math.hypot(e.clientX-MPG.x,e.clientY-MPG.y)<6)return;MPG.mv=1;clearTimeout(MPL);try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}}
-const k=2*MPH/MPV.z/Math.min(e.currentTarget.clientWidth,e.currentTarget.clientHeight);MPV.x-=(e.clientX-o[0])*k;MPV.y-=(e.clientY-o[1])*k;mpCl();mpApply()}
+const k=2*MPH/MPV.z/Math.min(e.currentTarget.clientWidth,e.currentTarget.clientHeight);MPV.x-=(e.clientX-o[0])*k;MPV.y-=(e.clientY-o[1])*k;mpCl();mpSoon()}
 /* Pulsación larga (v272) sobre una colonia propia: pasa a ser la colonia actual (`selPlanet`). El mapa se repinta al soltar (`mpUp`), no antes: cambiar el SVG con el dedo puesto dejaría el puntero colgado. La selección de planeta (`MPS`) no cambia, así que el panel abierto se recalcula desde la nueva colonia. */
 function mpLp(){const g=MPG;if(!g||g.mv||g.pid===null||g.pid===SP||!S.cs.some(c=>c.id===g.pid))return;g.lp=1;selPlanet(g.pid);const i=$('#mpin');if(i)i.textContent=mpIn();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
 function mpUp(e){const g=MPG;clearTimeout(MPL);MPP.delete(e.pointerId);if(!MPP.size){MPG=null;if(g&&g.lp){mpRef();return}if(g&&!g.mv&&e.type==='pointerup'){if(g.mn)mpSelN(g.mn);else mpSel(g.pid)}}}
