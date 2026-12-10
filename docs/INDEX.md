@@ -1000,3 +1000,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 ## v339 (Intercambios)
 - barter.js: `bzView(p)` ya no pinta la tarjeta explicativa (solo las fichas o el aviso de que no hay nadie al alcance); `bzCard` pone debajo solo «Contrabando: 1 X → Y Z» y su `onclick` es `bzOpen(id,i,j)` con el mejor par; `bzOpen(id,a,b)` abre el modal con esos recursos (por defecto metal → cristal)
 - index.html: BUILD 339
+
+## v349 (tablet)
+- map.js: `mpBg` pinta las nebulosas en un lienzo de 1024 px y las pone como `<image>` (data:) · `mpSoon()` agrupa `mpApply` a uno por fotograma (`MPA`; lo usa `mpMv`) · `mpApply` solo reescala los elementos si cambian zoom o tamaño (`data-k` del SVG)
+- style.css: `html.sc #app` a todo el ancho con el contenido centrado por relleno; `nav` con los botones en una columna de 640 px
