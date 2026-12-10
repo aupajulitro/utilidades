@@ -59,7 +59,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v252: `defRed(p,a)` = D÷(a+D) sin tope; `dfS(p)` suma de niveles de edificios ÷ `LVP.rs` (mín. 1); `dfA(p)` = máx(`LVP.rm`, rebelión)/100 × `dfS`; `dfC(c)` = `rdDef` del puesto `c.from`; `rbT` con suelo `LVP.rm`; `rebWin` sin uso · `LVP.dd` = [.5]; nuevas `rm`, `rk`, `rs`, `rr`, `rc`; `advance` dispara `attack` sin umbral (`rb/LVP.rk` por segundo, enfriamiento `LVP.rc`, `p.ra`); `attack` y `cxHit` sin tirada de victoria
 - v259: `dfD(p)` se multiplica además por `1+LVP.de[4]` (1,10) si la colonia tiene luna (`p.mn`); sin luna, igual
 - v260: `lmP(p,i)` multiplicador de producción de la mina lunar (`prod` lo aplica) · `lmB(o)` anillos que resta la luna de la colonia `o` (0 sin luna o sin origen) · `dst0` = la `dst` de v241; `dst(to,o)` = `dst0` menos `lmB(o)` (mín. 1) · `need(u,o)` aplica `dst` también con `o` = 0 (Hogar)
-- `defRed(p,a)` · p.fl,p.rb,p.b · v250 (sustituida): fracción que frena la defensa a un atacante de poder `a` (por defecto `dfA(p)`): mín(`LVP.dx`, D÷(a+D)) con `dfD(p)` = máx(`dfPw(p)`, `LVP.dd[0]`×(Murallas+Torretas))×(1+`LVP.w`·Murallas+`LVP.t`·Torretas), `dfPw` = poder de `p.fl` con Armamento; `dfA(p)` poder rebelde y `dfC(c)` del contraataque (`LVP.dd`) · antes: `LVP.w·Murallas+LVP.t·Torretas` con tope `LVP.dx`
 - `RQ(p,k,tL,b=p.b)` · S.tech · p.b
 - `reqTxt(k)`
 - `repC(p,k)` · p.b
@@ -94,7 +93,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v210: `LVP.iv` (data.js, cifras de la incursión alienígena) = [segundos entre comprobaciones 21600, probabilidad .08, zonas descubiertas por punto 2, [mín 2, máx 5] de puntos, penalización de producción .3, defensa extra 4] · `prod` × `ivB(p.id,i)` (invasion.js) · `need(u)` usa `ztD(u.id−1000)` si `u.iv` · `rdDef(u)` = `⌈dist²/2⌉ + LVP.iv[5]` si `u.iv` (sin `rdGr`)
 - v215: `rdDef(u)` suma `u.dp||0` (solo los puestos piratas de poi.js tienen `dp`; en el resto, sin cambio)
 - v238: `tbFl()` lee la flota de saqueo de la colonia seleccionada (`selFl()`), no una flota global (en el código solo estuvo desde la v239)
-- v247 (revertido en v249): `shUn('s')` falso; en v249 desaparece el modelo `s` y `shUn`/`shUnT` vuelven a su forma anterior · v249: se eliminan `SUC`, `SUR`, `spT`, `spTx`, `ESM`, `supPw`, `supRk`
 
 - v258: `sbN()` · S.tech · tamaños de lote que se pueden elegir (`[1]` más los `LVP.sb` desbloqueados por el nivel de `j`) · `sbD(n)` reducción de tiempo del lote de `n` · `sbC(c,n)` coste `c` × `n` · `tSn(t,p,n)` segundos de un lote de `n` naves: `max(5, round(n·tS(t,p)·(1−sbD(n))))` (con `n`=1, `tS`) · `TDEP.j` = Flotas coordinadas (`m`) del mismo nivel
 - v263: `RQ` devuelve solo `Luna` para un edificio `lu` sin luna · `reqTxt` no les pone «Máx. nivel» y dice «Solo en colonias con luna» · `lmP` suma `LVP.lu[0]` con Mina lunar (`lv(p,'n')`) · `lmB` suma `LVP.lu[1]` con Muelle lunar (`'e'`) · `dfS` no cuenta los `lu` · `rqN(p)` = `RQN` + `LVP.lu[4]` con Laboratorio lunar (`'j'`)
@@ -115,7 +113,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v331: `lxN(p)` · p.lx · pasos de la expedición lunar hechos (0 a `LVP.lx.length`) · `lxDone(p)` ¿cadena completa? · `RQ` de un edificio `lu` con luna pero sin cadena completa devuelve «Expedición lunar» (`build` lo rechaza; las tarjetas ni se pintan)
 ## battle.js
 - v252: `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn · combate completo con poder atacante `a` y proporción `q`=A/(A+D) (`c` = causa del daño `a`/`c`): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`), daña un edificio con probabilidad `q`, bajas y escombros/luna como sigue; devuelve `{st,t,q}` (robo, texto de daño, bajas y escombros, y `q`) · `btTx(st)` texto del robo («roban X de metal…» o «no logran robar nada.») · → dfD,mem,capN
-- `btRun(p,a)` (v250, sustituida) · p.fl,R(p),p.mn · bajas de un combate de defensa con poder atacante `a` (`dfA` rebeldes, `dfC` contraataque): cada modelo de `p.fl` pierde `n·ls/100·(1−bf·Blindaje)·a/(a+D)` (azar en el redondeo; sin `ls`, `LVP.de[2]`); suma el `LVP.de[0]` del coste de lo perdido (propio y de corsarios virtuales atacantes) a `R(p)` sin pasar de `capN` y con `LVP.de[1]` forma luna (`p.mn=1`) si no la hay; devuelve el texto para el mensaje · → dfD,SH,R,capN
 
 - v259: `btRun` usa `LVP.de[p.mn?3:0]` como fracción de escombros: 45 % si la colonia ya tiene luna al empezar el combate, 30 % si no
 
@@ -126,7 +123,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `sync()` · S.cs,S.tech,S.net · p.nj,p.b · → toast
 - `newGame()` · → rng
 - `done(m)` · S.fg · exploración de zona (`m.to` ≥ 1000): con éxito añade la zona a `S.fg`, añade a `S.known`/`S.rk` lo que devuelve `fgAu` y el texto sale de `fgTx` (a cuántos planetas y puestos rivales desvela); el resto, igual · S.rk,S.known,S.fleet,S.rd,S.wr,S.cnt,S.cs,S.ev,S.tech,S.un · exploración y colonización con `n`/`pr`: tirada con `m.pr` (en exploración con éxito y `n`, `exEvt` puede añadir un evento: su texto va tras el de la exploración, en aviso e historial), se gastan todas las unidades (si falla una colonización, los recursos del convoy vuelven al origen; sin hueco de colonia vuelven los colonizadores; sin `n` = misión antigua, éxito seguro) · saqueo con flota mixta; en éxito, 12 % de desbloquear el Carguero; colonización: los recursos del convoy (`m.res`) se suman a la colonia nueva o, sin hueco, vuelven al planeta de origen (`m.o`) · misiones de vuelta (`k:'b'`) → `rcDone` (no se anotan en el historial) · saqueo (`r`), exploración y colonización (`x`) anotan su resultado con `histAdd` · → exEvt,norm,toast,rdPct,rdLoot,rdLost,rdTy,mFl,cxPlan,P,R,supDone,rcDone,histAdd
-- `supDone(m)` · (desde v240 las naves y la escolta no reaparecen: ver abajo) S.fleet,S.ev · llegada de una misión de suministros (`m.k==='s'`): 70 % llega todo y las naves vuelven; 20 % saqueo parcial (se pierde 30-70 % de la carga, cada nave 30 %); 10 % pérdida total (con escolta `m.es`, esos dos porcentajes bajan con `supRk`; la escolta vuelve siempre a `S.fleet` y el texto lo dice) · suma la carga a `R(destino)` (si el destino ya no existe, al origen o al hogar) · anota el resultado en el historial (`s`) · → toast,P,R,U,histAdd
 - `visitor()` · S.cs,S.rf,S.ev,S.tech · p.b · usa `LVP.pr` (refugiados) y `LVP.pm` (botín) por niveles de Puerto comercial · el botín ignora las tecnologías `i` (Convoyes), `h` (Mantenimiento) y `s` (Espionaje) y las de acceso a bloque (`w`, `o`, `z`, de `TGR`) al sumar niveles de tecnología, y los edificios `v` (Estación de vigilancia) y `r` (Portal al Arca) al sumar niveles de edificios · → toast,histAdd
 - `attack(p)` · S.cnt,S.ev · p.rb,p.b,p.dm,p.dc (causa `a`) · → toast,histAdd
 - `advance(now)` · próxima visita a los 15-30 min (÷ (1 + `LVP.pt` × niveles de Puerto comercial), 0,15) · S.t,S.sh,S.cs,S.net,S.tech,S.fleet,S.cnt,S.mis,S.rf,S.nv · p.nj,p.dm,p.q (obra o reparación `rep`; al acabar una reparación quita el edificio de `p.dm` y suma `S.cnt.rp`),p.b,p.rb,p.rq,p.sq · → prod,rbT,toast,startNext,nextShip,startNextR,evento,histRes,cxRun,rtRun,phTake
@@ -144,7 +140,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 - v245: `done(m)` tiene la rama `m.k==='t'` → `xfDone(m)` (transfer.js), tras la de suministros
 - v247: `advance` ya no llama a `rtRun`
-- v249: `supDone` eliminada (y la rama `m.k==='s'` de `done`); `SVB` se queda para los traslados
 
 - v258: `advance` suma `p.sq.n||1` naves a `p.fl` (y a `S.cnt.cor` si son corsarios) al terminar la nave en obra, con aviso «Lote ×N: Modelo completado»; `visitor` excluye `j` de la suma de niveles de tecnología del botín
 - v263: `visitor` no suma los niveles de edificios `lu` al botín
@@ -207,7 +202,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v238: `send(k,to,res,n)` descuenta de `selFl()` y guarda siempre `o:SP` en la misión · `sendSupply(to,o,n,res,es)` descuenta naves y escolta de `P(o).fl` · `abOpen`/`abandon` pasan las naves de la colonia (`p.fl`) al Hogar y la confirmación lo dice
 
 - v245: `abOpen`/`abandon` ignoran también la vuelta del traslado (`k:'b'`, `w:'t'`), como la de suministros; un traslado en ida hacia la colonia (`m.to`) sigue bloqueando abandonarla
-- v247: `sendSupply` eliminada
 
 - v258: `nextShip(p,t)` pasa `n` de la entrada de `p.sqq` a `p.sq` (solo si > 1) y usa `tSn` · `ship(t,n)` (n opcional, 1 por defecto; debe estar en `sbN()`) paga `sbC(SH[t].b,n)` y crea `{t,c,n?}` en `p.sq` o `p.sqq`; ocupa un solo hueco
 - v263: `research` usa `rqN(p)` en vez de `RQN` (rules.js)
@@ -252,10 +246,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - `cvSend()` · → closeM,send
 - v238: `cvOpen` toma el máximo de colonizadores de `selFl().c`
 
-## supply.js y routes.js (retirados en v247)
-- Fuera de `MODS` y borrados del repo: `SUM`, `spOs`, `spLim`, `spTake`, `spFix`, `spUpd`, `spEs`, `spOpen`, `spDraw`, `spPick`, `spSet`, `spStep`, `spSl`, `spRp`, `spSend`, `spEx`, `rtOf`, `rtP`, `rtAdd`, `rtRun`, `rtEx`, `rtTog`, `rtDel` y `sendSupply` (actions.js) ya no existen. Los textos de este índice que los mencionan (rules, engine, actions, recall, ui-views, v187-v241) son historia.
-- v249: el legado también se eliminó: `supDone`, `rcSe`, `rcSp`, `supRk`, `supPw`, `ESM`, `spT`, `spTx`, `SUC`, `SUR`, `SH.s` y `LVP.sc/sv/sr/se` ya no existen; `prep` elimina las misiones `k:'s'` y las vueltas `w:'s'` (carga y escolta vuelven al origen). Se conservan `SVB` (traslados) y los campos `S.rt`, `p.fl.s`, `S.fleet.s`.
-
 ## recall.js
 - v283: `recall` copia `cu` a la vuelta; `rcDone` la devuelve con `cuAdd`; `rcOpen` lo avisa
 - `RCM` (estado del modal: misión elegida por `to` y `end`; no se guarda)
@@ -272,7 +262,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v246: `rcDone` rama `w:'t'` devuelve también `m.res` (carga de la ida cancelada o sobrante de la vuelta de un «ida y vuelta») a `R(mOr(m))` con «; los recursos vuelven a X»; `rcOpen` dice «Los recursos vuelven a X» en los traslados con carga (en los convoyes de colonización, «del convoy»); la vuelta `b`/`w:'t'` no se puede cancelar (`rcFind` solo acepta `x`,`c`,`r`,`t`)
 - v245: `rcFind`, `rcEx` y `rcOpen` aceptan los traslados (`k:'t'`; `RCK.t` «traslado»; texto «Vuelven tus … en T»); `recall` crea la vuelta `k:'b'` con `w:'t'` copiando `n`, `f`, `o`; `rcDone` rama `w:'t'`: devuelve `m.f` a `mOr(m).fl` con aviso «La flota ha vuelto de X»
 - v247: `rcDone` rama `w:'s'` ya no suma `m.n` a `p.fl.s`: las naves de suministros se desguazan al volver (aviso) y la escolta vuelve a `mOr(m).fl`
-- v249: eliminados `rcSe`, `rcSp` y la rama `w:'s'` de `rcDone`
 - v312: `rcEx` ya no mete «· Ya está de vuelta» en el botón: lo pone en una línea amarilla bajo él
 - v298: `recall` copia `nt` a la vuelta; `rcDone` devuelve el misionero a `mOr(m).fl.m` («El misionero ha vuelto de X»); `rcOpen` y el aviso de cancelar dicen «civilización»/«misionero» si `m.nt`
 
@@ -492,7 +481,6 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 - v265: `statsTmp` añade la línea «Acelerador temporal (×N)» (icono `clock`, tiempo restante de `S.ta`) y una frase en la nota
 - v279: `statsPup()` · S.sm,S.ru · tarjeta «Títeres» (vacía sin puestos sometidos): totales por hora «Producen» (tributo ÷ `LVP.dm[2]`) y «Te dan» (`dmTr` × 3600) y desplegable «Por títere» (`statsPt`, estado `statsPo` solo de módulo) con `dmLv`/máximo (`u.rich`) y tributo por hora de cada mina; `statsBody` la añade tras `statsShips` · → dmSm,dmLv,dmTr
 - v267: `statsBody` añade `afCard()` (relics.js) entre Mejoras temporales y Naves
-- v268: `statsBody` ya no llama a `afCard` (retirada; el Archivo se abre desde la cabecera)
 
 - v283: `statsCu()` · S.cu · tarjeta «Cultura» entre Naves y Títeres
 - v288: `statsPup`: «Producen» sin el control (`dmTrL` de los niveles ÷ `LVP.dm[2]`), «Te dan» con él, y una fila por títere con control, relación (pide/tienes) y edificios
