@@ -24,11 +24,12 @@ Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='
 function evRet(k,pid,x){EVK=k;evShow(k,pid,x);return x}
 function evInn(k){const e=EVT[k];return EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}
 function evIm(k){const e=EVT[k];return `<div class=qi>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div>`}
-/* Informe de combate: ficha de un combate de defensa a partir del `r` de btRun (modal e historial) */
-function bcFicha(r){const n=v=>String(v).replace('.',','),res=o=>o.m+o.c+o.g>0?`${fmt(o.m)} de metal, ${fmt(o.c)} de cristal, ${fmt(o.g)} de gas`:'nada',
+/* Informe de combate: balance por material y daños, a partir del `r` de btRun (modal e historial) */
+function bcFicha(r){const sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v)),K=['m','c','g'],
 ls=Object.entries(r.ls||{}).map(([k,v])=>`${v} ${(v>1&&SH[k].pl?SH[k].pl:SH[k].n).toLowerCase()}`).join(', '),
-f=(a,b)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--ln)"><span class=st>${a}</span><b style="text-align:right">${b}</b></div>`;
-return `<div style="margin:8px 0;font-size:13px;color:var(--tx)">${f('Fuerza atacante',n(r.a))}${f('Tu defensa',n(r.d))}${f('Golpe recibido',`<span style="color:${semC(r.q,40,50)}">${r.q} %</span>`)}${f('Te roban',res(r.st))}${f('Edificio dañado',r.dm?B[r.dm].n:'ninguno')}${f('Tus bajas',ls||'ninguna')}${f('Bajas del atacante (en corsarios)',n(r.la))}${f('Escombros',res(r.g))}${r.mn?f('Luna','formada con los restos'):''}<div class=st style="margin-top:4px">Cuanto más supere tu defensa a la fuerza atacante, menor es el golpe, y con él el robo, el riesgo de daño y tus bajas. Por debajo del 50 % queda repelido en su mayoría.</div></div>`}
+td=(x,s='')=>`<td style="text-align:right;padding:3px 0 3px 4px;${s}">${x}</td>`,
+tr=(t,c,col)=>`<tr style="border-top:1px solid var(--ln)"><td class=st style="padding:3px 0">${t}</td>${K.map(k=>td(sg(c(k)),col?`font-weight:700;color:${semC(c(k),1,0)}`:'')).join('')}</tr>`;
+return `<div style="margin:8px 0;font-size:12px;color:var(--tx)"><table style="width:100%;border-collapse:collapse"><tr class=st><td></td>${['Metal','Cristal','Gas'].map(x=>td(x)).join('')}</tr>${tr('Te roban',k=>-r.st[k])}${tr('Naves perdidas',k=>-r.n[k])}${tr('Escombros',k=>r.g[k])}${tr('<b>Balance</b>',k=>r.g[k]-r.st[k]-r.n[k],1)}</table><div style="margin-top:6px">Naves perdidas: ${ls||'ninguna'}.<br>Edificio dañado: ${r.dm?B[r.dm].n:'ninguno'}.${r.mn?'<br>Los restos han formado una luna.':''}</div></div>`}
 function evShow(k,pid,x,r){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x,r});evNext()}
 const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));
 function evNext(){if(!S||LOG)return;const md=$('#md'),open=md.style.display==='flex',c=open&&$('#evc');
