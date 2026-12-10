@@ -34,7 +34,7 @@ for(const k in g)R(p)[k]+=g[k];
 S.ev=`${who} han visitado ${U(p.id).name} y dejan ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;histAdd('v',p.id,S.ev,0,'vis');evShow('vis',p.id,S.ev)}
 function attack(p,w){const n=U(p.id).name,a=dfA(p),D=dfD(p),b=btRun(p,a,w===0?.1:w===1?1:a/(a+D),'a');p.ra=Date.now();
 if(b.q<.5){p.rb=Math.max(LVP.rm,p.rb-3);S.cnt.rep++}
-S.ev=`Ataque separatista en ${n}${b.q<.5?' (en su mayoría repelido)':''}: ${btTx(b.st)}${b.t}`;histAdd('a',p.id,S.ev,0,'reb');evShow('reb',p.id,S.ev)}
+S.ev=`Ataque separatista en ${n}${b.q<.5?' (en su mayoría repelido)':''}: ${btTx(b.st)}${b.t}`;histAdd('a',p.id,S.ev,0,'reb',b.r);evShow('reb',p.id,S.ev,b.r)}
 function taShift(x){S.cs.forEach(p=>{for(const k of['q','rq','sq'])if(p[k])p[k].end-=x});S.mis.forEach(m=>{m.end-=x;if(m.st)m.st-=x})}
 function advance(now){const dt=Math.min((now-S.t)/1000,172800),ov=S.ta>0?Math.max(0,Math.min(now,S.ta)-(now-dt*1000))/1000:0,xt=ov*(LVP.ta[0]-1),dp=dt+xt;S.t=now;if(dt<=0)return false;gmRush(now);if(xt>0)taShift(xt*1000);if(S.sh>0&&dt<=120)S.sh=Math.max(0,S.sh-dt*1000);
 S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dp)}});

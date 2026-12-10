@@ -24,15 +24,20 @@ Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='
 function evRet(k,pid,x){EVK=k;evShow(k,pid,x);return x}
 function evInn(k){const e=EVT[k];return EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}
 function evIm(k){const e=EVT[k];return `<div class=qi>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div>`}
-function evShow(k,pid,x){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x});evNext()}
+/* Informe de combate: ficha de un combate de defensa a partir del `r` de btRun (modal e historial) */
+function bcFicha(r){const n=v=>String(v).replace('.',','),res=o=>o.m+o.c+o.g>0?`${fmt(o.m)} de metal, ${fmt(o.c)} de cristal, ${fmt(o.g)} de gas`:'nada',
+ls=Object.entries(r.ls||{}).map(([k,v])=>`${v} ${(v>1&&SH[k].pl?SH[k].pl:SH[k].n).toLowerCase()}`).join(', '),
+f=(a,b)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--ln)"><span class=st>${a}</span><b style="text-align:right">${b}</b></div>`;
+return `<div style="margin:8px 0;font-size:13px;color:var(--tx)">${f('Fuerza atacante',n(r.a))}${f('Tu defensa',n(r.d))}${f('Golpe recibido',`<span style="color:${semC(r.q,40,50)}">${r.q} %</span>`)}${f('Te roban',res(r.st))}${f('Edificio dañado',r.dm?B[r.dm].n:'ninguno')}${f('Tus bajas',ls||'ninguna')}${f('Bajas del atacante (en corsarios)',n(r.la))}${f('Escombros',res(r.g))}${r.mn?f('Luna','formada con los restos'):''}<div class=st style="margin-top:4px">Cuanto más supere tu defensa a la fuerza atacante, menor es el golpe, y con él el robo, el riesgo de daño y tus bajas. Por debajo del 50 % queda repelido en su mayoría.</div></div>`}
+function evShow(k,pid,x,r){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x,r});evNext()}
 const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));
 function evNext(){if(!S||LOG)return;const md=$('#md'),open=md.style.display==='flex',c=open&&$('#evc');
 if(c){if(c.dataset.k==='rf'){const t=$('#evt');if(!S.rf)closeM();else if(t)t.textContent=evLeft()}return}
 if(open)return;
 const f=S.rf;if(f&&f.exp>Date.now()&&P(f.pid)){const r=P(f.pid);evOpen('rf',f.pid,`Aceptarlos cuesta ${f.c.m} de metal, ${f.c.c} de cristal y ${f.c.g} de gas, pero reduce la rebelión del planeta (−${LVP.rg[0]}% ahora${r.rb0>0?' y −'+LVP.rg[1]+'% de forma permanente en su base':''}). Si no respondes, se marchan: <span id=evt>${evLeft()}</span>.`);return}
-const e=EVQ.shift();if(e)evOpen(e.k,e.pid,e.x)}
-function evOpen(k,pid,x){const e=EVT[k],rf=k==='rf',m=$('#md');m.style.display='flex';
-m.innerHTML=`<div class="card${rf?' evx':''}" id=evc data-k=${k} style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div><b style="font-size:18px">${e.t}</b>${pid!=null&&U(pid)?`<div class=st>${U(pid).name}</div>`:''}<p style="font-style:italic">${e.l}</p><p style="color:var(--tx)">${x}</p>${rf?`<div class=row><button class=go onclick="evRf(1)">Aceptar</button><button class=go style="background:#ff8a8a" onclick="evRf(0)">Rechazar</button></div>`:`<button class=go onclick="evOk()">Entendido</button>`}</div>`}
+const e=EVQ.shift();if(e)evOpen(e.k,e.pid,e.x,e.r)}
+function evOpen(k,pid,x,r){const e=EVT[k],rf=k==='rf',m=$('#md');m.style.display='flex';
+m.innerHTML=`<div class="card${rf?' evx':''}" id=evc data-k=${k} style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${EVI.has(k)?`<div class="ic im"><img src="img/events/${k}.webp" alt=""></div>`:`<div class=ic>${gly(e.g)}</div>`}</div><b style="font-size:18px">${e.t}</b>${pid!=null&&U(pid)?`<div class=st>${U(pid).name}</div>`:''}<p style="font-style:italic">${e.l}</p><p style="color:var(--tx)">${x}</p>${r?bcFicha(r):''}${rf?`<div class=row><button class=go onclick="evRf(1)">Aceptar</button><button class=go style="background:#ff8a8a" onclick="evRf(0)">Rechazar</button></div>`:`<button class=go onclick="evOk()">Entendido</button>`}</div>`}
 function evOk(){closeM();evNext()}
 function evRf(a){closeM();refugee(a)}
 setInterval(evNext,1000);

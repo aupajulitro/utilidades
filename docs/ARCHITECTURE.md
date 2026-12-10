@@ -146,6 +146,8 @@ Comercio por misión (`barter.js`, fila 20b, entre `trade` y `objectives` en `MO
 
 Retos semanales: `objectives.js` suma `WCD`, `WCB`, `WC`, `wcAmt`, `wcReady`, `wcGen`, `wcChk`, `wcNew`, `claimWc`, `wcRow`, `wcCard` y reutiliza `DC`, `dcV`, `dcP` (todo solo en ejecución); `storage`→`DC` en `prep` para `S.wc`; `godmode`→`wcChk`, `wcNew`, `dcV` (solo en ejecución). Sin cambios en rules.js ni data.js.
 
+Informe de combate: `battle` devuelve los datos, `engine` y `counter` los pasan a `histAdd`/`evShow`, `evcard`→`bcFicha` (también la usa `history`) y `storage`→`B`, `SH` en `bcOk` (solo en ejecución).
+
 ## Convenciones técnicas que no se pueden romper
 - Cientos de `onclick="fn(...)"` inline → toda función llamada desde HTML debe ser **global** (declaración top-level). Nada de ES modules ni `type="module"`.
 - Nombres top-level únicos en todo el juego (comparten ámbito).
