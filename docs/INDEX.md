@@ -556,6 +556,12 @@ Solo genera HTML; no muta S.
 ## totop.js
 - `ttOk()` · devuelve siempre true (el botón sale en todas las vistas) · `ttUp()` sube `#app` al inicio con scroll suave · `ttRef()` muestra u oculta `#tt` (scroll de `#app` > 300, `ttOk`, sin modal abierta); la llama el `scroll` de `#app` y un `setInterval` de 400 ms · botón `#tt` creado al cargar en `<body>`; solo lectura, nada se guarda
 
+## swipe.js
+- Deslizar a los lados (solo táctil) cambia a la sub-pestaña vecina en Puerto, Mercado e Imperio, sin dar la vuelta en los extremos; nada se guarda
+- `SWT` (inicio del gesto) · `swOn()` · V · ¿sección con sub-pestañas? · `swBusy()` ¿modal, mapa, colonia o árbol abiertos? · `swHScroll(el)` ¿zona con scroll horizontal propio?
+- `swDn(e)` anota el gesto (un dedo, dentro de `#app`, no en inputs ni a menos de 24 px del borde) · `swUp(e)` si es horizontal (≥ 60 px, el doble que en vertical, ≤ 700 ms) pulsa el botón `subGo` o `bzTab` vecino
+- (arranque) listeners `touchstart`, `touchend` y `touchcancel` en `document`
+
 ## render.js
 - `render()` · guarda `#app.scrollTop` antes de repintar y lo restaura al final (el scroll no se mueve solo) · pantalla de login: código escapado con `escH` (máx. 40), aviso `cdHint`/`cdWeak` y botón `cdGen` · S.cs · p.nj · cabecera (el icono de red va sin texto): `v${BUILD}` junto al estado de guardado · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,selPlanet,openBk,openObj,openGuide,gdNew,load,logout,view,arkIc
 - `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
