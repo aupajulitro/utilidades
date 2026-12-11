@@ -1,8 +1,8 @@
-:root{--sat:env(safe-area-inset-top,0px);--bg:#0d1523;--pn:#16213a;--ln:#2a3b5e;--tx:#e8eefb;--mu:#93a4c4;--m:#e8a86a;--c:#76d6f2;--g:#b9a2ff;--ok:#5be3b0}
+:root{--sat:env(safe-area-inset-top,0px);--sab:calc(env(safe-area-inset-bottom,0px)*.4);--bg:#0d1523;--pn:#16213a;--ln:#2a3b5e;--tx:#e8eefb;--mu:#93a4c4;--m:#e8a86a;--c:#76d6f2;--g:#b9a2ff;--ok:#5be3b0}
 *{box-sizing:border-box}
 body{margin:0;color:var(--tx);font:15px/1.4 system-ui,sans-serif;background:var(--bg);
 background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 120px 90px,#fff6,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#fff9,transparent);background-size:240px 200px;background-attachment:fixed;
-padding:0 0 calc(76px + env(safe-area-inset-bottom))}
+padding:0 0 calc(76px + var(--sab))}
 body::before{content:'';position:fixed;top:-200px;left:0;right:0;height:calc(var(--sat) + 200px);background:var(--bg);z-index:5}
 .hd{position:sticky;top:var(--sat);z-index:4;background:var(--bg);padding:4px 0 2px}
 .top{padding-top:var(--sat)}
@@ -29,7 +29,7 @@ h1{font-size:20px;margin:0}
 button{font:inherit;cursor:pointer}
 .card button,.go{width:100%;background:var(--ok);color:#06231a;border:0;border-radius:8px;padding:10px;font-weight:600}
 button:disabled{background:#26344f!important;color:var(--mu)!important;cursor:default}
-html{touch-action:manipulation}nav{z-index:10;touch-action:manipulation;position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a111d;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+html{touch-action:manipulation}nav{z-index:10;touch-action:manipulation;position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a111d;border-top:1px solid var(--ln);padding-bottom:var(--sab)}
 nav button{flex:1;background:none;border:0;color:var(--mu);padding:14px 0;font-size:11px}
 nav button:disabled{background:none!important;opacity:.35}
 nav button.on{color:var(--ok);font-weight:700}
@@ -112,7 +112,7 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 html.sc,html.sc body{height:100%;overflow:hidden}
 html.sc body{padding:0}
 /* v349: #app ocupa todo el ancho y centra su contenido (616 px) con el relleno: Safari de iPad recorta lo position:fixed que lleva dentro (el menú) al ancho del contenedor */
-html.sc #app{position:fixed;top:0;bottom:0;left:0;right:0;max-width:none;margin:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 max(12px,calc(50% - 308px)) calc(76px + env(safe-area-inset-bottom))}
+html.sc #app{position:fixed;top:0;bottom:0;left:0;right:0;max-width:none;margin:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 max(12px,calc(50% - 308px)) calc(76px + var(--sab))}
 nav{padding-left:max(0px,calc(50% - 320px));padding-right:max(0px,calc(50% - 320px))}
 html.sc #app::before{content:'';display:block;height:12px}
 html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
@@ -154,5 +154,5 @@ html.inv #mpo .mpf button,html.inv #mpo .mpz button{background:#291621e6}
 .tab[data-pid="0"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hl{animation:hl 1.6s ease-out}@keyframes hl{0%,60%{box-shadow:0 0 0 3px #f2c94c,0 0 14px #f2c94c}100%{box-shadow:0 0 0 0 #f2c94c00}}
 /* Botón flotante para subir (totop.js) */
-#tt{position:fixed;right:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#0a111dee;color:var(--tx);font-size:18px;display:none;align-items:center;justify-content:center;padding:0}
+#tt{position:fixed;right:14px;bottom:calc(68px + var(--sab));z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#0a111dee;color:var(--tx);font-size:18px;display:none;align-items:center;justify-content:center;padding:0}
 #tt.on{display:flex}
