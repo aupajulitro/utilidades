@@ -552,9 +552,9 @@ Solo genera HTML; no muta S.
 - `msSq(m)` casilla de cancelar (roja si es x, c, r, t o q y no `rcOff`; si no, «Ya está de vuelta») · `missionsView()` · S.mis · fichas de Puerto → Misiones en curso por llegada
 - `tradeView(p)` `bzTabs()` más `bzView(p)` o `tcView(p)` según `SUBK`
 - `shipView(p)` cola de naves y una ficha por modelo de `SH` (salta `s`) con «Disponibles» de `p.fl`, coste y tiempo del lote (`sqN`, `sbC`, `tSn`), `sqBar`, `dsEx` y `cuCh`
-- `portView(p,ev)` botón «Abrir mapa», avisos y sub-pestañas f Astillero (`shipView`), c Lugares (`pgView`), m Misiones en curso
+- `portView(p,ev)` avisos y sub-pestañas f Astillero (`shipView`), c Lugares (`pgView`), m Misiones en curso
 - `empireView(p)` sub-pestañas s Producciones, f Flota, h Eventos (`histView`) y q Colas (`queueView`, con `tabVis('q')`); s y f con `statsView`
-- `view(p)` · pestañas b, i, p, k, e; vacía `LBA`, `CMA`, `PGA`, `HVA` al salir · Colonia: «Ver colonia» + El Arca o «Abandonar colonia», `ztLn`, cola de obras, aviso de tormenta y edificios (con luna, acordeones Planeta y Luna: `lxCard` con la expedición incompleta; completa, `lpCard` y los edificios lunares) · un edificio dañado lleva `lvBar` y, abajo, Reparar, Cancelar o Cancelar + `rpAcc` (sin `dbEx`) · Laboratorio: botón del árbol, cola y `lbAcc` por bloque
+- `view(p)` · pestañas b, i, p, k, e; vacía `LBA`, `CMA`, `PGA`, `HVA` al salir · Colonia: «Ver colonia» + El Arca o «Abandonar colonia», `ztLn`, cola de obras, aviso de tormenta y edificios (con luna, acordeones Planeta y Luna: `lxCard` con la expedición incompleta; completa, `lpCard` y los edificios lunares) · un edificio dañado lleva `lvBar` y, abajo, Reparar, Cancelar o Cancelar + `rpAcc` (sin `dbEx`) · Laboratorio: cola y `lbAcc` por bloque
 
 ## guide.js
 - `GD` (página abierta, -1 = índice; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
@@ -585,6 +585,7 @@ Solo genera HTML; no muta S.
 - `render()` pinta `gly('moon')` en la cabecera, a la derecha de `arkIc(p)`, si `p.mn`; `view` ya no pinta la línea «Esta colonia tiene una luna» de Colonia (ui-views.js)
 - `render()` pinta siempre el icono `errand` a la derecha de la medalla de recompensas (`#eri`, `erIc`): apagado sin encargo; con `erOn()`, en color y con punto pulsante (`data-on`); `tick` repinta la cabecera cuando cambia
 - `render()` pinta entre la medalla de recompensas y el 📖 el icono `relic` con `onclick="afOpen()"` (relics.js; sin contador; con un punto `#afd` si hay piezas en `S.afn`)
+- `hdB(ok,ic,f,w,lb)` icono de cabecera que abre `f` o, apagado, avisa con `w` · `render()` pinta antes de la medalla los iconos `map` (`mpOpen`; exige `tabAct('p')`) y `tree` (`trOpen`; exige `tabAct('i',p)`) y, en la medalla, el punto `#obd` que `tick` muestra si `obReady()` · → tabAct,mpOpen,trOpen,obReady
 - `render()` pinta tras el Archivo el icono `culture` (`cuOpen`; con punto `#cud`) y el icono `govern` (`plHub`) · `tick` muestra `#cud` si `cuWhy()` está vacío (hay saldo y ninguna misión de cultura en camino) · → cuWhy
 - `tick` recorre `[data-rc]` (casillas y botones de `rcSt`, levels.js) y pone su estilo verde o gris según `afford(R(p),coste)` y la cultura (`data-rcu`)
 - `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`

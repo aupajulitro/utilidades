@@ -46,9 +46,8 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);backg
 .ind{display:inline-flex;gap:2px;margin-left:4px}.ind i{font-style:normal;font-size:14px;line-height:1;opacity:.3}.ind i.on{opacity:1;color:var(--ok)}
 .tip{display:none}.tip.show{display:block}
 .info{color:var(--mu);border:1px solid var(--ln);border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;font-size:12px;margin-left:8px;cursor:pointer}
-.obn{color:var(--ok);font-weight:700;font-size:13px;animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+@keyframes pl{50%{opacity:.35}}
 /* Cabecera estrecha: el aviso de recompensa va en dos líneas para dejar sitio a la cultura */
-@media (max-width:480px){.obn{max-width:92px;line-height:1.1;text-align:right}}
 .card button.tab{width:auto;background:var(--pn);color:var(--tx);border:1px solid var(--ln);padding:6px 12px;font-weight:400}.card button.tab.on{border-color:var(--ok)}
 .ms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ms .ch{background:var(--pn);padding:4px 8px}
 .ic{width:46px;height:46px;border-radius:12px;background:var(--bg);border:1px solid var(--ln);display:grid;place-items:center;flex:none;color:var(--ok)}
