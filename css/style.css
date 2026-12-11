@@ -99,6 +99,16 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 /* Guía (guide.js): puntito de «nueva» junto al 📖 (hasta que se abre una vez) y negrita clara en el texto */
 .gdd{position:absolute;top:-1px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:1px solid var(--bg);animation:pl 1.4s ease-in-out infinite}
 .gd b{color:var(--tx)}
+.gdh{display:block;font-size:18px;margin:2px 0 10px;padding-right:30px}
+.gdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.card button.gdt,.card button.gdf{background:var(--bg);color:var(--tx);border:1px solid var(--ln);font-weight:400}
+.card button.gdt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px;font-size:12px;min-width:0}
+.card button.gdf{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:6px}.gdf small{display:block;color:var(--mu)}
+.card button.gdbk{width:auto;background:none;color:var(--ok);padding:2px 0 8px}
+.gdk{border-top:1px solid var(--ln);padding:10px 0}.gdkh{display:flex;align-items:center;gap:8px}.gdkh b{font-size:15px}
+.card p.gds{color:var(--tx);font-size:14px;margin:4px 0 6px}
+.gdk summary{color:var(--ok);font-size:13px;cursor:pointer;padding:4px 0}
+.gdk ul{margin:6px 0;padding-left:18px;color:var(--mu);font-size:13px}.gdk li{margin-bottom:6px}
 /* Scroll propio (scroll.js, SCON=1): #app es lo único que se desplaza; el documento queda fijo y nada se ve bajo la hora. Sin la clase `sc` en <html>, todo queda como antes. */
 html.sc,html.sc body{height:100%;overflow:hidden}
 html.sc body{padding:0}
