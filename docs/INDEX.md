@@ -384,7 +384,8 @@ Panel de Imperio, solo lectura (la excepción es el cambio de colonia de `statsG
 - `EVT` añade `res` y `aba` (restos de batalla y puesto abandonado, textos a aprobar; sus imágenes `img/events/res.webp` y `aba.webp` son nuevas) · `evInn(k)` devuelve solo el interior de la imagen del tipo (imagen o icono `GLY`, sin el `.qi` de `evIm`), para envolverlo con `prg` (la usa `poCard`)
 - `EVT` añade `ivw` (modal de victoria de la incursión, «Incursión aplastada», texto de ambientación nuevo, a aprobar; su imagen `img/events/ivw.webp` es nueva); el subtipo `ivw` lo admite `hk()` de history.js
 - `card` admite un 16.º parámetro `xc` (HTML de chips extra tras los materiales)
-
+
+
 - `EVT` añade `er` (encargo de un vasallo; modal sin ✕, como los refugiados, con Cumplir a todo el ancho y, en una sola fila debajo, Decidir luego y Rechazar; su imagen `img/events/er.webp` es nueva) · `evNext` abre el encargo pendiente tras los refugiados (`erOpen`) (salvo que esté pospuesto, `ERP`) y lo repinta o cierra cada segundo (`erUpd`) · `evOpen` pone la clase `evx` también en `er`
 ## fog.js
 - `FGON` (1; 0 apaga la niebla) · `FGG` (zonas; caché por `MPM` y nº de planetas) · `FGV` (zonas desveladas; caché por contenido de `S.fg`, `S.known`, `S.rk` y colonias); no se guardan
@@ -558,10 +559,13 @@ Solo genera HTML; no muta S.
 - `view(p)` · pestañas b, i, p, k, e; vacía `LBA`, `CMA`, `PGA`, `HVA` al salir · Colonia: «Ver colonia» + El Arca o «Abandonar colonia», `ztLn`, `plBar`, `gvBar`, cola de obras, aviso de tormenta y edificios (con luna, acordeones Planeta y Luna: `lxCard` con la expedición incompleta; completa, `lpCard` y los edificios lunares) · un edificio dañado lleva `lvBar` y, abajo, Reparar, Cancelar o Cancelar + `rpAcc` (sin `dbEx`) · Laboratorio: botón del árbol, cola y `lbAcc` por bloque
 
 ## guide.js
-- `GD` (página abierta; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla (por si falta un icono) · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
-- `GUIDE` · las páginas `{t,v,b,g?}`: título, visual (función que devuelve HTML con `bic`, `tic`, `sic`, `planet`), texto y botón opcional `g` = `{l,v,s?}` (ir a la pestaña `v`, sub-pestaña `s`) o `{l,f}` (código a ejecutar); textos cualitativos, sin cifras de reglas · → bic,tic,sic,planet,RN
-- `openGuide()` · localStorage setItem:je_guide · modal sobre `#md` (tarjeta `#gdc` con `#gdb` dentro, para no borrar la ✕ común), quita el puntito `#gdd` · → gdDraw · `gdDraw()` · pinta la página `GD`: título, visual, texto, botón «Ir a…» (deshabilitado «· aún no disponible aquí» si `tabAct` dice que esa sección no está activa en la colonia), Anterior / Siguiente (en la última, «¡A jugar!»), puntos y Cerrar · → tabAct,P
-- `gdTo(i)` · `gdStep(d)` · cambian de página · `gdGo(v,s)` · cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('m')` o `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
+- `GD` (página abierta, -1 = índice; no se guarda) · `gdNew()` · localStorage getItem:je_guide · ¿no se ha abierto nunca la guía? (la usa `render` para el puntito) · `gdSf(f)` ejecuta `f` y devuelve '' si falla · helpers de dibujo `gdSq`, `gdLg`, `gdRow`, `gdIc`
+- `GUIDE` · temas `{i,k,t,v,b,g?}`: icono, nombre corto del índice, título, visual, bloques `[icono,título,esencial,detalle,visual?]` y botón `g` = `{l,v,s?}` o `{l,f}`; textos cualitativos, sin cifras de reglas · → bic,tic,sic,planet,gly,RN,TGR,ZT
+- `gdLi(h)` pone cada frase del detalle como elemento de lista · `gdNm(s)` texto sin etiquetas ni tildes, en minúsculas
+- `openGuide()` · localStorage setItem:je_guide · modal sobre `#md` (`#gdc` con `#gdb`), abre el índice y quita el puntito `#gdd`
+- `gdIdx()` cuadrícula de temas · `gdHome()` índice con buscador · `gdFind(q)` bloques que contienen todas las palabras (primero los que coinciden en título), en `#gdr`
+- `gdDraw()` · índice o tema `GD`: visual, bloques con «Saber más», botón «Ir a…» (deshabilitado si `tabAct`, o `tabVis` en Mercado, dice que no está disponible), Índice, Anterior / Siguiente y Cerrar
+- `gdTo(i,j)` cambia de tema; con `j` abre y resalta ese bloque · `gdStep(d)` · `gdGo(v,s)` cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('m')` o `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo`: `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0`
