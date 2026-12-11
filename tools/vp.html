@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- TEMPORAL: página de pruebas del hueco inferior en la app instalada del iPhone. Borrar tras el diagnóstico. Variantes por ?v=a|c|d|e -->
+<script>
+const v=(location.search.match(/v=(\w)/)||[])[1]||'a';
+const V={a:['black-translucent',1,0],c:['default',1,0],d:['black-translucent',1,1],e:['black-translucent',0,0]}[v]||['black-translucent',1,0];
+document.write('<meta name="viewport" content="width=device-width,initial-scale=1'+(V[1]?',viewport-fit=cover':'')+'">'
++'<meta name="apple-mobile-web-app-capable" content="yes">'
++'<meta name="apple-mobile-web-app-status-bar-style" content="'+V[0]+'">'
++'<meta name="apple-mobile-web-app-title" content="Test '+v+'">'
++'<link rel="apple-touch-icon" href="../img/app/icon-180.png">'
++(V[2]?'<link rel="manifest" href="vp.webmanifest">':''));
+</script>
+<title>Test</title>
+<style>
+html,body{margin:0;height:100%;background:#0d1523;color:#fff;font:13px/1.4 monospace}
+#i{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);background:#000c;border:1px solid #e8a86a;border-radius:8px;padding:8px;white-space:pre-wrap}
+#b{position:fixed;left:0;right:0;bottom:0;height:44px;background:#f0f;color:#000;display:flex;align-items:center;justify-content:center;font-weight:700}
+#l{position:fixed;left:0;top:0;width:6px;height:100%;background:#0ff}
+#p{position:fixed;left:0;top:-9999px;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) 0}
+</style></head><body>
+<div id="l"></div><div id="p"></div><div id="i"></div><div id="b">bottom:0 (franja magenta)</div>
+<script>
+const i=document.getElementById('i'),p=document.getElementById('p');
+function up(){const c=getComputedStyle(p),b=document.getElementById('b').getBoundingClientRect();
+i.textContent='variante: '+v+'\nstandalone: '+navigator.standalone+'\ninnerH: '+innerHeight+'  innerW: '+innerWidth+'\nscreen: '+screen.width+'x'+screen.height+'\nsafe top: '+c.paddingTop+'  bottom: '+c.paddingBottom+'\nfranja magenta: bottom '+Math.round(b.bottom)}
+up();setInterval(up,1000);addEventListener('resize',up)
+</script></body></html>
