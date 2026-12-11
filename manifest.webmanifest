@@ -1,0 +1,15 @@
+{
+  "name": "Colonias Estelares",
+  "short_name": "Colonias",
+  "lang": "es",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111c31",
+  "theme_color": "#111c31",
+  "icons": [
+    {"src": "img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

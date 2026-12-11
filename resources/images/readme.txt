@@ -204,3 +204,13 @@ Prompt de estilo común: flat vector icon, single centered object, soft light fr
 
 Id	Nombre	Motivo
 blackmarket	Contrabando	A shadowy cargo crate half-open on a dim dock, with a hooded smuggler silhouette and a faint amber lantern glow
+
+
+ICONO DE LA APP · img/app
+
+Prompt de estilo común (en inglés):
+
+Flat vector app icon, a single centered object, soft light from the top left, palette of navy blue, steel blue and amber (#e8a86a) with touches of cyan, solid background #111c31, no text, no border, no rounded corners, no transparency, full-bleed square 1:1, bold simple shapes that stay readable at 60 px.
+
+Id	Nombre	Motivo (se añade al prompt)
+icon	Icono de la app (nueva)	A ringed planet in steel blue with an amber ring, a tiny cyan-lit colony dome on its surface and a small ship orbiting along the ring, centered with generous margin
