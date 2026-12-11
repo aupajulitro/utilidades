@@ -143,7 +143,7 @@ ivp	Punto de incursión	a spiky alien beacon crystal pulsing with red light, flo
 res	Restos de batalla	Drifting wrecks of broken warship hulls and scrap in space
 aba	Puesto abandonado	A dark abandoned outpost station with unlit windows
 ivw Victoria en invasion   
-
+er	Encargo de un vasallo	a small envoy figure holding a sealed amber scroll in front of a tiny outpost banner
 
 
 LUNA  images/moon (128×128 .webp, nombre = id)
