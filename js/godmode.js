@@ -29,10 +29,13 @@ async function gmEnter(){const a=$('#gmp1');if(!a||!GMH||!a.value)return;
 try{const h=await gmDer(a.value,gmUn(GMH.s),GMH.i);if(h!==GMH.h){a.value='';return gmMsg('Contraseña incorrecta')}GMU=1;GMH=null;gmDraw()}catch(e){gmMsg('No se pudo comprobar la contraseña')}}
 function gmDraw(){if(!S)return;const net=S.cs.some(p=>p.nj);
 gmBody(`<b>Modo dios</b><p class=st>Solo para pruebas: lo que hagas se guarda en la partida. Los interruptores se apagan al recargar.</p>${GMO.map(([k,n])=>`<div class=row style="margin:8px 0"><span>${n}</span><button class="tab${GMS[k]?' on':''}" onclick="gmTog('${k}')">${GMS[k]?'Activado':'Desactivado'}</button></div>`).join('')}
-<p class=st style="margin-top:12px">Forzar un suceso (en la colonia seleccionada; salen al cerrar esta ventana)</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${GME.map(([k,n])=>`<button style="${GMG}" onclick="gmEv('${k}')">${n}</button>`).join('')}</div>
+<p class=st style="margin-top:12px">Colonia donde se fuerzan los sucesos</p><div style="display:flex;flex-wrap:wrap;gap:6px">${S.cs.map(c=>`<button class="tab${c.id===SP?' on':''}" onclick="gmSel(${c.id})">${U(c.id).name}</button>`).join('')}</div>
+<p class=st style="margin-top:12px">Forzar un suceso (en la colonia elegida; salen al cerrar esta ventana)</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${GME.map(([k,n])=>`<button style="${GMG}" onclick="gmEv('${k}')">${n}</button>`).join('')}</div>
 ${net?`<p class=st style="margin-top:12px">Sumar a la red (metal, cristal y gas, cada uno)</p><div class=btr>${[[1e5,'+100 k'],[1e6,'+1 M'],[1e7,'+10 M']].map(([n,t])=>`<button style="${GMG}" onclick="gmNet(${n})">${t}</button>`).join('')}</div>`:'<p class=st style="margin-top:12px">Esta partida no tiene colonias en red.</p>'}
 <p class=st style="margin-top:12px">Zonas descubiertas</p><button style="${GMG};width:100%" onclick="gmHideAsk()">Ocultar zonas sin colonia</button>
 <p class=st id=gmn style="min-height:16px;color:#6fcf97"></p><div class=btr><button style="${GMG}" onclick="gmOff()">Apagar todo</button><button class=go style="background:#e8a86a" onclick="closeM()">Cerrar</button></div>`)}
+/* Elegir colonia: cambia la colonia seleccionada del juego (selPlanet) y repinta la ventana conservando su scroll */
+function gmSel(id){if(!GMU||!S||!S.cs.some(c=>c.id===id))return;const y=($('#gmc')||{}).scrollTop||0;selPlanet(id);gmDraw();const c=$('#gmc');if(c)c.scrollTop=y}
 /* Materiales infinitos: se mantienen los recursos en GMB; al apagar, lo inflado se recorta a la capacidad */
 function gmTop(){S.cs.forEach(p=>{const r=R(p);for(const k of'mcg')if(r[k]<GMB)r[k]=GMB})}
 function gmClamp(){S.cs.forEach(p=>{const r=R(p);for(const k of'mcg')if(r[k]>=GMB/2)r[k]=Math.min(r[k],capN(p,k))})}

@@ -128,7 +128,7 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 .btr{display:flex;gap:8px;margin-bottom:8px}.btr>*{flex:1 1 0;min-width:0;margin:0!important}.btr button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Modal de refugiados (evcard.js): sin ✕, hay que decidir */
 #md .evx>.mxw{display:none}
-.erb{display:flex;flex-direction:column;gap:4px;margin-top:12px}.erb .st{margin:0 0 10px;text-align:center;line-height:1.3}.erb button:last-of-type+.st{margin-bottom:0}
+.erb{display:flex;flex-direction:column;gap:8px;margin-top:12px}.erl{display:flex;gap:8px}.erl button{flex:1;min-width:0}
 /* Historial de Imperio → Eventos (history.js, v208): miniatura a la izquierda y texto a la derecha */
 .hv{display:flex;gap:10px;align-items:flex-start}.hv>div:last-child{min-width:0}
 /* Fichas de puesto rival (raidbar.js): el progreso del planeta es redondo */
