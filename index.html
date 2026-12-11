@@ -9,25 +9,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/app/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
-<script>const BUILD=372;document.write('<link rel="stylesheet" href="css/style.css?v='+BUILD+'">')</script></head><body>
+<script>const BUILD=373;document.write('<link rel="stylesheet" href="css/style.css?v='+BUILD+'">')</script></head><body>
 <div id="toast"></div><div id="md" style="display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:center;justify-content:center;padding:16px"></div><div id="app"></div>
 <script>const MODS=['util','state','data','rules','engine','events','counter','battle','actions','dismantle','demolish','convoy','recall','transfer','expedition','storage','session','godmode','raids','diplomacy','dominion','errands','trade','barter','objectives','history','stats','ark','confirm','info','icons','ui-art','ui-core','evcard','fog','zones','invasion','map','moon','city','tree','levels','techgroups','shipq','raidbar','colbar','poi','places','relics','policy','staff','ui-views','guide','scroll','totop','swipe','render','main'];MODS.forEach(m=>document.write('<script src="js/'+m+'.js?v='+BUILD+'"><\/script>'))</script>
 <script>/* Botón ✕ de cierre arriba a la derecha en toda modal de #md: se antepone a la primera .card cada vez que cambia el contenido */
-new MutationObserver(()=>{const c=document.querySelector('#md>.card');if(c&&!c.querySelector(':scope>.mxw')){const w=document.createElement('div');w.className='mxw';w.innerHTML='<button class=mx type=button aria-label=Cerrar onclick="closeM()">✕</button>';c.prepend(w)}}).observe(document.getElementById('md'),{childList:true})</script><script>/* TEMPORAL v372: prueba de variantes de viewport para depurar el hueco inferior en la app instalada. Borrar tras el diagnóstico. */
-(function(){const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:38%;transform:translateY(-50%);z-index:99;background:#000d;color:#fff;font:12px/1.35 monospace;padding:8px;border:1px solid #e8a86a;border-radius:8px;pointer-events:none;white-space:pre-wrap';document.body.appendChild(d);
-const H=document.documentElement,vp=document.querySelector('meta[name=viewport]'),sb=document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]'),V0=vp.content,S0=sb.content,rs=[];
-const rd=()=>innerHeight+' (vv '+Math.round(visualViewport?visualViewport.height:0)+', clientH '+H.clientHeight+')';
-const vr=[['base',()=>{},()=>{}],
-['sin maximum-scale',()=>{vp.content='width=device-width,initial-scale=1,viewport-fit=cover'},()=>{vp.content=V0}],
-['viewport-fit=auto',()=>{vp.content='width=device-width,initial-scale=1'},()=>{vp.content=V0}],
-['sin clase sc',()=>{H.classList.remove('sc')},()=>{H.classList.add('sc')}],
-['barra: black',()=>{sb.content='black'},()=>{sb.content=S0}],
-['barra: default',()=>{sb.content='default'},()=>{sb.content=S0}]];
-const w=ms=>new Promise(r=>setTimeout(r,ms));
-function show(extra){d.textContent='standalone: '+navigator.standalone+'  screen: '+screen.width+'x'+screen.height+'\nsafe top/bottom: '+tb+'\n'+rs.join('\n')+(extra||'')}
-const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) 0';document.body.appendChild(pr);let tb='';
-(async()=>{await w(1500);tb=getComputedStyle(pr).paddingTop+' / '+getComputedStyle(pr).paddingBottom;show('\n(probando…)');
-for(const [n,f,u] of vr){f();await w(900);rs.push(n+': '+rd());show('\n(probando…)');u();await w(300)}
-show('\nfin')})()})()</script>
-
-</body></html>
+new MutationObserver(()=>{const c=document.querySelector('#md>.card');if(c&&!c.querySelector(':scope>.mxw')){const w=document.createElement('div');w.className='mxw';w.innerHTML='<button class=mx type=button aria-label=Cerrar onclick="closeM()">✕</button>';c.prepend(w)}}).observe(document.getElementById('md'),{childList:true})</script></body></html>
