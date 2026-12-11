@@ -47,7 +47,7 @@ if(k==='dc'){dcChk();if(!S.dc.ch.length)return gmNote('Hoy no hay desafíos posi
 if(k==='dn'){if(!dcNew())return gmNote('No hay desafíos posibles ahora');gmNote('Desafíos nuevos: míralos en Objetivos');return change()}
 if(k==='wc'){wcChk();if(!S.wc.ch.length)return gmNote('Esta semana no hay retos posibles');S.wc.ch.forEach(e=>{e.b=Math.min(e.b,dcV(e.k)-e.m)});gmNote('Retos completados: reclámalos en Objetivos');return change()}
 if(k==='wn'){if(!wcNew())return gmNote('No hay retos posibles ahora');gmNote('Retos nuevos: míralos en Objetivos');return change()}
-if(k==='er'){if(S.er)return gmNote('Ya hay un encargo pendiente');if(!erNew(Date.now(),1))return gmNote('No hay vasallos con la relación por debajo de buena');gmNote('Encargo lanzado: sale al cerrar esta ventana');return change()}
+if(k==='er'){if(S.er&&S.er.p)return gmNote('Ya hay un encargo pendiente');if(!erNew(Date.now()))return gmNote('No hay vasallos con la relación por debajo de buena');gmNote('Encargo lanzado: sale al cerrar esta ventana');return change()}
 if(k==='sa'){const n=dmAdv(12);if(!n)return gmNote('No tienes puestos títere');gmNote('Títeres adelantados 12 h: '+n);return change()}
 if(k==='sm'||k==='av'||k==='nt'){const n=dmForce(k);if(!n)return gmNote(k==='sm'?'No hay puestos explorados al alcance de tus zonas':k==='nt'?'No hay planetas explorados sin colonizar en zonas dominadas':'No hay zonas descubiertas donde construir');gmNote((k==='sm'?'Sometido: ':k==='nt'?'Civilizado: ':'Puesto de avanzada en ')+n);return change()}
 if(k==='vis'||k==='rf')visitor(k);else if(k==='re0'||k==='re1')attack(P(SP),+k[2]);else if(k==='cx0'||k==='cx1')cxHit({from:S.ru[Math.floor(Math.random()*S.ru.length)].id,n:3},+k[2]);
