@@ -42,7 +42,8 @@ outpost:'<path d="M12 21V3"/><path d="M12 4h6l-1.8 2.5L18 9h-6"/><path d="M5 21h
 native:'<path d="M2 21h20"/><path d="M12 3L4.5 21M12 3l7.5 18"/><path d="M12 3V1.5M9.5 21l2.5-6 2.5 6"/>',
 native:'<path d="M2 21h20"/><path d="M12 3L4.5 21M12 3l7.5 18"/><path d="M12 3V1.5M9.5 21l2.5-6 2.5 6"/>',
 puppet:'<path d="M7 2h10M10 2l1.5 5.5M14 2l-1.5 5.5"/><circle cx="12" cy="9.5" r="2.2"/><path d="M12 11.7V16M8 13.5l4-1.5 4 1.5M10 21l2-5 2 5"/>',
-culture:'<path d="M3 9l9-6 9 6z"/><path d="M6 12v6M10 12v6M14 12v6M18 12v6M3 21h18"/>'};
+culture:'<path d="M3 9l9-6 9 6z"/><path d="M6 12v6M10 12v6M14 12v6M18 12v6M3 21h18"/>',
+errand:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
 /* Color por defecto de los iconos con significado (el color pasado a gly lo sustituye; el resto hereda el del texto) */
-const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a',moon:'#8fa3c8',sun:'#e8a86a',relic:'#76d6f2',outpost:'#5be3b0',puppet:'#5be3b0',culture:'#b9a2ff',native:'#b57bff'};
+const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a',moon:'#8fa3c8',sun:'#e8a86a',relic:'#76d6f2',outpost:'#5be3b0',puppet:'#5be3b0',culture:'#b9a2ff',native:'#b57bff',errand:'#5be3b0'};
 const gly=(k,s,c)=>(c=c||GLC[k],`<svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s||c?` style="${s?`width:${s}px;height:${s}px;`:''}${c?`color:${c}`:''}"`:''}>${GLY[k]||''}</svg>`);
