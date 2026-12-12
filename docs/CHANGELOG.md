@@ -1,38 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
-## PLAN EN CURSO · Segunda galaxia
-**Objetivo (palabras del usuario):** al lanzar el Arca (ya completa) se descubre un planeta en otra galaxia, que en el mapa es un círculo más pequeño con solo ese planeta. El Arca hace un viaje solo de ida, de duración el doble de lo que se tarda del Hogar al borde de la galaxia. En el Hogar el botón del Arca se sustituye por uno que lleva al nuevo planeta; en el nuevo planeta se ve el Arca. El planeta no tiene edificios: solo una tarjeta con imagen, un texto final largo y un botón «Un nuevo comienzo» que por ahora no hace nada. La distancia máxima que hoy puede salirse del mapa se corta en el borde del círculo de la galaxia.
-
-**Decisiones tomadas:**
-- Solo ida: sin vuelta ni cancelación. El Arca conserva su bonus (`arkBn` no cambia; sin `[regla]`).
-- El planeta se descubre al lanzar. Se lanza una sola vez, desde la ventana del Arca, solo en el Hogar y con `arkDone()`.
-- Estado propio `S.gx = {t,e,a}` (salida y llegada en ms, 0 = sin lanzar; `a` = 0 viajando, 1 llegó con el relato sin ver, 2 visto), fuera de `S.mis` (no se toca recall, Misiones ni cancelación). Valor por defecto en `prep`.
-- Planeta con id 5000 (`gxU` en state.js, rango nuevo: 4000-4999 es el puesto de avanzada). `mpPh` y `mpXY` de map.js deben tratar 5000 antes del caso `>=4000`.
-- `MPM` y `fgGeo` no cambian: el círculo pequeño va fuera y solo crece `MPH` (encuadre) tras lanzar; al crecer, el fondo de estrellas se regenera (cosmético). Si algo moviera zonas o planetas de partidas existentes, es `[regla]` y se habla antes.
-- Código nuevo en `js/galaxy.js` (cabecera de 3 líneas, en `MODS` tras `ark`).
-- Imagen `img/galaxy/arrival.webp` (128×128, pedida en la fase 2) y texto final aprobado.
-
-**Fase 1 · HECHA (v379) · Lanzar, estado y llegada.**
-- Alcance: `S.gx` y su valor por defecto en `prep`; botón «Lanzar expedición» en `arkOpen` (solo `arkDone()`, Hogar, una vez); duración `gxT()` = 2 × `⌈(MPM+1)·20/(1+LVP.pv·Propulsión)⌉` s, fijada al lanzar (cifra del 2 en `LVP.gx`); `arkBtn` se sustituye tras lanzar por «Ir a la nueva galaxia» (abre el mapa en el id 5000, `mpGo`); `gxRun(now)` desde `advance` avisa al llegar; el viaje sale en Colas (`queueView`) y en `stripL`.
-- `[regla]`: ninguna (todo nuevo; `LVP.gx` y `gxT` son añadidos).
-- Archivos: `ark.js`, `data.js`, `engine.js`, `index.html` (`MODS`, `BUILD`), `rules.js`, `state.js`, `storage.js`, `ui-core.js`, `ui-views.js` y `js/galaxy.js` (nuevo).
-- No se toca: `fog.js`, `recall.js`, `engine.js` salvo la llamada a `gxRun`, `arkBn`, colas, batalla, dominio.
-- Hecho así: el botón del Hogar («Ir a la nueva galaxia», con cuenta atrás mientras viaja) abre el mapa (`gxVer`); la fase 2 lo cambia a `mpGo(5000)` y centra el mapa en el planeta. El acelerador temporal (`taShift`) también adelanta el viaje. Planeta provisional «Nuevo Horizonte» (nombre y textos a aprobar).
-- Pruebas: partida antigua (sin `S.gx`), Arca incompleta (sin botón), lanzar, recargar a mitad de viaje, llegada con la app cerrada, Colas y `stripL`, colonia que no es el Hogar.
-
-**Fase 2 · HECHA (v380) · Mapa, viaje y llegada.**
-- Hecho: con el Arca lanzada, el mapa crece (`MPH`), recorta anillos y alcance al círculo de la galaxia y dibuja el halo borroso del destino, el Arca en vuelo (icono `ark`, panel con cuenta atrás) y, al llegar, el círculo pequeño con el planeta 5000 (`gxVer` = `mpGo(5000)`); el viaje sale también en Puerto → Misiones en curso e Imperio → Flota; al llegar se abre el relato final (modal con imagen y texto épico; `S.gx.a` 0/1/2). Sin lanzar, el mapa queda idéntico.
-- `[regla]`: `LVP.gx` 2 → 3 (el viaje dura 3 × el tiempo hasta el borde de la galaxia). Un Arca ya lanzada conserva su `S.gx.e`.
-- Archivos: `data.js`, `galaxy.js`, `index.html` (`BUILD`), `map.js`, `stats.js`, `storage.js` (`prep`: `a` 0/1/2) y `ui-views.js`.
-- Pruebas: partida antigua sin lanzar (mapa idéntico), tras lanzar (zoom, arrastre, fondo), móvil estrecho, anillos recortados, Arca en vuelo y llegada (con la app cerrada y abierta), relato (cerrar con ✕, releer desde el planeta), Misiones en curso, Flota, partida con `a` = 1 de v379.
-
-**Fase 3 · PENDIENTE · Cierre.**
-- Alcance: entrada en la guía y botón del modo dios para forzar la llegada o el relato, solo con OK; el botón «Un nuevo comienzo» sigue sin efecto (hoy solo un aviso).
-- `[regla]`: ninguna.
-- Archivos: `guide.js` y `godmode.js` (más `index.html`, `BUILD`).
-- Pruebas: guía (tema Arca / Imperio), modo dios con y sin Arca lanzada.
-
-
+- 2026-12-12 · v381 · [visible] Cierre de la segunda galaxia: el alcance y los anillos del mapa se cortan siempre en el borde de la galaxia; con el Arca completa la galaxia lejana ya se ve (halo brillante, aro y nombre) y, al tocarla, su tarjeta lanza el Arca (también sigue en la ventana del Arca). Guía con el tema nuevo «Otra galaxia» y modo dios con «Terminar ya todas las misiones» (y el viaje del Arca) y «ver de nuevo el relato»; «Viajes instantáneos» adelanta también el viaje del Arca. Toca galaxy.js, map.js, godmode.js, guide.js, index.html (BUILD 380→381) y CHANGELOG (se borra el plan), ARCHITECTURE, INDEX, BACKLOG. Probar: partida sin Arca (mapa con el borde y el alcance recortado), con el Arca completa sin lanzar (halo, tocar, lanzar desde el Hogar y desde otra colonia), en vuelo, llegada y relato, zoom y arrastre, móvil estrecho, modo dios (misiones, viaje, relato), guía.
 - 2026-12-12 · v380 · [visible] [regla] Segunda galaxia, fase 2 (bloque «PLAN EN CURSO · Segunda galaxia»): el viaje del Arca dura 3 × el tiempo hasta el borde de la galaxia (antes 2 ×, `LVP.gx` 2 → 3; los ya lanzados no cambian); en el mapa aparece un halo borroso donde estará la nueva galaxia y el Arca vuela con su icono hasta él, y al llegar se ve el planeta; el viaje sale en Misiones en curso y en Flota; al llegar se abre un relato final con imagen y texto épico. Toca data.js, galaxy.js, index.html (BUILD 379→380), map.js, stats.js, storage.js (`S.gx.a` 0/1/2) y ui-views.js, y CHANGELOG, STATE, INDEX, ARCHITECTURE. Probar: partida antigua sin lanzar (mapa idéntico), lanzar y abrir el mapa, llegada con la app cerrada, relato y releerlo desde el planeta, Misiones en curso, Flota. Falta la imagen `img/galaxy/arrival.webp` (mientras, sale el icono del Arca).
 - 2026-12-12 · v379 · [visible] Segunda galaxia, fase 1 (plan en el bloque «PLAN EN CURSO · Segunda galaxia»): con el Arca completa, la ventana del Arca ofrece «Lanzar el Arca» (viaje solo de ida, con confirmación); en el Hogar el botón del Arca pasa a «Ir a la nueva galaxia» (abre el mapa por ahora) y el viaje sale en Colas y en el aviso de «Sigue en marcha»; al llegar, aviso. Campo nuevo `S.gx`. Toca js/galaxy.js (nuevo), ark.js, data.js (`LVP.gx`), engine.js, rules.js (`gxT`), state.js, storage.js, ui-core.js, ui-views.js, index.html (BUILD 378→379; `MODS`) y CHANGELOG, STATE, INDEX, ARCHITECTURE. Probar: partida antigua (sin `S.gx`), Arca incompleta (sin tarjeta), lanzar y recargar a mitad de viaje, llegada con la app cerrada, Colas, colonia que no es el Hogar.
 - 2026-12-12 · v378 · [visible] Libro de crónicas como libro: icono propio en la cabecera (con punto de página nueva) y páginas de piedra o cristal, con fuente de crónica y marco para la imagen, que se pasan deslizando o con flechas; al final, una página apagada con las que faltan. La tarjeta de Eventos solo lo abre. Campo nuevo `S.crn` (páginas sin leer). Toca chronicle.js, icons.js, render.js, style.css, guide.js, index.html (BUILD 377→378; fuente IM Fell English) y CHANGELOG, STATE, INDEX, ARCHITECTURE, BACKLOG. Probar: partida antigua (sin puntos), página nueva en vivo (punto y aviso), deslizar en móvil, cabecera a 360 px, libro vacío.
