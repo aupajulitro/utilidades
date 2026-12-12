@@ -1,7 +1,7 @@
 /* icons.js — Iconos propios del juego: SVG planos de un solo color (currentColor, trazo 2 en una cuadrícula de 24) que sustituyen a los emojis en toda la interfaz. GLY = tabla nombre → trazos; gly(k,s,c) = SVG en línea (s = tamaño en px, por defecto 1,1 em; c = color opcional, por defecto el de `GLC` si el icono tiene uno —Arca, recompensa, red, escudo, tormenta, acelerador, aviso, anomalía, Archivo de artefactos— y si no el del texto).
  * Lee: nada. Escribe: nada (funciones puras). Las usan render, ui-views, ui-core, stats, objectives, ark, city, tree y map (esta última pinta `GLY[k]` dentro de su propio SVG).
  * NO debe: depender de S ni del DOM, ni contener reglas. Un icono nuevo = una entrada nueva en GLY, nunca un emoji (ver CONVENTIONS). */
-const GLY={city:'<path d="M3 21h18"/><path d="M5 21V11l5-3v13"/><path d="M10 21V4l6 3v14"/><path d="M16 21v-8l3 2v6"/>',
+const GLY={dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',city:'<path d="M3 21h18"/><path d="M5 21V11l5-3v13"/><path d="M10 21V4l6 3v14"/><path d="M16 21v-8l3 2v6"/>',
 map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
 tree:'<circle cx="12" cy="5" r="2.2"/><circle cx="5.5" cy="19" r="2.2"/><circle cx="18.5" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5H5.5v5.3M12 11.5h6.5v5.3"/>',
 build:'<path d="M13.5 4.5l6 6-2.5 2.5-6-6z"/><path d="M11 9L4.5 15.5a2 2 0 002.8 2.8L13.8 12"/>',
