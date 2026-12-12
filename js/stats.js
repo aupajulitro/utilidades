@@ -22,7 +22,7 @@ return h+'</table></div>'};
 const statsCol=()=>{const ty=Object.keys(SH).filter(t=>shUn(t)||S.cs.some(p=>((p.fl||{})[t]||0)>0));
 return S.cs.map(p=>`<div class=card><div class=row onclick="statsGoFl(${p.id})" style="cursor:pointer"><b>${U(p.id).name}${p.nj?' '+gly('net'):''}</b>${tabAct('f',p)?'<span class=st>Astillero</span>':''}</div>`+ty.map(t=>`<div class=row style="margin-top:6px"><span>${SH[t].n}</span><b>${fmt((p.fl||{})[t]||0)}</b></div>`).join('')+'</div>').join('')};
 function statsGoFl(id){const p=P(id);if(!p)return;if(!tabAct('f',p)){toast('Esa colonia no tiene Astillero');return}selPlanet(id);SUBP='f';go('p')}
-const statsFleet=()=>statsShips()+statsCol();
+const statsFleet=()=>statsShips()+gxStat()+statsCol();
 /* v279: tarjeta «Títeres» (solo con puestos sometidos): total por hora de lo que producen y de lo que te dan como tributo (dmTr; producen = tributo ÷ LVP.dm[2]) y, desplegable, cada títere con nivel/máximo de cada mina y su tributo por hora. v322: el nombre abre el mapa (mpGo) y sin texto final. Solo lectura; el tributo no entra en la gráfica ni en la tabla de producción */
 let statsPo=false;
 const statsPt=()=>{statsPo=!statsPo;const b=document.getElementById('spb'),a=document.getElementById('spa');if(b)b.style.display=statsPo?'':'none';if(a)a.textContent=statsPo?'▴':'▾'};

@@ -268,3 +268,8 @@ ark0	Se pone la primera piedra	the first steel rib of a giant ship rising from t
 ark5	El Arca a medio camino	a half-built giant ark with its framework still exposed
 ark	El Arca	a complete majestic ark ship with glowing engines
 
+
+Imágenes — GALAXIA img/galaxy (estilo común, en inglés: flat vector icon, single centered object, soft light from top left, navy blue / steel blue / amber #e8a86a palette with cyan touches, background #111c31, no text, no border, readable at 34 px, square 1:1)
+
+Id	Nombre	Motivo
+arrival (nueva)	Llegada del Arca	a vast ark spaceship approaching a small glowing blue-green planet, warm amber engine glow
