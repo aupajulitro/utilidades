@@ -38,6 +38,7 @@ alien:'<path d="M12 3C7 3 4 6.5 4 10.5c0 4.5 3.5 8 6 10h4c2.5-2 6-5.5 6-10C20 6.
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
 moon:'<path fill="currentColor" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
 relic:'<path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M9.5 3L8 9l4 12 4-12-1.5-6"/>',
+chron:'<path d="M6 21V9a6 6 0 0112 0v12z"/><path d="M9.5 10.5h5M9.5 13.5h5M9.5 16.5h3"/>',
 outpost:'<path d="M12 21V3"/><path d="M12 4h6l-1.8 2.5L18 9h-6"/><path d="M5 21h14M9 21v-3h6v3"/>',
 native:'<path d="M2 21h20"/><path d="M12 3L4.5 21M12 3l7.5 18"/><path d="M12 3V1.5M9.5 21l2.5-6 2.5 6"/>',
 native:'<path d="M2 21h20"/><path d="M12 3L4.5 21M12 3l7.5 18"/><path d="M12 3V1.5M9.5 21l2.5-6 2.5 6"/>',
@@ -46,5 +47,5 @@ culture:'<path d="M3 9l9-6 9 6z"/><path d="M6 12v6M10 12v6M14 12v6M18 12v6M3 21h
 govern:'<path d="M4 17L3 7l5 4 4-7 4 7 5-4-1 10z"/><path d="M4 21h16"/>',
 errand:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
 /* Color por defecto de los iconos con significado (el color pasado a gly lo sustituye; el resto hereda el del texto) */
-const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a',moon:'#8fa3c8',sun:'#e8a86a',relic:'#76d6f2',outpost:'#5be3b0',puppet:'#5be3b0',culture:'#b9a2ff',native:'#b57bff',errand:'#5be3b0',govern:'#e8a86a'};
+const GLC={ark:'#e8a86a',reward:'#e8a86a',net:'#76d6f2',shield:'#76d6f2',storm:'#f2c94c',accel:'#f2c94c',warn:'#f2c94c',anomaly:'#b9a2ff',alien:'#ff8a8a',moon:'#8fa3c8',sun:'#e8a86a',relic:'#76d6f2',outpost:'#5be3b0',puppet:'#5be3b0',culture:'#b9a2ff',native:'#b57bff',errand:'#5be3b0',govern:'#e8a86a',chron:'#e8a86a'};
 const gly=(k,s,c)=>(c=c||GLC[k],`<svg class="gi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s||c?` style="${s?`width:${s}px;height:${s}px;`:''}${c?`color:${c}`:''}"`:''}>${GLY[k]||''}</svg>`);

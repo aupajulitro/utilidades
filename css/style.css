@@ -161,3 +161,28 @@ html.inv #mpo .mpf button,html.inv #mpo .mpz button{background:#291621e6}
 /* Botón flotante para subir (totop.js) */
 #tt{position:fixed;right:14px;bottom:calc(68px + var(--sab));z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#0a111dee;color:var(--tx);font-size:18px;display:none;align-items:center;justify-content:center;padding:0}
 #tt.on{display:flex}
+
+/* Libro de crónicas (chronicle.js): modal #crc con páginas de piedra o cristal hechas solo con CSS, texto «grabado» en IM Fell English y marco simple para la imagen */
+#crc{width:100%;max-width:420px;margin:0;max-height:92vh}
+.crh{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;margin:0 0 10px;padding-right:30px}
+.crp{position:relative;overflow:hidden;min-height:410px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 16px;border-radius:14px;border:1px solid #8fa3c877;color:#dbe4f5;
+background:radial-gradient(#ffffff07 1px,transparent 1px) 0 0/7px 7px,radial-gradient(120% 60% at 12% 0,#ffffff22,transparent 58%),radial-gradient(90% 55% at 100% 100%,#76d6f21c,transparent 62%),repeating-linear-gradient(115deg,transparent 0 46px,#ffffff08 46px 47px,transparent 47px 104px),linear-gradient(140deg,#2c3a58,#1d2a45 48%,#273550);
+box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
+.crp::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#ffffff14 46%,#ffffff05 52%,transparent 60%)}
+.crp>*{position:relative}
+.crp.cr0{background:linear-gradient(140deg,#1b2336,#151d2d);border:1px dashed #8fa3c844;box-shadow:inset 0 0 40px #0006;color:#7f8fae}
+.crp.cr0::before{background:linear-gradient(112deg,transparent 42%,#ffffff08 50%,transparent 58%)}
+.crda{font:13px 'IM Fell English SC',Georgia,serif;letter-spacing:.08em;color:#76d6f2cc;text-shadow:0 1px 0 #0009}
+.crt{font:23px/1.2 'IM Fell English SC',Georgia,serif;color:#e8c9a0;margin:8px 0 12px;text-shadow:0 -1px 0 #000a,0 1px 0 #ffffff26}
+.crf{width:108px;height:108px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:10px;border:2px solid #e8a86a99;padding:4px;background:#0d152366;box-shadow:inset 0 0 14px #000a,0 0 0 3px #0d1523,0 0 0 4px #e8a86a44;overflow:hidden}
+.crf img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.crx{font:italic 17px/1.55 'IM Fell English',Georgia,serif;margin-top:16px;color:#dbe4f5;text-shadow:0 -1px 0 #000b,0 1px 0 #ffffff22}
+.cr0 .crt{color:#8fa3c8}.cr0 .crf{border-color:#8fa3c855;box-shadow:inset 0 0 14px #000a}.cr0 .crx{color:#7f8fae}
+.crdt{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:10px 0 6px}
+.crdt i{width:5px;height:5px;border-radius:50%;background:#2a3b5e}.crdt i.un{background:var(--ok)}.crdt i.on{background:#e8a86a;transform:scale(1.5)}
+.crnv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--mu);font-size:13px}
+#crc .crnv button{width:64px;padding:6px 0;font-size:22px;line-height:1.1;background:#26344f;color:var(--tx)}
+#crc .crcl{background:#26344f;color:var(--tx)}
+.crw.crl{animation:crl .28s ease-out}.crw.crr{animation:crr .28s ease-out}
+@keyframes crl{from{opacity:0;transform:translateX(26px)}}@keyframes crr{from{opacity:0;transform:translateX(-26px)}}
+.crbd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-left:2px;vertical-align:middle}
