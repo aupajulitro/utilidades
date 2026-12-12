@@ -3,9 +3,10 @@
 body{margin:0;color:var(--tx);font:15px/1.4 system-ui,sans-serif;background:var(--bg);
 background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 120px 90px,#fff6,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#fff9,transparent);background-size:240px 200px;background-attachment:fixed;
 padding:0 0 calc(76px + var(--sab))}
-body::before{content:'';position:fixed;top:-200px;left:0;right:0;height:calc(var(--sat) + 200px);background:var(--bg);z-index:5}
+body::before{content:'';position:fixed;top:-200px;left:0;right:0;height:calc(var(--sat) + 200px);background:var(--bg);z-index:5;pointer-events:none}
 .hd{position:sticky;top:var(--sat);z-index:4;background:var(--bg);padding:4px 0 2px}
 .top{padding-top:var(--sat)}
+.top .st button{padding:10px 8px;margin:-10px -4px;font:inherit;position:relative;z-index:6;touch-action:manipulation}
 #app{max-width:640px;margin:0 auto;padding:12px}
 h1,b,.lv,.rs strong{font-family:'Chakra Petch',system-ui,sans-serif}
 h1{font-size:20px;margin:0}
