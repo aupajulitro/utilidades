@@ -2,12 +2,13 @@
  * Lee: S (y, solo en ejecución, mpXY y MPR de map.js para la distancia desde una colonia, v241). Escribe: nada. Sin DOM.
  * NO debe: mutar S, llamar a toast/render ni tocar storage.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
-const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')));
-const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)*(1-LVP.af[2]*afN(1))*plM(p,'t')));
-const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)*plM(p,'s')));
+const sdV=(k,d)=>{const x=SDK.includes(S&&S.sd)?LVP.sd[S.sd]:0;return x&&x[k]!=null?x[k]:d};
+const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')*sdV('tm',1)));
+const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)*(1-LVP.af[2]*afN(1))*plM(p,'t')*sdV('tm',1)));
+const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)*plM(p,'s')*sdV('tm',1)));
 /* Producción en serie (v258): lotes de naves. `sbN()` = tamaños que se pueden elegir ([1] sin la tecnología `j`), `sbD(n)` = reducción de tiempo del lote, `sbC(c,n)` = coste de un lote y `tSn(t,p,n)` = segundos de un lote de n naves (con n=1, igual que `tS`). */
 const sbN=()=>[1,...LVP.sb.slice(0,S.tech.j||0).map(x=>x[0])],sbD=n=>{const b=LVP.sb.find(x=>x[0]===n);return b?b[1]:0},sbC=(c,n)=>Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v*n])),tSn=(t,p,n)=>n>1?Math.max(5,Math.round(n*tS(t,p)*(1-sbD(n)))):tS(t,p);
-const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L))]));
+const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L)*sdV('co',1))]));
 const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a));
 /* Artefactos (v267, relics.js): afN(f) = piezas conseguidas de la familia f (0 producción, 1 investigación, 2 defensa, 3 botín; ids 3f a 3f+2); cifras en LVP.af = [probabilidad de caída, producción, investigación, defensa, botín] por pieza. */
 const afN=f=>(S.af||[]).filter(i=>Math.floor(i/3)===f).length;
@@ -68,7 +69,7 @@ const RGR=[864e5,3],rdGr=(id,now=Date.now())=>Math.max(0,Math.min(RGR[1],Math.fl
 const rdDef=u=>Math.ceil(u.dist*u.dist/2)+(u.iv?LVP.iv[5]:2+rdGr(u.id)+(u.dp||0));
 const rdPct=(fl,u)=>Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+LVP.ar*(S.tech.a||0))-rdDef(u)))),rdLost=(n,t)=>n*SH[t].ls*(100-Math.round(100*LVP.bf)*(S.tech.f||0))/10000;
 const RDN=10,wrW=(id,now=Date.now())=>{const e=S.wr&&S.wr['p'+id];return e?e.w*Math.max(0,Math.min(1,1-(now-e.t)/864e5)):0},wrP=id=>Math.round(100*(1-Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(id))));
-const rdLoot=(fl,u)=>{const g=1+LVP.af[4]*afN(3),f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id))*g,mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+LVP.bc*(S.tech.b||0))*g),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
+const rdLoot=(fl,u)=>{const g=(1+LVP.af[4]*afN(3))*sdV('lt',1),f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id))*g,mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+LVP.bc*(S.tech.b||0))*g),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
 const mtL=()=>Math.max(...S.cs.map(p=>'zaslu'.concat('hokwtpdv').split('').reduce((a,k)=>a+(p.b[k]||0),0)));
 /* Dependencias entre tecnologías (TDEP, tabla única): {tecnología:[[requisito, n=>nivel exigido],…]}; la función recibe el nivel N que se va a investigar (N = nivel actual + 1) y devuelve el nivel que hay que tener del requisito (0 = nada). Así las ramas suben a la par (escalera: N; mitad: ⌈N/2⌉; cruce: varios requisitos). tree.js las usa para dibujar las líneas; trq las muestra con «(tienes N)». Mantenimiento (h) y los saqueos (f, r) suman además sus propios requisitos en trS. */
 const tdH=n=>Math.ceil(n/2),TDEP={s:[['p',n=>n]],c:[['p',tdH]],m:[['p',n=>1+tdH(n)]],r:[['a',tdH]],q:[['l',n=>n]],e:[['l',tdH]],x:[['l',tdH]],d:[['l',tdH]],n:[['l',()=>2],['x',()=>1]],h:[['f',tdH]],b:[['y',()=>1]],a:[['y',()=>1],['b',tdH]],f:[['a',n=>n],['b',tdH]],i:[['c',n=>2*n],['p',n=>2*n]],j:[['m',n=>n]],v:[['b',()=>5],['a',()=>5],['f',()=>3],['r',()=>3]]};

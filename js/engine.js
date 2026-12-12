@@ -3,12 +3,12 @@
  * NO debe: construir HTML ni leer localStorage. Llama a crChk (chronicle.js) al final de advance y a gxRun (galaxy.js) para la llegada del Arca; taShift adelanta también el viaje del Arca (S.gx.e).
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 function sync(){S.cs.forEach(p=>{if(!p.nj&&S.tech.n>=1&&p.b.h>=1){for(const k of['m','c','g']){S.net[k]+=R(p)[k];R(p)[k]=0}p.nj=1;toast('Conectado a la red: '+U(p.id).name,p.id,'b')}})}
-function newGame(){const r=rng(Date.now()),sy=['Kor','Vex','Ael','Zan','Tir','Oru','Nex','Lum','Yra','Dax','Pel','Mor'];
-const u=[{id:0,name:'Hogar',dist:0,rich:[8,6,4]}];
+function newGame(sd){sd=SDK.includes(sd)?sd:'';const q=sd?LVP.sd[sd]:{},rc=q.rc||0,rm=q.rm||12,r=rng(Date.now()),sy=['Kor','Vex','Ael','Zan','Tir','Oru','Nex','Lum','Yra','Dax','Pel','Mor'];
+const u=[{id:0,name:'Hogar',dist:0,rich:[8,6,4].map(x=>Math.min(rm,x+rc))}];
 for(let i=1;i<=14;i++){const dist=i+(i>2&&r()<.4?1:0);
 u.push({id:i,name:sy[Math.floor(r()*12)]+sy[Math.floor(r()*12)].toLowerCase()+'-'+(1+Math.floor(r()*9)),dist,
-rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+dist*.35))))})}
-return{t:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
+rich:[0,1,2].map(()=>Math.max(2,Math.min(rm,Math.round(2+r()*6+dist*.35)+rc)))})}
+return{sd,t:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
 cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}]}}
 
 function done(m){if(m.k==='b')return rcDone(m);const u=U(m.to);if(m.to>=3000)return poDone(m);if(m.sb||m.av||m.nt)return dmDone(m);
