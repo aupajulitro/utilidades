@@ -210,3 +210,12 @@ box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
 .card button.sdb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-height:74px;padding:8px 2px 4px;background:#26344f;color:var(--tx);border:2px solid transparent;border-radius:10px;font-size:11px;font-weight:600;line-height:1.15}
 .card button.sdb.on{border-color:var(--sc);background:var(--bg)}
 .sdd{min-height:4.4em;margin:8px 0 0}
+/* Menú de partidas: ventana de altura fija, partidas con scroll propio y botones siempre abajo */
+.gmw{height:calc(100vh - 24px - var(--sab));height:calc(100dvh - 24px - var(--sab));display:flex;flex-direction:column;gap:8px}
+html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
+.gmw .lg h1{font-size:20px;margin:0}.lgi.lgm{width:56px;margin:0 auto 4px;border-radius:14px}
+.gml{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.gml>p{margin:0}.gml .card.glr{padding:6px 8px;margin:0 0 6px}
+.glt{display:flex;flex-wrap:wrap;gap:0 8px}.glt span{white-space:nowrap}.glt .gi{margin:0;vertical-align:-2px}
+.card.glr button.gib{width:36px;height:36px}.glr .gib .gi{width:18px;height:18px}.glr .gla{gap:6px}
+.gmb{display:flex;gap:8px}.gmb button{flex:1 1 0;width:auto;margin:0;display:flex;align-items:center;justify-content:center;gap:8px}
