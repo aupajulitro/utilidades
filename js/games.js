@@ -1,12 +1,12 @@
 /* games.js — Acceso (crear cuenta / entrar) y menú de partidas de la cuenta (la cuenta es el código `code`): lista con iconos (entrar, copias, borrar), crear con nombre único y volver al menú.
- * Lee/escribe: Firebase colonias/<key>/i (índice {u,g:{id:{n,t}}}; crear cuenta lo escribe vacío con if-match null_etag); al borrar, quita colonias/<key>/p/<id> (partida, copias y sesión). Variables de módulo: GAME (id de la partida abierta), GIDX (índice), GLB (ocupado), LGM (acceso: '' sin elegir, 'e' entrar, 'c' crear), LGC (código escrito), GLE (código a la vista); nada en S ni localStorage.
+ * Lee/escribe: Firebase colonias/<key>/i (índice {u,g:{id:{n,t,s?,f?}}}, f = partida finalizada; crear cuenta lo escribe vacío con if-match null_etag); al borrar, quita colonias/<key>/p/<id> (partida, copias y sesión). Variables de módulo: GAME (id de la partida abierta), GIDX (índice), GLB (ocupado), LGM (acceso: '' sin elegir, 'e' entrar, 'c' crear), LGC (código escrito); nada en S ni localStorage.
  * NO debe: tocar S salvo dejarla en null al salir, definir reglas de juego ni guardar la partida (lo hace storage.js). */
-let GAME='',GIDX=null,GLB=0,LGM='',LGC='',GLE=0;
+let GAME='',GIDX=null,GLB=0,LGM='',LGC='';
 const glOk=k=>/^g[a-z0-9]{6,20}$/.test(k),glUrl=c=>`${DB}/colonias/${key(c)}/i.json`,
 glId=()=>'g'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 /* Índice de la cuenta: se lee siempre antes de cambiarlo (otro dispositivo pudo tocarlo) */
 async function glIdx(){try{const r=await fetch(glUrl());if(!r.ok)return false;let d=san(await r.json());d=d&&typeof d==='object'?d:{};const g={};
-if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s}
+if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1}
 GIDX={u:typeof d.u==='string'&&g[d.u]?d.u:'',g};return true}catch(e){return false}}
 async function glSave(){try{return(await fetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
 /* Acceso: dos caminos explícitos, Entrar y Crear cuenta (pestañas bajo el título, con huecos de altura fija); la cuenta debe existir para entrar y no existir para crearla */
@@ -29,19 +29,23 @@ catch(z){err='No se pudo conectar con Firebase. Comprueba las reglas de la base 
 finally{GLB=0}
 if(ok)glEnter(c);else render()}
 /* Menú de partidas (lo pinta render cuando hay cuenta y no hay partida abierta) */
-function glEye(){GLE=GLE?0:1;render()}
 function glView(){const h=glHd(1);
 if(GAME&&!err)return h+`<p class=st style="text-align:center">${escH(st||'Cargando…')}</p>`;
-const l=Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t),m=GLE||code.length<=4?code:code.slice(0,4)+'•'.repeat(Math.min(code.length-4,10)),
-b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`;
-return`<div class=gmw>${h}<div class=card style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0"><div class=st>Cuenta · toca el código para ${GLE?'ocultarlo':'verlo'}</div><b onclick="glEye()" style="cursor:pointer;word-break:break-all">${escH(m)}</b></div></div></div><p class=st style="margin:0">Tus partidas</p><div class=gml>`
-+(l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`<div class="card glr"><div class=row><div class=gln><b>${escH(x.n)}</b><span class="st glt">${x.t?`<span>${new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</span>`:''}${q?`<span style="color:${q.c}">${gly(q.g,12)} ${q.n}</span>`:''}</span></div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`}).join(''):'<p class=st>Aún no tienes partidas. Crea la primera.</p>')
+const l=Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t),b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`;
+return`<div class=gmw>${h}<div class=card style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0"><div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b></div></div></div><p class=st style="margin:0">Tus partidas</p><div class=gml>`
++(l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b><span class="glf ${x.f?'fi':'en'}">${x.f?'Finalizada':'En curso'}</span></div><span class="st glt">${x.t?`<span>${new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</span>`:''}${q?`<span style="color:${q.c}">${gly(q.g,12)} ${q.n}</span>`:''}</span></div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`}).join(''):'<p class=st>Aún no tienes partidas. Crea la primera.</p>')
 +`</div>${glEr()}<div class=gmb><button class=go onclick="glNew()">${gly('plus',18)}Crear partida</button><button class=go style="background:#26344f;color:var(--tx)" onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div></div>`}
-/* Entrar con el código de cuenta (login y arranque): abre la última partida jugada o, si no hay, el menú */
+/* Entrar con el código de cuenta (login y arranque): muestra el menú y, si hay última partida, pregunta si reanudarla */
 async function glEnter(c){c=(c||'').trim();if(!c||GLB)return;GLB=1;
-try{code=c;localStorage.setItem('je_code',code);GAME='';GIDX=null;S=null;ET=null;dirty=false;err='';GLE=0;st='Cargando…';render();
+try{code=c;localStorage.setItem('je_code',code);GAME='';GIDX=null;S=null;ET=null;dirty=false;err='';st='Cargando…';render();
 if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';LGM='e';LGC=c;render();return}
-if(GIDX.u){GAME=GIDX.u;load(code)}else{st='';render()}}finally{GLB=0}}
+st='';render();if(GIDX.u)glAsk()}finally{GLB=0}}
+/* Modal al entrar: reanudar la última partida o quedarse en la cuenta (la ✕ equivale a «Ir a la cuenta») */
+function glAsk(){const x=GIDX&&GIDX.g[GIDX.u];if(!x)return;const m=$('#md');m.style.display='flex';
+m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Última partida</b><p class=st>Tu última partida fue <b>${escH(x.n)}</b>${x.f?' (finalizada)':''}. ¿Quieres reanudarla o ir a tu cuenta?</p><div style="display:flex;gap:8px;margin-top:12px"><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Ir a la cuenta</button><button class=go style="flex:1" onclick="closeM();glGo('${GIDX.u}')">Reanudar partida</button></div></div>`}
+/* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (nada la llama aún) y glSync corrige el índice al abrir la partida si no coincide */
+async function glSync(){const f=S&&S.fin===1?1:0,g=GAME;if(!g||!GIDX||!GIDX.g[g]||(GIDX.g[g].f===1?1:0)===f)return;if(!await glIdx()||!GIDX.g[g])return;if(f)GIDX.g[g].f=1;else delete GIDX.g[g].f;await glSave()}
+async function glFin(){if(!S||S.fin===1)return;S.fin=1;dirty=true;await glSync()}
 async function glGo(id){if(GLB)return;GLB=1;
 try{if(!await glIdx()){toast('No se pudo conectar con Firebase');return}
 if(!GIDX.g[id]){toast('Esa partida ya no existe');render();return}
