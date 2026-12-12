@@ -239,6 +239,7 @@ riv	No estamos solos	a distant alien outpost with a faint signal rising, a rhomb
 cor	Velas negras	a sleek dark corsair ship with angular sails on a starry sky
 sac	El primer botín	a ship cargo hold overflowing with glowing metal and crystal
 sac10	Azote de las estrellas	a fleet of ten small ships forming an arrowhead
+---
 reb	El pueblo alza la voz	a raised fist in front of a cracked city wall
 cx	La venganza llega del cielo	enemy ships streaking down like comets toward a shield
 ano	Una grieta en el cielo	a glowing purple rift tearing open in space
