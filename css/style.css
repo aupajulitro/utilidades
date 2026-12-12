@@ -186,3 +186,19 @@ box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
 .crw.crl{animation:crl .28s ease-out}.crw.crr{animation:crr .28s ease-out}
 @keyframes crl{from{opacity:0;transform:translateX(26px)}}@keyframes crr{from{opacity:0;transform:translateX(-26px)}}
 .crbd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-left:2px;vertical-align:middle}
+/* Acceso y menú de partidas (games.js) */
+.lg{text-align:center}.lg h1{font-size:26px;letter-spacing:.5px;margin:2px 0 4px}
+.lgi{display:block;margin:6px auto 10px;width:min(78%,240px);aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--ln);box-shadow:0 0 40px #76d6f233}
+.lgp{display:grid;place-items:center;margin:6px auto 10px;min-height:150px}
+.lgc{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.lgc button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.lgc button b{display:block;font-size:16px}.lgc button .gi{flex:none}
+.lgt{display:flex;gap:6px;margin:12px 0 4px}
+.lgt button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font-weight:600}
+.lgt button.on{border-color:var(--ok);color:var(--ok)}
+.glr .gln{min-width:0}.glr .gln b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.glr .gln .st{display:block}
+.gla{display:flex;gap:8px;flex:none}
+.card button.gib{width:44px;height:44px;padding:0;display:grid;place-items:center;background:var(--bg);color:#8fa3c8;border:1px solid var(--ln);border-radius:10px}
+.card button.gib.ok{background:var(--ok);color:#06231a;border-color:var(--ok)}
+.card button.gib.rd{color:#ff8a8a}
+.gib .gi{width:22px;height:22px;margin:0;vertical-align:0}
