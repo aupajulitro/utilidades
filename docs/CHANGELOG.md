@@ -12,11 +12,12 @@
 - Código nuevo en `ai.js` (cabecera de 3 líneas, en `MODS` tras `errands`) con ganchos mínimos en los archivos existentes.
 - No se tocan las reglas actuales de saqueo, tributo, sumisión y contraataques de los puestos rivales (`S.rd`, `S.wr`, `S.cx`).
 
-**Fase 1 · PENDIENTE · Opción al crear partida (sin efecto en el juego)**
+**Fase 1 · HECHA (v394) · Opción al crear partida (sin efecto en el juego)**
 - Alcance: casilla «Rival IA» (sí/no, por defecto no) en el modal de Crear partida, bajo la semilla; etiqueta en la fila de la partida (icono `alien`); `newGame(sd,ia)` fija `S.ia`; `load` pasa `GIDX.g[GAME].a`; `prep` lo sanea a 0/1.
 - `[regla]`: ninguna.
 - Archivos que se tocan: games.js (`glNew`, `glMake`, `glView`, estado `GIA`), storage.js (`load`, `prep`), engine.js (`newGame`), index.html (BUILD); docs: CHANGELOG, STATE, INDEX, ARCHITECTURE. Pedir: engine.js, games.js, index.html, storage.js.
 - No se toca: reglas, mapa, combate, semillas (`LVP.sd`); data.js no hace falta (el icono `alien` ya existe).
+- Hecho: la casilla va en `glIaH`/`glIa` de games.js; `S.ia` y el índice `a` quedan listos para que la fase 2 los lea.
 - Pruebas: crear partida con y sin rival (etiqueta en el menú, recarga), partida antigua sin `ia` idéntica, cancelar el modal y reabrirlo (vuelve a «no»), la semilla sigue funcionando junto con la casilla.
 
 **Fase 2 · PENDIENTE · Imperio de la IA**
@@ -51,6 +52,7 @@
 - Pruebas: victoria forzada con el modo dios, etiqueta «Finalizada» en el menú, hito en el libro, guía.
 
 
+- 2026-12-12 · v394 · [visible] Plan «Rival IA», fase 1: al crear partida hay una casilla «Rival IA» (sí/no) junto a la semilla; se guarda en la partida (`S.ia`) y en el índice, y sale como etiqueta roja en la fila. Por ahora no cambia nada en el juego. Textos a aprobar. Toca games.js, storage.js (`load`, `prep`), engine.js (`newGame`), index.html (BUILD 393→394) y CHANGELOG, STATE, INDEX, ARCHITECTURE. Probar: crear partida con y sin rival (etiqueta en el menú, recarga y reentrada), cancelar el modal y reabrirlo (vuelve a «no»), con semilla y rival a la vez, partida antigua sin `ia` idéntica.
 - 2026-12-12 · v393 · [visible] Cabecera de la partida en la app instalada (iPhone): «Menú» y «Salir» no respondían al tocar. La franja que tapa la zona de la hora ya no recibe toques y los dos botones tienen un área tocable más grande. Toca style.css, index.html (BUILD 392→393) y CHANGELOG. Probar: app instalada en iPhone (Menú con confirmación, Salir, iconos de la cabecera), Safari normal, iPad y que la cabecera no cambia de alto.
 - 2026-12-12 · v392 · [visible] Menú de partidas: el código de cuenta se ve siempre (sin ojo), más separación entre fecha y semilla y, junto al nombre, «En curso» o «Finalizada» (campo nuevo `S.fin`, copiado como `f` al índice; nada lo activa aún, `glFin` queda lista). Al entrar en la cuenta, si hay última partida, sale una modal «Reanudar partida» / «Ir a la cuenta» en vez de abrirla sola. Toca games.js, storage.js (`prep`, `load`), style.css, index.html (BUILD 391→392) y CHANGELOG, INDEX, ARCHITECTURE, STATE. Probar: login con cuenta con y sin partidas, recarga con cuenta guardada (modal, Reanudar, Ir a la cuenta y ✕), código visible, filas con nombre largo, partida antigua sin `fin` (En curso) y, desde la consola, `glFin()` con una partida abierta (etiqueta «Finalizada» en el menú).
 - 2026-12-12 · v391 · [visible] Menú de partidas en una ventana de altura fija: título y cuenta compactos arriba, lista de partidas con scroll propio y filas más bajas (botones de 36 px, semilla y fecha en una línea que se parte si hace falta) y, siempre abajo y en una fila, Crear partida y Salir. Sin cambios de reglas ni de estado. Toca games.js, style.css, index.html (BUILD 390→391) y CHANGELOG, INDEX, ARCHITECTURE. Probar: menú con 0, 1 y muchas partidas en móvil bajo y ancho (la lista hace scroll, los botones no se mueven), código tocable, Entrar / Copias / Borrar, crear partida y la pantalla «Cargando…».

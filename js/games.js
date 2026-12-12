@@ -6,7 +6,7 @@ const glOk=k=>/^g[a-z0-9]{6,20}$/.test(k),glUrl=c=>`${DB}/colonias/${key(c)}/i.j
 glId=()=>'g'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 /* Índice de la cuenta: se lee siempre antes de cambiarlo (otro dispositivo pudo tocarlo) */
 async function glIdx(){try{const r=await fetch(glUrl());if(!r.ok)return false;let d=san(await r.json());d=d&&typeof d==='object'?d:{};const g={};
-if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1}
+if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1;if(g[k]&&x.a===1)g[k].a=1}
 GIDX={u:typeof d.u==='string'&&g[d.u]?d.u:'',g};return true}catch(e){return false}}
 async function glSave(){try{return(await fetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
 /* Acceso: dos caminos explícitos, Entrar y Crear cuenta (pestañas bajo el título, con huecos de altura fija); la cuenta debe existir para entrar y no existir para crearla */
@@ -33,7 +33,7 @@ function glView(){const h=glHd(1);
 if(GAME&&!err)return h+`<p class=st style="text-align:center">${escH(st||'Cargando…')}</p>`;
 const l=Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t),b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`;
 return`<div class=gmw>${h}<div class=card style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0"><div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b></div></div></div><p class=st style="margin:0">Tus partidas</p><div class=gml>`
-+(l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b><span class="glf ${x.f?'fi':'en'}">${x.f?'Finalizada':'En curso'}</span></div><span class="st glt">${x.t?`<span>${new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</span>`:''}${q?`<span style="color:${q.c}">${gly(q.g,12)} ${q.n}</span>`:''}</span></div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`}).join(''):'<p class=st>Aún no tienes partidas. Crea la primera.</p>')
++(l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b><span class="glf ${x.f?'fi':'en'}">${x.f?'Finalizada':'En curso'}</span></div><span class="st glt">${x.t?`<span>${new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</span>`:''}${q?`<span style="color:${q.c}">${gly(q.g,12)} ${q.n}</span>`:''}${x.a?`<span style="color:#ff8a8a">${gly('alien',12)} Rival IA</span>`:''}</span></div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`}).join(''):'<p class=st>Aún no tienes partidas. Crea la primera.</p>')
 +`</div>${glEr()}<div class=gmb><button class=go onclick="glNew()">${gly('plus',18)}Crear partida</button><button class=go style="background:#26344f;color:var(--tx)" onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div></div>`}
 /* Entrar con el código de cuenta (login y arranque): muestra el menú y, si hay última partida, pregunta si reanudarla */
 async function glEnter(c){c=(c||'').trim();if(!c||GLB)return;GLB=1;
@@ -55,12 +55,16 @@ let GSD='';
 function glSdH(){const o=[['','Estándar','planet','#8fa3c8','Las reglas de siempre.'],...SDK.map(k=>{const q=LVP.sd[k];return[k,q.n,q.g,q.c,q.d]})],x=o.find(e=>e[0]===GSD);
 return`<div class=sdg>${o.map(e=>`<button type=button class="sdb${e[0]===GSD?' on':''}" style="--sc:${e[3]}" onclick="glSd('${e[0]}')">${gly(e[2],26,e[3])}<span>${e[1]}</span></button>`).join('')}</div><p class="st sdd">${x[4]}</p>`}
 function glSd(k){GSD=SDK.includes(k)?k:'';$('#gsd').innerHTML=glSdH()}
-function glNew(){GSD='';const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Crear partida</b><p class=st>Elige un nombre. Debe ser distinto del de tus otras partidas.</p><input id=gnn maxlength=30 placeholder="Nombre de la partida" autocapitalize=off><p class=st style="margin:10px 0 4px">Semilla (no se puede cambiar después)</p><div id=gsd>${glSdH()}</div><div style="display:flex;gap:8px;margin-top:12px"><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="glMake()">Crear</button></div></div>`;setTimeout(()=>{const e=$('#gnn');if(e)e.focus()},50)}
+/* Rival IA: casilla del modal de Crear partida (GIA 0/1; se guarda en el índice como a:1 y en S.ia) */
+let GIA=0;
+function glIaH(){return`<button type=button onclick="glIa()" style="display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:8px 10px;border-radius:10px;text-align:left;color:var(--tx);cursor:pointer;background:${GIA?'#ff8a8a22':'transparent'};border:1px solid ${GIA?'#ff8a8a':'#26344f'}">${gly('alien',26,'#ff8a8a')}<span><b>Rival IA: ${GIA?'sí':'no'}</b><span class=st style="display:block">Una facción rival crecerá a la vez que tú y tendrás que someterla. No se puede cambiar después.</span></span></button>`}
+function glIa(){GIA=GIA?0:1;$('#gia').innerHTML=glIaH()}
+function glNew(){GSD='';GIA=0;const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Crear partida</b><p class=st>Elige un nombre. Debe ser distinto del de tus otras partidas.</p><input id=gnn maxlength=30 placeholder="Nombre de la partida" autocapitalize=off><p class=st style="margin:10px 0 4px">Semilla (no se puede cambiar después)</p><div id=gsd>${glSdH()}</div><div id=gia>${glIaH()}</div><div style="display:flex;gap:8px;margin-top:12px"><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="glMake()">Crear</button></div></div>`;setTimeout(()=>{const e=$('#gnn');if(e)e.focus()},50)}
 async function glMake(){const n=($('#gnn').value||'').replace(/[<>"'`]/g,'').replace(/\s+/g,' ').trim();if(!n){toast('Escribe un nombre');return}
 if(GLB)return;GLB=1;
 try{if(!await glIdx()){toast('No se pudo conectar con Firebase');return}
 if(Object.values(GIDX.g).some(x=>x.n.toLowerCase()===n.toLowerCase())){toast('Ya tienes una partida con ese nombre');return}
-const id=glId();GIDX.g[id]={n,t:Date.now()};if(GSD)GIDX.g[id].s=GSD;GIDX.u=id;
+const id=glId();GIDX.g[id]={n,t:Date.now()};if(GSD)GIDX.g[id].s=GSD;if(GIA)GIDX.g[id].a=1;GIDX.u=id;
 if(!await glSave()){delete GIDX.g[id];toast('No se pudo crear la partida');return}
 closeM();GAME=id;err='';load(code)}finally{GLB=0}}
 /* Borrar partida: el botón abre la confirmación y glDel hace el borrado */
