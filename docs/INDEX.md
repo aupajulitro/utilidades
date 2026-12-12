@@ -168,12 +168,12 @@ Traslado de flota entre colonias propias, con carga e ida y vuelta. La misión `
 - `exSend()` · → closeM,send
 
 ## storage.js
-- `DB` · `key()` código de partida saneado · `ET` (ETag de la última carga/guardado; global de módulo, no va en S), `SV` (guardando), `CK` (comprobando) · `BK`
+- `DB` · `key()` código de cuenta saneado · `gaU()` ruta de la partida actual (`colonias/<key>/p/<GAME>`: la partida va en `/s`, las copias en `/c` y la sesión en `/x`) · `ET` (ETag de la última carga/guardado; global de módulo, no va en S), `SV` (guardando), `CK` (comprobando) · `BK`
 - `escH(s)` escapa `& < > " ' `` para pintar texto en HTML · `san(o)` · S · sanea recursivamente lo que llega de fuera (quita `< > " ' ``, acota números a ±1e15, recorta arrays y textos de más de 2.000, descarta claves `__proto__`/`constructor`/`prototype`, anidado máx. 24); cuenta lo corregido en `SAN` (global de módulo) · `okS(d)` · ¿tiene `d` la forma mínima de una partida? (`t`, `u`, `tech`, `fleet`, `cs` con `id`, `b` y `r`) · `cdWeak(c)` ¿código de menos de 10 caracteres? · `cdHint()` pinta el aviso de código corto bajo el campo del login · `cdGen()` rellena el campo con un código largo aleatorio (`crypto.getRandomValues`, 16 caracteres en grupos de 4) y avisa
 - `save()` · Firebase · PUT con if-match=ET; antes comprueba la sesión (`seOk`); si responde 412 avisa y recarga · → seOk,advance,toast,load
 - `checkNew()` · Firebase · al volver a primer plano, sin cambios pendientes, recarga si el ETag cambió · → load
-- `load(c)` · anota las entradas de `S.hist` previas a `advance` (`h0`) y pasa las nuevas a `showAway` · si lo que llega no pasa `okS`, error en el login y no toca nada ni reclama sesión · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (login/arranque) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
-- `logout()` · localStorage removeItem:je_code · → render
+- `load(c)` · carga la partida `GAME` de la cuenta `c` (la fija games.js; sin `GAME` no hace nada) · anota las entradas de `S.hist` previas a `advance` (`h0`) y pasa las nuevas a `showAway` · si lo que llega no pasa `okS`, error en el menú y no toca nada ni reclama sesión · S.t · Firebase (guarda el ETag en ET); localStorage setItem:je_code · si `S` era nulo (entrar desde el menú o arrancar) reclama la sesión con `seClaim` · → seClaim,tot,showAway,newGame,advance,render
+- `logout()` · localStorage removeItem:je_code · pone `GAME` y `GIDX` a nulo · → render
 - Copias: `autoBackup()` · Firebase; localStorage getItem:lk,setItem:lk · `dlBackup()` el archivo se llama `colonias-AAAA-MM-DD-HH-MM.json` (sin el código) · → advance · `restState(d)` valida con `okS` · S.t,S.cs · Firebase · → toast,closeM,render · `restFile(inp)` rechaza archivos de más de 5 MB · → toast · `openBk()` · Firebase · solo lista `s0`-`s2` y `previa`; avisa si el código es corto (`cdWeak`) · → fmtT,closeM · `setSt()`
 - `norm(p)` · migra y da valores por defecto a cada colonia (compatibilidad de partidas, ver STATE.md): p.bq,p.sqq,p.rqq,p.b,p.rb0,p.rb,p.dm,p.dc,p.q,p.rr,p.st · migra una reparación `p.rr` antigua a la cola (`p.q` o, si hay obra, delante de `p.bq` con el tiempo completo) y borra `p.rr` · `p.fl` (`e,c,r,f,k,a,s,m` a 0 por defecto) · `p.mr` (0 por defecto; genera la mina de las lunas existentes con azar fijo por `id`) · pone a 0 las claves `LUK` (n, e, b, i, j) de `p.b` · `p.pl` = {k,t} (`k` clave de `LVP.pl.f` o ''; `t` ms ≥ 0; por defecto `{k:'',t:0}`) · `p.gv` = {a,t} (`a` = tareas de `LVP.gv.f` sin repetir, recortadas al cupo máximo `LVP.gv.c.length`; `t` ms ≥ 0; por defecto `{a:[],t:0}`) · `p.lx` = {n,t} (`n` entero 0..`LVP.lx.length`, `t` ms ≥ 0; por defecto `{n:0,t:0}`; si hay luna y algún edificio `lu` ya construido, `n` = total; con `n` completo `t` = 0) · `p.lp` = {k,t,e,n} (`k` clave de `LP` o ''; `t`, `e`, `n` ms ≥ 0; por defecto `{k:'',t:0,e:0,n:0}`; con `k` vacío `t` y `e` valen 0)
 - `bcN`, `bcM`, `bcOk(r)` validan el informe de combate; `prep` borra de `S.hist` los `r` mal formados
@@ -181,11 +181,20 @@ Traslado de flota entre colonias propias, con carga e ida y vuelta. La misión `
 
 ## session.js
 - `SES` (id de esta carga de página, `ok` reclamada, `at` última comprobación, `out` expulsado; no se guarda) · `seUrl()`
-- `seClaim()` · Firebase PUT `juego_espacial_sesion/<key>` = `{sid,ts}`; reinicia `SES.out`
+- `seClaim()` · Firebase PUT `colonias/<key>/p/<GAME>/x` = `{sid,ts}`; reinicia `SES.out`
 - `seCheck()` · Firebase GET; si el `sid` es otro → `seKick`; si la reclamación falló, la reintenta; un fallo de red no expulsa · → seClaim,seKick
 - `seOk()` · ¿se puede guardar? usa la última comprobación si tiene <10 s o la pestaña está oculta · → seCheck
-- `seKick()` / `seDrop()` · S,dirty,err · expulsa: espera a que acabe un guardado en curso (`SV`), descarta lo pendiente y vuelve al login con aviso · → render
+- `seKick()` / `seDrop()` · S,dirty,err · expulsa: espera a que acabe un guardado en curso (`SV`), descarta lo pendiente y vuelve al menú de partidas con aviso · → render
 - `seBack()` · al volver a primer plano: comprueba la sesión y luego `checkNew` · → seCheck,checkNew
+
+## games.js
+Cuentas y partidas. Estado solo en variables de módulo: `GAME` (id de la partida abierta; `''` en el menú), `GIDX` (índice `{u,g:{id:{n,t}}}`, null sin cuenta cargada) y `GLB` (operación en curso); ver STATE.md para el índice en Firebase.
+- `glOk(k)` ¿id válido? · `glUrl()` ruta del índice · `glId()` id nuevo (`g` + 9 letras o números) · `glIdx()` · Firebase GET · lee el índice, lo pasa por `san` y descarta lo mal formado; false si falla · `glSave()` · PUT del índice
+- `glView()` · HTML del menú (lista por última vez, Entrar, Borrar, Crear partida, Salir de la cuenta) o, con `GAME` y sin error, «Cargando…»; lo pinta `render` si hay `code` y `GIDX`
+- `glEnter(c)` · login y arranque: fija `code` y `je_code`, lee el índice y abre `GIDX.u` con `load` o muestra el menú; sin red, vuelve al login con aviso · `glGo(id)` · relee el índice, anota `u` y `t` y abre la partida con `load`
+- `glNew()` modal sobre `#md` para el nombre · `glMake()` · valida (sin los caracteres < > " ' y la comilla invertida, único sin distinguir mayúsculas), crea la entrada, la guarda y entra
+- `glDelAsk(id)` confirmación con `cfOpen` · `glDel(id)` · quita la entrada del índice y borra `colonias/<key>/p/<id>` (partida, copias y sesión)
+- `glBack()` confirmación con `cfOpen` del botón «Menú» de la cabecera · `toMenu()` · espera un guardado en curso, guarda si hay cambios (si no puede, avisa y se queda), borra la sesión, deja `S` en nulo, vacía `EVQ` y muestra el menú
 
 ## godmode.js
 Herramienta de pruebas; nada se guarda en `S` ni en localStorage salvo la acción única `gmHide`.
@@ -613,6 +622,7 @@ Solo genera HTML; no muta S.
 - `tick` recorre `[data-rc]` (casillas y botones de `rcSt`, levels.js) y pone su estilo verde o gris según `afford(R(p),coste)` y la cultura (`data-rcu`)
 - `render()` pone `data-pid` en las pastillas de colonia y `gmBd()` en la fila del Arca y la red · `tick` llama primero a `gmTick()`
 - `tick(skip)` · si, sin `skip`, vence algún `[data-cd]` visible (enfriamiento en rojo de policy.js/staff.js), llama a `render()` y repinta la modal abierta (`gvOpen` o `plHub`)
+- `render()` sin partida abierta: con `code` y `GIDX` pinta `glView()`; si no, el login (código de cuenta, `glEnter`); la cabecera lleva «Menú» (`glBack`) tras «Copias»
 
 ## main.js
 - (arranque) setInterval(()=>tick(),1000);
@@ -620,7 +630,7 @@ Solo genera HTML; no muta S.
 - (arranque) document.addEventListener('visibilitychange',()=>{if(documen… (oculta: guarda si dirty; visible: seBack)
 - (arranque) setInterval(()=>{if(!document.hidden)seCheck()},20000);
 - (arranque) render();
-- (arranque) if(code)load(code);
+- (arranque) if(code)glEnter(code);
 
 ## test/smoke.html (herramienta aparte; no es un módulo ni entra en `MODS`)
 - (script inline) `run()` · abre `../index.html` en un iframe (el código se ejecuta dentro con `ev(c,v)`, que inyecta una etiqueta `script` en línea; no usa `eval`, que la CSP prohíbe), anula `fetch`/`save`/`seClaim`/`seCheck`/`checkNew`/`autoBackup` dentro de él, inyecta el JSON elegido en `S` (`prep`, `norm` por colonia, `advance`) y recorre colonias × pestañas (`selPlanet`, `go`, `tick`) y el modal `openObj` · localStorage: guarda, borra y restaura `je_code`,`je_v`,`je_sp` · informa de errores de JS, pestañas vacías y textos con undefined/NaN · `scan(mods)` (async, solo lectura): con `fetch` (sin caché: `cache:'no-store'` y `?t=` con la hora) lee `../js/<m>.js` de cada módulo de `MODS` del iframe y busca por línea `confirm(`/`alert(`/`prompt(` y los emojis (mismo rango que CONVENTIONS); cada búsqueda es un paso más, en ✗ con `archivo.js:línea` y fragmento si hay coincidencias o no se puede leer un archivo · `esc(s)` escapa HTML para los fragmentos
