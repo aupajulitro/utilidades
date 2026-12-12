@@ -214,3 +214,57 @@ Flat vector app icon, a single centered object, soft light from the top left, pa
 
 Id	Nombre	Motivo (se añade al prompt)
 icon	Icono de la app (nueva)	A ringed planet in steel blue with an amber ring, a tiny cyan-lit colony dome on its surface and a small ship orbiting along the ring, centered with generous margin
+
+
+img/chronicle/, y el libro las recoge solo, sin tocar código. Cada una se verá a 108 px dentro del marco ámbar.
+
+Prompt de estilo común (se pone delante de cada Motivo):
+
+Flat vector icon, a single centered object, soft light from the top left, palette of navy blue, steel blue and amber #e8a86a with small cyan accents, solid background #111c31, no text, no border, readable at small size, square 1:1.
+
+CRÓNICAS img/chronicle
+
+Id	Nombre	Motivo
+col	El segundo hogar	a small colony ship landing on a rocky planet, a tiny flag planted beside it
+red	El hilo invisible	two planets joined by a thin glowing cyan thread
+lab	La llama del saber	a glass flask with a glowing flame and a small star inside
+ast	Del polvo, las naves	a spaceship hull on a shipyard scaffold with sparks
+uni	Flores en la piedra	a small flower growing from a crack in a metal plate
+pla	Un mundo con nombre	a lone planet with a small marker pin and a dotted orbit line
+zon	Más allá del horizonte	a scout ship leaving a cloud of fog toward new stars
+zon5	El mapa se ensancha	a round star map with five lit regions and a compass
+col3	Tres soles	three small planets in a row, each with a tiny lit city
+col5	Cinco estrellas en la mano	an open hand holding five small stars in an arc
+riv	No estamos solos	a distant alien outpost with a faint signal rising, a rhombus-shaped beacon
+cor	Velas negras	a sleek dark corsair ship with angular sails on a starry sky
+sac	El primer botín	a ship cargo hold overflowing with glowing metal and crystal
+sac10	Azote de las estrellas	a fleet of ten small ships forming an arrowhead
+reb	El pueblo alza la voz	a raised fist in front of a cracked city wall
+cx	La venganza llega del cielo	enemy ships streaking down like comets toward a shield
+ano	Una grieta en el cielo	a glowing purple rift tearing open in space
+rui	Voces de piedra	ancient broken stone columns with carved glyphs
+pir	Bandera sin patria	a pirate flag on a ship mast with crossed blades
+vis	Mercaderes del vacío	a merchant ship with colorful cargo crates docking at a port
+tra	Rutas del comercio	two hands exchanging a crate and a coin
+ref	Las puertas abiertas	an open gate with a small family walking through
+bw	El arte de la guerra	a command table with a tactical map and a small chess piece
+bo	La mano que cuenta	a ledger book with coins and a balance scale
+bz	Hacia lo desconocido	a ship heading along a long dotted path into unknown space
+erd	Peticiones de los vasallos	a sealed envelope with a wax seal and a small messenger
+tit	El primer vasallo	a marionette on strings held by a crowned hand
+nat	Pueblos que despiertan	a tipi village under a rising sun
+ava	Una bandera en la frontera	a small outpost tower with a flag on a lonely rock
+pol	La forma de gobernar	a scroll with a seal, a law decree held by a quill
+gov	Una mano firme	a governor's crown above a command seat
+art	La primera reliquia	a single faceted glowing relic gem on a stone pedestal
+lun	Una luna entre los escombros	a crescent moon rising above scattered debris
+lxd	Huellas en la luna	footprints and a small flag on a grey moon surface
+inc	El cielo se oscurece	an alien head silhouette against a darkening red sky
+ivw	Los invasores se retiran	a shield shining as alien ships retreat into the distance
+art6	La mitad de un enigma	six relic gems in a ring around a glowing center
+art12	El Archivo completo	twelve relic gems forming a complete glowing circle
+log	El imperio es reconocido	a medal with a ribbon and a star
+ark0	Se pone la primera piedra	the first steel rib of a giant ship rising from the ground
+ark5	El Arca a medio camino	a half-built giant ark with its framework still exposed
+ark	El Arca	a complete majestic ark ship with glowing engines
+
