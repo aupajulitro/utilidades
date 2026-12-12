@@ -60,6 +60,7 @@ const RQN=3,rqN=p=>RQN+(lv(p,'j')?LVP.lu[4]:0),rqUsed=p=>(p.rq?1:0)+(p.rqq||[]).
 const vb=p=>{const b={...p.b};if(p.q&&!p.q.rep)b[p.q.k]++;(p.bq||[]).forEach(it=>{if(!it.rep)b[it.k]++});return b};
 /* v241: distancia de viaje desde el origen `o` (id de colonia; sin o o el Hogar = la de siempre). Colonia→Hogar: dist de la colonia; si no, anillos del mapa (mín. 1); en zonas e incursiones se resta la ventaja de borde (anillos al centro − dist de la zona). */
 const dst0=(to,o)=>{const u=U(to);if(!o)return u.dist;if(!to)return U(o).dist;const a=mpXY(o),b=mpXY(to);if(!a||!b)return u.dist;const g=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/MPR),e=to>=1000&&to<3000?Math.max(0,Math.ceil(Math.hypot(b[0],b[1])/MPR)-u.dist):0;return Math.max(1,g-e)},dst=(to,o)=>{const d=dst0(to,o),b=lmB(o);return b?Math.max(1,d-b):d},travT=(to,o)=>Math.ceil(dst(to,o)*20/(1+LVP.pv*S.tech.p));
+const gxT=()=>(mpPos(),LVP.gx[0]*Math.ceil((MPM+1)*20/(1+LVP.pv*S.tech.p)));
 const need=(u,o)=>Math.max(0,Math.ceil(((o!=null?dst(u.id,o):u.dist)+ztD(u.iv?u.id-1000:u.id)-2)/2));
 /* Rasgos de zona (zones.js, solo en ejecución): ztB(id,i) multiplica la producción de metal (cinturón de asteroides) o de gas (nube de gas) de la colonia `id`; ztD(id) suma distancia a los planetas y puestos de una nebulosa para el alcance (`need`). */
 /* Crecimiento de los puestos rivales: +1 de poder por cada RGR[0] ms (24 h) desde S.rv['p'+id] (o desde el último saqueo, S.wr[..].t, si es más reciente), con tope RGR[1]; se calcula al leer, no se guarda. */

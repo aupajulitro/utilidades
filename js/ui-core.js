@@ -33,6 +33,7 @@ const rpAcc=p=>{const r=p.q,c=repC(p,r.k);return r.acc?`<button class=go data-of
 const qc=(t,e,f)=>`<div class=card><div class=row><b>${t}</b><span class=lv data-end="${e}"></span></div><button class=go style="background:#ff8a8a" onclick="${f}">Cancelar</button>${S.acc>0?`<button class=go style="margin-top:8px;background:#e8a86a" onclick="useAcc('${{'cancelB()':'q','cancelR()':'rq','cancelS()':'sq'}[f]}')">Usar acelerador (${S.acc})</button>`:''}</div>`;
 function stripL(){const a=[];S.mis.forEach(m=>a.push([{x:'Explorando',c:'Colonizando',r:'Saqueando',t:'Trasladando a',q:'Comerciando con',b:'Volviendo de'}[m.k]+' '+U(m.to).name,m.end]));
 S.cs.forEach(p=>{const n=U(p.id).name;p.q&&a.push([`${p.q.rep?'Reparando ':''}${B[p.q.k].n} (${n})`,p.q.end]);p.rq&&a.push([`Investigando ${T[p.rq.k].n} (${n})`,p.rq.end]);p.sq&&a.push([`Construyendo ${SH[p.sq.t].n}${p.sq.n>1?' ×'+p.sq.n:''} (${n})`,p.sq.end])});
+if(gxFly())a.push(['El Arca viaja a la nueva galaxia',S.gx.e]);
 return a}
 function strip(){const a=stripL();return a.length?`<div class=ms>${a.map(([t,e])=>`<span class=ch>${t} · <span data-end="${e}"></span></span>`).join('')}</div>`:''}
 function goTo(pid,v){if(pid!=null&&P(pid)){SP=pid;localStorage.setItem('je_sp',pid)}go(v)}
