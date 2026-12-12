@@ -239,15 +239,15 @@ riv	No estamos solos	a distant alien outpost with a faint signal rising, a rhomb
 cor	Velas negras	a sleek dark corsair ship with angular sails on a starry sky
 sac	El primer botín	a ship cargo hold overflowing with glowing metal and crystal
 sac10	Azote de las estrellas	a fleet of ten small ships forming an arrowhead
----
 reb	El pueblo alza la voz	a raised fist in front of a cracked city wall
 cx	La venganza llega del cielo	enemy ships streaking down like comets toward a shield
 ano	Una grieta en el cielo	a glowing purple rift tearing open in space
 rui	Voces de piedra	ancient broken stone columns with carved glyphs
 pir	Bandera sin patria	a pirate flag on a ship mast with crossed blades
 vis	Mercaderes del vacío	a merchant ship with colorful cargo crates docking at a port
-tra	Rutas del comercio	two hands exchanging a crate and a coin
+---> tra	Rutas del comercio	two hands exchanging a crate and a coin
 ref	Las puertas abiertas	an open gate with a small family walking through
+---
 bw	El arte de la guerra	a command table with a tactical map and a small chess piece
 bo	La mano que cuenta	a ledger book with coins and a balance scale
 bz	Hacia lo desconocido	a ship heading along a long dotted path into unknown space
@@ -273,4 +273,15 @@ ark	El Arca	a complete majestic ark ship with glowing engines
 Imágenes — GALAXIA img/galaxy (estilo común, en inglés: flat vector icon, single centered object, soft light from top left, navy blue / steel blue / amber #e8a86a palette with cyan touches, background #111c31, no text, no border, readable at 34 px, square 1:1)
 
 Id	Nombre	Motivo
-arrival (nueva)	Llegada del Arca	a vast ark spaceship approaching a small glowing blue-green planet, warm amber engine glow
+arrival	Llegada del Arca	a vast ark spaceship approaching a small glowing blue-green planet, warm amber engine glow
+
+
+
+Imagen que falta (LOGIN img/login)
+
+Prompt de estilo común: flat vector illustration, one centered subject, soft light from the top left, navy blue / steel blue / amber #e8a86a palette with cyan accents, background #111c31, no text, no border, square 1:1.
+
+Id	Nombre	Motivo
+hero	Portada de acceso	A small human colony on an alien planet with a glowing ring, seen from orbit, a tiny ship approaching, stars in the background
+
+Pásala como hero.webp, cuadrada de 512×512 (se ve a unos 240 px). Mientras no exista sale el planeta.
