@@ -10,6 +10,7 @@
 - Solo ataca con la partida abierta: se resuelve en `advance` únicamente con avances cortos (`dt` ≤ 120 s, como `cxRun`); con la app cerrada no pasa nada.
 - Solo se puede atacar o ser atacado en planetas y puestos de avanzada contiguos a zonas controladas (contigüidad de `dmAdj`), por los dos bandos.
 - Código nuevo en `ai.js` (cabecera de 3 líneas, en `MODS` tras `errands`) con ganchos mínimos en los archivos existentes.
+- La guía se actualiza una sola vez, en la fase 5: en las fases intermedias no se pregunta por ella (decisión del usuario para este plan).
 - No se tocan las reglas actuales de saqueo, tributo, sumisión y contraataques de los puestos rivales (`S.rd`, `S.wr`, `S.cx`).
 
 **Fase 1 · HECHA (v394) · Opción al crear partida (sin efecto en el juego)**
