@@ -24,6 +24,47 @@
         ".write": "$key.length <= 100 && newData.exists()",
         ".validate": "newData.hasChildren(['sid','ts']) && newData.child('sid').isString() && newData.child('sid').val().length <= 64 && newData.child('ts').isNumber()"
       }
+    },
+    "juego_espacial_modo": {
+      ".read": true,
+      ".write": "!data.exists() && newData.exists()",
+      ".validate": "newData.hasChildren(['s','h','i','t']) && newData.child('s').isString() && newData.child('s').val().length <= 100 && newData.child('h').isString() && newData.child('h').val().length <= 100 && newData.child('i').isNumber() && newData.child('t').isNumber()"
+    },
+    "juego_espacial_cuentas": {
+      "$cuenta": {
+        ".read": "$cuenta.length <= 100",
+        ".write": "$cuenta.length <= 100",
+        ".validate": "newData.child('u').isString() && newData.child('u').val().length <= 40"
+      }
+    },
+    "juego_espacial_p": {
+      "$cuenta": {
+        "$id": {
+          ".read": "$cuenta.length <= 100 && $id.length <= 40",
+          ".write": "$cuenta.length <= 100 && $id.length <= 40",
+          ".validate": "newData.hasChildren(['t','cs']) && newData.child('t').isNumber() && newData.child('cs').hasChildren()"
+        }
+      }
+    },
+    "juego_espacial_pc": {
+      "$cuenta": {
+        "$id": {
+          ".read": "$cuenta.length <= 100 && $id.length <= 40",
+          ".write": "$cuenta.length <= 100 && $id.length <= 40",
+          "$slot": {
+            ".validate": "($slot == 's0' || $slot == 's1' || $slot == 's2' || $slot == 'previa') && newData.hasChildren(['t','cs']) && newData.child('t').isNumber() && newData.child('cs').hasChildren()"
+          }
+        }
+      }
+    },
+    "juego_espacial_ps": {
+      "$cuenta": {
+        "$id": {
+          ".read": "$cuenta.length <= 100 && $id.length <= 40",
+          ".write": "$cuenta.length <= 100 && $id.length <= 40",
+          ".validate": "newData.hasChildren(['sid','ts']) && newData.child('sid').isString() && newData.child('sid').val().length <= 64 && newData.child('ts').isNumber()"
+        }
+      }
     }
   }
 }
