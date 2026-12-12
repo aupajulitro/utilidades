@@ -138,6 +138,11 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 /* Modal de refugiados (evcard.js): sin ✕, hay que decidir */
 #md .evx>.mxw{display:none}
 .erb{display:flex;flex-direction:column;gap:8px;margin-top:12px}.erl{display:flex;gap:8px}.erl button{flex:1;min-width:0}
+/* Bloque «Recibes» / «Pierdes» de las modales de evento (evRw, evcard.js): cada material en su color, chips para artefactos, tecnologías, bonus y tiempos */
+.rw{margin:10px 0;padding:10px;border:1px solid #2f5a45;background:#13261f;border-radius:12px;text-align:left}.rw.rwl{border-color:#6b3340;background:#2a1820}
+.rwt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6fcf97;margin-bottom:8px}.rwl .rwt{color:#ff8a8a}
+.rwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}.rwm{border:1px solid currentColor;border-radius:10px;padding:6px 8px;background:#0d1523;display:flex;flex-direction:column;align-items:center}.rwm span{font-size:11px;color:var(--mu)}.rwm b{font-size:22px;line-height:1.2}
+.rwh{display:flex;flex-wrap:wrap;gap:6px}.rwg+.rwh{margin-top:8px}.rwc{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid currentColor;border-radius:999px;font-size:13px;background:#0d1523}
 /* Historial de Imperio → Eventos (history.js, v208): miniatura a la izquierda y texto a la derecha */
 .hv{display:flex;gap:10px;align-items:flex-start}.hv>div:last-child{min-width:0}
 /* Fichas de puesto rival (raidbar.js): el progreso del planeta es redondo */
