@@ -199,13 +199,12 @@ box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
 .card button.gib.ok{background:var(--ok);color:#06231a;border-color:var(--ok)}
 .card button.gib.rd{color:#ff8a8a}
 .gib .gi{width:22px;height:22px;margin:0;vertical-align:0}
-/* Acceso: ventana de altura mínima fija, con Entrar / Crear cuenta siempre al pie y huecos reservados para que nada se mueva al cambiar de modo */
-.lgw{min-height:calc(100vh - 88px - var(--sab));min-height:calc(100dvh - 88px - var(--sab));display:flex;flex-direction:column;justify-content:space-between}
+/* Acceso: Entrar / Crear cuenta arriba y huecos reservados para que nada se mueva al cambiar de modo */
 .lgw .lgi{width:min(60%,180px)}.lgw .lgp{min-height:120px}
 .lgs{min-height:5em;margin:6px 0;text-align:center}
 .lgd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:6px 0 0;padding:8px;background:transparent;color:var(--tx);border:1px dashed var(--ln);border-radius:10px;font-weight:600}
 .lge{min-height:2.8em;margin:6px 0}
-.lgw .lgt{margin:12px 0 0}.lgt button{display:flex;align-items:center;justify-content:center;gap:8px}
+.lgw .lgt{margin:4px 0 0}.lgt button{display:flex;align-items:center;justify-content:center;gap:8px}
 /* Selector de semilla de Crear partida */
 .sdg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .card button.sdb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-height:74px;padding:8px 2px 4px;background:#26344f;color:var(--tx);border:2px solid transparent;border-radius:10px;font-size:11px;font-weight:600;line-height:1.15}
