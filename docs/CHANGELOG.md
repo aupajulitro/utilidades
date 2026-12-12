@@ -1,5 +1,56 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Rival IA
+
+**Objetivo del usuario (con sus palabras):** «Un modo con un jugador IA que también crezca a la vez que tú y tengas que terminar sometiéndolos tomando todos sus planetas y zonas. Tomen zonas que debas retomar, ataques a puestos tuyos o colonias y vasallos… solo se pueden atacar o ser atacados planetas y puestos de avanzada contiguos a zonas controladas; cuando se crea la partida se decide si se quiere o no tener un rival IA.» Aclaración: la IA es como el jugador (conquista y civiliza planetas, hace vasallos, toma puestos de avanzada y zonas); hay que civilizar lo que ella civilizó, someter sus planetas y tomar sus puestos de avanzada hasta hacerse con sus zonas, y ella puede hacer lo mismo con las tuyas; sus ataques se ven en el mapa y se avisan con un popup rojo que, al tocarlo, abre el mapa; solo ataca mientras el jugador está online.
+
+**Decisiones ya tomadas**
+- La opción se elige al crear la partida y no cambia después. Campo nuevo `S.ia` (0/1, defecto 0 en `prep`); el índice de la cuenta guarda `a:1` como etiqueta, igual que `s` de la semilla. Las partidas existentes siguen sin rival.
+- Es una facción propia que actúa como el jugador. Si reutiliza o no los puestos rivales de `S.ru` se decide al abrir la fase 2.
+- Solo ataca con la partida abierta: se resuelve en `advance` únicamente con avances cortos (`dt` ≤ 120 s, como `cxRun`); con la app cerrada no pasa nada.
+- Solo se puede atacar o ser atacado en planetas y puestos de avanzada contiguos a zonas controladas (contigüidad de `dmAdj`), por los dos bandos.
+- Código nuevo en `ai.js` (cabecera de 3 líneas, en `MODS` tras `errands`) con ganchos mínimos en los archivos existentes.
+- No se tocan las reglas actuales de saqueo, tributo, sumisión y contraataques de los puestos rivales (`S.rd`, `S.wr`, `S.cx`).
+
+**Fase 1 · PENDIENTE · Opción al crear partida (sin efecto en el juego)**
+- Alcance: casilla «Rival IA» (sí/no, por defecto no) en el modal de Crear partida, bajo la semilla; etiqueta en la fila de la partida (icono `alien`); `newGame(sd,ia)` fija `S.ia`; `load` pasa `GIDX.g[GAME].a`; `prep` lo sanea a 0/1.
+- `[regla]`: ninguna.
+- Archivos que se tocan: games.js (`glNew`, `glMake`, `glView`, estado `GIA`), storage.js (`load`, `prep`), engine.js (`newGame`), index.html (BUILD); docs: CHANGELOG, STATE, INDEX, ARCHITECTURE. Pedir: engine.js, games.js, index.html, storage.js.
+- No se toca: reglas, mapa, combate, semillas (`LVP.sd`); data.js no hace falta (el icono `alien` ya existe).
+- Pruebas: crear partida con y sin rival (etiqueta en el menú, recarga), partida antigua sin `ia` idéntica, cancelar el modal y reabrirlo (vuelve a «no»), la semilla sigue funcionando junto con la casilla.
+
+**Fase 2 · PENDIENTE · Imperio de la IA**
+- Alcance: estado `S.ai` (territorio: zonas, planetas, puestos de avanzada, vasallos; zona de origen; ritmo de crecimiento) con defecto en `prep`; la IA crece con el tiempo en `advance` (coloniza, civiliza nativos, construye puestos de avanzada), solo si `S.ia`; se ve en el mapa (borde y color propios).
+- `[regla]`: por definir al abrir la fase (cifras en `LVP.ai`, valor antes → después = nuevo, sin efecto con `S.ia` = 0).
+- Archivos: ai.js (nuevo), engine.js (gancho en `advance`), storage.js (`prep`), data.js (`LVP.ai`), rules.js (fórmulas de crecimiento), fog.js y dominion.js (contigüidad y zonas), map.js (dibujo), index.html (`MODS`, BUILD). Pedir todos ellos.
+- No se toca: `S.sm`, `S.av` y `S.ct` del jugador (el territorio de la IA va aparte).
+- Decisiones abiertas: dónde empieza (zona de origen), si reutiliza `S.ru`, ritmo de crecimiento frente al del jugador, nombre y color de la facción, fórmula de crecimiento.
+- Pruebas: partida con y sin rival, recarga, crecimiento visible en el mapa tras varias horas simuladas (`tools/sim.html`), partidas antiguas intactas.
+
+**Fase 3 · PENDIENTE · Frontera y conquista**
+- Alcance: contigüidad entre el territorio de la IA y el tuyo; reglas de qué se puede atacar (planetas y puestos de avanzada contiguos a zonas controladas); el jugador somete sus planetas, civiliza los que ella civilizó y toma sus puestos de avanzada, con fichas y botones en mapa y Puerto.
+- `[regla]`: por definir (defensa de los puestos de la IA, coste en cultura, éxito); no cambia las reglas actuales de sumisión de puestos rivales.
+- Archivos: ai.js, dominion.js, raids.js, raidbar.js, colbar.js, map.js, rules.js, places.js. Pedir los que se vayan a tocar.
+- No se toca: saqueo, tributo y `S.cx` de los puestos rivales normales.
+- Decisiones abiertas: qué pasa con una zona cuando cae su último puesto, qué hacen los vasallos de la IA al conquistarlos, límite de ataques simultáneos.
+- Pruebas: contigüidad (atacar fuera de frontera rechazado con motivo), conquistar un planeta, un puesto y una zona completa, recarga con conquistas a medias.
+
+**Fase 4 · PENDIENTE · Ataques de la IA**
+- Alcance: la IA ataca puestos de avanzada, colonias y vasallos del jugador contiguos a sus zonas y toma zonas que hay que retomar; solo con la partida abierta; el ataque se ve en el mapa y avisa con un popup rojo (`evcard.js`) cuyo botón abre el mapa en el lugar; informe de combate y entrada en el historial.
+- `[regla]`: por definir (fuerza de la IA, frecuencia, qué se pierde al caer una colonia o un puesto, enfriamiento).
+- Archivos: ai.js, battle.js, evcard.js, history.js, map.js, engine.js, counter.js (solo como referencia). Pedir los que se vayan a tocar.
+- No se toca: `S.cx` y los contraataques de los puestos rivales normales.
+- Decisiones abiertas: si se puede evitar un ataque con defensas o escudo, cómo se retoma lo perdido, aviso con la app abierta pero en segundo plano.
+- Pruebas: ataque forzado desde el modo dios, popup rojo y botón al mapa, recarga durante un ataque, sin ataques tras reabrir una partida cerrada mucho tiempo.
+
+**Fase 5 · PENDIENTE · Victoria y acabado**
+- Alcance: someter todo lo de la IA marca la partida como finalizada (`glFin` ya existe), con hito en el Libro de crónicas, tema en la guía y entradas en el modo dios.
+- `[regla]`: ninguna.
+- Archivos: ai.js, games.js, chronicle.js, guide.js, godmode.js, history.js. Pedir los que se vayan a tocar.
+- Decisiones abiertas: qué pasa tras la victoria (seguir jugando o solo lectura), si hay derrota, texto del hito.
+- Pruebas: victoria forzada con el modo dios, etiqueta «Finalizada» en el menú, hito en el libro, guía.
+
+
 - 2026-12-12 · v393 · [visible] Cabecera de la partida en la app instalada (iPhone): «Menú» y «Salir» no respondían al tocar. La franja que tapa la zona de la hora ya no recibe toques y los dos botones tienen un área tocable más grande. Toca style.css, index.html (BUILD 392→393) y CHANGELOG. Probar: app instalada en iPhone (Menú con confirmación, Salir, iconos de la cabecera), Safari normal, iPad y que la cabecera no cambia de alto.
 - 2026-12-12 · v392 · [visible] Menú de partidas: el código de cuenta se ve siempre (sin ojo), más separación entre fecha y semilla y, junto al nombre, «En curso» o «Finalizada» (campo nuevo `S.fin`, copiado como `f` al índice; nada lo activa aún, `glFin` queda lista). Al entrar en la cuenta, si hay última partida, sale una modal «Reanudar partida» / «Ir a la cuenta» en vez de abrirla sola. Toca games.js, storage.js (`prep`, `load`), style.css, index.html (BUILD 391→392) y CHANGELOG, INDEX, ARCHITECTURE, STATE. Probar: login con cuenta con y sin partidas, recarga con cuenta guardada (modal, Reanudar, Ir a la cuenta y ✕), código visible, filas con nombre largo, partida antigua sin `fin` (En curso) y, desde la consola, `glFin()` con una partida abierta (etiqueta «Finalizada» en el menú).
 - 2026-12-12 · v391 · [visible] Menú de partidas en una ventana de altura fija: título y cuenta compactos arriba, lista de partidas con scroll propio y filas más bajas (botones de 36 px, semilla y fecha en una línea que se parte si hace falta) y, siempre abajo y en una fila, Crear partida y Salir. Sin cambios de reglas ni de estado. Toca games.js, style.css, index.html (BUILD 390→391) y CHANGELOG, INDEX, ARCHITECTURE. Probar: menú con 0, 1 y muchas partidas en móvil bajo y ancho (la lista hace scroll, los botones no se mueven), código tocable, Entrar / Copias / Borrar, crear partida y la pantalla «Cargando…».
