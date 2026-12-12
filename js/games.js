@@ -11,7 +11,7 @@ GIDX={u:typeof d.u==='string'&&g[d.u]?d.u:'',g};return true}catch(e){return fals
 async function glSave(){try{return(await fetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
 /* Acceso: dos caminos explícitos, Entrar y Crear cuenta (pestañas bajo el título, con huecos de altura fija); la cuenta debe existir para entrar y no existir para crearla */
 const glPl=()=>`<div class=lgp>${planet(0,150)}</div>`,
-glHd=()=>`<div class=lg><img class=lgi src="img/login/hero.webp" alt="" onerror="this.outerHTML=glPl()"><h1>Colonias Estelares</h1></div>`,
+glHd=s=>`<div class=lg><img class="lgi${s?' lgm':''}" src="img/login/hero.webp" alt="" onerror="${s?'this.remove()':'this.outerHTML=glPl()'}"><h1>Colonias Estelares</h1></div>`,
 glEr=()=>err?`<p class=st style="color:#ff8a8a;text-align:center">${escH(err)}</p>`:'';
 function glLogView(){if(code&&!err)return glHd()+`<p class=st style="text-align:center">${escH(st||'Cargando…')}</p>`;
 const m=LGM,c=m==='c',v=escH(LGC||code),hd=m?'':'visibility:hidden',tx=!m?'Elige arriba qué quieres hacer: entrar en tu cuenta o crear una nueva.':c?'Elige el código de tu cuenta nueva. Es la llave: quien lo conozca podrá entrar, así que usa uno largo.':'Escribe el código de tu cuenta para ver tus partidas.';
@@ -30,13 +30,13 @@ finally{GLB=0}
 if(ok)glEnter(c);else render()}
 /* Menú de partidas (lo pinta render cuando hay cuenta y no hay partida abierta) */
 function glEye(){GLE=GLE?0:1;render()}
-function glView(){const h=glHd();
+function glView(){const h=glHd(1);
 if(GAME&&!err)return h+`<p class=st style="text-align:center">${escH(st||'Cargando…')}</p>`;
 const l=Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t),m=GLE||code.length<=4?code:code.slice(0,4)+'•'.repeat(Math.min(code.length-4,10)),
-b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,22)}</button>`;
-return h+`<div class=card><div class=row style="justify-content:flex-start;gap:10px">${gly('user',26,'#8fa3c8')}<div style="min-width:0"><div class=st>Cuenta</div><b onclick="glEye()" style="cursor:pointer;word-break:break-all">${escH(m)}</b></div></div><p class=st style="margin:6px 0 0">Toca el código para ${GLE?'ocultarlo':'verlo'}.</p></div><p class=st>Tus partidas</p>`
-+(l.length?l.map(([id,x])=>`<div class="card glr"><div class=row><div class=gln><b>${escH(x.n)}</b><span class=st>${x.t?'Última vez: '+new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}):''}</span>${SDK.includes(x.s)?`<span class=st style="color:${LVP.sd[x.s].c}">${LVP.sd[x.s].n}</span>`:''}</div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`).join(''):'<p class=st>Aún no tienes partidas. Crea la primera.</p>')
-+`<button class=go style="margin-top:8px" onclick="glNew()">${gly('plus',18)}Crear partida</button><button class=go style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="logout()">${gly('logout',18)}Salir de la cuenta</button>${glEr()}`}
+b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`;
+return`<div class=gmw>${h}<div class=card style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0"><div class=st>Cuenta · toca el código para ${GLE?'ocultarlo':'verlo'}</div><b onclick="glEye()" style="cursor:pointer;word-break:break-all">${escH(m)}</b></div></div></div><p class=st style="margin:0">Tus partidas</p><div class=gml>`
++(l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`<div class="card glr"><div class=row><div class=gln><b>${escH(x.n)}</b><span class="st glt">${x.t?`<span>${new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</span>`:''}${q?`<span style="color:${q.c}">${gly(q.g,12)} ${q.n}</span>`:''}</span></div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`}).join(''):'<p class=st>Aún no tienes partidas. Crea la primera.</p>')
++`</div>${glEr()}<div class=gmb><button class=go onclick="glNew()">${gly('plus',18)}Crear partida</button><button class=go style="background:#26344f;color:var(--tx)" onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div></div>`}
 /* Entrar con el código de cuenta (login y arranque): abre la última partida jugada o, si no hay, el menú */
 async function glEnter(c){c=(c||'').trim();if(!c||GLB)return;GLB=1;
 try{code=c;localStorage.setItem('je_code',code);GAME='';GIDX=null;S=null;ET=null;dirty=false;err='';GLE=0;st='Cargando…';render();
