@@ -190,9 +190,6 @@ box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
 .lg{text-align:center}.lg h1{font-size:26px;letter-spacing:.5px;margin:2px 0 4px}
 .lgi{display:block;margin:6px auto 10px;width:min(78%,240px);aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--ln);box-shadow:0 0 40px #76d6f233}
 .lgp{display:grid;place-items:center;margin:6px auto 10px;min-height:150px}
-.lgc{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.lgc button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:14px}
-.lgc button b{display:block;font-size:16px}.lgc button .gi{flex:none}
 .lgt{display:flex;gap:6px;margin:12px 0 4px}
 .lgt button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font-weight:600}
 .lgt button.on{border-color:var(--ok);color:var(--ok)}
@@ -202,3 +199,15 @@ box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
 .card button.gib.ok{background:var(--ok);color:#06231a;border-color:var(--ok)}
 .card button.gib.rd{color:#ff8a8a}
 .gib .gi{width:22px;height:22px;margin:0;vertical-align:0}
+/* Acceso: ventana de altura mínima fija, con Entrar / Crear cuenta siempre al pie y huecos reservados para que nada se mueva al cambiar de modo */
+.lgw{min-height:calc(100vh - 88px - var(--sab));min-height:calc(100dvh - 88px - var(--sab));display:flex;flex-direction:column;justify-content:space-between}
+.lgw .lgi{width:min(60%,180px)}.lgw .lgp{min-height:120px}
+.lgs{min-height:5em;margin:6px 0;text-align:center}
+.lgd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:6px 0 0;padding:8px;background:transparent;color:var(--tx);border:1px dashed var(--ln);border-radius:10px;font-weight:600}
+.lge{min-height:2.8em;margin:6px 0}
+.lgw .lgt{margin:12px 0 0}.lgt button{display:flex;align-items:center;justify-content:center;gap:8px}
+/* Selector de semilla de Crear partida */
+.sdg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.card button.sdb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-height:74px;padding:8px 2px 4px;background:#26344f;color:var(--tx);border:2px solid transparent;border-radius:10px;font-size:11px;font-weight:600;line-height:1.15}
+.card button.sdb.on{border-color:var(--sc);background:var(--bg)}
+.sdd{min-height:4.4em;margin:8px 0 0}
