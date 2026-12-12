@@ -31,7 +31,7 @@ let pw=0;S.cs.forEach(p=>{for(const k in p.b)if(k!=='v'&&k!=='r'&&!B[k].lu)pw+=p
 const f=(.6+Math.random()*.8)*(1+LVP.pm*lvl),g={m:Math.round((40+pw*14)*f),c:Math.round((30+pw*10)*f),g:Math.round((12+pw*4)*f)};
 const p=S.cs[Math.floor(Math.random()*S.cs.length)],who=['Unos mercaderes','Unos peregrinos','Una nave a la deriva'][Math.floor(Math.random()*3)];
 for(const k in g)R(p)[k]+=g[k];
-S.ev=`${who} han visitado ${U(p.id).name} y dejan ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;histAdd('v',p.id,S.ev,0,'vis');evShow('vis',p.id,S.ev)}
+S.ev=`${who} han visitado ${U(p.id).name} y dejan ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;histAdd('v',p.id,S.ev,0,'vis');evShow('vis',p.id,S.ev,0,{t:'Recibes',s:'+',r:g})}
 function attack(p,w){const n=U(p.id).name,a=dfA(p),D=dfD(p),b=btRun(p,a,w===0?.1:w===1?1:a/(a+D),'a');p.ra=Date.now();
 if(b.q<.5){p.rb=Math.max(LVP.rm,p.rb-3);S.cnt.rep++}
 S.ev=`Ataque separatista en ${n}${b.q<.5?' (en su mayoría repelido)':''}: ${btTx(b.st)}${b.t}`;histAdd('a',p.id,S.ev,0,'reb',b.r);evShow('reb',p.id,S.ev,b.r)}

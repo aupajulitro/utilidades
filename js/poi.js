@@ -22,11 +22,11 @@ function poDone(m){const p=S.po.find(x=>x.id===m.to),u=poU(m.to),Ho=S.cs[0],back
 if(m.k==='x'){const n=m.n||1;
 if(!p){mOr(m).fl.e+=n;toast('Un lugar de interés ya no está: los exploradores vuelven',null,'f');return}
 if(Math.random()>=m.pr){const tx=`Exploración fallida en ${u.name}: se pierde ${n>1?n+' exploradores':'el explorador'}`;histAdd('x',m.to,tx,0,'exp');toast(tx,null,'m');return}
-if(Math.random()<LVP.po.pa){p.pir=1;p.t=m.end;const q=poU(m.to),tx=`¡Emboscada! ${PN[p.k]} era una trampa: ahora es un ${q.name.toLowerCase()} (defensa ${rdDef(q)}). Puedes atacarlo con tu flota de saqueo para quedarte con su botín.`;histAdd('x',m.to,tx,0,'pir');evShow('pir',null,tx);return}
-const k=p.k,e=S.tech.s||0;let tx;
-if(k==='ano'){const mn=LVP.an[0]+LVP.an[1]*e;S.bo=Math.max(S.bo||0,Date.now()+mn*6e4);tx=`Exploración de ${u.name} completada: +${LVT.p(LVP.bo)} % de producción en todas las colonias durante ${fmtT(mn*60)}.`}
-else{const mn=k==='rui'?LVP.rn[0]+LVP.rn[1]*e:LVP.po.mn[0]+LVP.po.mn[1]*e,w=LVP.po.rw[k],g={};for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(Ho,i)*60*mn*w[i],capN(Ho,c)-R(Ho)[c])));R(Ho)[c]+=g[c]}tx=`Exploración de ${u.name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`}
-if(k==='ano'||k==='rui')tx+=' '+afDrop();tx=tx.trim();rm();histAdd('x',m.to,tx,0,k);evShow(k,null,tx);return}
+if(Math.random()<LVP.po.pa){p.pir=1;p.t=m.end;const q=poU(m.to),tx=`¡Emboscada! ${PN[p.k]} era una trampa: ahora es un ${q.name.toLowerCase()} (defensa ${rdDef(q)}). Puedes atacarlo con tu flota de saqueo para quedarte con su botín.`;histAdd('x',m.to,tx,0,'pir');evShow('pir',null,tx,0,{t:'Peligro',s:'−',ch:[['raid',`${q.name} · defensa ${rdDef(q)}`,'#ff8a8a']]});return}
+const k=p.k,e=S.tech.s||0;let tx,rw;
+if(k==='ano'){const mn=LVP.an[0]+LVP.an[1]*e;S.bo=Math.max(S.bo||0,Date.now()+mn*6e4);tx=`Exploración de ${u.name} completada: +${LVT.p(LVP.bo)} % de producción en todas las colonias durante ${fmtT(mn*60)}.`;rw={t:'Recibes',s:'+',ch:[['anomaly',`+${LVT.p(LVP.bo)} % de producción · ${fmtT(mn*60)}`,'#b9a2ff']]}}
+else{const mn=k==='rui'?LVP.rn[0]+LVP.rn[1]*e:LVP.po.mn[0]+LVP.po.mn[1]*e,w=LVP.po.rw[k],g={};for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(Ho,i)*60*mn*w[i],capN(Ho,c)-R(Ho)[c])));R(Ho)[c]+=g[c]}tx=`Exploración de ${u.name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;rw={t:'Recibes',s:'+',r:g,ch:[['clock',`${mn} min de producción`,'#8fa3c8']]}}
+if(k==='ano'||k==='rui'){const a=afDrop();tx+=' '+a;rw.ch.push(...afCh(a))}tx=tx.trim();rm();histAdd('x',m.to,tx,0,k);evShow(k,null,tx,0,rw);return}
 const fl=mFl(m);
 if(m.rs){back(fl);const l=m.rs;if((l.m||0)+(l.c||0)+(l.g||0)>0){for(const c of 'mcg')R(Ho)[c]+=l[c]||0;toast(`Tu flota vuelve a casa con el botín: ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`,null,'r')}return}
 if(!p){back(fl);toast('El puesto pirata ya no está: tu flota vuelve',null,'f');return}
