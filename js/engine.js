@@ -2,7 +2,7 @@
  * Lee/Escribe: S. Acoplamientos conocidos: toast (ui-core), norm/key (storage), startNext/nextShip/startNextR (actions).
  * NO debe: construir HTML ni leer localStorage. Llama a crChk (chronicle.js) al final de advance y a gxRun (galaxy.js) para la llegada del Arca y a aiRun (ai.js) para el rival IA (y a aiSnd al resolver un sondeo); advPl es la producción y las colas de un jugador, que también usa la IA; taShift adelanta también el viaje del Arca (S.gx.e).
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
-function sync(){S.cs.forEach(p=>{if(!p.nj&&S.tech.n>=1&&p.b.h>=1){for(const k of['m','c','g']){S.net[k]+=R(p)[k];R(p)[k]=0}p.nj=1;toast('Conectado a la red: '+U(p.id).name,p.id,'b')}})}
+function sync(){S.cs.forEach(p=>{if(!p.nj&&!p.oc&&S.tech.n>=1&&p.b.h>=1){for(const k of['m','c','g']){S.net[k]+=R(p)[k];R(p)[k]=0}p.nj=1;toast('Conectado a la red: '+U(p.id).name,p.id,'b')}})}
 function newGame(sd,ia){sd=SDK.includes(sd)?sd:'';const q=sd?LVP.sd[sd]:{},rc=q.rc||0,rm=q.rm||12,r=rng(Date.now()),sy=['Kor','Vex','Ael','Zan','Tir','Oru','Nex','Lum','Yra','Dax','Pel','Mor'];
 const u=[{id:0,name:'Hogar',dist:0,rich:[8,6,4].map(x=>Math.min(rm,x+rc))}];
 for(let i=1;i<=14;i++){const dist=i+(i>2&&r()<.4?1:0);
@@ -21,7 +21,7 @@ else{const lo={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(
 else if(m.k==='t')xfDone(m);
 else if(m.k==='q')bzDone(m);
 else if(m.n!=null&&Math.random()>=m.pr){let w='';if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}const tx='Colonización fallida en '+u.name+': se pierde '+(m.n>1?m.n+' colonizadores':'el colonizador')+w;histAdd('x',m.to,tx,0,'col');toast(tx,null,'m')}
-else if(S.cs.length<1+S.tech.c){S.cs.push({id:m.to,b:{m:0,c:0,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:150,c:80,g:0}});norm(S.cs[S.cs.length-1]);if(m.res)for(const k in m.res)S.cs[S.cs.length-1].r[k]+=m.res[k];{const q=S.sm&&S.sm['p'+m.to],w=q&&q.nt?' (asimilas a sus nativos: empieza de cero)':'';if(w)delete S.sm['p'+m.to];histAdd('x',m.to,'Nueva colonia: '+u.name+w,0,'col');toast('Nueva colonia: '+u.name+w,m.to,'b')}}
+else if(ocN()<1+S.tech.c){S.cs.push({id:m.to,b:{m:0,c:0,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:150,c:80,g:0}});norm(S.cs[S.cs.length-1]);if(m.res)for(const k in m.res)S.cs[S.cs.length-1].r[k]+=m.res[k];{const q=S.sm&&S.sm['p'+m.to],w=q&&q.nt?' (asimilas a sus nativos: empieza de cero)':'';if(w)delete S.sm['p'+m.to];histAdd('x',m.to,'Nueva colonia: '+u.name+w,0,'col');toast('Nueva colonia: '+u.name+w,m.to,'b')}}
 else{mOr(m).fl.c+=m.n||1;let w='';if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}const tx='No hay capacidad para colonizar '+u.name+w;histAdd('x',m.to,tx,0,'col');toast(tx,null,'m')}}
 let SVB=[];
 function visitor(fk){const lvl=S.cs.reduce((a,p)=>a+lv(p,'p'),0);

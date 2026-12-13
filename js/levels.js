@@ -5,9 +5,9 @@
 /* v306: atributos de una casilla o botón «verde» que depende de los materiales: coste en `data-rc` (y cultura en `data-rcu`), estilo verde en `data-rg` y gris en `data-rn`; sale verde solo si se paga con `R(p)` (y hay cultura) y `tick` (render.js) lo cambia cada segundo sin repintar la vista */
 function rcSt(p,c,g,n,cu){const ok=afford(R(p),c)&&(!cu||(S.cu||0)>=cu);return` data-rc='${JSON.stringify(c)}'${cu?` data-rcu=${cu}`:''} data-rg='${g}' data-rn='${n}' style="${ok?g:n}"`}
 /* Por qué no se puede subir el siguiente nivel de k ('' si se puede): mismas condiciones que `build`, menos los recursos */
-function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
+function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';if(p.oc)return'Colonia ocupada';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
 /* v312: ¿se cumple todo (nivel, requisitos) y solo falta hueco en la cola? (las casillas lo pintan en verde con borde discontinuo; mismas condiciones y orden que `lvWhy`) */
-function lvQf(p,k){const b=vb(p),L=b[k];return L<maxL(p,k)&&!RQ(p,k,L+1,b).length&&used(p)>=slots()}
+function lvQf(p,k){const b=vb(p),L=b[k];return !p.oc&&L<maxL(p,k)&&!RQ(p,k,L+1,b).length&&used(p)>=slots()}
 /* v310: `g` = [tipo,clave] opcional (`b` edificio, `t` tecnología): el aviso se puede tocar y `goReq` (ui-core.js) lleva a su tarjeta */
 const lvCp=(t,h,g)=>`<span${g?` onclick="goReq('${g[0]}','${g[1]}')"`:''} style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c${g?';cursor:pointer':''}">✗ ${t}${h==null?'':` (tienes ${h})`}</span>`;
 /* Hueco del bloque «Nivel N exige:» (v179): con `rs` se reserva siempre una altura fija (título + una línea de chips) para que la ficha no crezca al cambiar los requisitos; sin `rs`, solo se pinta si hay algo. `LVMX` = etiqueta verde «✓ Nivel máximo alcanzado» de la altura de las dos filas del hueco (44 px) en nivel máximo; `LVOK(n)` = mismo título y una etiqueta verde con ✓ (como `lvCp`, pero en verde) cuando no falta nada */
@@ -43,9 +43,9 @@ function lvCancel(k,n){const p=P(SP);if(p.q&&p.q.k===k&&n===p.b[k]+1){cancelB();
 
 /* ===== Investigaciones (Laboratorio y árbol): mismo patrón, cola de `rqN(p)` (RQN = 3: 1 en curso + 2 en cola; +1 con el Laboratorio lunar) por colonia ===== */
 /* Por qué no se puede investigar el siguiente nivel de k en la colonia p ('' si se puede; sin los recursos): mismas condiciones y orden que `research` y el árbol */
-function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=rqN(p))return`Cola llena (${rqUsed(p)}/${rqN(p)})`;return''}
+function rsWhy(p,k){const L=p?rqL(p,k):S.tech[k]||0;if(L>=T[k].max)return'Nivel máximo';if(p&&p.oc)return'Colonia ocupada';if(!p||lv(p,'l')<1)return'Esta colonia no tiene Laboratorio';const q=trq(k,L);if(q)return q;const n=rqLab(k,L);if(lv(p,'l')<n)return`Requiere Laboratorio nivel ${n} (tienes ${lv(p,'l')})`;if(rqOt(p,k))return'Ya se investiga en otro planeta';if(rqUsed(p)>=rqN(p))return`Cola llena (${rqUsed(p)}/${rqN(p)})`;return''}
 /* v312: como `lvQf` pero para investigar: todo cumplido y solo falta hueco en la cola (mismas condiciones y orden que `rsWhy`) */
-function rsQf(p,k){const L=rqL(p,k);return L<T[k].max&&lv(p,'l')>=1&&!trq(k,L)&&lv(p,'l')>=rqLab(k,L)&&!rqOt(p,k)&&rqUsed(p)>=rqN(p)}
+function rsQf(p,k){const L=rqL(p,k);return !p.oc&&L<T[k].max&&lv(p,'l')>=1&&!trq(k,L)&&lv(p,'l')>=rqLab(k,L)&&!rqOt(p,k)&&rqUsed(p)>=rqN(p)}
 /* Requisitos que faltan para el siguiente nivel, en amarillo: tecnologías (con «tienes»), Laboratorio, requisitos propios (saqueos, niveles de edificios), otra colonia y cola llena */
 function rsReq(p,k,rs){const L=rqL(p,k);if(L>=T[k].max)return lvSl(rs?LVMX:'',rs);const lb=lv(p,'l'),n=rqLab(k,L),c=[];
 const gk=tgOf(k);if(!(gk&&!tgOn(gk)))trDe(k,L).forEach(([j,x])=>{const h=S.tech[j]||0;if(h<x)c.push(lvCp(`${T[j].n} ${x}`,h,['t',j]))});
