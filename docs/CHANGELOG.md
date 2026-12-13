@@ -2,7 +2,7 @@
 
 ## PLAN EN CURSO · Rival IA
 
-**Objetivo del usuario (con sus palabras):** «Un modo con un jugador IA que también crezca a la vez que tú y tengas que terminar sometiéndolos tomando todos sus planetas y zonas. Tomen zonas que debas retomar, ataques a puestos tuyos o colonias y vasallos… solo se pueden atacar o ser atacados planetas y puestos de avanzada contiguos a zonas controladas; cuando se crea la partida se decide si se quiere o no tener un rival IA.» Aclaración: la IA es como el jugador (conquista y civiliza planetas, hace vasallos, toma puestos de avanzada y zonas); hay que civilizar lo que ella civilizó, someter sus planetas y tomar sus puestos de avanzada hasta hacerse con sus zonas, y ella puede hacer lo mismo con las tuyas; sus ataques se ven en el mapa y se avisan con un popup rojo que, al tocarlo, abre el mapa; solo ataca mientras el jugador está online.
+**Objetivo del usuario (con sus palabras):** «Un modo con un jugador IA que también crezca a la vez que tú y tengas que terminar sometiéndolos tomando todos sus planetas y zonas. Tomen zonas que debas retomar, ataques a puestos tuyos o colonias y vasallos… solo se pueden atacar o ser atacados planetas y puestos de avanzada contiguos a zonas controladas; cuando se crea la partida se decide si se quiere o no tener un rival IA.» Aclaración: la IA es como el jugador (conquista y civiliza planetas, hace vasallos, toma puestos de avanzada y zonas); hay que civilizar lo que ella civilizó, someter sus planetas y tomar sus puestos de avanzada hasta hacerse con sus zonas, y ella puede hacer lo mismo con las tuyas; sus ataques se ven en el mapa y se avisan con un popup rojo que, al tocarlo, abre el mapa; solo ataca mientras el jugador está online. Aclaraciones posteriores: derrotar a la IA NO marca la partida como finalizada (la partida sigue); y se pueden usar exploradores para sondear a la IA y saber qué naves tiene y su fuerza según sus tecnologías; al atacar se muestra la fuerza de las tropas que envías (para saber qué mandar para ganar) y la que tenía ese objetivo en el último sondeo (puede haber cambiado: se sigue viendo lo que tenía de poder en el último sondeo que se le hizo).
 
 **Decisiones ya tomadas**
 - La opción se elige al crear la partida y no cambia después. Campo nuevo `S.ia` (0/1, defecto 0 en `prep`); el índice de la cuenta guarda `a:1` como etiqueta, igual que `s` de la semilla. Las partidas existentes siguen sin rival.
@@ -11,6 +11,8 @@
 - Solo se puede atacar o ser atacado en planetas y puestos de avanzada contiguos a zonas controladas (contigüidad de `dmAdj`), por los dos bandos.
 - Código nuevo en `ai.js` (cabecera de 3 líneas, en `MODS` tras `errands`) con ganchos mínimos en los archivos existentes.
 - La guía se actualiza una sola vez, en la fase 5: en las fases intermedias no se pregunta por ella (decisión del usuario para este plan).
+- Derrotar a la IA (someter todo lo suyo) no finaliza la partida: no se usa `S.fin` ni `glFin` en este plan; la partida sigue.
+- Sondeo: exploradores (`p.fl.e`) sondean objetivos de la IA y revelan sus naves y su fuerza según sus tecnologías; el resultado se guarda por objetivo con la hora del sondeo y se sigue mostrando aunque la IA haya cambiado (siempre el último sondeo hecho, marcado con su antigüedad). Al atacar, la modal muestra la fuerza de la flota que envías (con tus tecnologías) junto a la del último sondeo de ese objetivo.
 - No se tocan las reglas actuales de saqueo, tributo, sumisión y contraataques de los puestos rivales (`S.rd`, `S.wr`, `S.cx`).
 
 **Fase 1 · HECHA (v394) · Opción al crear partida (sin efecto en el juego)**
@@ -22,20 +24,20 @@
 - Pruebas: crear partida con y sin rival (etiqueta en el menú, recarga), partida antigua sin `ia` idéntica, cancelar el modal y reabrirlo (vuelve a «no»), la semilla sigue funcionando junto con la casilla.
 
 **Fase 2 · PENDIENTE · Imperio de la IA**
-- Alcance: estado `S.ai` (territorio: zonas, planetas, puestos de avanzada, vasallos; zona de origen; ritmo de crecimiento) con defecto en `prep`; la IA crece con el tiempo en `advance` (coloniza, civiliza nativos, construye puestos de avanzada), solo si `S.ia`; se ve en el mapa (borde y color propios).
+- Alcance: estado `S.ai` (territorio: zonas, planetas, puestos de avanzada, vasallos; zona de origen; ritmo de crecimiento; flota por modelo y tecnologías de la IA, de las que sale su fuerza) con defecto en `prep`; la IA crece con el tiempo en `advance` (coloniza, civiliza nativos, construye puestos de avanzada), solo si `S.ia`; se ve en el mapa (borde y color propios).
 - `[regla]`: por definir al abrir la fase (cifras en `LVP.ai`, valor antes → después = nuevo, sin efecto con `S.ia` = 0).
 - Archivos: ai.js (nuevo), engine.js (gancho en `advance`), storage.js (`prep`), data.js (`LVP.ai`), rules.js (fórmulas de crecimiento), fog.js y dominion.js (contigüidad y zonas), map.js (dibujo), index.html (`MODS`, BUILD). Pedir todos ellos.
 - No se toca: `S.sm`, `S.av` y `S.ct` del jugador (el territorio de la IA va aparte).
-- Decisiones abiertas: dónde empieza (zona de origen), si reutiliza `S.ru`, ritmo de crecimiento frente al del jugador, nombre y color de la facción, fórmula de crecimiento.
+- Decisiones abiertas: cómo crece la flota y la tecnología de la IA (fórmula de fuerza, que debe usar las mismas reglas de poder que el jugador: `pw`, Armamento, Blindaje), dónde empieza (zona de origen), si reutiliza `S.ru`, ritmo de crecimiento frente al del jugador, nombre y color de la facción, fórmula de crecimiento.
 - Pruebas: partida con y sin rival, recarga, crecimiento visible en el mapa tras varias horas simuladas (`tools/sim.html`), partidas antiguas intactas.
 
 **Fase 3 · PENDIENTE · Frontera y conquista**
-- Alcance: contigüidad entre el territorio de la IA y el tuyo; reglas de qué se puede atacar (planetas y puestos de avanzada contiguos a zonas controladas); el jugador somete sus planetas, civiliza los que ella civilizó y toma sus puestos de avanzada, con fichas y botones en mapa y Puerto.
+- Alcance: contigüidad entre el territorio de la IA y el tuyo; reglas de qué se puede atacar (planetas y puestos de avanzada contiguos a zonas controladas); el jugador somete sus planetas, civiliza los que ella civilizó y toma sus puestos de avanzada, con fichas y botones en mapa y Puerto. Sondeo con exploradores: misión de sondeo a un objetivo de la IA (el explorador vuelve; éxito según espionaje/dificultad, por definir) que guarda en `S.ai` (campo por objetivo, con valor por defecto en `prep`) las naves por modelo, la fuerza con sus tecnologías y la hora del sondeo; la ficha del objetivo y la modal de ataque muestran «Último sondeo: naves, fuerza, hace X» (o «Sin sondear») y, a su lado, la fuerza de la flota que vas a enviar con tus tecnologías, repintada al cambiar las cantidades.
 - `[regla]`: por definir (defensa de los puestos de la IA, coste en cultura, éxito); no cambia las reglas actuales de sumisión de puestos rivales.
 - Archivos: ai.js, dominion.js, raids.js, raidbar.js, colbar.js, map.js, rules.js, places.js. Pedir los que se vayan a tocar.
 - No se toca: saqueo, tributo y `S.cx` de los puestos rivales normales.
-- Decisiones abiertas: qué pasa con una zona cuando cae su último puesto, qué hacen los vasallos de la IA al conquistarlos, límite de ataques simultáneos.
-- Pruebas: contigüidad (atacar fuera de frontera rechazado con motivo), conquistar un planeta, un puesto y una zona completa, recarga con conquistas a medias.
+- Decisiones abiertas: coste y fiabilidad del sondeo (si puede fallar o dar un dato aproximado), si el sondeo gasta el explorador, qué pasa con una zona cuando cae su último puesto, qué hacen los vasallos de la IA al conquistarlos, límite de ataques simultáneos.
+- Pruebas: sondeo (dato guardado, se conserva tras recargar y tras cambiar la IA, antigüedad correcta), modal de ataque con las dos fuerzas, contigüidad (atacar fuera de frontera rechazado con motivo), conquistar un planeta, un puesto y una zona completa, recarga con conquistas a medias.
 
 **Fase 4 · PENDIENTE · Ataques de la IA**
 - Alcance: la IA ataca puestos de avanzada, colonias y vasallos del jugador contiguos a sus zonas y toma zonas que hay que retomar; solo con la partida abierta; el ataque se ve en el mapa y avisa con un popup rojo (`evcard.js`) cuyo botón abre el mapa en el lugar; informe de combate y entrada en el historial.
@@ -46,11 +48,11 @@
 - Pruebas: ataque forzado desde el modo dios, popup rojo y botón al mapa, recarga durante un ataque, sin ataques tras reabrir una partida cerrada mucho tiempo.
 
 **Fase 5 · PENDIENTE · Victoria y acabado**
-- Alcance: someter todo lo de la IA marca la partida como finalizada (`glFin` ya existe), con hito en el Libro de crónicas, tema en la guía y entradas en el modo dios.
+- Alcance: someter todo lo de la IA se celebra (aviso con `evShow`, hito en el Libro de crónicas) pero NO finaliza la partida, que sigue; tema en la guía (rival IA, sondeo, frontera) y entradas en el modo dios (forzar victoria sobre la IA, sondear al instante).
 - `[regla]`: ninguna.
-- Archivos: ai.js, games.js, chronicle.js, guide.js, godmode.js, history.js. Pedir los que se vayan a tocar.
-- Decisiones abiertas: qué pasa tras la victoria (seguir jugando o solo lectura), si hay derrota, texto del hito.
-- Pruebas: victoria forzada con el modo dios, etiqueta «Finalizada» en el menú, hito en el libro, guía.
+- Archivos: ai.js, chronicle.js, guide.js, godmode.js, history.js, evcard.js. Pedir los que se vayan a tocar. games.js no se toca.
+- Decisiones abiertas: qué pasa con la IA tras ser derrotada (queda inerte), si hay derrota del jugador, texto del hito.
+- Pruebas: victoria forzada con el modo dios (la partida sigue en «En curso»), hito en el libro, guía.
 
 
 - 2026-12-12 · v394 · [visible] Plan «Rival IA», fase 1: al crear partida hay una casilla «Rival IA» (sí/no) junto a la semilla; se guarda en la partida (`S.ia`) y en el índice, y sale como etiqueta roja en la fila. Por ahora no cambia nada en el juego. Textos a aprobar. Toca games.js, storage.js (`load`, `prep`), engine.js (`newGame`), index.html (BUILD 393→394) y CHANGELOG, STATE, INDEX, ARCHITECTURE. Probar: crear partida con y sin rival (etiqueta en el menú, recarga y reentrada), cancelar el modal y reabrirlo (vuelve a «no»), con semilla y rival a la vez, partida antigua sin `ia` idéntica.
