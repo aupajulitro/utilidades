@@ -22,7 +22,7 @@ function dmBr(i,dom){const g=fgGeo();if(!DMB||DMB.g!==g)DMB={g,e:[]};
 if(!DMB.e[i]){const z=g.z[i],a=dmAdj()[i];DMB.e[i]=z.po.map((p,k)=>{const q=z.po[(k+1)%z.po.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];return{p,q,n:[...a].filter(j=>g.z[j].po.some((s,l)=>dmDp(m,s,g.z[j].po[(l+1)%g.z[j].po.length])<.5))}})}
 let d='',x=null;DMB.e[i].forEach(o=>{if(o.n.some(j=>dom.has(j)))return;d+=(x===o.p?'L':'M'+o.p[0].toFixed(1)+' '+o.p[1].toFixed(1)+'L')+o.q[0].toFixed(1)+' '+o.q[1].toFixed(1);x=o.q});return d}
 function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada'}
-const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i);
+const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i)&&!aiZ(i);
 /* v283: cultura. Saldo en `S.cu`; N = zonas dominadas sin la central; el saldo no pasa de `cuCap` (las devoluciones tampoco, y nunca se resta saldo por el tope). Se paga al enviar (`m.cu`) y vuelve si la misión falla o se cancela */
 const cuN=()=>[...dmZ().dom].filter(i=>i>0).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>LVP.cu[5]*cuCo();
 function cuAdd(x){const v=S.cu||0;S.cu=Math.max(v,Math.min(cuCap(),v+x))}
@@ -78,7 +78,7 @@ else{const lo={},left={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Mat
 histAdd('r',m.to,tx,0,'rai');toast(tx,null,'r')}
 /* v298 (v301: uno o varios, que suben el éxito y se gastan todos; v302: la misión ya no cuesta cultura; la paga la nave al construirse, `SH.m.cu`): civilizar nativos. Un Misionero (nave `m`) viaja a un planeta colonizable (explorado, no colonizado) de una zona dominada; con éxito (`exPc('c')`) pasa a ser un pueblo civilizado (`S.sm[..]` con `nt:1`, `dmDone`) que se comporta como un títere. Las misiones anteriores a v302 que pagaron cultura (`m.cu`) la recuperan si fallan o se cancelan. Asimilarlo es colonizarlo con un colonizador como siempre (engine.js `done` lo quita de `S.sm`) */
 const dmCivZ=id=>{const z=fgGeo().of[id];return z!=null&&dmZ().dom.has(z)};
-function dmCivWhy(id){const u=U(id);if(!u||id<1||id>=100||P(id))return'No es colonizable';if(!S.known.includes(id))return'Explora el planeta primero';if(dmSm(id))return'Ya está civilizado';if(!dmCivZ(id))return'Solo en zonas dominadas';if(S.mis.some(m=>m.to===id))return'Misión en curso';if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(u,SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return(selFl().m||0)<1?'Necesitas un misionero':''}
+function dmCivWhy(id){const u=U(id);if(!u||id<1||id>=100||P(id))return'No es colonizable';if(aiPl(id))return'Territorio de la IA';if(!S.known.includes(id))return'Explora el planeta primero';if(dmSm(id))return'Ya está civilizado';if(!dmCivZ(id))return'Solo en zonas dominadas';if(S.mis.some(m=>m.to===id))return'Misión en curso';if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(u,SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return(selFl().m||0)<1?'Necesitas un misionero':''}
 let DCM=null;
 function dmCivPc(){const pc=Math.round(100*exPc('c',DCM.id,DCM.n));return`Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b> · dificultad ${exDf(DCM.id)}/5`}
 function dmCivUpd(){const e=$('#dcp');if(DCM&&e)e.innerHTML=dmCivPc()}
