@@ -245,9 +245,8 @@ ano	Una grieta en el cielo	a glowing purple rift tearing open in space
 rui	Voces de piedra	ancient broken stone columns with carved glyphs
 pir	Bandera sin patria	a pirate flag on a ship mast with crossed blades
 vis	Mercaderes del vacío	a merchant ship with colorful cargo crates docking at a port
----> tra	Rutas del comercio	two hands exchanging a crate and a coin
+tra	Rutas del comercio	two hands exchanging a crate and a coin
 ref	Las puertas abiertas	an open gate with a small family walking through
----
 bw	El arte de la guerra	a command table with a tactical map and a small chess piece
 bo	La mano que cuenta	a ledger book with coins and a balance scale
 bz	Hacia lo desconocido	a ship heading along a long dotted path into unknown space
@@ -261,7 +260,7 @@ art	La primera reliquia	a single faceted glowing relic gem on a stone pedestal
 lun	Una luna entre los escombros	a crescent moon rising above scattered debris
 lxd	Huellas en la luna	footprints and a small flag on a grey moon surface
 inc	El cielo se oscurece	an alien head silhouette against a darkening red sky
-ivw	Los invasores se retiran	a shield shining as alien ships retreat into the distance
+ivw	Los invasores se retiran	alien ships retreat into the distance
 art6	La mitad de un enigma	six relic gems in a ring around a glowing center
 art12	El Archivo completo	twelve relic gems forming a complete glowing circle
 log	El imperio es reconocido	a medal with a ribbon and a star
