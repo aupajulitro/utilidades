@@ -54,7 +54,7 @@ function mpSvg(){const ps=mpPos(),now=Date.now(),us=[...S.u,...S.ru],rg=(2+2*S.t
 let s=`<svg id=mpsvg viewBox="${-MPH} ${-MPH} ${2*MPH} ${2*MPH}" onpointerdown="mpDn(event)" onpointermove="mpMv(event)" onpointerup="mpUp(event)" onpointercancel="mpUp(event)" onwheel="mpWh(event)" oncontextmenu="return false" style="width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none">`;
 s+=mpBg();const g=FGON?fgGeo():null,rv=g?fgRv():null;let zb='',gb='';
 if(g){s+=`<defs><pattern id="fgp" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="14" height="14" fill="#070c18"/><rect width="5" height="14" fill="#0d1628"/></pattern></defs>`;
-const dz=dmZ(),az=new Set(aiOn()?S.ai.zs:[]);g.z.forEach((z,i)=>{const d='M'+z.po.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z',sl=MPS===z.id;
+const dz=dmZ(),az=new Set(aiOn()?aiZl():[]);g.z.forEach((z,i)=>{const d='M'+z.po.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z',sl=MPS===z.id;
 if(rv.has(i))zb+=(MPF.zt?ztBd(z,i):'')+(MPF.inv?ivBd(z,i,d):'')+dmBd(z,i,MPF.zt)+ctBd(z,i);
 if(rv.has(i)&&dz.dom.has(i)&&!sl){const b=dmBr(i,dz.dom);if(b){const cv=ctZ(i);gb+=`<path d="${b}" fill="none" stroke="${cv>=6?'#5be3b0':ctCl(cv)}" stroke-opacity=".95" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"/>`}}
 if(rv.has(i)&&az.has(i)&&!sl){const b=dmBr(i,az);if(b)gb+=`<path d="${b}" fill="none" stroke="${LVP.ai.c}" stroke-opacity=".95" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"/>`}
