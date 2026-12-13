@@ -83,8 +83,8 @@ const trS=(k,L)=>{const o=[];{const g=tgOf(k);if(g&&!tgOn(g))o.push(T[g.k].n)}if
 const trq=(k,L)=>{const o=trS(k,L),m=trM(k,L+1),g=tgOf(k);if(m&&!(g&&!tgOn(g)))o.push(m);return o.length?'Requiere '+o.join(', '):''};
 const trN=()=>trM('v',1);
 const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0),0),rdPw=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].pw,0),rdCg=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].cg,0);
-/* Rival IA (ai.js): `aiMy(fl)` poder de una flota tuya con tu Armamento y `aiPct(fl,df)` % de éxito de conquistar una colonia suya cuya defensa es `df` (`dfD` de la colonia, con las reglas de la IA, `aiDfC` de ai.js): `.5 + .15·(aiMy(fl) − df)` entre .15 y .95, la misma forma que `rdPct` */
-const aiMy=fl=>rdPw(fl)*(1+LVP.ar*(S.tech.a||0)),aiPct=(fl,df)=>Math.max(.15,Math.min(.95,.5+.15*(aiMy(fl)-df)));
+/* Rival IA (ai.js): `aiMy(fl)` poder de una flota tuya con tu Armamento y `aiPct(fl,df)` % de éxito de conquistar una colonia suya cuya defensa es `df` (`dfD` de la colonia, con las reglas de la IA, `aiDfC` de ai.js): `.5 + .15·(aiMy(fl) − df)` entre .15 y .95, la misma forma que `rdPct`; `aiAt(a,d)` lo mismo para un ataque de la IA a una colonia tuya, con su poder `a` (con su Armamento) y tu `dfD` `d` */
+const aiMy=fl=>rdPw(fl)*(1+LVP.ar*(S.tech.a||0)),aiPct=(fl,df)=>Math.max(.15,Math.min(.95,.5+.15*(aiMy(fl)-df))),aiAt=(a,d)=>Math.max(.15,Math.min(.95,.5+.15*(a-d)));
 /* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */
 const xfCg=f=>Math.round(Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0)*(SH[t].cg||0),0)*(1+LVP.bc*(S.tech.b||0)));
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
