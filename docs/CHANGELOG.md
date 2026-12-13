@@ -10,7 +10,7 @@
 - Solo ataca con la partida abierta: se resuelve en `advance` únicamente con avances cortos (`dt` ≤ 120 s, como `cxRun`); con la app cerrada no pasa nada.
 - Solo se puede atacar o ser atacado en planetas y puestos de avanzada contiguos a zonas controladas (contigüidad de `dmAdj`), por los dos bandos.
 - Código nuevo en `ai.js` (cabecera de 3 líneas, en `MODS` tras `errands`) con ganchos mínimos en los archivos existentes.
-- La guía se actualiza una sola vez, en la fase 5: en las fases intermedias no se pregunta por ella (decisión del usuario para este plan).
+- La guía y el modo dios se actualizan una sola vez, en la fase 5: en las fases intermedias no se pregunta por ninguno de los dos (decisión del usuario para este plan).
 - Derrotar a la IA (someter todo lo suyo) no finaliza la partida: no se usa `S.fin` ni `glFin` en este plan; la partida sigue.
 - Sondeo: exploradores (`p.fl.e`) sondean objetivos de la IA y revelan sus naves y su fuerza según sus tecnologías; el resultado se guarda por objetivo con la hora del sondeo y se sigue mostrando aunque la IA haya cambiado (siempre el último sondeo hecho, marcado con su antigüedad). Al atacar, la modal muestra la fuerza de la flota que envías (con tus tecnologías) junto a la del último sondeo de ese objetivo.
 - No se tocan las reglas actuales de saqueo, tributo, sumisión y contraataques de los puestos rivales (`S.rd`, `S.wr`, `S.cx`).
