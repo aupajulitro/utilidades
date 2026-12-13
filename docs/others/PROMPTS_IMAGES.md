@@ -1,0 +1,252 @@
+# Guía de Assets e Imágenes del Juego
+
+## 1. Prompts Base (Estilos Maestros)
+
+Copia el bloque correspondiente a la categoría y **añade al final el texto de la columna `Motivo`**.
+
+> **Estilo A — Iconos Estándar (1:1 · 256×256 px · `.webp`)**
+> *Uso: Naves, Tecnologías, Edificios, Arca, Zonas, Eventos, Luna, Artefactos, Crónicas, Dominio, Mercado y Galaxia.*
+>
+> ```
+> Flat vector game icon, single centered object, bold simple shapes, soft rim light from top-left, subtle glow, limited palette of deep navy, steel blue and warm amber (#e8a86a) with small cyan accents, solid dark navy background (#111c31), no text, no border, no extra objects, readable at 34 px, square 1:1, 
+> 
+> ```
+
+> **Estilo B — Icono de Aplicación (1:1 · 256×256 px · Full-bleed)**
+> *Uso: App icon.*
+>
+> ```
+> Flat vector app icon, single centered object, soft light from the top left, palette of navy blue, steel blue and amber (#e8a86a) with touches of cyan, solid background #111c31, no text, no border, no rounded corners, no transparency, full-bleed square 1:1, bold simple shapes that stay readable at 60 px, 
+> 
+> ```
+
+> **Estilo C — Ilustraciones Grandes / Fondos (1:1 · 512×512 px · `.webp`)**
+> *Uso: Login (`hero`) y Fondo lunar (`moonbg`).*
+>
+> ```
+> Flat vector illustration, one centered subject, soft light from the top left, navy blue / steel blue / amber #e8a86a palette with cyan accents, solid background #111c31, no text, no border, square 1:1, 
+> 
+> ```
+
+## 2. Catálogo de Imágenes por Carpeta
+
+### Naves
+
+* **Ruta:** `img/ships/` | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Nombre | Función en el juego | Motivo (Prompt) | 
+| ----- | ----- | ----- | ----- | 
+| `e` | Explorador | Revela planetas; se gasta al llegar | `small sleek scout spaceship with a long thin nose and a glowing cyan sensor dish, top-down three-quarter view` | 
+| `c` | Colonizador | Funda colonias | `bulky rounded colony ship with a large domed habitat module on its back and landing legs` | 
+| `r` | Corsario | Combate básico (poder 1) | `small agile fighter spaceship with swept wings and a single front cannon, amber accents` | 
+| `f` | Fragata | Combate pesado (poder 2, menos carga) | `medium warship with armored hull, twin side cannons and a broad stern with engines` | 
+| `k` | Carguero | Casi sin combate, mucha carga (800) | `wide boxy freighter spaceship with large stacked cargo containers clamped to its hull, weak engines` | 
+| `a` | Acorazado | La más poderosa (poder 4) | `huge battleship with thick armor plating, multiple turrets along the hull and a glowing amber reactor core` | 
+| `s` | Nave de suministros | Lleva recursos entre colonias | `medium transport ship with three glowing resource tanks (amber, cyan, violet) mounted along its sides` | 
+| `m` | Misionero | Conversión / expansión pacífica | `small gentle starship with a cross-shaped prow, a sprout emblem on the hull and open cargo of seeds and books` | 
+
+### Tecnologías
+
+* **Ruta:** `img/researchs/` | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Investigación | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `p` | Propulsión | `rocket engine nozzle with a bright amber flame trail` | 
+| `c` | Colonización | `small domed habitat on a barren planet surface with a flag` | 
+| `m` | Flotas coordinadas | `three small spaceships flying in tight V formation` | 
+| `n` | Redes de transporte | `three glowing nodes connected by lines in a triangle` | 
+| `x` | Tácticas comerciales | `gold coin with a small cargo crate beside it` | 
+| `d` | Ingeniería defensiva | `stone fortress wall with a glowing energy shield arc over it` | 
+| `l` | Logística | `cargo truck-ship carrying stacked containers` | 
+| `y` | Tácticas de combate | `two crossed energy swords over a small target reticle` | 
+| `q` | Planificación | `holographic checklist panel with three rows and a stylus` | 
+| `e` | Eficiencia | `lightning bolt inside a gear` | 
+| `b` | Bodegas de carga | `open cargo bay of a spaceship with glowing crates` | 
+| `a` | Armamento | `twin laser cannon turret firing a thin beam` | 
+| `f` | Blindaje de campaña | `thick armored plate with rivets, one dent, and a faint shield glow` | 
+| `r` | Rutas de saqueo | `curved dotted route line between two planets with a small ship on it` | 
+| `v` | Ingeniería naval | `large battleship hull blueprint on a holographic grid` | 
+| `i` | Convoyes de colonización | `small colonizer ship towing two cargo pods` | 
+| `h` | Mantenimiento estelar | `wrench and drone repairing a damaged hull panel` | 
+| `s` | Espionaje | `single eye inside a satellite dish or radar scope` | 
+| `j` | Producción en serie | `a row of three identical small spaceship hulls on a glowing assembly line conveyor belt, with a robotic arm above, mass production of starships` | 
+
+### Edificios Planetarios
+
+* **Ruta:** `img/buildings/` | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Edificio | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `z` | Centro de mando | `central command tower with an antenna crown on an armored base` | 
+| `m` | Mina de metal | `open-pit metal mine with a drill rig and amber ore carts` | 
+| `c` | Mina de cristal | `cave mine with large glowing cyan crystal clusters and a mining rig` | 
+| `g` | Extractor de gas | `gas extractor with a tall tank and pipes releasing violet vapor` | 
+| `a` | Almacén | `large storage warehouse with stacked crates and wide doors` | 
+| `s` | Astillero | `shipyard dock with a rocket on a scaffold gantry` | 
+| `l` | Laboratorio | `research lab dome with glowing flasks and a rotating antenna` | 
+| `u` | Universidad | `domed academy building with a telescope and a holographic book` | 
+| `o` | Centro de ocio | `domed recreation center with a glowing star emblem` | 
+| `k` | Parque | `garden dome with trees and a bench under a glass roof` | 
+| `w` | Murallas | `defensive stone wall with watch towers` | 
+| `t` | Torretas láser | `laser turret on a base firing a thin cyan beam upward` | 
+| `d` | Fábrica de drones | `factory with a robotic arm assembling a small flying drone` | 
+| `v` | Estación de vigilancia | `observation tower with a radar dish and a warning light` | 
+| `p` | Puerto comercial | `landing pad with a cargo ship, stacked crates and a small crane` | 
+| `h` | Hangar de transporte | `wide hangar with open doors and a transport ship docked inside` | 
+| `r` | Portal al Arca | `large circular gateway ring with a glowing violet portal and a spaceship silhouette inside` | 
+
+### El Arca (Módulos del Proyecto Final)
+
+* **Ruta:** `img/ark/` | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Módulo | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `s` | Superestructura | `fully plated spaceship hull section with decks, finished steel structure` | 
+| `m` | Motores | `massive warp drive ring with intense amber and cyan glow` | 
+| `c` | Criogenia | `huge genetic archive vault full of glowing cyan pods` | 
+| `h` | Hábitat | `large glass garden dome with a hospital wing, warm amber lights` | 
+| `w` | Coraza | `fully reinforced armored hull with a glowing cyan deflector shield bubble` | 
+| `a` | Armamento | `large laser cannon array with amber glow and a full defense grid` | 
+
+### Zonas del Mapa
+
+* **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Zona | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `ast` | Cinturón de asteroides | `a dense ring of grey-brown rocky asteroids with glinting metallic ore veins, small bright metal fragments catching amber light, a distant star glowing on the horizon` | 
+| `gas` | Nube de gas | `a swirling cloud of luminous green-teal gas drifting in space, wispy tendrils and faint sparks of energy, a few stars visible through the haze` | 
+| `neb` | Nebulosa | `a thick violet and magenta nebula with dark dust lanes that obscure the view, dim stars barely visible inside, an ominous foggy mood suggesting difficult navigation` | 
+
+### Eventos
+
+* **Ruta:** `img/events/` | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Evento | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `storm` | Tormenta solar | `a blazing sun flaring with a curved plasma arc and scattered sparks` | 
+| `met` | Meteorito | `a glowing rock streaking down with a fiery amber tail` | 
+| `find` | Hallazgo | `an open metal crate spilling glowing amber crystals and ore` | 
+| `tech` | Hallazgo de tecnología | `an ancient data tablet with cyan circuit lines glowing on it` | 
+| `vis` | Visita | `a small trader spaceship approaching with landing lights on` | 
+| `rf` | Llegan refugiados | `a battered small shuttle with a glowing window, one wing damaged` | 
+| `reb` | Ataque separatista | `a cracked defensive shield with a raised fist silhouette above it` | 
+| `cx` | Contraataque rival | `an enemy spacewarship with amber thrusters firing a beam from the side` | 
+| `pir` | Piratas | `a dark spaceship with a skull-and-crossbones sail emblem` | 
+| `ano` | Anomalía detectada | `a swirling purple-cyan energy vortex with a bright core` | 
+| `rui` | Ruinas antiguas | `broken stone columns half buried, with a faint cyan glow inside` | 
+| `exp` | Exploración | `a small scout probe with a cyan scanner beam sweeping a planet` | 
+| `col` | Colonización | `a colony ship landing on a planet with a small flag and dome` | 
+| `rai` | Saqueo | `an attack ship carrying a glowing cargo crate in its claw` | 
+| `sup` | Suministros | `a cargo freighter with stacked containers flying between two planets` | 
+| `inv` | Incursión alienígena | `a small dark alien scout craft with glowing red lights emerging from a tear of red light in space` | 
+| `ivp` | Punto de incursión | `a spiky alien beacon crystal pulsing with red light, floating above a planet horizon` | 
+| `ivw` | Victoria en invasión | `retreating damaged alien scout ships against a clearing starry sky` *(propuesto)* | 
+| `res` | Restos de batalla | `drifting wrecks of broken warship hulls and scrap in space` | 
+| `aba` | Puesto abandonado | `a dark abandoned outpost station with unlit windows` | 
+| `er` | Encargo de un vasallo | `a small envoy figure holding a sealed amber scroll in front of a tiny outpost banner` | 
+
+### Luna
+
+* **Ruta:** `img/moon/` *(unificada con `images/moon/`)* | **Formato:** `.webp`
+
+| ID | Nombre | Tamaño | Estilo | Motivo (Prompt) | 
+| ----- | ----- | ----- | ----- | ----- | 
+| `moon` | Luna (icono) | 256×256 | A | `a grey cratered moon seen from a colony, with a faint amber glow of a mining outpost on its surface` | 
+| `moonbg` | Fondo vista Luna | 512×512 | C | `large grey cratered moon surface seen from above, soft light, no object on it` | 
+
+### Edificios Lunares
+
+* **Rutas:** `img/buildings/` y `img/city/` *(requiere copia idéntica en ambas carpetas)* | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Edificio | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `n` | Mina lunar | `lunar mining rig with a drill tower on grey regolith` | 
+| `e` | Muelle lunar | `launch rail pier with a small ship ready to lift off` | 
+| `b` | Búnker lunar | `half-buried armored dome bunker with a heavy door` | 
+| `i` | Radar lunar | `radar dish pointing at the sky on a small base` | 
+| `j` | Laboratorio lunar | `compact dome laboratory with a flask-shaped antenna` | 
+
+### Artefactos (Reliquias)
+
+* **Ruta:** `img/relics/` | **Estilo:** A | **Formato:** `256×256 .webp`
+
+* **Nota:** Mientras falten, usan el icono de su familia como respaldo.
+
+| ID | Artefacto | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `aegis` | Égida rota | `half of a cracked round shield with a faint energy glow along the break` | 
+| `beacon` | Baliza centinela | `a small watchtower beacon emitting a ring of light` | 
+| `chest` | Cofre sellado | `a heavy sealed chest with glowing amber seams` | 
+| `codex` | Códice estelar | `a stack of engraved stone tablets with star-chart carvings` | 
+| `coin` | Moneda sin cara | `a smooth blank coin with a faint amber rim` | 
+| `compass` | Brújula del saqueador | `a compass with an amber needle pointing at a small glowing coin` | 
+| `core` | Núcleo de resonancia | `a glowing crystal heart suspended in a metal cage, faint vibrating rings` | 
+| `crystal` | Cristal de datos | `a faceted data crystal with thin circuit lines inside` | 
+| `lattice` | Matriz de cosecha | `an ancient mechanical lattice with gears and a glowing core` | 
+| `lens` | Lente de claridad | `a round glass lens in a brass ring with a bright focused glint` | 
+| `plate` | Fragmento de coraza | `a curved armor plate of unknown alloy with a hexagon pattern` | 
+| `prism` | Prisma de fase | `a triangular prism splitting a beam of starlight into amber and cyan rays` | 
+
+### Crónicas (Libro de Hitos)
+
+* **Ruta:** `img/chronicle/` | **Estilo:** A | **Formato:** `256×256 .webp` (se visualizan a `108 px` dentro de marco ámbar).
+
+* **Nota:** El libro las detecta automáticamente sin tocar código.
+
+| ID | Título de crónica | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `col` | El segundo hogar | `a small colony ship landing on a rocky planet, a tiny flag planted beside it` | 
+| `red` | El hilo invisible | `two planets joined by a thin glowing cyan thread` | 
+| `lab` | La llama del saber | `a glass flask with a glowing flame and a small star inside` | 
+| `ast` | Del polvo, las naves | `a spaceship hull on a shipyard scaffold with sparks` | 
+| `uni` | Flores en la piedra | `a small flower growing from a crack in a metal plate` | 
+| `pla` | Un mundo con nombre | `a lone planet with a small marker pin and a dotted orbit line` | 
+| `zon` | Más allá del horizonte | `a scout ship leaving a cloud of fog toward new stars` | 
+| `zon5` | El mapa se ensancha | `a round star map with five lit regions and a compass` | 
+| `col3` | Tres soles | `three small planets in a row, each with a tiny lit city` | 
+| `col5` | Cinco estrellas en la mano | `an open hand holding five small stars in an arc` | 
+| `riv` | No estamos solos | `a distant alien outpost with a faint signal rising, a rhombus-shaped beacon` | 
+| `cor` | Velas negras | `a sleek dark corsair ship with angular sails on a starry sky` | 
+| `sac` | El primer botín | `a ship cargo hold overflowing with glowing metal and crystal` | 
+| `sac10` | Azote de las estrellas | `a fleet of ten small ships forming an arrowhead` | 
+| `reb` | El pueblo alza la voz | `a raised fist in front of a cracked city wall` | 
+| `cx` | La venganza llega del cielo | `enemy ships streaking down like comets toward a shield` | 
+| `ano` | Una grieta en el cielo | `a glowing purple rift tearing open in space` | 
+| `rui` | Voces de piedra | `ancient broken stone columns with carved glyphs` | 
+| `pir` | Bandera sin patria | `a pirate flag on a ship mast with crossed blades` | 
+| `vis` | Mercaderes del vacío | `a merchant ship with colorful cargo crates docking at a port` | 
+| `tra` | Rutas del comercio | `two hands exchanging a crate and a coin` | 
+| `ref` | Las puertas abiertas | `an open gate with a small family walking through` | 
+| `bw` | El arte de la guerra | `a command table with a tactical map and a small chess piece` | 
+| `bo` | La mano que cuenta | `a ledger book with coins and a balance scale` | 
+| `bz` | Hacia lo desconocido | `a ship heading along a long dotted path into unknown space` | 
+| `erd` | Peticiones de los vasallos | `a sealed envelope with a wax seal and a small messenger` | 
+| `tit` | El primer vasallo | `a marionette on strings held by a crowned hand` | 
+| `nat` | Pueblos que despiertan | `a tipi village under a rising sun` | 
+| `ava` | Una bandera en la frontera | `a small outpost tower with a flag on a lonely rock` | 
+| `pol` | La forma de gobernar | `a scroll with a seal, a law decree held by a quill` | 
+| `gov` | Una mano firme | `a governor's crown above a command seat` | 
+| `art` | La primera reliquia | `a single faceted glowing relic gem on a stone pedestal` | 
+| `lun` | Una luna entre los escombros | `a crescent moon rising above scattered debris` | 
+| `lxd` | Huellas en la luna | `footprints and a small flag on a grey moon surface` | 
+| `inc` | El cielo se oscurece | `an alien head silhouette against a darkening red sky` | 
+| `ivw` | Los invasores se retiran | `alien ships retreat into the distance` | 
+| `art6` | La mitad de un enigma | `six relic gems in a ring around a glowing center` | 
+| `art12` | El Archivo completo | `twelve relic gems forming a complete glowing circle` | 
+| `log` | El imperio es reconocido | `a medal with a ribbon and a star` | 
+| `ark0` | Se pone la primera piedra | `the first steel rib of a giant ship rising from the ground` | 
+| `ark5` | El Arca a medio camino | `a half-built giant ark with its framework still exposed` | 
+| `ark` | El Arca | `a complete majestic ark ship with glowing engines` | 
+
+### Otros Módulos y Sistema
+
+* **Formatos:** `256×256 .webp` salvo las ilustraciones grandes (`512×512`).
+
+| ID | Nombre | Ruta | Estilo | Tamaño | Motivo (Prompt) | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| `outpost` | Puesto de avanzada | `img/dominion/` | A | 256×256 | `small fortified forward outpost on a rocky base with a flag and a signal antenna` | 
+| `blackmarket` | Contrabando | `img/market/` | A | 256×256 | `a shadowy cargo crate half-open on a dim dock, with a hooded smuggler silhouette and a faint amber lantern glow` | 
+| `arrival` | Llegada del Arca | `img/galaxy/` | A | 256×256 | `a vast ark spaceship approaching a small glowing blue-green planet, warm amber engine glow` | 
+| `icon` | Icono de la App | `img/app/` | B | 256×256 | `a ringed planet in steel blue with an amber ring, a tiny cyan-lit colony dome on its surface and a small ship orbiting along the ring, centered with generous margin` | 
+| `hero` | Portada de acceso | `img/login/` | C | 512×512 | `a small human colony on an alien planet with a glowing ring, seen from orbit, a tiny ship approaching, stars in the background` | 
