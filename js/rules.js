@@ -84,7 +84,7 @@ const trq=(k,L)=>{const o=trS(k,L),m=trM(k,L+1),g=tgOf(k);if(m&&!(g&&!tgOn(g)))o
 const trN=()=>trM('v',1);
 const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0),0),rdPw=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].pw,0),rdCg=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].cg,0);
 /* poder de la flota del rival IA con su Armamento (como el del jugador, `rdPct`) */
-const aiPw=()=>rdPw(S.ai.f)*(1+LVP.ar*(S.ai.th.a||0));
+const aiPw=()=>rdPw(S.ai.f)*(1+LVP.ar*(S.ai.th.a||0)),aiDf=()=>Math.max(1,Math.ceil(aiPw()/Math.max(1,S.ai.zs.length+S.ai.pl.length+S.ai.vs.length)));
 /* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */
 const xfCg=f=>Math.round(Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0)*(SH[t].cg||0),0)*(1+LVP.bc*(S.tech.b||0)));
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
