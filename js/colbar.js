@@ -4,6 +4,7 @@
 /* Estado de la casilla k del planeta id: [ok|off|run|red, motivo]; k: r = explorar o colonizar, g = ir a la colonia, s = cambiar a esta colonia sin salir del mapa (v272; solo en el panel del mapa, `mp`, y en colonias que no son la actual), a = abandonar colonia (solo colonias que no son el Hogar; roja, abre `abOpen(id)`), c = cancelar misión */
 function cbAct(id,k){const u=U(id),kn=S.known.includes(id),bm=rbM(id);
 if(k==='g'||k==='s')return['ok',''];
+if(kn&&dmOv(id)&&'rniq'.includes(k))return['off','Pueblo civilizado por el '+LVP.ai.n];
 if(k==='f'){const w=xfWhy(id);return w?['off',w]:['ok','']}
 if(k==='n'){if(bm)return[bm.nt?'run':'off','Misión en curso'];const w=dmCivWhy(id);return w?['off',w]:['ok','']}
 if(k==='i'){const w=dmIvWhy(id);return w?['off',w]:['ok','']}
@@ -37,13 +38,13 @@ function cbH(id,k){let x=(id*374761393+k*668265263)>>>0;x=Math.imul(x^(x>>>13),1
 function cbDs(id){return CBD.map((a,k)=>a[cbH(id,k)%a.length]).join(' ')}
 /* Punto verde de colonia (abajo a la derecha) e insignias sobre el planeta, como en el mapa: red (cian, arriba a la derecha) y Arca (ámbar, arriba a la izquierda) */
 function cbBd(p){const b=(k,c,x)=>`<span style="position:absolute;top:0;${x}:0;width:22px;height:22px;border-radius:50%;background:#0d1523d9;border:1px solid #2a3b5e;display:flex;align-items:center;justify-content:center">${gly(k,13,c)}</span>`;return`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('col')}</svg>`+(p.nj?b('net','#76d6f2','right'):'')+(arkBn(p)&&!(gxOn()&&!gxFly())?b('ark','#e8a86a','left'):'')}
-function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),nt=dmNt(id),ai=aiSn(id),
+function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),nt=dmNt(id),ai=aiSn(id),ov=kn&&dmOv(id),
 dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb),
 zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1'),
 tl=nt?dmLv(u,S.sm['p'+id].t,Date.now()):0,tv=nt?dmTr(u,S.sm['p'+id].t,Date.now()):0,rl=nt?dmRl(id):0,
 dn=(l,v)=>`<div class=st style="white-space:nowrap;font-size:11px">${l} <b style="font-size:12px">${v}</b></div>`,
 inf=nt?['m','c','g'].map((k,i)=>dn(RN[k],`${tl[i]}/${u.rich[i]} · ${fmt(Math.round(tv[i]*3600))}/h`)).join('')+dn('Relación',`<span style="color:${semC(rl+1,2,1)}">${['mala','neutra','buena'][rl+1]} (${ctSg(rl)} a la zona)</span>`):'';
-return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):mp&&nt?`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('nat')}</svg>`:''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${MKC.col}">${id===SP?'Colonia actual':P(id).oc?'Ocupada':'Colonizado'}</b>`:nt?` · <b style="color:${MKC.nat}">Civilizado</b>`:` · Dificultad ${exDf(id)}/5`:''}</div></div><div style="flex:none;text-align:right">${nt?inf:dt(0)+dt(1)+dt(2)}</div></div>
+return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):mp&&nt?`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('nat')}</svg>`:''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${MKC.col}">${id===SP?'Colonia actual':P(id).oc?'Ocupada':'Colonizado'}</b>`:nt?` · <b style="color:${MKC.nat}">Civilizado</b>`:` · Dificultad ${exDf(id)}/5`:''}${ov?` · <b style="color:${LVP.ai.c}">Civilizado por el ${LVP.ai.n}</b>`:''}</div></div><div style="flex:none;text-align:right">${nt?inf:dt(0)+dt(1)+dt(2)}</div></div>
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
 ${nt?rbBl(id):''}
 ${ai?aiBx(id):mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>`}

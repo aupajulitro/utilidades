@@ -2,7 +2,7 @@
  * Escribe: p.fl, S.mis (vía raid), S.rl (última flota enviada a cada puesto). Estado propio: MR (flota elegida por modelo).
  * NO debe: tocar colas de obras/investigación ni guardado.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
-function raid(to,f){const u=U(to),n=rdN(f);if((to>=2000&&to<3000&&!ivHas(to))||S.tech.p<need(u,SP)||n<1||rdTy().some(t=>(f[t]||0)<0||(selFl()[t]||0)<(f[t]||0))||S.mis.length>=1+S.tech.m||dmSm(to)||S.mis.some(m=>m.to===to))return;
+function raid(to,f){const u=U(to),n=rdN(f);if((to>=2000&&to<3000&&!ivHas(to))||S.tech.p<need(u,SP)||n<1||rdTy().some(t=>(f[t]||0)<0||(selFl()[t]||0)<(f[t]||0))||S.mis.length>=1+S.tech.m||dmSm(to)||dmOv(to)||S.mis.some(m=>m.to===to))return;
 const fl={};rdTy().forEach(t=>{if(f[t]>0){fl[t]=f[t];selFl()[t]-=f[t]}});
 S.mis.push({k:'r',to,n,f:fl,end:Date.now()+2*travT(to,SP)*1000,o:SP});change()}
 let MR=null;
