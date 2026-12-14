@@ -4,7 +4,7 @@
 /* Estado de la casilla k del planeta id: [ok|off|run|red, motivo]; k: r = explorar o colonizar, g = ir a la colonia, s = cambiar a esta colonia sin salir del mapa (v272; solo en el panel del mapa, `mp`, y en colonias que no son la actual), a = abandonar colonia (solo colonias que no son el Hogar; roja, abre `abOpen(id)`), c = cancelar misión */
 function cbAct(id,k){const u=U(id),kn=S.known.includes(id),bm=rbM(id);
 if(k==='g'||k==='s')return['ok',''];
-if(kn&&dmOv(id)&&'rniq'.includes(k))return['off','Pueblo civilizado por el '+LVP.ai.n];
+if(kn&&dmOv(id)&&'rni'.includes(k))return['off','Pueblo civilizado por el '+LVP.ai.n];
 if(k==='f'){const w=xfWhy(id);return w?['off',w]:['ok','']}
 if(k==='n'){if(bm)return[bm.nt?'run':'off','Misión en curso'];const w=dmCivWhy(id);return w?['off',w]:['ok','']}
 if(k==='i'){const w=dmIvWhy(id);return w?['off',w]:['ok','']}
@@ -48,5 +48,5 @@ return`<div class=card><div class=pl><span class=rbp style="display:flex;positio
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
 ${nt?rbBl(id):''}
 ${ai?aiBx(id):mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${cbDs(id)}</div>`}
-<div style="display:flex;gap:8px;margin-top:10px">${own?(mp&&id!==SP?sq('s','pin',$('#mpo')?'Cambiar a esta colonia':'Ver en el mapa'):'')+sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):(nt?sq('i','build','Invertir')+sq('r','planet','Asimilar'):ai?sq('r','scout','Sondear')+sq('q','raid','Conquistar'):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+(kn&&dmCivZ(id)?sq('n','native','Civilizar'):''))+sq('c','recall','Cancelar misión')}</div>
+<div style="display:flex;gap:8px;margin-top:10px">${own?(mp&&id!==SP?sq('s','pin',$('#mpo')?'Cambiar a esta colonia':'Ver en el mapa'):'')+sq('g','city','Ir a la colonia')+(id!==SP?sq('f','ship','Enviar flota'):'')+(id?sq('a','abandon','Abandonar colonia'):''):(nt?sq('i','build','Invertir')+sq('r','planet','Asimilar'):ai?sq('r','scout','Sondear')+sq('q','raid','Conquistar'):sq('r',kn?'planet':'scout',kn?'Colonizar':'Explorar')+(kn&&dmCivZ(id)?sq('n','native','Civilizar'):'')+(ov?sq('q','raid','Conquistar'):''))+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${mp&&own?'':cbLn(id)}</div></div>`}
