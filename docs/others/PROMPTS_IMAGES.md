@@ -145,6 +145,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `res` | Restos de batalla | `drifting wrecks of broken warship hulls and scrap in space` | 
 | `aba` | Puesto abandonado | `a dark abandoned outpost station with unlit windows` | 
 | `er` | Encargo de un vasallo | `a small envoy figure holding a sealed amber scroll in front of a tiny outpost banner` | 
+| `aia` | | `a hostile alien warfleet of angular red ships approaching a small colony under siege` | 
 
 ### Luna
 
