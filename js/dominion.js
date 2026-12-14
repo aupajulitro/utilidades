@@ -1,8 +1,10 @@
 /* dominion.js — Dominio de zonas (v274, fase 1): contigüidad de zonas, puestos rivales sometidos (títeres, `S.sm`), puesto de avanzada en zonas sin puestos rivales (`S.av`), cultura que cuesta ambas cosas (`S.cu`, v283), zona dominada con el borde verde en el mapa y ficha del puesto de avanzada.
  * Lee: S.ru, S.rk, S.sm, S.av, S.cs, S.mis, S.tech, S.cx, p.fl, R(p), zonas de fog.js y rasgos de zones.js. Escribe: S.sm, S.av, S.cx (anula contraataques del puesto sometido), S.mis, p.fl y los recursos de la colonia de origen (vía dmGo, dmAvGo, dmDone) y del Hogar o la red (tributo de los títeres, dmPay, v277; pago de niveles de mina, dmIvGo, v280), y S.sm[..].n (niveles comprados, v280); estado de sesión propio DMA, DMB, DMV, DMT, DIM, DIT, DCM (no se guarda).
- * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `qtyOpen` (v328). */
+ * 7b-2b-1: `dmC`/`dmOth` hacen que dmZ, dmCand, cuN y dmDone sirvan al jugador activo (la IA dentro de `aiCtx`, con su `S.av`). * NO debe: tocar colas, guardado, fórmulas (usa rdPct, rdDef, exPc, need, travT de rules), S.rd, S.wr ni S.cnt. Someter reutiliza el modal de saqueo (`openRaid(id,1)` de raids.js); el puesto de avanzada usa `qtyOpen` (v328). */
 let DMA=null,DMT=0,DMI=0;{const im=new Image();im.onload=()=>{DMI=1};im.src='img/dominion/outpost.webp'}
 const dmSm=id=>!!(S.sm&&S.sm['p'+id]),dmHas=i=>!!(S.av&&S.av['z'+i]);
+/* zona central del jugador activo (0; la de origen de la IA, `S.ai.z`, mientras corre `aiCtx`) y zona ocupada por el otro jugador (el jugador mira a la IA: colonias, puestos o misión de puesto suyos, `aiZ`; la IA, lo que el jugador ocupa, `AIZB`, calculado por `aiCtx` fuera de su contexto) */
+const dmC=()=>AIX?S.ai.z:0,dmOth=i=>AIX?AIZB.has(i):(aiZ(i)||aiOn()&&S.ai.mis.some(m=>m.av&&m.to===1000+i));
 /* v298: nativos civilizados. Viven en `S.sm['p'+id]` (id de planeta < 100) con `nt:1`: son títeres de un planeta colonizable; `dmNt(id)` ¿es nativo civilizado? y `dmPu()` todos los vasallos (puestos rivales sometidos y nativos) como objetos de `U` */
 const dmNt=id=>!!(S.sm&&S.sm['p'+id]&&S.sm['p'+id].nt),dmPu=()=>Object.keys(S.sm||{}).map(k=>U(+k.slice(1))).filter(u=>u&&u.rich);
 /* Zonas contiguas (comparten un tramo de borde en los polígonos de fgGeo): se calcula al leer y se cachea por el objeto de fgGeo; nada se guarda */
@@ -11,9 +13,9 @@ dp=(p,s,t)=>{const dx=t[0]-s[0],dy=t[1]-s[1],q=Math.max(0,Math.min(1,((p[0]-s[0]
 g.z.forEach((z,i)=>z.po.forEach((p,k)=>{const q=z.po[(k+1)%z.po.length];if(Math.hypot(q[0]-p[0],q[1]-p[1])<1)return;const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];
 g.z.forEach((y,j)=>{if(j===i||a[i].has(j))return;if(y.po.some((s,l)=>dp(m,s,y.po[(l+1)%y.po.length])<.5)){a[i].add(j);a[j].add(i)}})}));DMA={g,a};return a}
 /* Zonas dominadas (todos sus puestos rivales sometidos, o puesto de avanzada; la central cuenta siempre, v318) y zonas ancla (las dominadas; las colonias ya no cuentan): desde una ancla o su contigua se puede someter y construir */
-function dmZ(){const g=fgGeo(),dom=new Set(),anc=new Set([0]),pc=g.z.map(()=>[0,0]);
+function dmZ(){const g=fgGeo(),dom=new Set(),anc=new Set([dmC()]),pc=g.z.map(()=>[0,0]);
 S.ru.forEach(u=>{const i=g.of[u.id];if(i==null)return;pc[i][0]++;if(dmSm(u.id))pc[i][1]++});
-g.z.forEach((z,i)=>{if(i===0||dmHas(i)||pc[i][0]&&pc[i][0]===pc[i][1])dom.add(i)});
+g.z.forEach((z,i)=>{if(i===dmC()||dmHas(i)||pc[i][0]&&pc[i][0]===pc[i][1])dom.add(i)});
 dom.forEach(i=>anc.add(i));return{dom,anc}}
 /* v282: tramos del borde de la zona `i` que dan al exterior del imperio, es decir, los que NO comparte con una zona dominada (`dom`, de dmZ); los que dan al borde del mapa también cuentan. Se calcula al leer y se cachea por el objeto de fgGeo (como dmAdj); devuelve el trazo SVG ('' si no hay) */
 let DMB=null;
@@ -22,9 +24,9 @@ function dmBr(i,dom){const g=fgGeo();if(!DMB||DMB.g!==g)DMB={g,e:[]};
 if(!DMB.e[i]){const z=g.z[i],a=dmAdj()[i];DMB.e[i]=z.po.map((p,k)=>{const q=z.po[(k+1)%z.po.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];return{p,q,n:[...a].filter(j=>g.z[j].po.some((s,l)=>dmDp(m,s,g.z[j].po[(l+1)%g.z[j].po.length])<.5))}})}
 let d='',x=null;DMB.e[i].forEach(o=>{if(o.n.some(j=>dom.has(j)))return;d+=(x===o.p?'L':'M'+o.p[0].toFixed(1)+' '+o.p[1].toFixed(1)+'L')+o.q[0].toFixed(1)+' '+o.q[1].toFixed(1);x=o.q});return d}
 function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada'}
-const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i)&&!aiZ(i);
+const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i!==dmC()&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i)&&!dmOth(i);
 /* v283: cultura. Saldo en `S.cu`; N = zonas dominadas sin la central; el saldo no pasa de `cuCap` (las devoluciones tampoco, y nunca se resta saldo por el tope). Se paga al enviar (`m.cu`) y vuelve si la misión falla o se cancela */
-const cuN=()=>[...dmZ().dom].filter(i=>i>0).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>LVP.cu[5]*cuCo();
+const cuN=()=>[...dmZ().dom].filter(i=>i!==dmC()).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>LVP.cu[5]*cuCo();
 function cuAdd(x){const v=S.cu||0;S.cu=Math.max(v,Math.min(cuCap(),v+x))}
 const cuPay=dt=>cuAdd(cuRate()*dt/3600);
 /* Modal de cultura (icono de la cabecera): solo lectura, se repinta cada segundo */
@@ -97,6 +99,7 @@ else tx=`Civilización fallida en ${u.name}: ${m.n>1?`se pierden los ${m.n} misi
 histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
 if(m.av){const i=m.to-1000,nm=(fgGeo().z[i]||u).name,bk=()=>{let w='';if(m.res){for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}return w};S.av=S.av||{};
 if(dmHas(i)){o.fl.c+=m.n||1;tx=`${nm} ya tiene un puesto de avanzada`+bk()+'.'+cuBack(m)}
+else if(dmOth(i)){o.fl.c+=m.n||1;tx=`${nm} ya no está libre: otro jugador se te ha adelantado`+bk()+'.'+cuBack(m)}
 else if(Math.random()<m.pr){S.av['z'+i]=m.end;delete m.cu;tx=`Puesto de avanzada construido en ${nm}: la zona queda dominada`}
 else tx=`Puesto de avanzada fallido en ${nm}: se pierde el colonizador`+bk()+'.'+cuBack(m);
 histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
