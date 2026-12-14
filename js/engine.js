@@ -36,8 +36,8 @@ function attack(p,w){const n=U(p.id).name,a=dfA(p),D=dfD(p),b=btRun(p,a,w===0?.1
 if(b.q<.5){p.rb=Math.max(LVP.rm,p.rb-3);S.cnt.rep++}
 S.ev=`Ataque separatista en ${n}${b.q<.5?' (en su mayoría repelido)':''}: ${btTx(b.st)}${b.t}`;histAdd('a',p.id,S.ev,0,'reb',b.r);evShow('reb',p.id,S.ev,b.r)}
 function taShift(x){S.cs.forEach(p=>{for(const k of['q','rq','sq'])if(p[k])p[k].end-=x});S.mis.forEach(m=>{m.end-=x;if(m.st)m.st-=x});if(gxFly())S.gx.e-=x}
-/* Producción y colas de un jugador (las colonias de S.cs): produce `dp` s, termina obras, reparaciones, investigaciones y naves hasta `now` y devuelve true si cambia algo. `pl` = 1 solo para el jugador humano: suma la cultura (`cuPay`) y permite los ataques rebeldes; la IA (ai.js) la llama dentro de `aiCtx` con `pl` = 0 */
-function advPl(now,dt,dp,pl){S.cs.forEach(p=>{if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dp)}});
+/* Producción y colas de un jugador (las colonias de S.cs): produce `dp` s (una colonia ocupada, `p.oc`, no produce para sí: el ocupante cobra `LVP.ai.p[6]` de su producción en su primera colonia sin `oc`, sin pasar de `capN`), termina obras, reparaciones, investigaciones y naves hasta `now` y devuelve true si cambia algo. `pl` = 1 solo para el jugador humano: suma la cultura (`cuPay`) y permite los ataques rebeldes; la IA (ai.js) la llama dentro de `aiCtx` con `pl` = 0 */
+function advPl(now,dt,dp,pl){const hg=S.cs.find(x=>!x.oc);S.cs.forEach(p=>{if(p.oc){if(hg)for(let i=0;i<3;i++){const k='mcg'[i],r=R(hg),v=prod(p,i)*dp*LVP.ai.p[6];if(v>0)r[k]=Math.max(r[k],Math.min(capN(hg,k),r[k]+v))}return}if(p.nj)return;for(let i=0;i<3;i++){const k='mcg'[i],c=capK(p,k);if(R(p)[k]<c)R(p)[k]=Math.min(c,R(p)[k]+prod(p,i)*dp)}});
 if(S.cs.some(p=>p.nj)){const m=mem();for(let i=0;i<3;i++){const k='mcg'[i],c=m.reduce((a,p)=>a+capK(p,k),0);if(S.net[k]<c)S.net[k]=Math.min(c,S.net[k]+m.reduce((a,p)=>a+prod(p,i),0)*dp)}}
 if(pl)cuPay(dt);let ch=false;
 S.cs.forEach(p=>{while(p.q&&p.q.end<=now){const e=p.q.end,k=p.q.k;if(p.q.rep){p.dm=p.dm.filter(x=>x!==k);S.cnt.rp=(S.cnt.rp||0)+1;toast(`${B[k].n} de ${U(p.id).name} reparado`,p.id,'b')}else{p.b[k]++;toast(`${B[k].n} de ${U(p.id).name} mejorado`,p.id,'b')}delete p.q;startNext(p,e);ch=true}
@@ -50,6 +50,6 @@ S.mis.forEach(m=>{if(m.cq&&m.k==='r'&&!m.rs&&(m.end<=now||rcOff(m))){aiArr(m);ch
 
 /* Histórico de producción: cada PHI ms anota la producción por hora del imperio (suma de todas las colonias) y la cultura por hora (`cu`, v322) en S.ph y deja las últimas PHN; lo dibuja stats.js */
 const PHI=6e5,PHN=144;
-function phTake(now){const a=S.ph||(S.ph=[]);while(a.length&&a[a.length-1].t>now)a.pop();if(a.length&&now-a[a.length-1].t<PHI)return;const o={t:now,m:0,c:0,g:0};S.cs.forEach(p=>{for(let i=0;i<3;i++)o['mcg'[i]]+=prod(p,i)*3600});for(const k of'mcg')o[k]=Math.round(o[k]);o.cu=Math.round((+cuRate()||0)*100)/100;a.push(o);if(a.length>PHN)a.splice(0,a.length-PHN);dirty=true}
+function phTake(now){const a=S.ph||(S.ph=[]);while(a.length&&a[a.length-1].t>now)a.pop();if(a.length&&now-a[a.length-1].t<PHI)return;const o={t:now,m:0,c:0,g:0};S.cs.forEach(p=>{for(let i=0;i<3;i++)o['mcg'[i]]+=prod(p,i)*3600*(p.oc?LVP.ai.p[6]:1)});for(const k of'mcg')o[k]=Math.round(o[k]);o.cu=Math.round((+cuRate()||0)*100)/100;a.push(o);if(a.length>PHN)a.splice(0,a.length-PHN);dirty=true}
 
 function genRU(){const r=rng(Date.now()),sy=['Gor','Skar','Vyl','Drax','Nor','Hesk','Ruk','Thal'];return Array.from({length:8},(_,i)=>{const d=i+1+(i>1&&r()<.4?1:0);return{id:100+i,name:sy[Math.floor(r()*8)]+sy[Math.floor(r()*8)].toLowerCase()+'-R'+(i+1),dist:d,rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+d*.35))))}})}

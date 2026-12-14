@@ -80,4 +80,4 @@ const GV={p:{n:'Producción',g:'cargo',d:'Supervisa minas y almacenes para que n
 LVP.sd={h:{n:'Frontera hostil',c:'#ff8a8a',g:'alien',d:'Más piratas e incursiones alienígenas, y los saqueos dan más botín.',pi:40,iv:.16,lt:1.25},r:{n:'Universo rico',c:'#6fcf97',g:'cargo',d:'Minas más ricas en todos los planetas, pero edificios e investigaciones cuestan más.',rc:2,rm:14,co:1.15},a:{n:'Ritmo acelerado',c:'#76d6f2',g:'accel',d:'Obras, investigaciones y naves tardan la mitad.',tm:.5}};
 const SDK=Object.keys(LVP.sd);
 /* Rival IA (partidas con S.ia=1; a aprobar nombre y color): n nombre de la facción, c color en el mapa, p = [segundos por turno de la IA, turnos que se recuperan de golpe con la partida cerrada, probabilidad de intentar un ataque por turno, segundos de enfriamiento tras lanzar uno, margen mínimo de poder sobre tu defensa para atacar, niveles de edificios por cada edificio dañado al recuperar una colonia (mín. 1)]; `aiRun`, `aiTurn`, `aiAtk` de ai.js */
-LVP.ai={n:'Dominio Vorn',c:'#ff8a8a',p:[900,200,.5,7200,1,5]};
+LVP.ai={n:'Dominio Vorn',c:'#ff8a8a',p:[900,200,.5,7200,1,5,.2]};
