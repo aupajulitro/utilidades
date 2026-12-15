@@ -3,11 +3,14 @@
  * NO debe: construir HTML ni leer localStorage. Con `S.fin` (partida finalizada) advance no hace nada. Llama a crChk (chronicle.js) al final de advance y a gxRun (galaxy.js) para la llegada del Arca y a aiRun (ai.js) para el rival IA (y a aiSnd al resolver un sondeo); advPl es la producción y las colas de un jugador, que también usa la IA; taShift adelanta también el viaje del Arca (S.gx.e).
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 function sync(){S.cs.forEach(p=>{if(!p.nj&&!p.oc&&S.tech.n>=1&&p.b.h>=1){for(const k of['m','c','g']){S.net[k]+=R(p)[k];R(p)[k]=0}p.nj=1;toast('Conectado a la red: '+U(p.id).name,p.id,'b')}})}
+/* Arranque viable: alcanzable desde el origen `o` (id; hoy solo el Hogar, 0, donde distancia = dist) hay 1 planeta a ≤2 anillos y 3 a ≤4, y el más lejano está en 14-15 (así MPM, zonas y viaje del Arca no varían). */
+const uvOk=(u,o)=>{const d=u.filter(x=>x.id!==o).map(x=>x.dist);return d.filter(x=>x<=2).length>=1&&d.filter(x=>x<=4).length>=3&&Math.max(...d)>=14};
 function newGame(sd,ia){sd=SDK.includes(sd)?sd:'';const q=sd?LVP.sd[sd]:{},rc=q.rc||0,rm=q.rm||12,r=rng(Date.now()),sy=['Kor','Vex','Ael','Zan','Tir','Oru','Nex','Lum','Yra','Dax','Pel','Mor'];
 const u=[{id:0,name:'Hogar',dist:0,rich:[8,6,4].map(x=>Math.min(rm,x+rc))}];
-for(let i=1;i<=14;i++){const dist=i+(i>2&&r()<.4?1:0);
-u.push({id:i,name:sy[Math.floor(r()*12)]+sy[Math.floor(r()*12)].toLowerCase()+'-'+(1+Math.floor(r()*9)),dist,
-rich:[0,1,2].map(()=>Math.max(2,Math.min(rm,Math.round(2+r()*6+dist*.35)+rc)))})}
+for(let t=0,nm;t<50;t++){u.length=1;nm=new Set();
+for(let i=1;i<=30;i++){let n;do n=sy[Math.floor(r()*12)]+sy[Math.floor(r()*12)].toLowerCase()+'-'+(1+Math.floor(r()*9));while(nm.has(n));nm.add(n);
+u.push({id:i,name:n,dist:Math.max(1,Math.ceil(Math.sqrt(r())*15)),rich:[0,1,2].map(()=>Math.max(2,Math.min(rm,Math.round(2+r()*10)+rc)))})}
+if(uvOk(u,0))break}
 return{sd,ia:ia===1?1:0,t:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
 cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}]}}
 
@@ -52,4 +55,4 @@ S.mis.forEach(m=>{if(m.cq&&m.k==='r'&&!m.rs&&(m.end<=now||rcOff(m))){aiArr(m);ch
 const PHI=6e5,PHN=144;
 function phTake(now){const a=S.ph||(S.ph=[]);while(a.length&&a[a.length-1].t>now)a.pop();if(a.length&&now-a[a.length-1].t<PHI)return;const o={t:now,m:0,c:0,g:0};S.cs.forEach(p=>{for(let i=0;i<3;i++)o['mcg'[i]]+=prod(p,i)*3600*(p.oc?LVP.ai.p[6]:1)});for(const k of'mcg')o[k]=Math.round(o[k]);o.cu=Math.round((+cuRate()||0)*100)/100;a.push(o);if(a.length>PHN)a.splice(0,a.length-PHN);dirty=true}
 
-function genRU(){const r=rng(Date.now()),sy=['Gor','Skar','Vyl','Drax','Nor','Hesk','Ruk','Thal'];return Array.from({length:8},(_,i)=>{const d=i+1+(i>1&&r()<.4?1:0);return{id:100+i,name:sy[Math.floor(r()*8)]+sy[Math.floor(r()*8)].toLowerCase()+'-R'+(i+1),dist:d,rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+d*.35))))}})}
+function genRU(){const r=rng(Date.now()),sy=['Gor','Skar','Vyl','Drax','Nor','Hesk','Ruk','Thal'];return Array.from({length:16},(_,i)=>({id:100+i,name:sy[Math.floor(r()*8)]+sy[Math.floor(r()*8)].toLowerCase()+'-R'+(i+1),dist:Math.max(1,Math.ceil(Math.sqrt(r())*9)),rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*10))))}))}
