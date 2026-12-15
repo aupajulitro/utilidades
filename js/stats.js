@@ -8,21 +8,24 @@ const statsFill=(h,cp,q)=>{if(h>=cp-.5)return{tx:'Almacén lleno',c:semC(0,120,3
 const statsBox=(t,p,net)=>`<div class=card><b>${t}</b>`+SK.map((k,i)=>{const h=net?S.net[k]:p.r[k],cp=net?capN(p,k):capK(p,k),q=net?prodN(p,i):prod(p,i),f=statsFill(h,cp,q),pc=Math.min(100,Math.round(100*h/Math.max(1,cp)));return `<div style="margin-top:8px"><div class=row><span class="${k}">${RN[k]}</span><span>${fmt(Math.floor(h))} / ${fmt(cp)}</span></div><div style="height:6px;border-radius:3px;background:#26344f;margin:4px 0"><div style="height:6px;border-radius:3px;width:${pc}%;background:#4a6fa5"></div></div><div class=st><b style="color:${f.c}">${f.tx}</b> · +${fmt(Math.round(q*3600))}/h</div></div>`}).join('')+'</div>';
 const statsTr=(n,f,b)=>`<tr${b?' style="font-weight:700;border-top:1px solid #26344f"':''}><td>${n}</td>`+SK.map((k,i)=>`<td style="text-align:right">${fmt(Math.round(f(i)*3600))}</td>`).join('')+'</tr>';
 const sn=x=>String(Math.round(x*100)/100).replace('.',',');
-const statsFl=t=>{let v=flSum(t);(S.mis||[]).forEach(m=>{const k=m.k==='b'?m.w:m.k;if(k==='r')v+=mFl(m)[t]||0;else if((t==='e'&&k==='x')||(t==='c'&&k==='c'&&!m.nt)||(t==='m'&&k==='c'&&m.nt))v+=m.n||1;else if(k==='t'||k==='q')v+=(m.f||{})[t]||0});return v};
+const statsGa=t=>Object.values(S.gr||{}).reduce((a,g)=>a+((g||{})[t]||0),0);
+const statsFl=t=>{let v=flSum(t)+statsGa(t);(S.mis||[]).forEach(m=>{const k=m.k==='b'?m.w:m.k;if(k==='r')v+=mFl(m)[t]||0;else if((t==='e'&&k==='x')||(t==='c'&&k==='c'&&!m.nt)||(t==='m'&&k==='c'&&m.nt))v+=m.n||1;else if(k==='t'||k==='q')v+=(m.f||{})[t]||0});return v};
 const statsTmp=()=>{const n=Date.now(),st=S.cs.filter(p=>p.st>n),r=(a,b)=>`<div class=row style="margin-top:6px"><span>${a}</span><b>${b}</b></div>`;
 return `<div class=card><b>Mejoras temporales</b>`+r(gly('accel')+' Aceleradores',S.acc||0)+r(gly('shield')+' Escudo (sin ataques)',S.sh>0?fmtT(Math.round(S.sh/1000)):'Sin escudo')+r(gly('anomaly')+' Anomalía (+'+LVT.p(LVP.bo)+' % producción)',S.bo>n?fmtT(Math.round((S.bo-n)/1000)):'Ninguna')+r(gly('clock')+' Acelerador temporal (×'+LVP.ta[0]+')',S.ta>n?fmtT(Math.round((S.ta-n)/1000)):'Ninguno')+(st.length?st.map(p=>r(gly('storm')+' Tormenta solar · '+U(p.id).name,fmtT(Math.round((p.st-n)/1000)))).join(''):r(gly('storm')+' Tormenta solar','Ninguna'))+`</div>`};
 /* Flota: tabla global (v322: sin notas) y, debajo, una tarjeta por colonia con una fila por modelo (desbloqueado o con naves; también los de 0); tocar el nombre va a su Astillero */
 const statsShips=()=>{const ty=Object.keys(SH).filter(t=>shUn(t)||statsFl(t)>0),td=(x)=>`<td style="text-align:right">${x}</td>`;
 let h=`<div class=card><b>Naves</b><table style="width:100%;margin-top:8px;border-collapse:collapse"><tr class=st><td></td>${['Total','Poder','Carga','Pérdidas'].map(x=>td(x)).join('')}</tr>`;
-ty.forEach(t=>{const d=SH[t],f=flSum(t),tt=statsFl(t),ft=tt-f;let po='—',cg='—',ls='—';
+ty.forEach(t=>{const d=SH[t],f=flSum(t),ga=statsGa(t),tt=statsFl(t),ft=tt-f-ga;let po='—',cg='—',ls='—';
 if(d.pw){po=sn(d.pw*(1+LVP.ar*(S.tech.a||0)));cg=fmt(Math.round(d.cg*(1+LVP.bc*(S.tech.b||0))));ls=sn(rdLost(1,t)*100)+' %'}
 else if(t==='c'&&cvMax())cg=fmt(cvMax());
-h+=`<tr><td>${d.n}</td>${td('<b>'+fmt(tt)+'</b>'+(ft>0?'<div class=st>'+fmt(ft)+' en vuelo</div>':''))}${td(po)}${td(cg)}${td(ls)}</tr>`});
+h+=`<tr><td>${d.n}</td>${td('<b>'+fmt(tt)+'</b>'+(ft>0?'<div class=st>'+fmt(ft)+' en vuelo</div>':'')+(ga>0?'<div class=st>'+fmt(ga)+' en puestos</div>':''))}${td(po)}${td(cg)}${td(ls)}</tr>`});
 return h+'</table></div>'};
 const statsCol=()=>{const ty=Object.keys(SH).filter(t=>shUn(t)||S.cs.some(p=>((p.fl||{})[t]||0)>0));
 return S.cs.map(p=>`<div class=card><div class=row onclick="statsGoFl(${p.id})" style="cursor:pointer"><b>${U(p.id).name}${p.nj?' '+gly('net'):''}</b>${tabAct('f',p)?'<span class=st>Astillero</span>':''}</div>`+ty.map(t=>`<div class=row style="margin-top:6px"><span>${SH[t].n}</span><b>${fmt((p.fl||{})[t]||0)}</b></div>`).join('')+'</div>').join('')};
 function statsGoFl(id){const p=P(id);if(!p)return;if(!tabAct('f',p)){toast('Esa colonia no tiene Astillero');return}selPlanet(id);SUBP='f';go('p')}
-const statsFleet=()=>statsShips()+gxStat()+statsCol();
+/* 7b-3b: tarjeta «Puestos de avanzada» con la guarnición y la defensa de cada uno (solo si hay puestos) */
+const statsAv=()=>{const ks=Object.keys(S.av||{}).sort((a,b)=>+a.slice(1)-+b.slice(1));if(!ks.length)return'';return`<div class=card><b>Puestos de avanzada</b>`+ks.map(k=>{const i=+k.slice(1),g=(S.gr||{})[k]||{};return`<div class=row style="margin-top:6px"><span>${fgGeo().z[i].name}</span><b>${rdN(g)?xfTx({f:g}):'sin guarnición'} · def. ${fmt(Math.round(10*avDf(i))/10)}</b></div>`}).join('')+'</div>'};
+const statsFleet=()=>statsShips()+gxStat()+statsAv()+statsCol();
 /* v279: tarjeta «Títeres» (solo con puestos sometidos): total por hora de lo que producen y de lo que te dan como tributo (dmTr; producen = tributo ÷ LVP.dm[2]) y, desplegable, cada títere con nivel/máximo de cada mina y su tributo por hora. v322: el nombre abre el mapa (mpGo) y sin texto final. Solo lectura; el tributo no entra en la gráfica ni en la tabla de producción */
 let statsPo=false;
 const statsPt=()=>{statsPo=!statsPo;const b=document.getElementById('spb'),a=document.getElementById('spa');if(b)b.style.display=statsPo?'':'none';if(a)a.textContent=statsPo?'▴':'▾'};

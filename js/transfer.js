@@ -1,5 +1,5 @@
 /* transfer.js — Traslado de flota entre colonias propias (v245) con carga e ida y vuelta (v246): la casilla «Enviar flota» de las fichas de colonia (`cbCard`, en Lugares y en el mapa) abre un modal para elegir cuántas naves de cada modelo salen de la colonia seleccionada, qué recursos llevan (hasta la capacidad de carga de esas naves, `xfCg` de rules) y si es ida y vuelta; tardan lo que marca `travT`, exigen la Propulsión de `need` y ocupan un hueco de misión; al llegar entregan la carga y se quedan en la colonia destino o, con «ida y vuelta», vuelven solas al origen. Se pueden cancelar la ida (recall.js) y vuelven al origen con la carga.
- * Lee/Escribe: S.mis (misión `{k:'t',to,o,end,n,f,res?,rr?}`), `p.fl` del origen (descuenta al salir) y del destino (suma en `xfDone`), recursos de origen (descuenta `res` al salir) y destino (suma en `xfDone`). Estado de sesión, no se guarda: XFM (modal abierto).
+ * Lee/Escribe: S.mis (misión `{k:'t',to,o,end,n,f,res?,rr?}`), `p.fl` del origen (descuenta al salir) y del destino (suma en `xfDone`), recursos de origen (descuenta `res` al salir) y destino (suma en `xfDone`). Con `gr:1` (7b-3b) la misión es un refuerzo de guarnición y escribe `S.gr` (ver el bloque `gaWhy`…`gaDone` al final). Estado de sesión, no se guarda: XFM y GAM (modales abiertos).
  * NO debe: tocar colas, Firebase ni fórmulas de rules (solo usa need, travT y xfCg). Acoplamientos (solo en ejecución): qtyOpen, closeM, toast, change, fmt, fmtT, R, capN; engine→xfDone y SVB (la vuelta); colbar→xfWhy, xfOpen; recall, ui-views, map→xfTx, xfTop; stats, map→xfN. */
 let XFM=null;
 const xfN=f=>Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0),0);
@@ -34,9 +34,26 @@ for(const t in r)s.fl[t]-=r[t];for(const k in g)R(s)[k]-=g[k];
 const T=travT(to,o),m={k:'t',to,end:Date.now()+T*1000,n,f:r,o};if(h)m.res=g;if(rr)m.rr=1;S.mis.push(m);
 toast(`Flota en camino a ${U(to).name} (${xfTx({f:r})}${h?' con '+xfRt(g):''}${rr?', ida y vuelta':''}): llega en ${fmtT(T)}`);change()}
 /* Llegada: entrega la carga hasta el hueco del almacén. Sin `rr`, las naves se quedan en la colonia destino (Hogar si ya no existiera) y lo que no cabe se pierde; con `rr`, vuelven solas al origen (misión `b`/`w:'t'` en `SVB`, que `advance` añade tras el `filter`) con el sobrante */
-function xfDone(m){const d=P(m.to)||S.cs[0],g={},sb={};let tx=`Llega la flota a ${U(d.id).name}: ${xfTx(m)}`;
+function xfDone(m){if(m.gr)return gaDone(m);const d=P(m.to)||S.cs[0],g={},sb={};let tx=`Llega la flota a ${U(d.id).name}: ${xfTx(m)}`;
 for(const k of['m','c','g']){const v=(m.res||{})[k]||0;if(v<=0)continue;const e=Math.max(0,Math.min(v,capN(d,k)-Math.floor(R(d)[k])));if(e>0){g[k]=e;R(d)[k]+=e}if(v>e)sb[k]=v-e}
 if(m.res)tx+=`. Entrega ${xfRt(g)||'nada (almacén lleno)'}`;
 if(m.rr){const r={k:'b',w:'t',to:m.to,o:m.o,n:m.n,f:m.f,st:m.end,end:m.end+travT(m.to,mOr(m).id)*1000};if(Object.keys(sb).length)r.res=sb;SVB.push(r);tx+=`. Las naves vuelven a ${U(mOr(m).id).name} en ${fmtT(travT(m.to,mOr(m).id))}${r.res?' con '+xfRt(sb)+' que no cabían':''}`}
 else{const f=d.fl;for(const t in m.f||{})f[t]=(f[t]||0)+m.f[t];if(Object.keys(sb).length)tx+=`; se pierde lo que no cabía: ${xfRt(sb)}`}
 toast(tx,d.id,'f')}
+/* Guarnición de un puesto de avanzada propio (7b-3b): «Reforzar con naves» en su panel del mapa (`dmGa` de dominion.js) abre un modal con las naves de combate (`rdTy`) de la colonia seleccionada; la misión `k:'t'` con `gr:1` (`to` = 1000 + zona) sale con `gaGo` y al llegar `gaDone` las suma a `S.gr['z'+zona]` (si el puesto ya no es tuyo, vuelven al origen con una misión `k:'b'`); defienden el puesto con `avDf` de rules y desertan si cae (`avTake` de ai.js). La IA usa `gaGo` dentro de `aiCtx`. Estado de sesión, no se guarda: GAM */
+let GAM=null;
+function gaWhy(i){const o=P(SP),to=1000+i;if(!o||!dmHas(i))return'No disponible';const n=need(U(to),SP);return S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:rdN(o.fl)<1?'No hay naves de combate en esta colonia':''}
+function gaUpd(){const e=$('#gat');if(!e||!GAM)return;const n=xfN(GAM.f);e.innerHTML=`Se envía${n>1?'n':''} <b>${n}</b> nave${n>1?'s':''} · defensa del puesto <b>${fmt(Math.round(10*avDf(GAM.i))/10)}</b> → <b>${fmt(Math.round(10*avDf(GAM.i,GAM.f))/10)}</b>`}
+function gaOpen(i){const w=gaWhy(i);if(w)return toast(w);const o=P(SP),ty=rdTy().filter(t=>(o.fl[t]||0)>0),f={};ty.forEach(t=>f[t]=o.fl[t]);GAM={i,o:SP,f};
+qtyOpen({t:'Reforzar el puesto de '+U(1000+i).name,i:`Las naves salen de ${U(SP).name} y se quedan de guarnición en el puesto: defienden la zona si te la atacan y desertan si cae. Viaje de ida ${fmtT(travT(1000+i,SP))}. Puedes cancelar el viaje y vuelven.`,
+pre:`<div class=st id=gat style="margin:6px 0"></div>`,
+rows:ty.map(t=>({mn:0,mt:1,mx:()=>o.fl[t],get:()=>f[t],set:v=>{f[t]=Math.max(0,Math.min(o.fl[t],v|0));if(xfN(f)<1)f[t]=1},h:`<b>${SH[t].n}</b>`})),gt:'Enviar',go:'gaSend()',u:gaUpd})}
+function gaSend(){const x=GAM;GAM=null;closeM();if(x)gaGo(x.i,x.o,x.f)}
+/* Acción real: descuenta las naves de combate del origen y lanza la misión; no pregunta */
+function gaGo(i,o,f){const s=P(o),to=1000+i,r={};if(!s||!dmHas(i)||S.tech.p<need(U(to),o)||S.mis.length>=1+S.tech.m)return;
+rdTy().forEach(t=>{const c=Math.max(0,Math.min(s.fl[t]||0,f[t]|0));if(c)r[t]=c});const n=xfN(r);if(n<1)return;
+for(const t in r)s.fl[t]-=r[t];const T=travT(to,o);S.mis.push({k:'t',to,end:Date.now()+T*1000,n,f:r,o,gr:1});toast(`Refuerzo en camino a ${U(to).name} (${xfTx({f:r})}): llega en ${fmtT(T)}`);change()}
+/* Llegada: se suman a la guarnición; si el puesto ya no es del dueño, vuelven al origen (misión `b`/`w:'t'` en `SVB`) */
+function gaDone(m){const i=m.to-1000,k='z'+i,nm=U(m.to).name,fl=m.f||{};
+if(dmHas(i)){S.gr=S.gr||{};const g=S.gr[k]=S.gr[k]||{};for(const t in fl)g[t]=(g[t]||0)+fl[t];toast(`Llega la flota a ${nm}: ${xfTx(m)} quedan de guarnición`,null,'f')}
+else{const o=mOr(m);SVB.push({k:'b',w:'t',to:m.to,o:o.id,n:m.n,f:fl,st:m.end,end:m.end+travT(m.to,o.id)*1000});toast(`${nm} ya no es tuyo: la flota da media vuelta`,null,'f')}}

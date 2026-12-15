@@ -81,3 +81,5 @@ LVP.sd={h:{n:'Frontera hostil',c:'#ff8a8a',g:'alien',d:'Más piratas e incursion
 const SDK=Object.keys(LVP.sd);
 /* Rival IA (partidas con S.ia=1; a aprobar nombre y color): n nombre de la facción, c color en el mapa, p = [segundos por turno de la IA, turnos que se recuperan de golpe con la partida cerrada, probabilidad de intentar un ataque por turno, segundos de enfriamiento tras lanzar uno, margen mínimo de poder sobre tu defensa para atacar, niveles de edificios por cada edificio dañado al recuperar una colonia (mín. 1)]; `aiRun`, `aiTurn`, `aiAtk` de ai.js */
 LVP.ai={n:'Dominio Vorn',c:'#ff8a8a',p:[900,200,.5,7200,1,5,.2]};
+/* Puesto de avanzada (plan «Rival IA», 7b-3b): `av` = [poder base fijo de un puesto; se suma al de su guarnición con el Armamento del dueño, `avDf` de rules.js] */
+LVP.av=[5];
