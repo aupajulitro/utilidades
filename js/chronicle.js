@@ -132,13 +132,16 @@ n=>`El Arca ya era la mitad de sí misma. Sus costillas se elevaban hacia el cie
 n=>`Mitad acero, mitad esperanza: el Arca dominó el horizonte del Hogar.`]],
 ['ark','El Arca',()=>arkDone()&&{},n=>`el Arca completada`,[
 n=>`El Arca quedó terminada. Sus motores despertaron, su coraza refulgió y el imperio comprendió que había construido algo mayor que sí mismo.`,
-n=>`La última cuaderna del Arca cayó en su sitio. Fue el fin de una obra y quizá el comienzo de un éxodo.`]]
+n=>`La última cuaderna del Arca cayó en su sitio. Fue el fin de una obra y quizá el comienzo de un éxodo.`]],
+['aiv','La caída del Dominio Vorn',()=>S.ia===1&&S.ai&&S.ai.dv>0&&{t:S.ai.dv},n=>`la caída del ${LVP.ai.n}`,[
+n=>`El ${LVP.ai.n} perdió su última colonia y su último puesto. Sus naves, sin puerto al que volver, se apagaron una a una y el emblema rojo desapareció del mapa para siempre.`,
+n=>`Cayó el último bastión del ${LVP.ai.n}. Los cronistas anotaron la fecha con tinta firme: el imperio ya no tenía rival.`]]
 ];
 const crD=k=>CRH.find(h=>h[0]===k),
 crHs=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h},
 crDt=t=>t?new Date(t).toLocaleString('es-ES',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Fecha perdida en los archivos';
 /* Icono de GLY de cada hito para el marco de la página mientras no exista img/chronicle/<clave>.webp */
-const CRG={col:'planet',red:'net',lab:'research',ast:'ship',uni:'culture',pla:'planet',zon:'fog',zon5:'map',col3:'city',col5:'city',riv:'raid',cor:'shipm',sac:'raid',sac10:'raid',reb:'warn',cx:'shield',ano:'anomaly',rui:'city',pir:'raid',vis:'cargo',tra:'cargo',ref:'refugee',bw:'tgw',bo:'tgo',bz:'tgz',erd:'errand',tit:'puppet',nat:'native',ava:'outpost',pol:'govern',gov:'govern',art:'relic',lun:'moon',lxd:'moon',inc:'alien',ivw:'shield',art6:'relic',art12:'relic',log:'reward',ark0:'ark',ark5:'ark',ark:'ark'};
+const CRG={col:'planet',red:'net',lab:'research',ast:'ship',uni:'culture',pla:'planet',zon:'fog',zon5:'map',col3:'city',col5:'city',riv:'raid',cor:'shipm',sac:'raid',sac10:'raid',reb:'warn',cx:'shield',ano:'anomaly',rui:'city',pir:'raid',vis:'cargo',tra:'cargo',ref:'refugee',bw:'tgw',bo:'tgo',bz:'tgz',erd:'errand',tit:'puppet',nat:'native',ava:'outpost',pol:'govern',gov:'govern',art:'relic',lun:'moon',lxd:'moon',inc:'alien',ivw:'shield',art6:'relic',art12:'relic',log:'reward',ark0:'ark',ark5:'ark',ark:'ark',aiv:'alien'};
 let CRI=0,CRP=0,CRT=0;const CRM=new Set();
 /* Anota los hitos cumplidos que aún no están (la llama advance cada segundo); `back` = deducción de una partida antigua: sin fecha (0) salvo lo que sale del historial, y sin aviso */
 function crChk(now,back){try{const a=S.cr||(S.cr=[]);for(const h of CRH){if(a.some(e=>e.k===h[0]))continue;const r=h[2]();if(!r)continue;const e={k:h[0],t:r.t||(back?0:now)};if(Number.isInteger(r.p))e.p=r.p;a.push(e);dirty=true;if(!back){(S.crn||(S.crn=[])).push(h[0])}if(!back)toast('Nueva página en el Libro de crónicas: '+h[1])}}catch(x){console.warn('crChk',x)}}

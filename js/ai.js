@@ -7,7 +7,7 @@
  * NO debe: tocar S.ru (es del mundo), ni nada del jugador fuera de aiCtx (S.rd, S.wr, S.tr, S.tb, S.rl, S.rv, S.cx y S.ct son suyos dentro de aiCtx); hacer nada si S.ia es 0; atacarte con la partida cerrada ni al Hogar. */
 /* colonias que cuentan para el cupo: las ocupadas (p.oc, conquistadas al otro jugador) no cuentan */
 const ocN=()=>S.cs.filter(c=>!c.oc).length;
-const aiOn=()=>S.ia===1&&!!S.ai,aiZl=()=>aiOn()?[...new Set([...S.ai.cs.map(c=>fgGeo().of[c.id]),...Object.keys(S.ai.av||{}).map(k=>+k.slice(1))])]:[],aiZ=i=>aiOn()&&aiZl().includes(i),aiPl=id=>aiOn()&&S.ai.cs.some(c=>c.id===id),aiSg=()=>aiOn()?S.ai.cs.map(c=>c.id).join()+'|'+Object.keys(S.ai.av||{}).join():'';
+const aiOn=()=>S.ia===1&&!!S.ai&&!S.ai.dv,aiZl=()=>aiOn()?[...new Set([...S.ai.cs.map(c=>fgGeo().of[c.id]),...Object.keys(S.ai.av||{}).map(k=>+k.slice(1))])]:[],aiZ=i=>aiOn()&&aiZl().includes(i),aiPl=id=>aiOn()&&S.ai.cs.some(c=>c.id===id),aiSg=()=>aiOn()?S.ai.cs.map(c=>c.id).join()+'|'+Object.keys(S.ai.av||{}).join():'';
 /* AIX: ¿corre aiCtx? (lo lee dominion.js: dmC, dmOth) · AIZB: zonas que ocupa el jugador (colonias, vasallos, puestos o misiones), calculadas con su estado antes de intercambiarlo; la IA no puede construir puesto en ellas */
 let AIX=false,AIZB=new Set(),AIVB=new Set();
 /* AIVB: ids de tus vasallos y colonias, calculados con tu estado antes de intercambiarlo (dmOv de dominion.js); la IA no puede someter ni civilizar lo que ya es tuyo */
@@ -41,7 +41,7 @@ for(const i of zs){const w=dmAvWhy(i);if(w&&w!=='Necesitas un colonizador')conti
 if(!cap()&&S.mis.length<1+S.tech.m&&Math.random()<Q[2]){const id=kn().filter(i=>{const w=dmCivWhy(i);return!w||w==='Necesitas un misionero'}).sort((x,y)=>dst(x,p.id)-dst(y,p.id))[0];if(id!=null){if((p.fl.m||0)>0)dmCivGo(id,1);else if(shUn('m')&&!(p.sq&&p.sq.t==='m')&&!p.sqq.some(q=>q.t==='m')&&!S.mis.some(m=>m.nt))ship('m')}}
 /* explorar como un humano (un explorador en casa y un hueco de misión): sondear tus colonias que puede atacar (sin foto o con foto vieja), explorar los planetas libres que quiere colonizar y las zonas contiguas a lo desvelado */
 if(S.mis.length<1+S.tech.m){const now=Date.now(),bz=id=>S.mis.some(m=>m.to===id),ok=id=>S.tech.p>=need(U(id),p.id),g=fgGeo(),tg=[];
-hu.forEach(h=>{const e=a.sp['p'+h.id];if(h.id&&fgVis(h.id)&&(h.oc||aiFa(g.of[h.id]))&&!bz(h.id)&&(!e||now-e.t>2*Q[3]*1000)&&ok(h.id))tg.push({id:h.id,sp:1,r:0})});
+hu.forEach(h=>{const e=a.sp['p'+h.id];if((h.id||hu.every(x=>x===h||x.oc))&&fgVis(h.id)&&(h.oc||aiFa(g.of[h.id]))&&!bz(h.id)&&(!e||now-e.t>2*Q[3]*1000)&&ok(h.id))tg.push({id:h.id,sp:1,r:0})});
 hz.forEach(i=>{const id=1000+i,e=a.sp['z'+i];if(fgIs(id)&&aiFa(i)&&!bz(id)&&(!e||now-e.t>2*Q[3]*1000)&&ok(id))tg.push({id,sp:1,r:0})});
 cd.forEach(id=>{if(fgVis(id)&&!S.known.includes(id)&&!bz(id)&&ok(id))tg.push({id,r:1})});
 if(rdTy().some(t=>p.fl[t]>0))S.ru.forEach(u=>{if(fgVis(u.id)&&!S.rk.includes(u.id)&&!bz(u.id)&&ok(u.id))tg.push({id:u.id,r:1})});
@@ -75,9 +75,9 @@ for(const k in a.sd)if(!(k[0]==='z'?a.av[k]:a.cs.some(c=>'p'+c.id===k))){delete 
 for(const k in a.sp)if(!(k[0]==='z'?S.av[k]:S.cs.some(c=>'p'+c.id===k))){delete a.sp[k];dirty=true}
 for(const k in a.sm)if(S.sm[k]||a.sm[k].nt&&S.cs.some(c=>'p'+c.id===k)){delete a.sm[k];dirty=true}
 for(const k in S.sm)if(S.sm[k].nt&&a.cs.some(c=>'p'+c.id===k)){delete S.sm[k];dirty=true}
-if(!a.cs.length&&a.n>0)return false;
+if(!a.cs.length&&a.n>0){if(!Object.keys(a.av).length){aiWin(now);return true}return false}
 if(!a.z||!a.cs.length){a.z=0;if(now<a.t)return false;if(!aiInit(now)){a.t=now+6e4;return false}dirty=true;return true}
-const ar=aiAtkRun(now,dt);if(a.t>now+ms)a.t=now;const q=Math.floor((now-a.t)/ms),k=Math.min(Q[1],q);
+const ar=aiAtkRun(now,dt);if(S.fin)return true;if(a.t>now+ms)a.t=now;const q=Math.floor((now-a.t)/ms),k=Math.min(Q[1],q);
 if(k>=1){try{for(let i=1;i<=k;i++){aiTurn(a.t+i*ms);a.n++}}catch(e){console.warn('IA:',e)}a.t=q>k?now:a.t+k*ms;dirty=true}
 let cx=false;try{cx=aiCtx(()=>cxRun(now,dt))}catch(e){console.warn('IA:',e)}if(cx)dirty=true;
 return!!(aiAtk(now,dt)|ar|cx)||k>=1}
@@ -144,7 +144,7 @@ function aiDone(m){if(!m.rs)aiArr(m);const o=mOr(m),fl=mFl(m),h=S.cs[0],r=R(h),b
 /* Ataque de la IA a una colonia tuya (solo con la partida abierta, dt ≤ 120 s; con la app cerrada solo se desarrolla). Objetivos: tus colonias (no el Hogar) en su zona de origen o contiguas a ella (aiAn, aiFa: la misma regla que tu frontera, donde solo la zona central y las dominadas son ancla; las que ella ocupaba y tú tienes, p.oc, no exigen frontera), sin otro ataque en camino a ellas y solo si tiene su foto de sondeo (S.ai.sp). Cada turno (LVP.ai.p[0]) con probabilidad LVP.ai.p[2] —y pasado el enfriamiento S.ai.ak, LVP.ai.p[3]— manda la flota entera de su colonia más fuerte, con su Propulsión y huecos de misión, contra el objetivo más flojo según su foto de sondeo (S.ai.sp[..].df) cuya defensa supere en menos de LVP.ai.p[4] a su poder; el escudo (S.sh) la frena. Misión en S.ai.mis: {k:'r',cq:1,at:1,to,o,st,end,n,f}, ida y vuelta; se resuelve a la mitad con aiAt (rules.js) contra tu dfD real */
 const aiAn=()=>aiOn()&&S.ai.z?(AIX?[...dmZ().anc]:aiCtx(()=>[...dmZ().anc])):[],aiFa=i=>{const ad=dmAdj(),an=aiAn();return an.includes(i)||[...(ad[i]||[])].some(j=>an.includes(j))};
 const aiTz=()=>Object.keys(S.av||{}).map(k=>+k.slice(1)).filter(i=>S.ai.sp['z'+i]&&!avPr(i,0)&&aiFa(i)&&!S.ai.mis.some(m=>m.at&&m.to===1000+i));
-const aiTg=()=>{const g=fgGeo();return S.cs.filter(p=>p.id&&(p.oc||aiFa(g.of[p.id]))&&!S.ai.mis.some(m=>m.at&&m.to===p.id))};
+const aiTg=()=>{const g=fgGeo();return S.cs.filter(p=>(p.id||S.cs.every(c=>c===p||c.oc))&&(p.oc||aiFa(g.of[p.id]))&&!S.ai.mis.some(m=>m.at&&m.to===p.id))};
 function aiAtk(now,dt){const a=S.ai,Q=LVP.ai.p;if(dt>120){a.ak=Math.max(a.ak,now+3e5);return false}
 if(!a.ak){a.ak=now+Q[3]*1000;dirty=true;return false}
 if(a.ak>now)return false;a.ak=now+Q[0]*1000;dirty=true;
@@ -160,15 +160,31 @@ const tx=`${LVP.ai.n} lanza ${n} naves contra ${U(best.p.id).name}: llegan en ${
 function aiAtkRun(now,dt){const a=S.ai;let ch=0;a.mis=a.mis.filter(m=>{if(!m.at)return true;if(!m.rs&&now>=m.st+(m.end-m.st)/2){if(dt<=120)aiAtkArr(m);else m.rs=1;ch=1}
 if(m.end>now)return true;const c=a.cs.find(x=>x.id===m.o);if(c)rdTy().forEach(t=>{c.fl[t]=(c.fl[t]||0)+(m.f[t]||0)});ch=1;dirty=true;return false});return!!ch}
 /* resolución: tu escudo la detiene; si no, éxito con aiAt(poder de la IA con su Armamento, tu dfD); con éxito ocTake(id,1) (tu colonia pasa a la IA como ocupada, o vuelve a ella si la ocupabas tú), con fallo la IA pierde naves (rdLost con su Blindaje) y tú no pierdes nada; deja m.rs=1 y en m.f/m.n las supervivientes; informe de combate (r) con lo que te roban, tus defensores disueltos y su coste */
-function aiAtkArr(m){const p=P(m.to),vv=!p&&!!(S.sm||{})['p'+m.to],nm=U(m.to).name,K=LVP.ai.n;m.rs=1;let tx,r;const zi=m.to-1000,zz=m.to>=1000;
+function aiAtkArr(m){const p=P(m.to),vv=!p&&!!(S.sm||{})['p'+m.to],nm=U(m.to).name,K=LVP.ai.n;m.rs=1;let tx,r,lo;const zi=m.to-1000,zz=m.to>=1000,hg=!!p&&p.id===0,lt=hg&&S.cs.every(c=>c===p||c.oc);
 if(zz?!dmHas(zi):!p&&!vv)tx=`${K} llega a ${nm}, que ya no es tuya: su flota da media vuelta.`;
 else if(zz&&avPr(zi,0))tx=`${nm} vuelve a tener planetas o vasallos tuyos y queda protegido: la flota del ${K} da media vuelta.`;
+else if(hg&&!lt)tx=`${nm} ya no es tu última colonia y queda protegido: la flota del ${K} da media vuelta.`;
 else if(S.sh>0)tx=`Tu escudo detiene el ataque del ${K} a ${nm}: su flota da media vuelta.`;
 else{const A=aiCtx(()=>rdPw(m.f)*(1+LVP.ar*(S.tech.a||0))),D=zz?avDf(zi):vv?aiCtx(()=>rdDef(U(m.to))):dfD(p),rp=Math.round(100*D/(A+D))||0,z={m:0,c:0,g:0};
 delete S.ai.sp[zz?'z'+zi:'p'+m.to];if(zz&&Math.random()<aiAt(A,D)){const t=avTake(zi,1,Date.now());r={rp,st:z,g:z,n:t.cost,ls:t.ls};tx=`${K} arrolla las defensas de ${nm} (${fmt(A)} contra ${fmt(D)}) y se queda con el puesto de avanzada y la zona${t.n?`: tu guarnición de ${t.n} naves, sin esperanza, deserta`:''}.`}
 else if(vv&&Math.random()<aiAt(A,D)){vsTake(m.to,1);r={rp,st:z,g:z,n:z,ls:{}};tx=`${K} arrolla las defensas de ${nm} (${fmt(A)} contra ${fmt(D)}) y lo somete: ya no es vasallo tuyo, sino suyo.`}
-else if(!zz&&!vv&&Math.random()<aiAt(A,D)){const t=ocTake(m.to,1),l=t.lo;r={rp,st:l,g:z,n:t.cost,ls:t.ls};
+else if(hg&&Math.random()<aiAt(A,D)){lo=1;tx=`${K} arrolla las defensas de ${nm} (${fmt(A)} contra ${fmt(D)}) y toma tu último mundo. Sin colonias que sostener, tu imperio se desmorona: la partida ha terminado.`}
+else if(!zz&&!vv&&!hg&&Math.random()<aiAt(A,D)){const t=ocTake(m.to,1),l=t.lo;r={rp,st:l,g:z,n:t.cost,ls:t.ls};
 tx=t.rec?`${K} recupera ${nm}: ${t.n?`tus ${t.n} soldados de ocupación huyen`:'tus ocupantes se retiran sin lucha'}. Vuelve a ser suya como la dejaste, con ${t.dm} edificio${t.dm>1?'s dañados':' dañado'}.`:`${K} arrolla las defensas de ${nm} (${fmt(A)} contra ${fmt(D)}) y la ocupa${t.n?`: tus ${t.n} defensores, sin esperanza, desertan`:''}${l.m+l.c+l.g>0?`. Se llevan ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas`:''}. Su producción ya no es tuya hasta que la recuperes.`}
 else{const x=aiCtx(()=>{const lo={},left={};rdTy().forEach(t=>{const n=m.f[t]||0,e=rdLost(n,t),i=Math.floor(e);lo[t]=Math.min(n,t==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));left[t]=n-lo[t]});return{lo,left}});m.f=Object.fromEntries(Object.entries(x.left).filter(e=>e[1]>0));m.n=rdN(m.f);r={rp,st:z,g:z,n:z,ls:{}};const lt=rdTy().filter(t=>x.lo[t]>0).map(t=>`${x.lo[t]} ${SH[t].n.toLowerCase()}${x.lo[t]>1?'s':''}`);
 tx=`Tus defensas repelen el ataque del ${K} a ${nm} (${fmt(D)} contra ${fmt(A)}): ${lt.length?`pierde ${lt.join(', ')}`:'no pierde ninguna nave'}.`}}
-histAdd('c',m.to,tx,0,'aia',r);evShow('aia',m.to,tx,r);dirty=true}
+if(lo)aiLose(m.to,tx);else{histAdd('c',m.to,tx,0,'aia',r);evShow('aia',m.to,tx,r)}dirty=true}
+
+/* Fin de partida (fase 8). Victoria: a la IA no le quedan colonias (contando las tuyas que ocupa) ni puestos de avanzada; se vacía todo lo suyo, `S.ai.dv` = ms de la derrota la deja fuera del mapa, de Lugares y sin turnos (`aiOn`), la partida sigue en curso. Derrota: la IA gana el ataque a tu Hogar siendo tu última colonia propia; el Hogar no cambia de manos, `glFin` marca la partida finalizada (solo lectura, `advance` no corre). */
+function aiWin(now){const a=S.ai,tx=`El ${LVP.ai.n} ha caído: sin colonias ni puestos de avanzada, su flota se dispersa y su bandera desaparece del mapa. El espacio, por fin, es tuyo.`;Object.assign(a,{dv:now,z:0,h:0,cs:[],mis:[],sm:{},ct:{},av:{},gr:{},sd:{},sp:{},fg:[],known:[],rk:[],rd:{},wr:{},tr:{},tb:{},rl:{},cx:[]});dirty=true;histAdd('x',0,tx,0,'aiw');evShow('aiw',null,tx)}
+function aiLose(pid,tx){histAdd('c',pid,tx,0,'ail');evShow('ail',pid,tx);glFin();dirty=true}
+/* solo modo dios (godmode.js): k = win, lose, snd, turn, atk, fl; devuelve el aviso ('' si fue bien) */
+function aiGm(k){if(!aiOn())return S.ia===1&&S.ai&&S.ai.dv?'La IA ya está derrotada':'Esta partida no tiene rival IA';const a=S.ai,now=Date.now();
+if(k==='win'){aiWin(now);return''}
+if(k==='lose'){aiLose(0,`El ${LVP.ai.n} arrasa tu último mundo (derrota forzada con el modo dios): la partida ha terminado.`);return''}
+if(!a.z||!a.cs.length)return'La IA aún no tiene colonias';
+if(k==='snd'){a.cs.forEach(c=>{a.sd['p'+c.id]=aiPh(c,now)});Object.keys(a.av).forEach(x=>{a.sd[x]=aiPhA(+x.slice(1),now)});S.cs.forEach(c=>{a.sp['p'+c.id]=aiSh(c,now)});Object.keys(S.av||{}).forEach(x=>{a.sp[x]=aiShA(+x.slice(1),now)});dirty=true;return''}
+if(k==='turn'){try{aiTurn(now);a.n++;a.t=now;dirty=true}catch(e){return'El turno falló: '+e.message}return''}
+if(k==='atk'){if(S.sh>0)return'Tu escudo la frena: espera a que acabe';const q=LVP.ai.p[2];a.ak=1;LVP.ai.p[2]=1;let ok;try{ok=aiAtk(now,0)}finally{LVP.ai.p[2]=q}return ok?'':'Sin objetivo: hace falta un sondeo suyo de algo tuyo en su frontera, con su flota por encima de la defensa'}
+if(k==='fl'){a.cs.forEach(c=>{if(c.oc)return;c.fl.r=(c.fl.r||0)+50;c.fl.f=(c.fl.f||0)+30;c.fl.a=(c.fl.a||0)+20});dirty=true;return''}
+return''}

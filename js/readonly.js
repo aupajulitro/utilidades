@@ -1,0 +1,5 @@
+/* readonly.js — Partida finalizada (S.fin = 1): rechaza las órdenes del jugador desde un único punto. Al cargarse envuelve las funciones globales de orden de `RO` con una comprobación de S.fin; mapa, árbol, crónicas, estadísticas, guía y copias siguen disponibles.
+ * Lee: S.fin. No escribe nada (solo toast).
+ * NO debe: tocar S, guardado, reglas ni localStorage. Una orden nueva se añade a RO; las declaradas con const no se pueden envolver (aviso en consola). */
+const RO=['build','cancelB','cancelQ','repair','accel','cancelRR','research','cancelRQ','cancelR','ship','cancelS','cancelSQ','refugee','send','abandon','useAcc','dismantle','demolish','recall','xfGo','gaGo','raid','dpPay','tbDo','dmGo','dmAvGo','dmCivGo','dmIvGo','erGo','erNo','bzGo','trade','claim','claimDc','claimWc','arkBuy','gxGo','lxGo','lpGo','plSet','gvSet','aiGo','gmEv','gmNet','gmHide','gmTog'];
+RO.forEach(n=>{const f=window[n];if(typeof f!=='function'){console.warn('readonly: no se puede envolver '+n);return}window[n]=function(){if(S&&S.fin===1){toast('Partida finalizada: solo lectura');return}return f.apply(this,arguments)}});
