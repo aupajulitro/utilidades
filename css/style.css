@@ -95,7 +95,6 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #tro{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden}
 #tro #trs{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 0 24px}
 #tro .trx{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
-#tro .tri{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 70px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
 /* Guía (guide.js): puntito de «nueva» junto al 📖 (hasta que se abre una vez) y negrita clara en el texto */
 .gdd{position:absolute;top:-1px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:1px solid var(--bg);animation:pl 1.4s ease-in-out infinite}
 .gd b{color:var(--tx)}
