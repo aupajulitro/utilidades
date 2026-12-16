@@ -165,5 +165,3 @@ const id=4000+i,x=0;
 return`<g data-pid="${id}" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.c[1].toFixed(1)}"><circle cx="${x}" r="22" fill="transparent"/>${MPS===id?`<circle cx="${x}" r="17" fill="none" stroke="#fff" stroke-width="1.5"/>`:''}<circle cx="${x}" r="13" fill="#0d1523" fill-opacity=".9" stroke="${DMK}" stroke-width="2"/><svg x="${x-8}" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${DMK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GLY.outpost}</svg></g>`}
 /* v327: si el motivo es la cultura, ya lo dice la línea roja de arriba; el amarillo solo sale con otros motivos */
 const dmZy=w=>w.startsWith('Cultura insuficiente')?'':w;
-/* 7b-3b: texto de guarnición y defensa de un puesto de avanzada propio (`S.gr`, `avDf` de rules); con rival, avisa de que puede atacarlo; el botón de reforzar es una casilla de `mpZone` (map.js) */
-const dmGa=i=>aiOn()?`<div class=st style="margin-top:6px">Puede atacarlo el ${LVP.ai.n} si en la zona no te queda ningún planeta ni vasallo.</div>`:'';

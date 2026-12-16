@@ -95,7 +95,7 @@ const w=bm?'En camino':aiCqWhy(zid);return[bm&&bm.cq?'run':w?'off':'ok',w]}
 /* casillas de la zona: [clave, icono, etiqueta] */
 function zpKs(zid){const i=zid-1000,r=ztZ(zid),ks=[];if(r)ks.push(['r','zt'+r,'Ver rasgo']);if(dmHas(i))ks.push(['g','ship','Reforzar con naves']);if(dmCand(i))ks.push(['b','outpost','Construir puesto de avanzada']);if(aiAvO(i))ks.push(['s','scout','Sondear'],['v','raid','Conquistar']);if(ks.some(x=>x[0]!=='r'))ks.push(['c','recall','Cancelar misión']);return ks}
 function zpBt(zid){const bm=S.mis.find(m=>m.to===zid),ks=zpKs(zid),ln=bm?`En camino · <span data-end="${bm.end}"></span>`:ks.filter(x=>'gbsv'.includes(x[0])).map(x=>{const w=zpAct(zid,x[0])[1];return w?`${x[2].replace(' con naves','').replace(' puesto de avanzada','')} · ${w}`:''}).filter(Boolean).join('<br>');
-return`<div style="display:flex;gap:8px;margin-top:10px">${ks.map(x=>rbSq(x[1],zpAct(zid,x[0])[0],x[0],zid,x[2],'zpTap')).join('')}</div><div class=st style="margin-top:6px;height:34px;line-height:17px;overflow:hidden;color:#f2c94c">${ln}</div>`}
+return`<div style="display:flex;gap:8px;margin-top:10px">${ks.map(x=>rbSq(x[1],zpAct(zid,x[0])[0],x[0],zid,x[2],'zpTap')).join('')}</div><div class=st style="margin-top:6px;height:${dmHas(zid-1000)?17:34}px;line-height:17px;overflow:hidden;color:#f2c94c">${ln}</div>`}
 function zpTap(k,zid){const[s,w]=zpAct(zid,k),i=zid-1000,bm=S.mis.find(m=>m.to===zid);
 if(s==='ok'){k==='r'?ztInfo(ztZ(zid)):k==='g'?gaOpen(i):k==='b'?dmAvOpen(i):k==='s'?exOpen(zid):openRaid(zid,2);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}if(w)toast(w)}
@@ -105,7 +105,7 @@ const ic=own?dmIm(44):ai?gly('alien',34,LVP.ai.c):cd?dmIm(44):ztIm(k,44),
 sb=['Distancia '+u.dist,own?'Puesto de avanzada · <b style="color:#5be3b0">Zona dominada</b>':ai?`<b style="color:${LVP.ai.c}">${LVP.ai.n}</b>${aiAvO(i)?' · Puesto de avanzada':''}${aiAvO(i)?` · Dificultad ${exDf(zid)}/5`:''}`:cd?'Sin puestos rivales':''].filter(Boolean).join(' · '),h=zpBt(zid);
 return`<div class=card data-zp=${zid}${own?` style="border-color:#5be3b0"`:ai?` style="border-color:${LVP.ai.c}"`:''}><div class=pl><span style="display:flex;flex:none;width:44px;justify-content:center">${ic}</span><div style="flex:1;min-width:0"><b>${u.name}</b><div class=st>${sb}</div></div></div>`
 +(k&&!own&&!aiAvO(i)?`<div class=st style="margin-top:8px">${ztMi(k,20)} <b style="color:${t.c}">${t.n}</b> · ${t.e()}</div>`:'')
-+(own?aiOw(i,1)+dmGa(i):'')
++(own?aiOw(i,1):'')
 +(aiAvO(i)?aiBx(zid):'')
 +(cd?`<div class=st style="margin-top:8px">${u.name} no tiene puestos rivales. Un puesto de avanzada la deja dominada y te abre las zonas contiguas.</div><div class=st style="margin-top:6px">Cultura: <span class=dmcu>${cuLn()}</span></div>`:'')
 +`<div data-zpa data-h="${h.replace(/"/g,'&quot;')}">${h}</div></div>`}

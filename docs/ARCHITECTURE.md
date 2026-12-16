@@ -84,7 +84,7 @@ Dirección de dependencias: `util/state/data/rules` no llaman a nada de arriba. 
 
 `relics`→`gly`, `LVP`, `LVT`, `S`, `$`, `closeM`, `afN` (rules; todo solo en ejecución); `poi`→`afDrop`, `godmode`→`afDrop`, `render`→`afOpen`/`AF` (sin tarjeta en `stats`) y `prep`→`AF` (solo en ejecución).
 
-`dominion`→`fgGeo`, `fgRv`, `FGON` (fog.js), `ztR` (zones.js), `rbH` (raidbar.js), `MPS` (map.js), `rdN`, `rdTy`, `rdPct`, `rdLost`, `mFl`, `need`, `travT`, `exPc`, `avT`, `U`, `P`, `R`, `mOr`, `selFl`, `afford`, `fmt`, `fmtT`, `semC`, `gly`, `GLY`, `toast`, `change`, `cfOpen`, `histAdd`, `SH`, `LVP`, `$` (todo solo en ejecución, salvo la imagen que prueba al arrancar); `engine`→`dmDone`, `raids`→`dmSm`, `dmGo`, `raidbar`→`dmSm`, `dmSbWhy`, `places`→`dmSm`, `map`→`dmZ`, `dmCand`, `dmBd`, `dmHas`, `dmAvWhy`, `dmAvOpen`, `dmZy`, `dmGa`, `dmIm` (solo en ejecución; `dominion` se carga tras `diplomacy`).
+`dominion`→`fgGeo`, `fgRv`, `FGON` (fog.js), `ztR` (zones.js), `rbH` (raidbar.js), `MPS` (map.js), `rdN`, `rdTy`, `rdPct`, `rdLost`, `mFl`, `need`, `travT`, `exPc`, `avT`, `U`, `P`, `R`, `mOr`, `selFl`, `afford`, `fmt`, `fmtT`, `semC`, `gly`, `GLY`, `toast`, `change`, `cfOpen`, `histAdd`, `SH`, `LVP`, `$` (todo solo en ejecución, salvo la imagen que prueba al arrancar); `engine`→`dmDone`, `raids`→`dmSm`, `dmGo`, `raidbar`→`dmSm`, `dmSbWhy`, `places`→`dmSm`, `map`→`dmZ`, `dmCand`, `dmBd`, `dmHas`, `dmAvWhy`, `dmAvOpen`, `dmZy`, `dmIm` (solo en ejecución; `dominion` se carga tras `diplomacy`).
 
 `engine`→`dmArr` en `advance` y `map`→`dmSm` (solo en ejecución); la sumisión se resuelve al llegar y `dmDone` solo devuelve la flota.
 
