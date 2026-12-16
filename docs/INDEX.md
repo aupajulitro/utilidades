@@ -579,7 +579,7 @@ Fichas de puesto rival (`pgView` y `mpPanel`); altura fija, solo lectura.
 - `rbAct(id,'v')` casilla «Conquistar» (`raid`) de un puesto que es vasallo del otro jugador, en lugar de «Someter»: `aiCqWhy`; `rbTap` abre `openRaid(id,2)` y `rbLn` dice «Conquistando» si la misión lleva `cq`
 - `rbSq(ic,s,k,id,lb,f)` casilla de 44 px (`f` = función de toque, por defecto `rbTap`; `zpTap` de map.js la usa en la ficha de zona) · `rbTap(k,id)` verde abre `dmIvOpen`, `openRaid` (con `1` para someter), `exOpen`, `dpOpen` o `tbOpen`; roja `rcOpen`; si no, `toast`
 - `rbLn(id)` línea de estado: misión («Sometiendo»…), destino del tributo y subida de minas en un títere, o enfriamiento del tributo
-- `RBD`, `rbH(id,k)`, `rbDs(id)` descripción literaria que sale del id · `rbBl(id)` tres pastillas con icono y nivel/máximo de Universidad, Ocio y Parque de un títere o pueblo (también la usa colbar.js); en las dos fichas, nivel y tributo de cada mina con el color de su recurso
+- `RBD`, `rbH(id,k)`, `rbDs(id)` descripción literaria que sale del id · `rbBl(id)` tres casillas de 50 px (como las de flota de `aiFx`) con icono, nombre y nivel/máximo de Universidad, Ocio y Parque de un títere o pueblo (también la usa colbar.js); en las dos fichas, el nivel/máximo de cada mina con el número en el color de su recurso
 - `rbCard(u,mp)` · S.rk,S.mis,S.sm · planeta, nombre, distancia, a la derecha Defensa, Desgaste y Contraataque (en un títere, nivel y tributo por hora de cada mina y «Relación» con su efecto en la zona), rasgo de zona, descripción, casillas y línea de estado; un títere solo tiene Invertir y cancelar; con `mp` (mapa) va sin descripción, con marca sobre el planeta (si explorado o sometido) y «Títere»/«Saqueable»
 
 ## colbar.js
