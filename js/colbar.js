@@ -14,7 +14,7 @@ if(k==='q'){if(bm)return[bm.cq?'run':'off','Misión en curso'];const w=aiCqWhy(i
 if(k==='r'&&aiSn(id)){if(bm)return['run','Misión en curso'];const n=need(u,SP),o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':'';return o?['off',o]:['ok','']}
 if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u,SP),slot=!kn||ocN()+S.mis.filter(m=>m.k==='c'&&!m.nt).length<1+S.tech.c,o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:(kn?selFl().c:selFl().e)<1?`Necesitas un ${kn?'colonizador':'explorador'}`:!slot?'Sin capacidad: investiga Colonización':'';return o?['off',o]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}
-function cbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="cbTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22,'currentColor')}</div>`}
+function cbSq(ic,s,k,id,lb,rv){return`<div role=button aria-label="${lb}" onclick="cbTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${rv&&s==='ok'?RBS.rv:RBS[s]}">${gly(ic,22,'currentColor')}</div>`}
 /* Casilla tocada: verde/roja → su acción o modal; amarilla o gris → motivo */
 function cbTap(k,id){const[s,w]=cbAct(id,k),bm=rbM(id);
 if(k==='g'){if($('#mpo'))mpClose();selPlanet(id);go('b');return}
@@ -39,7 +39,7 @@ function cbDs(id){return CBD.map((a,k)=>a[cbH(id,k)%a.length]).join(' ')}
 /* Punto verde de colonia (abajo a la derecha) e insignias sobre el planeta, como en el mapa: red (cian, arriba a la derecha) y Arca (ámbar, arriba a la izquierda) */
 function cbBd(p){const b=(k,c,x)=>`<span style="position:absolute;top:0;${x}:0;width:22px;height:22px;border-radius:50%;background:#0d1523d9;border:1px solid #2a3b5e;display:flex;align-items:center;justify-content:center">${gly(k,13,c)}</span>`;return`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('col')}</svg>`+(p.nj?b('net','#76d6f2','right'):'')+(arkBn(p)&&!(gxOn()&&!gxFly())?b('ark','#e8a86a','left'):'')}
 function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),nt=dmNt(id),ai=aiSn(id),ov=kn&&dmOv(id),
-dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb),
+dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb,ai||ov),
 zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1'),
 tl=nt?dmLv(u,S.sm['p'+id].t,Date.now()):0,
 dn=(l,v)=>`<div class=st style="white-space:nowrap;font-size:11px">${l} <b style="font-size:12px">${v}</b></div>`,

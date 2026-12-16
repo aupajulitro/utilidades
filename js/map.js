@@ -95,7 +95,7 @@ const w=bm?'En camino':aiCqWhy(zid);return[bm&&bm.cq?'run':w?'off':'ok',w]}
 /* casillas de la zona: [clave, icono, etiqueta] */
 function zpKs(zid){const i=zid-1000,r=ztZ(zid),ks=[];if(r)ks.push(['r','zt'+r,'Ver rasgo']);if(dmHas(i))ks.push(['g','ship','Reforzar con naves']);if(dmCand(i))ks.push(['b','outpost','Construir puesto de avanzada']);if(aiAvO(i))ks.push(['s','scout','Sondear'],['v','raid','Conquistar']);if(ks.some(x=>x[0]!=='r'))ks.push(['c','recall','Cancelar misión']);return ks}
 function zpBt(zid){const bm=S.mis.find(m=>m.to===zid),ks=zpKs(zid),ln=bm?`En camino · <span data-end="${bm.end}"></span>`:ks.filter(x=>'gbsv'.includes(x[0])).map(x=>{const w=zpAct(zid,x[0])[1];return w?`${x[2].replace(' con naves','').replace(' puesto de avanzada','')} · ${w}`:''}).filter(Boolean).join('<br>');
-return`<div style="display:flex;gap:8px;margin-top:10px">${ks.map(x=>rbSq(x[1],zpAct(zid,x[0])[0],x[0],zid,x[2],'zpTap')).join('')}</div><div class=st style="margin-top:6px;height:${dmHas(zid-1000)?17:34}px;line-height:17px;overflow:hidden;color:#f2c94c">${ln}</div>`}
+return`<div style="display:flex;gap:8px;margin-top:10px">${ks.map(x=>rbSq(x[1],zpAct(zid,x[0])[0],x[0],zid,x[2],'zpTap',aiZ(zid-1000))).join('')}</div><div class=st style="margin-top:6px;height:${dmHas(zid-1000)?17:34}px;line-height:17px;overflow:hidden;color:#f2c94c">${ln}</div>`}
 function zpTap(k,zid){const[s,w]=zpAct(zid,k),i=zid-1000,bm=S.mis.find(m=>m.to===zid);
 if(s==='ok'){k==='r'?ztInfo(ztZ(zid)):k==='g'?gaOpen(i):k==='b'?dmAvOpen(i):k==='s'?exOpen(zid):openRaid(zid,2);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}if(w)toast(w)}
