@@ -104,7 +104,7 @@ function mpZone(zid){const i=zid-1000,u=U(zid),k=ztZ(zid),t=k&&ZT[k],own=dmHas(i
 const ic=own?dmIm(44):ai?gly('alien',34,LVP.ai.c):cd?gly('outpost',34):gly('zt'+k,34,t.c),
 sb=['Distancia '+u.dist,own?'Puesto de avanzada · <b style="color:#5be3b0">Zona dominada</b>':ai?`<b style="color:${LVP.ai.c}">${LVP.ai.n}</b>${aiAvO(i)?' · Puesto de avanzada':''}${aiAvO(i)?` · Dificultad ${exDf(zid)}/5`:''}`:cd?'Sin puestos rivales':''].filter(Boolean).join(' · '),h=zpBt(zid);
 return`<div class=card data-zp=${zid}><div class=pl><span style="display:flex;flex:none;width:44px;justify-content:center">${ic}</span><div style="flex:1;min-width:0"><b>${u.name}</b><div class=st>${sb}</div></div></div>`
-+(k?`<div class=st style="margin-top:8px">${gly('zt'+k,15,t.c)} <b style="color:${t.c}">${t.n}</b> · ${t.e()}</div>`:'')
++(k&&!own&&!aiAvO(i)?`<div class=st style="margin-top:8px">${gly('zt'+k,15,t.c)} <b style="color:${t.c}">${t.n}</b> · ${t.e()}</div>`:'')
 +(own?`<div class=st style="margin-top:8px;font-style:italic">${dmDs(i)}</div><div class=st style="margin-top:6px">Mientras exista, la zona cuenta como dominada y puedes expandirte a las zonas contiguas.</div>${dmGa(i)}`:'')
 +(aiAvO(i)?aiBx(zid):'')
 +(cd?`<div class=st style="margin-top:8px">${u.name} no tiene puestos rivales. Un puesto de avanzada la deja dominada y te abre las zonas contiguas.</div><div class=st style="margin-top:6px">Cultura: <span class=dmcu>${cuLn()}</span></div>`:'')
