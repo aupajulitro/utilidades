@@ -156,8 +156,6 @@ const ctCl=v=>semC(v,6,3);
 function ctBd(z,i){if(!ctHas(i))return'';const v=ctZ(i),c=ctCl(v);
 return`<g pointer-events="none" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.c[1].toFixed(1)}"><rect x="-23" y="-42" width="46" height="18" rx="9" fill="#0d1523" fill-opacity=".92" stroke="${c}" stroke-width="1.5"/><text x="0" y="-29" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${v}/${LVP.ct[0]}</text></g>`}
 /* Mapa: insignia del puesto de avanzada en el centro de la zona (id tocable 4000 + nº de zona; la pinta mpSvg), su panel y el panel de una zona donde se puede construir */
-const DMD=[["Una torre de señales y unos módulos presurizados sostienen la bandera de tu imperio.","Un pequeño puerto de amarre y varios depósitos blindados guardan el puesto.","Antenas, generadores y una pista improvisada forman la base."],["Desde aquí tus naves vigilan el sector con calma.","Los viajeros de la zona ya saben a quién pertenece este cielo.","Cada patrulla que sale de aquí amplía un poco más tus fronteras."]];
-const dmDs=i=>DMD.map((a,k)=>a[rbH(i,k+9)%a.length]).join(' ');
 const dmIm=s=>DMI?`<img src="img/dominion/outpost.webp" width="${s}" height="${s}" alt="" style="border-radius:10px;display:block">`:`<span style="display:flex;width:${s}px;height:${s}px;align-items:center;justify-content:center;background:#13233f;border-radius:10px">${gly('outpost',Math.round(s*.6))}</span>`;
 const DMK='#4da3ff';
 function dmBd(z,i,zt){if(!dmHas(i))return'';const k=zt&&ztR(i);
