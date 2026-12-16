@@ -101,7 +101,7 @@ if(s==='ok'){k==='r'?ztInfo(ztZ(zid)):k==='g'?gaOpen(i):k==='b'?dmAvOpen(i):k===
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}if(w)toast(w)}
 function zpUpd(){const e=document.querySelector('#mpan [data-zp]');if(!e||!S)return;const a=e.querySelector('[data-zpa]'),h=zpBt(+e.dataset.zp);if(a.dataset.h!==h){a.dataset.h=h;a.innerHTML=h}}
 function mpZone(zid){const i=zid-1000,u=U(zid),k=ztZ(zid),t=k&&ZT[k],own=dmHas(i),ai=aiZ(i),cd=dmCand(i);if(!fgIs(zid)||!(k||own||ai||cd))return'';
-const ic=own?dmIm(44):ai?gly('alien',34,LVP.ai.c):cd?dmIm(44):ztIm(k,44),
+const ic=own||cd||aiAvO(i)?dmIm(44):k?ztIm(k,44):gly('alien',34,LVP.ai.c),
 sb=['Distancia '+u.dist,own?'Puesto de avanzada · <b style="color:#5be3b0">Zona dominada</b>':ai?`<b style="color:${LVP.ai.c}">${LVP.ai.n}</b>${aiAvO(i)?' · Puesto de avanzada':''}${aiAvO(i)?` · Dificultad ${exDf(zid)}/5`:''}`:cd?'Sin puestos rivales':''].filter(Boolean).join(' · '),h=zpBt(zid);
 return`<div class=card data-zp=${zid}${own?` style="border-color:#5be3b0"`:ai?` style="border-color:${LVP.ai.c}"`:''}><div class=pl><span style="display:flex;flex:none;width:44px;justify-content:center">${ic}</span><div style="flex:1;min-width:0"><b>${u.name}</b><div class=st>${sb}</div></div></div>`
 +(k&&!own&&!aiAvO(i)?`<div class=st style="margin-top:8px">${ztMi(k,20)} <b style="color:${t.c}">${t.n}</b> · ${t.e()}</div>`:'')
