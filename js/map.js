@@ -116,15 +116,18 @@ if(u.zn&&fgIs(u.id))return mpZone(u.id);
 if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u,SP),secs=travT(u.id,SP),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':fgAdjWhy(u.id);
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">Explorar zona (${fmtT(secs)})</button>${mpWy(off)}${bm?rcEx(bm):''}</div></div>`}
 return u.id>=100?rbCard(u,1):cbCard(u,1)}
-const mpIn=()=>`Desde ${U(SP).name}<br>Misiones ${S.mis.length}/${1+S.tech.m}`;
+let MPCO=0;/* lista de colonias del texto de arriba abierta (solo sesión) */
+const mpIn=()=>`<div class=mpw><div class=mpc onclick="mpCt()">Desde <b>${U(SP).name}</b> ${MPCO?'▴':'▾'}</div>${MPCO?`<div class=mpcl>${S.cs.map(p=>`<button type=button${p.id===SP?' class=on':''} onclick="mpCs(${p.id})">${U(p.id).name}${p.id===SP?' ✓':''}</button>`).join('')}</div>`:''}</div><div>Misiones ${S.mis.length}/${1+S.tech.m}</div>`;
+function mpCt(){MPCO=MPCO?0:1;$('#mpin').innerHTML=mpIn()}
+function mpCs(id){MPCO=0;if(id!==SP){selPlanet(id);mpRef()}else $('#mpin').innerHTML=mpIn()}
 const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.length,(S.fg||[]).length,S.cs.map(c=>c.id+(c.nj?'n':'')),SP,selFl().e,selFl().c,rdN(selFl()),xfN(selFl()),S.tech.p,S.tech.m,S.tech.c,S.iv&&S.iv.pts.join(),(S.po||[]).map(p=>p.id+(p.pir?'p':'')).join(),Object.keys(S.sm||{}).join(),Object.keys(S.av||{}).join(),Object.entries(S.ct||{}).map(([k,e])=>k+e.v).join(),selFl().m,cuFly(),(S.cu||0)>=cuCo(),S.mis.map(m=>(m.sb?'s':'')+(m.av?'a':'')+(m.nt?'n':'')+(m.rs?'r':'')).join(),gxOn()?S.gx.t+'_'+S.gx.a:(gxVs()?'v':0),aiSg(),aiOn()?S.ai.mis.filter(m=>m.at).map(m=>m.to+'_'+m.end+(m.rs?'r':'')).join():'']);
 /* Abre el mapa a pantalla completa en su propia capa #mpo (bajo #md, para que las modales de las órdenes se abran encima). */
-function mpOpen(){if(!S)return;let o=$('#mpo');if(!o){o=document.createElement('div');o.id='mpo';document.body.appendChild(o)}
+function mpOpen(){if(!S)return;MPCO=0;let o=$('#mpo');if(!o){o=document.createElement('div');o.id='mpo';document.body.appendChild(o)}
 o.innerHTML=`<div id=mpmap>${mpSvg()}</div><div class=mph><div class=mpf id=mpf>${mpPills()}</div><div class=mpi id=mpin>${mpIn()}</div></div><button class=mpx type=button aria-label=Cerrar onclick="mpClose()">✕</button><div class=mpz>${matchMedia('(pointer:coarse)').matches?'':'<button type=button onclick="mpZ(1.4)">＋</button><button type=button onclick="mpZ(1/1.4)">－</button>'}<button type=button aria-label="Centrar" onclick="mpCen()">${MPIC}</button></div><div id=mpan>${mpPnX()}</div>`;
 MPQ=mpSg();mpApply();if(!MPT)MPT=setInterval(mpLive,1000)}
 /* Abre el mapa centrado en `id` con su panel, sin cambiar la colonia actual (v314; chincheta de Puerto → Lugares); si las colonias estaban ocultas, las muestra */
 function mpGo(id){MPF.col=1;MPS=id;MPN=null;mpOpen();mpCen()}
-function mpClose(){const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null;clearTimeout(MPL)}
+function mpClose(){MPCO=0;const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null;clearTimeout(MPL)}
 /* Repinta mapa, panel y línea de estado sin tocar el zoom. */
 function mpRef(){if(MPS!==null&&MPS>=4000&&MPS<5000&&MPF.zt&&ztR(MPS-4000))MPS-=3000;else if(MPS!==null&&MPS>=1000&&MPS<2000&&!MPF.zt&&dmHas(MPS-1000)&&ztR(MPS-1000))MPS+=3000;if(MPS!==null&&MPS>=1000&&MPS<2000&&fgIs(MPS)&&!ztZ(MPS)&&!dmCand(MPS-1000)&&!aiZ(MPS-1000))MPS=null;if(MPS!==null&&MPS>=2000&&MPS<3000&&!ivHas(MPS))MPS=null;if(MPS!==null&&MPS>=3000&&MPS<4000&&!poHas(MPS))MPS=null;if(MPN!==null&&!(MPN==='gx'&&gxFly())&&!mpMis(MPN))MPN=null;if(MPS!==null&&mpPh(MPS))MPS=null;const a=$('#mpmap'),b=$('#mpan'),c=$('#mpin');if(!a)return;a.innerHTML=mpSvg();b.innerHTML=mpPnX();c.innerHTML=mpIn();mpApply()}
 /* Cada segundo mueve las naves de las misiones en vuelo, pone los tiempos del panel y repinta si han cambiado misiones, flota o planetas (sin modal encima ni gesto en curso); se para solo cuando el mapa se cierra. */
@@ -137,8 +140,8 @@ const q=mpSg();if(q!==MPQ&&$('#md').style.display==='none'&&!MPP.size){MPQ=q;mpR
 /* ✕ sobre la tarjeta inferior (v314): fila propia encima del panel, para no tapar los datos de la derecha; solo esa casilla recibe toques */
 function mpPnX(){const h=mpPanel();return h?`<div style="display:flex;justify-content:flex-end;position:sticky;top:0;z-index:2;margin-bottom:6px;pointer-events:none"><button type=button aria-label="Cerrar tarjeta" onclick="mpX()" style="pointer-events:auto;width:36px;height:36px;padding:0;border-radius:50%;background:#0d1523;color:#e6edf9;border:1px solid #4a6aa3;font-size:16px;line-height:1;cursor:pointer">✕</button></div>`+h:''}
 function mpX(){MPS=null;MPN=null;mpRef()}
-function mpSel(id){MPS=id===MPS?null:id;MPN=null;mpRef()}
-function mpSelN(k){MPN=k===MPN?null:k;MPS=null;mpRef()}
+function mpSel(id){MPCO=0;MPS=id===MPS?null:id;MPN=null;mpRef()}
+function mpSelN(k){MPCO=0;MPN=k===MPN?null:k;MPS=null;mpRef()}
 function mpApply(){const e=$('#mpsvg');if(!e)return;const w=e.clientWidth||innerWidth,hh=e.clientHeight||innerHeight,u=2*MPH/MPV.z/Math.min(w,hh),pr=7+8*Math.min(1,(MPV.z-1)/4),gs=u*pr/9,k=MPV.z+'_'+w+'_'+hh;MPGS=gs;
 e.setAttribute('viewBox',`${(MPV.x-w*u/2).toFixed(1)} ${(MPV.y-hh*u/2).toFixed(1)} ${(w*u).toFixed(1)} ${(hh*u).toFixed(1)}`);
 if(e.dataset.k===k)return;e.dataset.k=k;/* al arrastrar solo cambia el viewBox */
