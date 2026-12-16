@@ -168,4 +168,4 @@ return`<g data-pid="${id}" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.
 /* v327: si el motivo es la cultura, ya lo dice la línea roja de arriba; el amarillo solo sale con otros motivos */
 const dmZy=w=>w.startsWith('Cultura insuficiente')?'':w;
 /* 7b-3b: texto de guarnición y defensa de un puesto de avanzada propio (`S.gr`, `avDf` de rules); con rival, avisa de que puede atacarlo; el botón de reforzar es una casilla de `mpZone` (map.js) */
-const dmGa=i=>{const g=(S.gr||{})['z'+i]||{};return`<div class=st style="margin-top:8px">Guarnición: <b>${rdN(g)?xfTx({f:g}):'sin naves'}</b> · Defensa <b>${fmt(Math.round(10*avDf(i))/10)}</b>${aiOn()?'<br>Puede atacarlo el '+LVP.ai.n+' si en la zona no te queda ningún planeta ni vasallo.':''}</div>`};
+const dmGa=i=>aiOn()?`<div class=st style="margin-top:6px">Puede atacarlo el ${LVP.ai.n} si en la zona no te queda ningún planeta ni vasallo.</div>`:'';
