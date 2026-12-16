@@ -22,8 +22,10 @@ const ztB=(id,i)=>{const t=ztP(id);return t==='ast'&&i===0?1+LVP.zt[0]:t==='gas'
 const ztD=id=>ztP(id)==='neb'?LVP.zt[2]:0;
 /* Imagen o, si falta, icono en un recuadro de s px. */
 const ztIm=(k,s)=>ZTI.has(k)?`<img src="img/zones/${k}.webp" alt="" style="width:100%;height:100%;max-width:${s}px;object-fit:contain;display:block;margin:0 auto">`:`<div style="display:flex;justify-content:center;color:${ZT[k].c}">${gly('zt'+k,Math.round(s*.7),ZT[k].c)}</div>`;
-/* Etiqueta tocable « · icono Nombre» para las listas y el panel del mapa (solo con la zona desvelada). */
-const ztTg=id=>{const k=ztS(id);if(!k)return'';const t=ZT[k];return` · <span style="color:${t.c};cursor:pointer;white-space:nowrap" onclick="ztInfo('${k}')">${gly('zt'+k,13,t.c)} ${t.n}</span>`};
+/* Miniatura del rasgo (`ztMi`, imagen de s px o, si falta, su icono) y etiqueta tocable « · miniatura Nombre» para las listas y el panel del mapa (solo con la zona desvelada). */
+const ztMi=(k,s)=>ZTI.has(k)?`<img src="img/zones/${k}.webp" alt="" style="width:${s}px;height:${s}px;object-fit:cover;border-radius:5px;vertical-align:middle">`:gly('zt'+k,Math.round(s*.72),ZT[k].c);
+const ztTk=k=>{const t=ZT[k];return` · <span style="color:${t.c};cursor:pointer;white-space:nowrap" onclick="ztInfo('${k}')">${ztMi(k,18)} ${t.n}</span>`};
+const ztTg=id=>{const k=ztS(id);return k?ztTk(k):''};
 /* Línea de Colonia: la zona de la colonia tiene rasgo ('' si no). Compacta (v183): icono, nombre y ⓘ en una línea; el efecto sale en la tarjeta de `ztInfo`. */
 const ztLn=id=>{const k=ztP(id);if(!k)return'';const t=ZT[k];return`<div class=card style="cursor:pointer" onclick="ztInfo('${k}')"><div class=row><div class=pl style="min-width:0">${gly('zt'+k,20,t.c)}<b style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.n}</b></div><span style="color:var(--mu)">ⓘ</span></div></div>`};
 /* Mapa: insignia tocable en el centro de una zona desvelada con rasgo (como los planetas: la escala y la posición las pone `mpApply`) (el panel inferior de la zona es `mpZone` de map.js). */

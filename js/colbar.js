@@ -41,9 +41,9 @@ function cbBd(p){const b=(k,c,x)=>`<span style="position:absolute;top:0;${x}:0;w
 function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),nt=dmNt(id),ai=aiSn(id),ov=kn&&dmOv(id),
 dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb),
 zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1'),
-tl=nt?dmLv(u,S.sm['p'+id].t,Date.now()):0,tv=nt?dmTr(u,S.sm['p'+id].t,Date.now()):0,rl=nt?dmRl(id):0,
+tl=nt?dmLv(u,S.sm['p'+id].t,Date.now()):0,
 dn=(l,v)=>`<div class=st style="white-space:nowrap;font-size:11px">${l} <b style="font-size:12px">${v}</b></div>`,
-inf=nt?['m','c','g'].map((k,i)=>dn(RN[k],`<span class=${k}>${tl[i]}/${u.rich[i]}</span>`)).join('')+dn('Relación',`<span style="color:${semC(rl+1,2,1)}">${['mala','neutra','buena'][rl+1]} (${ctSg(rl)} a la zona)</span>`):'';
+inf=nt?['m','c','g'].map((k,i)=>dn(RN[k],`<span class=${k}>${tl[i]}/${u.rich[i]}</span>`)).join(''):'';
 return`<div class=card><div class=pl><span class=rbp style="display:flex;position:relative">${bm&&'xc'.includes(bm.k)?prg(im,bm.end,mpDur(bm)):im}${mp&&own?cbBd(P(id)):mp&&nt?`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('nat')}</svg>`:''}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sh?u.name:'Planeta sin explorar'}</b><div class=st>Distancia ${u.dist}${mp?own?` · <b style="color:${MKC.col}">${id===SP?'Colonia actual':P(id).oc?'Ocupada':'Colonizado'}</b>`:nt?` · <b style="color:${MKC.nat}">Civilizado</b>`:` · Dificultad ${exDf(id)}/5`:''}${ov?` · <b style="color:${LVP.ai.c}">Civilizado por el ${LVP.ai.n}</b>`:''}</div></div><div style="flex:none;text-align:right">${nt?inf:dt(0)+dt(1)+dt(2)}</div></div>
 <div style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zt||'<span class=st>Sin rasgo de zona</span>'}</div>
 ${nt?rbBl(id):''}
