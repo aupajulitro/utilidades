@@ -84,11 +84,35 @@ return`<div class=card><div class=pl>${gly('shipm',34,MPK[m.k])}<div><b>${b?'Vol
 /* Panel del planeta tocado: ficha `cbCard` (planetas) o `rbCard` (puestos rivales), o el panel propio de zona, incursión o lugar de interés; si hay una nave tocada, el de la nave. */
 /* Motivo de un botón gris en los paneles del mapa (v312): línea amarilla de alto fijo bajo el botón, no dentro de él */
 function mpWy(w){return`<div class=st data-why style="margin-top:6px;min-height:2.6em;line-height:1.3;color:#f2c94c">${w||''}</div>`}
-function mpPanel(){if(MPN==='gx'&&gxFly())return gxPn();if(MPS===5000&&gxVs())return gxPn();if(MPN!==null){const m=mpMis(MPN);if(m)return mpShip(m)}if(MPS!==null&&MPS>=4000&&MPS<5000)return dmPn(MPS-4000);const u=MPS!==null&&U(MPS);if(!u)return'';
+/* Ficha única de una zona desvelada (zid = 1000+i): cabecera (icono, nombre, distancia y estado) y, solo lo que haya, rasgo, puesto propio, puesto o colonias de la IA y «construible», con casillas de 44 px como `rbCard` y `cbCard` (`RBS`, `rbSq` de raidbar.js) y una línea de estado de altura fija con los motivos de las grises. Solo presentación: las acciones son `ztInfo`, `gaOpen`, `dmAvOpen`, `exOpen`, `openRaid` y `rcOpen`; `zpUpd` (desde el intervalo de dominion.js) repinta las casillas sin tocar el resto */
+function zpAct(zid,k){const i=zid-1000,bm=S.mis.find(m=>m.to===zid),u=U(zid),n=need(u,SP);
+if(k==='r')return['ok',''];
+if(k==='c')return bm&&'xcrt'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso'];
+if(k==='b'){const w=dmAvWhy(i);return[w?'off':'ok',dmZy(w)]}
+if(k==='g'){const w=gaWhy(i);return[w?'off':'ok',w]}
+if(k==='s'){const w=bm?'En camino':S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':'';return[bm&&bm.k==='x'?'run':w?'off':'ok',w]}
+const w=bm?'En camino':aiCqWhy(zid);return[bm&&bm.cq?'run':w?'off':'ok',w]}
+/* casillas de la zona: [clave, icono, etiqueta] */
+function zpKs(zid){const i=zid-1000,r=ztZ(zid),ks=[];if(r)ks.push(['r','zt'+r,'Ver rasgo']);if(dmHas(i))ks.push(['g','ship','Reforzar con naves']);if(dmCand(i))ks.push(['b','outpost','Construir puesto de avanzada']);if(aiZ(i)&&aiKs(zid).length)ks.push(['s','scout','Sondear'],['v','raid','Conquistar']);if(ks.some(x=>x[0]!=='r'))ks.push(['c','recall','Cancelar misión']);return ks}
+function zpBt(zid){const bm=S.mis.find(m=>m.to===zid),ks=zpKs(zid),ln=bm?`En camino · <span data-end="${bm.end}"></span>`:ks.filter(x=>'gbsv'.includes(x[0])).map(x=>{const w=zpAct(zid,x[0])[1];return w?`${x[2].replace(' con naves','').replace(' puesto de avanzada','')} · ${w}`:''}).filter(Boolean).join('<br>');
+return`<div style="display:flex;gap:8px;margin-top:10px">${ks.map(x=>rbSq(x[1],zpAct(zid,x[0])[0],x[0],zid,x[2],'zpTap')).join('')}</div><div class=st style="margin-top:6px;height:34px;line-height:17px;overflow:hidden;color:#f2c94c">${ln}</div>`}
+function zpTap(k,zid){const[s,w]=zpAct(zid,k),i=zid-1000,bm=S.mis.find(m=>m.to===zid);
+if(s==='ok'){k==='r'?ztInfo(ztZ(zid)):k==='g'?gaOpen(i):k==='b'?dmAvOpen(i):k==='s'?exOpen(zid):openRaid(zid,2);return}
+if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}if(w)toast(w)}
+function zpUpd(){const e=document.querySelector('#mpan [data-zp]');if(!e||!S)return;const a=e.querySelector('[data-zpa]'),h=zpBt(+e.dataset.zp);if(a.dataset.h!==h){a.dataset.h=h;a.innerHTML=h}}
+function mpZone(zid){const i=zid-1000,u=U(zid),k=ztZ(zid),t=k&&ZT[k],own=dmHas(i),ai=aiZ(i),cd=dmCand(i);if(!fgIs(zid)||!(k||own||ai||cd))return'';
+const ks=aiKs(zid),ic=own?dmIm(44):ai?gly('alien',34,LVP.ai.c):cd?gly('outpost',34):gly('zt'+k,34,t.c),
+sb=['Distancia '+u.dist,own?'Puesto de avanzada · <b style="color:#5be3b0">Zona dominada</b>':ai?`<b style="color:${LVP.ai.c}">${LVP.ai.n}</b>${aiAvO(i)?' · Puesto de avanzada':''}${ks.length?` · Dificultad ${exDf(zid)}/5`:''}`:cd?'Sin puestos rivales':''].filter(Boolean).join(' · '),h=zpBt(zid);
+return`<div class=card data-zp=${zid}><div class=pl><span style="display:flex;flex:none;width:44px;justify-content:center">${ic}</span><div style="flex:1;min-width:0"><b>${u.name}</b><div class=st>${sb}</div></div></div>`
++(k?`<div class=st style="margin-top:8px">${gly('zt'+k,15,t.c)} <b style="color:${t.c}">${t.n}</b> · ${t.e()}</div>`:'')
++(own?`<div class=st style="margin-top:8px;font-style:italic">${dmDs(i)}</div><div class=st style="margin-top:6px">Mientras exista, la zona cuenta como dominada y puedes expandirte a las zonas contiguas.</div>${dmGa(i)}`:'')
++(ai&&ks.length?aiBx(zid):'')
++(cd?`<div class=st style="margin-top:8px">${u.name} no tiene puestos rivales. Un puesto de avanzada la deja dominada y te abre las zonas contiguas.</div><div class=st style="margin-top:6px">Cultura: <span class=dmcu>${cuLn()}</span></div>`:'')
++`<div data-zpa data-h="${h.replace(/"/g,'&quot;')}">${h}</div></div>`}
+function mpPanel(){if(MPN==='gx'&&gxFly())return gxPn();if(MPS===5000&&gxVs())return gxPn();if(MPN!==null){const m=mpMis(MPN);if(m)return mpShip(m)}if(MPS!==null&&MPS>=4000&&MPS<5000)return mpZone(MPS-3000);const u=MPS!==null&&U(MPS);if(!u)return'';
 if(u.iv)return ivPn(u);
 if(u.po)return poPn(u);
-if(u.zn&&fgIs(u.id)&&aiZ(u.id-1000))return(ztZ(u.id)?ztPn(u.id):'')+aiZp(u.id);
-if(u.zn&&fgIs(u.id))return dmHas(u.id-1000)&&ztZ(u.id)?dmZt(u.id):(ztZ(u.id)?ztPn(u.id):'')+dmZp(u.id);
+if(u.zn&&fgIs(u.id))return mpZone(u.id);
 if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u,SP),secs=travT(u.id,SP),off=bm?`En camino (<span data-end="${bm.end}"></span>)`:S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':fgAdjWhy(u.id);
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">Explorar zona (${fmtT(secs)})</button>${mpWy(off)}${bm?rcEx(bm):''}</div></div>`}
 return u.id>=100?rbCard(u,1):cbCard(u,1)}

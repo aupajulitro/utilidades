@@ -14,7 +14,7 @@ if(k==='r'){if(bm)return[bm.sb?'off':'run','Misión en curso'];const o=S.mis.len
 if(k==='d'){return cxPct(cxN(id)+1)>0?['ok','']:['off','Sin riesgo de contraataque']}
 if(k==='t'){const w=tbWhy(id);return w?['off',w]:['ok','']}
 return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso']}
-function rbSq(ic,s,k,id,lb){return`<div role=button aria-label="${lb}" onclick="rbTap('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22,'currentColor')}</div>`}
+function rbSq(ic,s,k,id,lb,f){return`<div role=button aria-label="${lb}" onclick="${f||'rbTap'}('${k}',${id})" style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[s]}">${gly(ic,22,'currentColor')}</div>`}
 /* Casilla tocada: verde/roja → abre su modal; amarilla o gris → motivo */
 function rbTap(k,id){const[s,w]=rbAct(id,k),bm=rbM(id);
 if(s==='ok'){k==='i'?dmIvOpen(id):k==='s'?openRaid(id,1):k==='v'?openRaid(id,2):k==='r'?(S.rk.includes(id)?openRaid(id):exOpen(id)):k==='d'?dpOpen(id):tbOpen(id);return}
