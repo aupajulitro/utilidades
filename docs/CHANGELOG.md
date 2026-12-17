@@ -1,4 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
+- 2026-12-17 · v437 · [visible] Informe de sondeo: las minas ya muestran su máximo (el de la riqueza del planeta; salía «undefined») y en las pastillas el nivel, la barra y el máximo van en blanco, con solo el nombre en el color del borde. No cambia ninguna regla. Toca probe.js (`prCh`, `prEn`), index.html (BUILD 436→437) y CHANGELOG. Probar: informe de una colonia de la IA sondeada con edificios y el ojo de una ocupada (minas con su máximo, sin «undefined»).
+
 - 2026-12-17 · v436 · [visible] Informe de sondeo: en las pastillas solo el nivel que tiene va en blanco; el nombre y el «/máximo» salen con el color del borde. No cambia ninguna regla. Toca probe.js (`prCh`), index.html (BUILD 435→436) y CHANGELOG. Probar: informe de un planeta de la IA y ojo de una ocupada (tecnologías y edificios).
 
 - 2026-12-17 · v435 · [visible] Informe de sondeo: en las pastillas de tecnologías y edificios el nombre sale con el color del borde y el nivel en blanco (antes al revés). No cambia ninguna regla. Toca probe.js (`prCh`), index.html (BUILD 434→435) y CHANGELOG. Probar: ver sondeo de un planeta de la IA y el ojo de una ocupada (colores de nombre y nivel en tecnologías por bloque y en edificios).
