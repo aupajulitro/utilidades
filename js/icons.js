@@ -12,7 +12,7 @@ queue:'<path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 
 raid:'<path d="M5 5l11 11M19 5L8 16"/><path d="M5 5v4M5 5h4M19 5v4M19 5h-4M16 16l3 3M8 16l-3 3"/>',
 planet:'<circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10" ry="3.2" transform="rotate(-20 12 12)"/>',
 cargo:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
-scout:'<circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.3"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',scout:'<circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.3"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/>',
 reward:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
 guide:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6z"/><path d="M12 6v14.5"/>',
 storm:'<path d="M7 16a4.5 4.5 0 01-.5-9A6 6 0 0118 8.5 3.7 3.7 0 0117 16"/><path d="M12.5 11l-2.5 4h3l-1.5 4"/>',

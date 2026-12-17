@@ -10,7 +10,7 @@ function pgTog(k){PGA[k]=!PGA[k];const b=$('#pgb'+k),c=$('#pgc'+k);if(b)b.style.
 function pgView(){const m=tabVis('m'),r=tabVis('r'),
 a=[`Alcance actual: ${2+2*S.tech.p+lmB(SP)}`,`Misiones: ${S.mis.length}/${1+S.tech.m}`],a3=a.concat(`Colonias: ${ocN()}/${1+S.tech.c}`),
 pl=m?S.u.filter(u=>(!u.id||fgVis(u.id))).sort((x,y)=>x.dist-y.dist):[],
-ow=pl.filter(u=>P(u.id)),kn=pl.filter(u=>!P(u.id)&&S.known.includes(u.id)&&!dmSm(u.id)&&!aiPl(u.id)&&!dmOv(u.id)),ia=pl.filter(u=>u.id&&(aiPl(u.id)||S.known.includes(u.id)&&dmOv(u.id))),nv=pl.filter(u=>u.id&&dmSm(u.id)),un=pl.filter(u=>!P(u.id)&&!S.known.includes(u.id)&&!aiPl(u.id)),
+ow=pl.filter(u=>P(u.id)&&!P(u.id).oc),oo=pl.filter(u=>P(u.id)&&P(u.id).oc),kn=pl.filter(u=>!P(u.id)&&S.known.includes(u.id)&&!dmSm(u.id)&&!aiPl(u.id)&&!dmOv(u.id)),ia=pl.filter(u=>u.id&&(aiPl(u.id)||S.known.includes(u.id)&&dmOv(u.id))),nv=pl.filter(u=>u.id&&dmSm(u.id)),un=pl.filter(u=>!P(u.id)&&!S.known.includes(u.id)&&!aiPl(u.id)),
 ru=r?S.ru.filter(u=>fgVis(u.id)&&!dmSm(u.id)&&!(S.rk.includes(u.id)&&dmOv(u.id))).sort((x,y)=>x.dist-y.dist):[],sm=r?S.ru.filter(u=>fgVis(u.id)&&dmSm(u.id)).sort((x,y)=>x.dist-y.dist):[],ap=r?S.ru.filter(u=>fgVis(u.id)&&S.rk.includes(u.id)&&dmOv(u.id)).sort((x,y)=>x.dist-y.dist):[],np=m?(S.po||[]).length:0,
 g=(k,t,ic,c,l,w,f,x)=>l.length?pgAcc(k,t,ic,c,l.length,w,l.map(f).join(''),x):'',
 pc=u=>cbCard(u,1);
@@ -20,4 +20,5 @@ return(np?pgAcc('i','Lugares de interés','pin','#b9a2ff',np,['lugar','lugares']
 +g('s','Saqueos','raid','#e8a86a',ru,['puesto rival','puestos rivales'],u=>rbCard(u,1),a)+g('m','Puestos sometidos','puppet','#5be3b0',sm,['puesto títere','puestos títere'],u=>rbCard(u,1),a)
 +g('n','Pueblos civilizados','native',MKC.nat,nv,['pueblo civilizado','pueblos civilizados'],pc,a3)
 +g('c','Planetas colonizados','city','#5be3b0',ow,['planeta','planetas'],pc,a3)
++g('o','Planetas ocupados','shield','#e8a86a',oo,['planeta','planetas'],pc,a)
 +g('k','Planetas sin colonizar','planet','#76d6f2',kn,['planeta explorado','planetas explorados'],pc,a3)}

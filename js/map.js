@@ -90,14 +90,15 @@ if(k==='r')return['ok',''];
 if(k==='c')return bm&&'xcrt'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vuelta':'No hay misión en curso'];
 if(k==='b'){const w=dmAvWhy(i);return[w?'off':'ok',dmZy(w)]}
 if(k==='g'){const w=gaWhy(i);return[w?'off':'ok',w]}
+if(k==='p')return aiFo(zid).length?['ok','']:['off','Sin sondear'];
 if(k==='s'){const w=bm?'En camino':S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:selFl().e<1?'Necesitas un explorador':'';return[bm&&bm.k==='x'?'run':w?'off':'ok',w]}
 const w=bm?'En camino':aiCqWhy(zid);return[bm&&bm.cq?'run':w?'off':'ok',w]}
 /* casillas de la zona: [clave, icono, etiqueta] */
-function zpKs(zid){const i=zid-1000,r=ztZ(zid),ks=[];if(r)ks.push(['r','zt'+r,'Ver rasgo']);if(dmHas(i))ks.push(['g','ship','Reforzar con naves']);if(dmCand(i))ks.push(['b','outpost','Construir puesto de avanzada']);if(aiAvO(i))ks.push(['s','scout','Sondear'],['v','raid','Conquistar']);if(ks.some(x=>x[0]!=='r'))ks.push(['c','recall','Cancelar misión']);return ks}
+function zpKs(zid){const i=zid-1000,r=ztZ(zid),ks=[];if(r)ks.push(['r','zt'+r,'Ver rasgo']);if(dmHas(i))ks.push(['g','ship','Reforzar con naves']);if(dmCand(i))ks.push(['b','outpost','Construir puesto de avanzada']);if(aiAvO(i))ks.push(['s','scout','Sondear'],['p','eye','Ver sondeo'],['v','raid','Conquistar']);if(ks.some(x=>x[0]!=='r'))ks.push(['c','recall','Cancelar misión']);return ks}
 function zpBt(zid){const bm=S.mis.find(m=>m.to===zid),ks=zpKs(zid),ln=bm?`En camino · <span data-end="${bm.end}"></span>`:ks.filter(x=>'gbsv'.includes(x[0])).map(x=>{const w=zpAct(zid,x[0])[1];return w?`${x[2].replace(' con naves','').replace(' puesto de avanzada','')} · ${w}`:''}).filter(Boolean).join('<br>');
 return`<div style="display:flex;gap:8px;margin-top:10px">${ks.map(x=>rbSq(x[1],zpAct(zid,x[0])[0],x[0],zid,x[2],'zpTap',aiZ(zid-1000))).join('')}</div><div class=st style="margin-top:6px;height:${dmHas(zid-1000)?17:34}px;line-height:17px;overflow:hidden;color:#f2c94c">${ln}</div>`}
 function zpTap(k,zid){const[s,w]=zpAct(zid,k),i=zid-1000,bm=S.mis.find(m=>m.to===zid);
-if(s==='ok'){k==='r'?ztInfo(ztZ(zid)):k==='g'?gaOpen(i):k==='b'?dmAvOpen(i):k==='s'?exOpen(zid):openRaid(zid,2);return}
+if(s==='ok'){k==='r'?ztInfo(ztZ(zid)):k==='g'?gaOpen(i):k==='b'?dmAvOpen(i):k==='s'?exOpen(zid):k==='p'?prOpen(zid):openRaid(zid,2);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}if(w)toast(w)}
 function zpUpd(){const e=document.querySelector('#mpan [data-zp]');if(!e||!S)return;const a=e.querySelector('[data-zpa]'),h=zpBt(+e.dataset.zp);if(a.dataset.h!==h){a.dataset.h=h;a.innerHTML=h}}
 function mpZone(zid){const i=zid-1000,u=U(zid),k=ztZ(zid),t=k&&ZT[k],own=dmHas(i),ai=aiZ(i),cd=dmCand(i);if(!fgIs(zid)||!(k||own||ai||cd))return'';
@@ -117,7 +118,7 @@ if(u.zn){const bm=S.mis.find(m=>m.to===u.id),n=need(u,SP),secs=travT(u.id,SP),of
 return`<div class=card><div class=pl>${gly('fog',34,'#7a8db3')}<div><b>${u.name} · con niebla</b><div class=st>Distancia ${u.dist} · Dificultad ${exDf(u.id)}/5 · Al explorarla aparecen los planetas y puestos rivales que haya dentro.</div></div></div><div style="margin-top:8px"><button class=go ${off?'disabled':''} onclick="exOpen(${u.id})">Explorar zona (${fmtT(secs)})</button>${mpWy(off)}${bm?rcEx(bm):''}</div></div>`}
 return u.id>=100?rbCard(u,1):cbCard(u,1)}
 let MPCO=0;/* lista de colonias del texto de arriba abierta (solo sesión) */
-const mpIn=()=>`<div class=mpw><div class=mpc onclick="mpCt()">Desde <b>${U(SP).name}</b> ${MPCO?'▴':'▾'}</div>${MPCO?`<div class=mpcl>${S.cs.map(p=>`<button type=button${p.id===SP?' class=on':''} onclick="mpCs(${p.id})">${U(p.id).name}${p.id===SP?' ✓':''}</button>`).join('')}</div>`:''}</div><div>Misiones ${S.mis.length}/${1+S.tech.m}</div>`;
+const mpIn=()=>`<div class=mpw><div class=mpc onclick="mpCt()">Desde <b>${U(SP).name}</b> ${MPCO?'▴':'▾'}</div>${MPCO?`<div class=mpcl>${S.cs.filter(p=>!p.oc).map(p=>`<button type=button${p.id===SP?' class=on':''} onclick="mpCs(${p.id})">${U(p.id).name}${p.id===SP?' ✓':''}</button>`).join('')}</div>`:''}</div><div>Misiones ${S.mis.length}/${1+S.tech.m}</div>`;
 function mpCt(){MPCO=MPCO?0:1;$('#mpin').innerHTML=mpIn()}
 function mpCs(id){MPCO=0;if(id!==SP){selPlanet(id);mpRef()}else $('#mpin').innerHTML=mpIn()}
 const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.length,(S.fg||[]).length,S.cs.map(c=>c.id+(c.nj?'n':'')),SP,selFl().e,selFl().c,rdN(selFl()),xfN(selFl()),S.tech.p,S.tech.m,S.tech.c,S.iv&&S.iv.pts.join(),(S.po||[]).map(p=>p.id+(p.pir?'p':'')).join(),Object.keys(S.sm||{}).join(),Object.keys(S.av||{}).join(),Object.entries(S.ct||{}).map(([k,e])=>k+e.v).join(),selFl().m,cuFly(),(S.cu||0)>=cuCo(),S.mis.map(m=>(m.sb?'s':'')+(m.av?'a':'')+(m.nt?'n':'')+(m.rs?'r':'')).join(),gxOn()?S.gx.t+'_'+S.gx.a:(gxVs()?'v':0),aiSg(),aiOn()?S.ai.mis.filter(m=>m.at).map(m=>m.to+'_'+m.end+(m.rs?'r':'')).join():'']);
@@ -161,7 +162,7 @@ if(MPP.size>1){const d=mpD();if(MPG.d){MPV.z*=d/MPG.d;mpCl();mpSoon()}MPG.d=d;re
 if(!MPG.mv){if(Math.hypot(e.clientX-MPG.x,e.clientY-MPG.y)<6)return;MPG.mv=1;clearTimeout(MPL);try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}}
 const k=2*MPH/MPV.z/Math.min(e.currentTarget.clientWidth,e.currentTarget.clientHeight);MPV.x-=(e.clientX-o[0])*k;MPV.y-=(e.clientY-o[1])*k;mpCl();mpSoon()}
 /* Pulsación larga (v272) sobre una colonia propia: pasa a ser la colonia actual (`selPlanet`). El mapa se repinta al soltar (`mpUp`), no antes: cambiar el SVG con el dedo puesto dejaría el puntero colgado. La selección de planeta (`MPS`) no cambia, así que el panel abierto se recalcula desde la nueva colonia. */
-function mpLp(){const g=MPG;if(!g||g.mv||g.pid===null||g.pid===SP||!S.cs.some(c=>c.id===g.pid))return;g.lp=1;selPlanet(g.pid);const i=$('#mpin');if(i)i.innerHTML=mpIn();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
+function mpLp(){const g=MPG;if(!g||g.mv||g.pid===null||g.pid===SP||!S.cs.some(c=>c.id===g.pid&&!c.oc))return;g.lp=1;selPlanet(g.pid);const i=$('#mpin');if(i)i.innerHTML=mpIn();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
 function mpUp(e){const g=MPG;clearTimeout(MPL);MPP.delete(e.pointerId);if(!MPP.size){MPG=null;if(g&&g.lp){mpRef();return}if(g&&!g.mv&&e.type==='pointerup'){if(g.mn)mpSelN(g.mn);else mpSel(g.pid)}}}
 function mpWh(e){e.preventDefault();mpZ(e.deltaY<0?1.2:1/1.2)}
 addEventListener('resize',()=>mpApply());
