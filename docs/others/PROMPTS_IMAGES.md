@@ -148,6 +148,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `aia` | | `a hostile alien warfleet of angular red ships approaching a small colony under siege` | 
 | `aiw` | El Dominio Vorn ha caído | `a torn red alien banner falling over a dark horizon, fading red alien fleet silhouettes dispersing into space, a hint of amber dawn light` |
 | `ail` | Tu último mundo ha caído | `a lone planet under a huge red alien emblem looming over it, red glow on the surface, ruined amber city lights going dark` |
+| `spy` | Sondeo | `a small scout probe drone emitting a scanning beam, with a radar arc behind it` | 
 
 ### Luna
 
@@ -242,6 +243,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `ark5` | El Arca a medio camino | `a half-built giant ark with its framework still exposed` | 
 | `ark` | El Arca | `a complete majestic ark ship with glowing engines` | 
 | `aiv` | La caída del Dominio Vorn | `a broken red alien emblem lying on the map surface, an amber star rising behind it` |
+| `por` | Un Arca en cada mundo | `a great starship ark seen from the front, with several small glowing portal rings connected to it by thin cyan beams` | 
 
 ### Otros Módulos y Sistema
 
