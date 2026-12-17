@@ -1,18 +1,20 @@
-/* engine.js — Simulación: advance(now) avanza el tiempo, termina colas y misiones, eventos (visitantes, rebeldes); newGame, genRU (con `f`, partida nueva con rival: cada puesto lleva su defensa base `df`), sync de red.
+/* engine.js — Simulación: advance(now) avanza el tiempo, termina colas y misiones, eventos (visitantes, rebeldes); newGame (con rival, Hogares aleatorios: `hmPick`), genRU (con `f`, partida nueva con rival: cada puesto lleva su defensa base `df`), sync de red.
  * Lee/Escribe: S. Acoplamientos conocidos: toast (ui-core), norm/key (storage), startNext/nextShip/startNextR (actions).
  * NO debe: construir HTML ni leer localStorage. Con `S.fin` (partida finalizada) advance no hace nada. Llama a crChk (chronicle.js) al final de advance y a gxRun (galaxy.js) para la llegada del Arca y a aiRun (ai.js) para el rival IA (y a aiSnd al resolver un sondeo); advPl es la producción y las colas de un jugador, que también usa la IA; taShift adelanta también el viaje del Arca (S.gx.e).
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 function sync(){S.cs.forEach(p=>{if(!p.nj&&!p.oc&&S.tech.n>=1&&p.b.h>=1){for(const k of['m','c','g']){S.net[k]+=R(p)[k];R(p)[k]=0}p.nj=1;toast('Conectado a la red: '+U(p.id).name,p.id,'b')}})}
-/* Arranque viable: alcanzable desde el origen `o` (id; hoy solo el Hogar, 0, donde distancia = dist) hay 1 planeta a ≤2 anillos y 3 a ≤4, y el más lejano está en 14-15 (así MPM, zonas y viaje del Arca no varían). */
-const uvOk=(u,o)=>{const d=u.filter(x=>x.id!==o).map(x=>x.dist);return d.filter(x=>x<=2).length>=1&&d.filter(x=>x<=4).length>=3&&Math.max(...d)>=14};
+/* Arranque viable desde el origen `o` (id; 0 = el Hogar): hay 1 planeta a ≤2 anillos y 3 a ≤4, y el más lejano está en 14-15 desde el centro (así MPM, zonas y viaje del Arca no varían). Sin `h`, el origen es el centro y la distancia es `dist`; con `h` ([x,y], un punto del mapa) y las posiciones `ps` (`mpLay`), la distancia es geométrica desde `h`. `HMR` = anillos máximos del Hogar al centro y `HMS` = separación mínima entre los dos Hogares, en anillos. */
+const HMR=9,HMS=8,uvOk=(u,o,h,ps)=>{const d=h?u.filter(x=>x.id>0&&x.id!==o).map(x=>Math.hypot(ps[x.id][0]-h[0],ps[x.id][1]-h[1])/MPR):u.filter(x=>x.id!==o).map(x=>x.dist);return d.filter(x=>x<=2).length>=1&&d.filter(x=>x<=4).length>=3&&Math.max(...u.filter(x=>x.id>0).map(x=>x.dist))>=14};
+/* Posición al azar del Hogar del jugador en una partida con rival (hasta 60 intentos): a ≤ `HMR` anillos del centro, a ≥ 1 anillo de cualquier planeta o puesto, con arranque viable (`uvOk`) y con al menos un planeta que pueda ser el Hogar de la IA (a ≤ `HMR` del centro, a ≥ `HMS` de este Hogar y viable); null si no sale */
+const hmPick=(u,ru,ps,r)=>{for(let t=0;t<60;t++){const a=r()*6.2832,d=Math.sqrt(r())*HMR*MPR,h=[Math.round(d*Math.cos(a)*100)/100,Math.round(d*Math.sin(a)*100)/100];if([...u,...ru].some(x=>x.id>0&&Math.hypot(ps[x.id][0]-h[0],ps[x.id][1]-h[1])<MPR))continue;if(uvOk(u,0,h,ps)&&u.some(x=>x.id>0&&x.dist<=HMR&&Math.hypot(ps[x.id][0]-h[0],ps[x.id][1]-h[1])>=HMS*MPR&&uvOk(u,x.id,ps[x.id],ps)))return{x:h[0],y:h[1]}}return null};
 function newGame(sd,ia){sd=SDK.includes(sd)?sd:'';const q=sd?LVP.sd[sd]:{},rc=q.rc||0,rm=q.rm||12,r=rng(Date.now()),sy=['Kor','Vex','Ael','Zan','Tir','Oru','Nex','Lum','Yra','Dax','Pel','Mor'];
-const u=[{id:0,name:'Hogar',dist:0,rich:[8,6,4].map(x=>Math.min(rm,x+rc))}];
+const u=[{id:0,name:'Hogar',dist:0,rich:[8,6,4].map(x=>Math.min(rm,x+rc))}],ru=ia===1?genRU(1):null;let hm=null;
 for(let t=0,nm;t<50;t++){u.length=1;nm=new Set();
 for(let i=1;i<=30;i++){let n;do n=sy[Math.floor(r()*12)]+sy[Math.floor(r()*12)].toLowerCase()+'-'+(1+Math.floor(r()*9));while(nm.has(n));nm.add(n);
 u.push({id:i,name:n,dist:Math.max(1,Math.ceil(Math.sqrt(r())*15)),rich:[0,1,2].map(()=>Math.max(2,Math.min(rm,Math.round(2+r()*10)+rc)))})}
-if(uvOk(u,0))break}
+if(ru){hm=hmPick(u,ru,mpLay([...u,...ru]),r);if(hm)break}else if(uvOk(u,0))break}
 return{sd,ia:ia===1?1:0,t:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
-cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}],...(ia===1?{ru:genRU(1)}:{})}}
+cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}],...(ia===1?{ru,...(hm?{hm}:{})}:{})}}
 
 function done(m){if(m.k==='b')return rcDone(m);const u=U(m.to);if(m.to>=3000)return poDone(m);if(m.cq)return aiDone(m);if(m.sb||m.av||m.nt)return dmDone(m);
 if(m.k==='x'&&m.ia)aiSnd(m);else if(m.k==='x'){const ok=m.n==null||Math.random()<m.pr;if(ok){if(m.to>=1000){if(!S.fg.includes(m.to))S.fg.push(m.to)}else{const kl=m.to>=100?S.rk:S.known;if(!kl.includes(m.to))kl.push(m.to)}}if(m.n==null)mOr(m).fl.e++;EVK='';const ev=ok&&m.n!=null?exEvt(m.to,m.end):'',tx=(ok?(m.to>=1000?fgTx(m.to):'Exploración de '+u.name+' completada'):'Exploración fallida en '+u.name+': se pierde '+(m.n>1?m.n+' exploradores':'el explorador'))+(ev?'. '+ev:'');histAdd('x',m.to,tx,0,ev?EVK:'exp');toast(tx,null,m.to>=100&&m.to<1000?'r':'m')}

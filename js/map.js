@@ -15,11 +15,13 @@ return`<div class=mpr>${g}<button type=button aria-pressed="${MPF.zt?'true':'fal
 function mpGt(k){MPFO=MPFO===k?null:k;$('#mpf').innerHTML=mpPills()}
 function mpFt(k){MPF[k]=MPF[k]?0:1;$('#mpf').innerHTML=mpPills();mpRef()}
 /* Posición [x,y] de cada planeta (id → [x,y]): anillo = distancia, ángulo desde el id y un pequeño reparto para que no se pisen. Se calcula una vez por nº de planetas. */
-const mpPos=()=>{const us=[...S.u,...S.ru],k=us.length+(gxVs()?'g':'');if(MPC&&MPC.k===k)return MPC.p;const p={},g={};
-us.forEach(u=>{if(!u.id){p[u.id]=[0,0];return}(g[u.dist]=g[u.dist]||[]).push([u.id,rng(u.id*104729+17)()*6.2832])});
+const mpLay=(us,h)=>{const p={},g={};
+us.forEach(u=>{if(!u.id){p[u.id]=h?[h.x,h.y]:[0,0];return}(g[u.dist]=g[u.dist]||[]).push([u.id,rng(u.id*104729+17)()*6.2832])});
 for(const d in g){const a=g[d].sort((x,y)=>x[1]-y[1]),n=a.length,mg=Math.min(.6,34/(d*MPR));
 for(let it=0;it<8&&n>1;it++)for(let i=0;i<n;i++){const j=(i+1)%n,gp=(a[j][1]-a[i][1]+6.2832)%6.2832;if(gp<mg){const s=(mg-gp)/2;a[i][1]-=s;a[j][1]+=s}}
 a.forEach(([id,t])=>{p[id]=[d*MPR*Math.cos(t),d*MPR*Math.sin(t)]})}
+return p};
+const mpPos=()=>{const us=[...S.u,...S.ru],k=us.length+(gxVs()?'g':'')+(S.hm?S.hm.x+','+S.hm.y:'');if(MPC&&MPC.k===k)return MPC.p;const p=mpLay(us,S.hm);
 MPM=Math.max(8,...us.map(u=>u.dist||0));MPH=Math.max(300,(MPM+1)*MPR+16);if(gxVs()){const g=gxG();p[5000]=[g.x,g.y];MPH=Math.max(MPH,g.h)}MPC={k,p};return p};
 const mpDur=m=>m.k==='b'?0:travT(m.to,mOr(m).id)*(m.k==='r'||m.k==='q'?2:1);
 const mpXY=id=>mpPos()[id]||(id>=5000?null:id>=4000?fgC(id-3000):id>=3000?poXY(id):fgC(id>=2000?id-1000:id));
@@ -126,7 +128,7 @@ const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.
 /* Abre el mapa a pantalla completa en su propia capa #mpo (bajo #md, para que las modales de las órdenes se abran encima). */
 function mpOpen(){if(!S)return;MPCO=0;let o=$('#mpo');if(!o){o=document.createElement('div');o.id='mpo';document.body.appendChild(o)}
 o.innerHTML=`<div id=mpmap>${mpSvg()}</div><div class=mph><div class=mpf id=mpf>${mpPills()}</div><div class=mpi id=mpin>${mpIn()}</div></div><button class=mpx type=button aria-label=Cerrar onclick="mpClose()">✕</button><div class=mpz>${matchMedia('(pointer:coarse)').matches?'':'<button type=button onclick="mpZ(1.4)">＋</button><button type=button onclick="mpZ(1/1.4)">－</button>'}<button type=button aria-label="Centrar" onclick="mpCen()">${MPIC}</button></div><div id=mpan>${mpPnX()}</div>`;
-MPQ=mpSg();mpApply();if(!MPT)MPT=setInterval(mpLive,1000)}
+MPQ=mpSg();mpApply();if(S.hm&&MPV.o!==S.hm.x+','+S.hm.y)mpCen();if(!MPT)MPT=setInterval(mpLive,1000)}
 /* Abre el mapa centrado en `id` con su panel, sin cambiar la colonia actual (v314; chincheta de Puerto → Lugares); si las colonias estaban ocultas, las muestra */
 function mpGo(id){MPF.col=1;MPS=id;MPN=null;mpOpen();mpCen()}
 function mpClose(){MPCO=0;const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null;clearTimeout(MPL)}
@@ -154,7 +156,7 @@ const mpCl=()=>{const e=$('#mpsvg'),w=e?e.clientWidth||innerWidth:innerWidth,hh=
 /* Como mucho un repintado por fotograma durante los gestos (v349) */
 let MPA=0;const mpSoon=()=>{if(!MPA)MPA=requestAnimationFrame(()=>{MPA=0;mpApply()})};
 function mpZ(f){MPV.z*=f;mpCl();mpApply()}
-function mpCen(){const q=MPS!==null&&mpXY(MPS);if(q){MPV.z=Math.max(MPV.z,2.5);MPV.x=q[0];MPV.y=q[1]}else MPV={x:0,y:0,z:1};mpCl();mpApply()}
+function mpCen(){const q=MPS!==null&&mpXY(MPS);if(q){MPV.z=Math.max(MPV.z,2.5);MPV.x=q[0];MPV.y=q[1]}else{const h=S.hm&&mpXY(0);MPV=h?{x:h[0],y:h[1],z:2.5,o:S.hm.x+','+S.hm.y}:{x:0,y:0,z:1}}mpCl();mpApply()}
 /* Punteros: un dedo arrastra, dos dedos hacen zoom, un toque sin mover selecciona el planeta o la nave de debajo. */
 const mpD=()=>{const a=[...MPP.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1};
 function mpDn(e){MPP.set(e.pointerId,[e.clientX,e.clientY]);if(MPP.size===1){const t=e.target.closest('[data-mn],[data-pid]'),n=t&&t.dataset.mn||null;MPG={pid:t&&!n?+t.dataset.pid:null,mn:n,x:e.clientX,y:e.clientY,mv:0};clearTimeout(MPL);if(MPG.pid!==null&&S.cs.some(c=>c.id===MPG.pid))MPL=setTimeout(mpLp,500)}else{clearTimeout(MPL);MPG={pid:null,mn:null,mv:1,d:mpD()}}}

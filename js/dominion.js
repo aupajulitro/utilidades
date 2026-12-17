@@ -56,7 +56,7 @@ function dmSbWhy(id){const u=U(id);if(!S.rk.includes(id))return'Explora el puest
 function dmGo(to,f){const n=rdN(f),w=dmSbWhy(to);if(w){toast(w);return}if(n<1||rdTy().some(t=>(f[t]||0)<0||(selFl()[t]||0)<(f[t]||0))||S.mis.some(m=>m.to===to))return;
 const fl={};rdTy().forEach(t=>{if(f[t]>0){fl[t]=f[t];selFl()[t]-=f[t]}});const cu=cuCo();S.cu-=cu;S.mis.push({k:'r',to,n,f:fl,end:Date.now()+2*travT(to,SP)*1000,o:SP,sb:1,cu});change()}
 /* Puesto de avanzada: coste de la zona `i` (metal, cristal, gas × anillos de distancia) y motivo por el que no se puede construir */
-const dmCo=i=>{const d=fgGeo().z[i].dist,b=LVP.dm[0];return{m:b[0]*d,c:b[1]*d,g:b[2]*d}};
+const dmCo=i=>{const d=S.hm&&AIX?fgRg(i,mpXY(S.ai.h)||[0,0]):fgGeo().z[i].dist,b=LVP.dm[0];return{m:b[0]*d,c:b[1]*d,g:b[2]*d}};
 function dmAvWhy(i){const to=1000+i;if(!dmCand(i))return'No se puede construir aquí';if(S.mis.some(m=>m.to===to))return'Misión en curso hacia la zona';const w=dmCan(i);if(w)return w;if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(U(to),SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return selFl().c<1?'Necesitas un colonizador':cuWhy()}
 /* Coste con `lack` en rojo recurso a recurso (CONVENTIONS); lo repinta cada segundo el intervalo DMT mientras el modal está abierto */
 function dmCs(i){const c=dmCo(i),p=P(SP),r=R(p);return[['m','metal'],['c','cristal'],['g','gas']].map(([k,n])=>{const v=c[k],ok=r[k]>=v,s=ok?0:avT(p,{[k]:v}),w=ok?'':s>0?' en '+fmtT(s):s===-1?' · mejora el almacén':' · sin producción';return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(v)} ${n}${w}</span>`}).join(' · ')}
