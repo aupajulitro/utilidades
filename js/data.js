@@ -83,3 +83,5 @@ const SDK=Object.keys(LVP.sd);
 LVP.ai={n:'Dominio Vorn',c:'#ff8a8a',p:[900,200,.5,7200,1,5,.5],sq:[.35,.7]};
 /* Puesto de avanzada (plan «Rival IA», 7b-3b): `av` = [poder base fijo de un puesto; se suma al de su guarnición con el Armamento del dueño, `avDf` de rules.js] */
 LVP.av=[5];
+/* Módulos defensivos del puesto de avanzada (nombres y textos a aprobar): t Torretas (p = poder fijo que suman por nivel) y e Escudo (p = fracción de la defensa que suman por nivel); b coste base de {m,c,g}, f factor de coste por nivel, x niveles máximos; `amL`, `amC` y `avDf` de rules.js */
+LVP.am={t:{n:'Torretas',d:'Baterías láser fijas: suman poder de defensa al puesto aunque no tenga naves.',b:{m:400,c:300,g:150},f:1.6,x:5,p:2},e:{n:'Escudo',d:'Un campo protector que refuerza toda la defensa del puesto, naves incluidas.',b:{m:300,c:450,g:300},f:1.6,x:5,p:.12}};

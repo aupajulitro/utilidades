@@ -136,6 +136,23 @@ function dmIvSend(){if(!DIM)return;const id=DIM.id,q=DIM.q.map((x,i)=>Math.min(x
 function dmIvGo(id,q,b){if(dmIvWhy(id))return;const u=U(id),s=S.sm['p'+id],L=dmIvL(id),B0=dmBl(id),r=R(S.cs[0]);q=q.map((x,i)=>Math.max(0,Math.min(Math.floor(+x||0),u.rich[i]-L[i])));b=Object.fromEntries('uok'.split('').map(x=>[x,Math.max(0,Math.min(Math.floor(+(b||{})[x]||0),B[x].max-B0[x]))]));const c=dmIvCo(id,q,b),km=q.reduce((a,x)=>a+x,0),kb=b.u+b.o+b.k,k=km+kb;if(k<1||!afford(r,c))return;
 for(const x in c)r[x]-=c[x];s.n=(s.n||[0,0,0]).map((x,i)=>x+q[i]);s.b={u:B0.u+b.u,o:B0.o+b.o,k:B0.k+b.k};toast(`Inviertes en ${u.name}: +${k} ${k>1?'niveles':'nivel'}`+(km&&kb?' (minas y edificios)':kb?' de edificios':' de mina'));
 const y=$('#app').scrollTop;change();$('#app').scrollTop=y;if($('#mpo')&&!AIX)mpRef()}
+/* Módulos defensivos de un puesto de avanzada propio (`S.am['z'+i]` = {t,e}, cifras `LVP.am`, fórmulas `amL`, `amC` y `avDf` de rules.js): Torretas (poder fijo) y Escudo (% de defensa) por nivel, hasta `LVP.am[k].x`. Se pagan con los recursos del Hogar (o de la red) y se pierden si cae el puesto (`avTake`). `amWhy` da el motivo, `amGo` es la acción real (la usa también la IA), `amOpen` abre la modal sobre `qtyOpen` y `amUpd` la repinta cada segundo */
+let AMM=null,AMT=0;
+const amMx=k=>AMM?LVP.am[k].x-amL(AMM.i,k):0,amWhy=i=>!dmHas(i)?'No hay puesto de avanzada':['t','e'].every(k=>amL(i,k)>=LVP.am[k].x)?'Módulos al máximo':'';
+function amUpd(){if(!AMM||!$('#amic')){clearInterval(AMT);AMT=0;return}
+const i=AMM.i,q={t:Math.min(AMM.q.t,amMx('t')),e:Math.min(AMM.q.e,amMx('e'))},c=amC(i,q),d0=avDf(i),d1=avDf(i,0,q),f1=x=>fmt(Math.round(10*x)/10);AMM.q=q;
+$('#amia').textContent=['t','e'].map(k=>LVP.am[k].n+' '+amL(i,k)+(q[k]?' → '+(amL(i,k)+q[k]):'')).join(' · ');
+$('#amib').textContent=f1(d0)+(d1>d0?' → '+f1(d1):'');
+$('#amic').innerHTML=Object.keys(c).filter(k=>c[k]>0).map(k=>dpLack(k,c[k],S.cs[0])).join(' · ')||'sin coste'}
+function amOpen(i){const w=amWhy(i);if(w){toast(w);return}AMM={i,q:{t:0,e:0}};AMM.q[amL(i,'t')<LVP.am.t.x?'t':'e']=1;
+qtyOpen({t:'Módulos defensivos · '+U(1000+i).name,i:`Las Torretas suman poder de defensa fijo al puesto aunque no tenga naves; el Escudo refuerza toda su defensa, naves incluidas. Se pagan desde ${S.cs[0].nj?'la red':'el Hogar'}. Si el puesto cae, los módulos se pierden.`,
+rows:['t','e'].filter(k=>amL(i,k)<LVP.am[k].x).map(k=>({mn:0,mt:1,h:LVP.am[k].n,mx:()=>amMx(k),get:()=>AMM.q[k],set:v=>{AMM.q[k]=Math.max(0,Math.min(amMx(k),Math.floor(+v||0)))},fm:n=>String(n)})),
+post:`<div class=st style="margin-top:8px">Niveles: <b id=amia></b></div><div class=st>Defensa del puesto: <b id=amib></b></div><div class=st style="margin-top:8px">Coste: <span id=amic></span></div>`,gt:'Construir',go:'amSend()',u:amUpd});
+clearInterval(AMT);AMT=setInterval(amUpd,1000)}
+function amSend(){if(!AMM)return;const i=AMM.i,q={t:Math.min(AMM.q.t,amMx('t')),e:Math.min(AMM.q.e,amMx('e'))};if(!q.t&&!q.e){toast('Elige al menos un nivel');return}if(!afford(R(S.cs[0]),amC(i,q))){toast('Te faltan recursos para estos módulos');return}AMM=null;closeM();amGo(i,q)}
+function amGo(i,q){if(amWhy(i))return false;const r=R(S.cs[0]);q={t:Math.max(0,Math.min(Math.floor(+q.t||0),LVP.am.t.x-amL(i,'t'))),e:Math.max(0,Math.min(Math.floor(+q.e||0),LVP.am.e.x-amL(i,'e')))};const c=amC(i,q);if(!q.t&&!q.e||!afford(r,c))return false;
+for(const x in c)r[x]-=c[x];S.am=S.am||{};S.am['z'+i]={t:amL(i,'t')+q.t,e:amL(i,'e')+q.e};dirty=true;toast(`Módulos en ${U(1000+i).name}: +${q.t+q.e} ${q.t+q.e>1?'niveles':'nivel'}`);
+const y=$('#app').scrollTop;change();$('#app').scrollTop=y;if($('#mpo')&&!AIX)mpRef();return true}
 /* v277: tributo de los títeres al Hogar (o a la red) por los `dt` segundos avanzados, sin pasar del almacén; cada uno cuenta como mucho desde su sumisión y con el nivel de la mitad del tramo. La llama `advance` */
 /* v288: control de zona. Cada zona con títeres lleva `S.ct['z'+i]` = {v,t}: control 0-10 y ms de la última evaluación (empieza en 10). Cada 24 h (como mucho 2 pasos por llamada: 48 h de ausencia) suma la relación de sus títeres (`dmRl`: +1 buena, -1 mala); a 0 la zona se rebela (`ctRev`). La llama `dmPay` */
 function ctRun(now){S.ct=S.ct||{};const g=fgGeo(),zs={};dmPu().forEach(u=>{const i=g.of[u.id];if(i!=null)(zs[i]=zs[i]||[]).push(u)});
