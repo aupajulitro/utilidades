@@ -22,7 +22,7 @@ aia:{g:'alien',t:'Ataque del Dominio Vorn',l:'Las sirenas de alarma cruzan la co
 aiw:{g:'alien',t:'El Dominio Vorn ha caído',l:'Las últimas luces del Dominio Vorn se apagan una a una. No queda colonia ni puesto que ondee su emblema rojo, y sus naves, sin puerto al que volver, se pierden en la oscuridad.'},
 ail:{g:'alien',t:'Tu último mundo ha caído',l:'Las sirenas callan al fin. Sin otra colonia a la que huir, solo queda mirar cómo el emblema rojo del Dominio Vorn se alza sobre el Hogar. Tu historia queda escrita; ya solo se puede releer.'},
 /* Solo para las miniaturas del historial (v208); nunca se abren en modal */
-exp:{g:'scout',t:'Exploración',l:''},col:{g:'planet',t:'Colonización',l:''},rai:{g:'raid',t:'Saqueo',l:''},sup:{g:'cargo',t:'Suministros',l:''},ivp:{g:'alien',t:'Punto de incursión',l:''}};
+exp:{g:'scout',t:'Exploración',l:''},col:{g:'planet',t:'Colonización',l:''},rai:{g:'raid',t:'Saqueo',l:''},sup:{g:'cargo',t:'Suministros',l:''},ivp:{g:'alien',t:'Punto de incursión',l:''},spy:{g:'scout',t:'Sondeo',l:''}};
 const EVQ=[],EVI=new Set();let EVK='';
 Object.keys(EVT).forEach(k=>{const i=new Image();i.onload=()=>EVI.add(k);i.src='img/events/'+k+'.webp'});
 function evRet(k,pid,x,w){EVK=k;evShow(k,pid,x,0,w);return x}

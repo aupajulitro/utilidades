@@ -26,7 +26,7 @@ function cancelS(){const p=P(SP);if(!p.sq)return;for(const x in p.sq.c)R(p)[x]+=
 function send(k,to,res,n){const u=U(to),f=selFl();let rs=null;if(k==='c'&&aiPl(to)){toast('Territorio de la IA: no se puede colonizar');return}if(S.tech.p<need(u,SP)||S.mis.length>=1+S.tech.m||(k==='x'&&to>=1000&&to<2000&&fgAdjWhy(to)))return;n=Math.max(1,n|0);
 if(k==='x'){if(f.e<n)return;f.e-=n}
 else{if(f.c<n||ocN()+S.mis.filter(m=>m.k==='c').length>=1+S.tech.c)return;rs=cvTake(res);f.c-=n}
-const ms={k,to,end:Date.now()+travT(to,SP)*1000,n,pr:exPc(k,to,n),o:SP};if(rs)ms.res=rs;if(k==='x'&&aiSn(to))ms.ia=1;S.mis.push(ms);change()}
+const ia=k==='x'&&aiSn(to),ms={k,to,end:Date.now()+travT(to,SP)*1000,n,pr:ia?aiPr(n,S.tech.s||0,S.ai.tech.s||0):exPc(k,to,n),o:SP};if(rs)ms.res=rs;if(ia)ms.ia=1;S.mis.push(ms);change()}
 
 function refundOf(p){const r={m:0,c:0,g:0};for(const k in B)for(let l=0;l<p.b[k];l++){const c=cost(B[k].b,B[k].f,l);for(const x in c)r[x]+=Math.floor(c[x]/2)}for(const x in r)r[x]+=Math.floor(R(p)[x]);for(const q of[p.q,p.rq,p.sq,p.rr,...(p.rqq||[]),...(p.bq||[]),...(p.sqq||[])])if(q)for(const x in q.c)r[x]+=q.c[x];return r}
 function abOpen(id){const p=id==null?P(SP):P(id);if(p&&p.oc)return toast('No puedes abandonar una colonia ocupada');if(!p||!p.id||S.mis.some(m=>m.to===p.id&&!(m.k==='b'&&m.w==='t')))return toast('No puedes abandonarla con misiones en curso hacia ella');const r=refundOf(p);
