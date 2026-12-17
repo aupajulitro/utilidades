@@ -3,7 +3,7 @@
  * NO debe: tocar S, colas ni guardado, ni definir fórmulas. Los textos son nuevos, a aprobar. */
 const prBx=(t,a,h)=>`<div style="border:1px solid #2a3b5e;border-radius:10px;background:#0d1523;padding:8px 10px;margin-top:8px"><div class=row><b>${t}</b><span class=st>${a}</span></div>${h}</div>`,
 prNo=s=>`<div class=st style="margin-top:6px">${s}</div>`,
-prCh=(ks,v,tb,c)=>ks.map(k=>`<span style="display:inline-block;margin:4px 4px 0 0;padding:2px 8px;border:1px solid ${c};border-radius:8px;font-size:12px"><span style="color:${c}">${tb[k].n}</span> <b>${v[k]}</b>/${tb[k].max}</span>`).join('');
+prCh=(ks,v,tb,c)=>ks.map(k=>`<span style="display:inline-block;margin:4px 4px 0 0;padding:2px 8px;border:1px solid ${c};border-radius:8px;font-size:12px"><span style="color:${c}">${tb[k].n}</span> <b>${v[k]}</b><span style="color:${c}">/${tb[k].max}</span></span>`).join('');
 function prEn(k,e,lv){const ts=e.ts||{f:e.t},ag=x=>lv?'ahora':'hace '+aiAg(x),z=k[0]==='z',nm=z?'Puesto de avanzada · '+U(1000+ +k.slice(1)).name:U(+k.slice(1)).name;
 let tc,ed;
 if(ts.c){const v=e.tc||{};tc=TGR.map(g=>{const ks=[g.k,...g.t].filter(x=>v[x]&&T[x]);return ks.length?`<div class=st style="margin-top:6px;color:${g.c}">${g.n}</div>${prCh(ks,v,T,g.c)}`:''}).join('')||prNo('Sin tecnologías investigadas.')}
