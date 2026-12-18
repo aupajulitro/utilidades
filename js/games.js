@@ -90,4 +90,4 @@ async function toMenu(){if(GLB)return;GLB=1;
 try{await glWait();if(S&&dirty){await save();await glWait();if(S&&dirty){toast('No se pudo guardar: sigues en la partida');return}}
 if(S&&SES.ok&&!SES.out)try{await fetch(seUrl(),{method:'DELETE'})}catch(e){}
 S=null;dirty=false;ET=null;if(typeof EVQ!=='undefined')EVQ.length=0;GAME='';GSC='p';err='';st='';render();
-if(!await glIdx())err='No se pudo leer tu lista de partidas. Comprueba la conexión.';render()}finally{GLB=0}}
+if(!await glIdx())err='No se pudo leer tu lista de partidas. Comprueba la conexión.';else if(GIDX.u){GIDX.u='';render();await glSave();return}render()}finally{GLB=0}}
