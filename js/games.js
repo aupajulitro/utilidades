@@ -39,14 +39,12 @@ function glView(){const h=glHd(1);
 if(GAME&&!err)return h+`<p class=st style="text-align:center">${escH(st||'Cargando…')}</p>`;
 const p=GSC==='p',rs=p?Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t)[0]:0;
 return`<div class=gmw>${h}<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1"><div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b></div><button type=button class=gso onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div></div><div class=gsn>${GSS.map(s=>`<button type=button class="${s[0]===GSC?'on':''}" onclick="glSec('${s[0]}')">${gly(s[2],20,s[3])}${s[1]}${s[0]==='a'&&frDot()?'<i class=fdt></i>':''}</button>`).join('')}</div>${p?'<p class=st style="margin:0">Tus partidas</p>':''}<div class=gml>${p?glList():GSC==='a'?frView():glWip(GSC)}</div>${glEr()}${p?`<div class=gmb>${rs?`<button class=go onclick="glGo('${rs[0]}')">${gly('enter',18)}Reanudar partida</button>`:''}<button class=go${rs?' style="background:#26344f;color:var(--tx)"':''} onclick="glNew()">${gly('plus',18)}Crear partida</button></div>`:''}</div>`}
-/* Entrar con el código de cuenta (login y arranque): muestra el menú y, si hay última partida, pregunta si reanudarla */
-async function glEnter(c){c=(c||'').trim();if(!c||GLB)return;GLB=1;
+/* Entrar con el código de cuenta (login y arranque): muestra el menú de la cuenta y, con `auto` (recarga de la página) y última partida, la abre directamente; al iniciar sesión te quedas en la cuenta (ahí está «Reanudar partida») */
+async function glEnter(c,auto){c=(c||'').trim();if(!c||GLB)return;GLB=1;let go='';
 try{code=c;localStorage.setItem('je_code',code);GAME='';GSC='p';GIDX=null;S=null;ET=null;dirty=false;err='';st='Cargando…';render();
 if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';LGM='e';LGC=c;render();return}
-st='';render();frInit();if(GIDX.u)glAsk()}finally{GLB=0}}
-/* Modal al entrar: reanudar la última partida o quedarse en la cuenta (la ✕ equivale a «Ir a la cuenta») */
-function glAsk(){const x=GIDX&&GIDX.g[GIDX.u];if(!x)return;const m=$('#md');m.style.display='flex';
-m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Última partida</b><p class=st>Tu última partida fue <b>${escH(x.n)}</b>${x.f?' (finalizada)':''}. ¿Quieres reanudarla o ir a tu cuenta?</p><div style="display:flex;gap:8px;margin-top:12px"><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Ir a la cuenta</button><button class=go style="flex:1" onclick="closeM();glGo('${GIDX.u}')">Reanudar partida</button></div></div>`}
+st='';render();frInit();if(auto&&GIDX.u)go=GIDX.u}finally{GLB=0}
+if(go)glGo(go)}
 /* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (la llama ai.js al caer tu último mundo) y glSync corrige el índice al abrir la partida si no coincide */
 async function glSync(){const f=S&&S.fin===1?1:0,g=GAME;if(!g||!GIDX||!GIDX.g[g]||(GIDX.g[g].f===1?1:0)===f)return;if(!await glIdx()||!GIDX.g[g])return;if(f)GIDX.g[g].f=1;else delete GIDX.g[g].f;await glSave()}
 async function glFin(){if(!S||S.fin===1)return;S.fin=1;dirty=true;await glSync()}
