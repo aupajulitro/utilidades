@@ -1,4 +1,4 @@
-/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (ver, aceptar, rechazar), lista de amigos con filtro y detalle.
+/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (ver, aceptar, rechazar), lista de amigos con filtro, detalle y eliminar amigo (con confirmación; desaparece para los dos).
  * Lee/escribe: Firebase cuentas/<id>/{am,sr,se,ns} con PATCH multi-ruta atómico (`acPatch` de account.js) y nombres (búsqueda por prefijo con orderBy="$key"). Variables de módulo: FRN (amigos nuevos que se marcan en la lista mientras se está en ella), FRS (sub-sección: b añadir, s solicitudes, l amigos), FRQ (filtro de la lista), FRB (búsqueda), FRR (resultados: null sin resultado, false si falló), FRC (caché de nombres ajenos), FRT/FRG (espera y número de la búsqueda), FRL (cargando), FRE (error de carga); nada en S ni localStorage.
  * NO debe: tocar S, la partida ni localStorage, escribir fuera de cuentas y nombres ni definir reglas de juego. */
 let FRN={},FRS='b',FRQ='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0;
@@ -33,7 +33,7 @@ return l.map(([i,x])=>`<div class="card glr"><div class=row><div class=gln><div 
 function frLst(){const l=Object.keys(ACC.am);if(!l.length)return'<p class=st>Aún no tienes amigos. Búscalos en «Añadir».</p>';frNm(l);
 const q=FRQ.toLowerCase(),r=l.map(i=>[i,frNmOf(i)]).filter(e=>e[1].toLowerCase().includes(q)).sort((a,b)=>a[1].localeCompare(b[1]));
 if(!r.length)return'<p class=st>Ningún amigo coincide.</p>';
-return r.map(([i,n])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b>${FRN[i]?'<i class=fdt style="position:static;flex:none;align-self:center"></i>':''}</div></div><div class=gla>${frB('','user','Detalle',`frDet('${i}')`)}${frB('','msg','Enviar mensaje','frMsg()')}</div></div></div>`).join('')}
+return r.map(([i,n])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b>${FRN[i]?'<i class=fdt style="position:static;flex:none;align-self:center"></i>':''}</div></div><div class=gla>${frB('','user','Detalle',`frDet('${i}')`)}${frB('','msg','Enviar mensaje','frMsg()')}${frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`)}</div></div></div>`).join('')}
 function frBody(){return FRS==='b'?`<input id=frb placeholder="Buscar cuentas por nombre" maxlength=20 value="${escH(FRB)}" oninput="frFind(this.value)" autocapitalize=off autocomplete=off><div id=frr>${frRes()}</div>`
 :FRS==='s'?`<div id=frv>${frSol()}</div>`
 :`${Object.keys(ACC.am).length?`<input id=frf placeholder="Filtrar amigos" value="${escH(FRQ)}" oninput="frFil(this.value)" autocapitalize=off autocomplete=off>`:''}<div id=frl>${frLst()}</div>`}
@@ -58,7 +58,15 @@ if(g!==FRG||FRS!=='b')return;FRR=r;frRp()},250)}
 function frMd(h){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><div id=frm>${h}</div></div>`}
 async function frPr(i,f){frMd('<p class=st>Cargando…</p>');const p=await acGet(i),b=$('#frm');if(!b)return;
 if(!p||!p.n){b.innerHTML=`<b>Cuenta</b><p class=st>No se pudo cargar la cuenta.</p>${frCl}`;return}b.innerHTML=f(p)}
-function frDet(i){frPr(i,p=>`<b>Detalle de la cuenta</b>${frHd(p)}<div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje','frMsg()')}</div>${frCl}`)}
+function frDet(i){frPr(i,p=>`<b>Detalle de la cuenta</b>${frHd(p)}<div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje','frMsg()')}${frSt(i)==='am'?frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`):''}</div>${frCl}`)}
+/* Eliminar amigo: confirmación con cfOpen y PATCH atómico que lo quita de las dos cuentas (am y ns) */
+function frDelAsk(i){if(!ACC||!ACC.am[i]){toast('Ya no sois amigos');return}const n=escH((FRC[i]||{}).n||'esta cuenta');cfOpen({t:'Eliminar amigo',i:`<b>${n}</b> dejará de ser tu amigo y tú el suyo: desaparecerá de la lista de los dos. Para volver a serlo habrá que enviar una solicitud nueva.`,g:'Eliminar',c:'#ff8a8a',f:()=>frDel(i)})}
+async function frDel(i){if(ACB||!ACC)return;ACB=1;
+try{if(!await acLoad()){toast('No se pudo conectar con Firebase');return}
+if(!ACC.am[i]){toast('Ya no sois amigos');if(frOn())render();return}
+const me=ACC.id;if(!await acPatch({[`cuentas/${me}/am/${i}`]:null,[`cuentas/${i}/am/${me}`]:null,[`cuentas/${me}/ns/${i}`]:null,[`cuentas/${i}/ns/${me}`]:null})){toast('No se pudo eliminar. Inténtalo de nuevo');return}
+delete ACC.am[i];delete ACC.ns[i];delete FRN[i];toast('Amigo eliminado');if(frOn())render()}
+finally{ACB=0}}
 function frMsg(){toast('Los mensajes llegarán pronto')}
 function frNo(i,s){if(s==='sr')frReq(i);else toast(s==='am'?'Ya sois amigos':s==='se'?'Ya has enviado una solicitud a esa cuenta':'Esa cuenta eres tú')}
 function frInv(i){const s=frSt(i);if(s!=='ok'){frNo(i,s);return}
@@ -81,6 +89,6 @@ finally{ACB=0}}
 /* Elegir o cambiar el nombre público */
 function frAsk(){frMd(`<b>${ACC&&ACC.n?'Cambiar nombre':'Elige tu nombre'}</b><p class=st>Es el nombre que verán los demás al buscarte. De 3 a 20 caracteres: letras, números, _ y -. Puedes cambiarlo cuando quieras.</p><input id=acn maxlength=20 value="${escH(ACC?ACC.n:'')}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frName()"><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frName()">Guardar</button></div>`)}
 async function frName(){const e=$('#acn'),m=$('#acer');if(!e)return;const r=await acSetName(e.value.trim());if(r){if(m)m.textContent=r;return}closeM();toast('Nombre guardado');if(frOn())render()}
-/* Mientras se está en el menú, cada 30 s se mira si hay solicitudes o amigos nuevos (el bolito); no repinta con un campo de texto enfocado */
-setInterval(()=>{if(!frOn()||document.hidden||FRL||!ACC||ACD!==key())return;const n=frPend()+frRaw();FRL=1;
-acLoad().then(ok=>{FRL=0;if(ok&&frPend()+frRaw()!==n&&frOn()&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()},()=>{FRL=0})},30000);
+/* Mientras se está en el menú, cada 30 s se mira si hay solicitudes, amigos nuevos (el bolito) o amigos que te han eliminado; no repinta con un campo de texto enfocado */
+setInterval(()=>{if(!frOn()||document.hidden||FRL||!ACC||ACD!==key())return;const sg=()=>frPend()+'/'+frRaw()+'/'+Object.keys(ACC.am).length,n=sg();FRL=1;
+acLoad().then(ok=>{FRL=0;if(ok&&sg()!==n&&frOn()&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()},()=>{FRL=0})},30000);
