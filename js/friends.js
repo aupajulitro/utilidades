@@ -1,0 +1,83 @@
+/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (ver, aceptar, rechazar), lista de amigos con filtro y detalle.
+ * Lee/escribe: Firebase cuentas/<id>/{am,sr,se} con PATCH multi-ruta atómico (`acPatch` de account.js) y nombres (búsqueda por prefijo con orderBy="$key"). Variables de módulo: FRS (sub-sección: b añadir, s solicitudes, l amigos), FRQ (filtro de la lista), FRB (búsqueda), FRR (resultados: null sin resultado, false si falló), FRC (caché de nombres ajenos), FRT/FRG (espera y número de la búsqueda), FRL (cargando), FRE (error de carga); nada en S ni localStorage.
+ * NO debe: tocar S, la partida ni localStorage, escribir fuera de cuentas y nombres ni definir reglas de juego. */
+let FRS='b',FRQ='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0;
+const frOn=()=>!S&&!GAME&&!!code&&!!GIDX,frPend=()=>ACC&&ACD===key()?Object.keys(ACC.sr).length:0,
+frSt=i=>i===ACC.id?'yo':ACC.am[i]?'am':ACC.se[i]?'se':ACC.sr[i]?'sr':'ok',
+frD=t=>t?new Date(t).toLocaleDateString('es-ES'):'—',
+frB=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`,
+frCl='<button class=go style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button>',
+frNmOf=i=>(FRC[i]||{n:'…'}).n,
+frHd=p=>`<div class=frh>${gly('user',40,'#8fa3c8')}<div style="min-width:0"><b>${escH(p.n)}</b><span class=st>Cuenta creada el ${frD(p.t)} · ${Object.keys(p.am).length} ${Object.keys(p.am).length===1?'amigo':'amigos'}</span></div></div>`;
+/* Carga de la cuenta al entrar en el menú o en Amigos; reinicia lo de sesión si cambió de cuenta */
+async function frInit(){if(FRL)return;FRL=1;FRE=0;
+try{if(ACC&&ACD!==key()){ACC=null;ACD='';FRR=null;FRB='';FRQ='';FRS='b'}FRC={};FRE=!await acLoad()}catch(e){FRE=1}finally{FRL=0}
+if(frOn())render()}
+function frRetry(){FRE=0;render()}
+/* Nombres de otras cuentas: se leen una vez y se repinta lo abierto */
+function frNm(ids){const m=ids.filter(i=>!FRC[i]);if(!m.length)return;m.forEach(i=>FRC[i]={n:'…'});
+Promise.all(m.map(async i=>{const p=await acGet(i);FRC[i]={n:p?p.n||'(sin nombre)':'?'}})).then(frRp)}
+function frRp(){const a=$('#frr'),b=$('#frl'),c=$('#frv');if(a)a.innerHTML=frRes();if(b)b.innerHTML=frLst();if(c)c.innerHTML=frSol()}
+function frRes(){if(!FRB)return'<p class=st>Escribe parte de un nombre para buscar cuentas.</p>';
+if(FRR===false)return'<p class=st style="color:#ff8a8a">No se pudo buscar. Comprueba la conexión y las reglas de Firebase.</p>';
+if(FRR===null)return'<p class=st>Buscando…</p>';
+if(!FRR.length)return'<p class=st>Ninguna cuenta empieza por ese nombre.</p>';
+return FRR.map(x=>{const s=frSt(x.i),T={yo:['user','Tú',''],am:['friends','Amigo','#5be3b0'],se:['clock','Solicitud enviada','#f2c94c'],sr:['clock','Te ha enviado una solicitud','#f2c94c']}[s],
+b=s==='ok'?frB('ok','plus','Enviar solicitud',`frInv('${x.i}')`):s==='am'?frB('','user','Detalle',`frDet('${x.i}')`):s==='sr'?frB('ok','user','Ver solicitud',`frReq('${x.i}')`):'';
+return`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b></div>${T?`<span class="st glt"><span style="color:${T[2]||'var(--mu)'}">${gly(T[0],12)} ${T[1]}</span></span>`:''}</div><div class=gla>${b}</div></div></div>`}).join('')}
+function frSol(){const l=Object.entries(ACC.sr).sort((a,b)=>b[1].t-a[1].t);if(!l.length)return'<p class=st>No tienes solicitudes pendientes.</p>';frNm(l.map(e=>e[0]));
+return l.map(([i,x])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(frNmOf(i))}</b></div><span class="st glt"><span>${frD(x.t)}</span></span></div><div class=gla>${frB('ok','user','Ver solicitud',`frReq('${i}')`)}</div></div></div>`).join('')}
+function frLst(){const l=Object.keys(ACC.am);if(!l.length)return'<p class=st>Aún no tienes amigos. Búscalos en «Añadir».</p>';frNm(l);
+const q=FRQ.toLowerCase(),r=l.map(i=>[i,frNmOf(i)]).filter(e=>e[1].toLowerCase().includes(q)).sort((a,b)=>a[1].localeCompare(b[1]));
+if(!r.length)return'<p class=st>Ningún amigo coincide.</p>';
+return r.map(([i,n])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b></div></div><div class=gla>${frB('','user','Detalle',`frDet('${i}')`)}${frB('','msg','Enviar mensaje','frMsg()')}</div></div></div>`).join('')}
+function frBody(){return FRS==='b'?`<input id=frb placeholder="Buscar cuentas por nombre" maxlength=20 value="${escH(FRB)}" oninput="frFind(this.value)" autocapitalize=off autocomplete=off><div id=frr>${frRes()}</div>`
+:FRS==='s'?`<div id=frv>${frSol()}</div>`
+:`${Object.keys(ACC.am).length?`<input id=frf placeholder="Filtrar amigos" value="${escH(FRQ)}" oninput="frFil(this.value)" autocapitalize=off autocomplete=off>`:''}<div id=frl>${frLst()}</div>`}
+/* Contenido de la sección Amigos (lo llama glView de games.js) */
+function frView(){if(!ACC||ACD!==key()){
+if(FRE)return`<div class=gwp><b>No se pudo cargar</b><p class=st>Comprueba la conexión y que las reglas de Firebase permitan leer y escribir «cuentas» y «nombres».</p><button class=go style="width:auto;padding:10px 18px" onclick="frRetry()">Reintentar</button></div>`;
+frInit();return'<p class=st style="text-align:center">Cargando…</p>'}
+if(!ACC.n)return`<div class=gwp>${gly('friends',44)}<b>Elige el nombre de tu cuenta</b><p class=st>Es el nombre público con el que te encontrarán tus amigos. No es tu código, que sigue siendo secreto. Podrás cambiarlo cuando quieras.</p><button class=go style="width:auto;padding:10px 18px" onclick="frAsk()">Elegir nombre</button></div>`;
+const T=[['b','Añadir','plus'],['s','Solicitudes','errand'],['l','Amigos','friends']];
+return`<div class="card gca fro">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1"><div class=st>Tu nombre</div><b style="word-break:break-all">${escH(ACC.n)}</b></div>${frB('','edit','Cambiar nombre','frAsk()')}</div><div class="gsn frt">${T.map(t=>`<button type=button class="${t[0]===FRS?'on':''}" onclick="frSub('${t[0]}')">${gly(t[2],20)}${t[1]}${t[0]==='s'&&frPend()?'<i class=fdt></i>':''}</button>`).join('')}</div><div>${frBody()}</div>`}
+function frSub(k){FRS=k;FRC={};render()}
+function frFil(v){FRQ=v;frRp()}
+/* Búsqueda por prefijo: se actualiza en sitio (sin render, para no perder el foco del campo) */
+function frFind(v){FRB=v.toLowerCase().replace(/[^a-z0-9_-]/g,'');clearTimeout(FRT);const g=++FRG;
+if(!FRB){FRR=null;frRp();return}
+frRp();
+FRT=setTimeout(async()=>{let r=null;
+try{const q=x=>encodeURIComponent(JSON.stringify(x)),u=await fetch(`${DB}/nombres.json?orderBy=${q('$key')}&startAt=${q(FRB)}&endAt=${q(FRB+'\uf8ff')}&limitToFirst=8`);
+if(u.ok){const d=san(await u.json());r=Object.values(d&&typeof d==='object'?d:{}).filter(x=>x&&acI(x.i)&&typeof x.n==='string'&&acOk(x.n)).map(x=>({i:x.i,n:x.n})).sort((a,b)=>a.n.toLowerCase().localeCompare(b.n.toLowerCase()))}else r=false}catch(e){r=false}
+if(g!==FRG||FRS!=='b')return;FRR=r;frRp()},250)}
+/* Modales: el contenido va en #frm para que la ✕ común (hija directa de la tarjeta) no se borre al rellenarlo */
+function frMd(h){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><div id=frm>${h}</div></div>`}
+async function frPr(i,f){frMd('<p class=st>Cargando…</p>');const p=await acGet(i),b=$('#frm');if(!b)return;
+if(!p||!p.n){b.innerHTML=`<b>Cuenta</b><p class=st>No se pudo cargar la cuenta.</p>${frCl}`;return}b.innerHTML=f(p)}
+function frDet(i){frPr(i,p=>`<b>Detalle de la cuenta</b>${frHd(p)}<div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje','frMsg()')}</div>${frCl}`)}
+function frMsg(){toast('Los mensajes llegarán pronto')}
+function frNo(i,s){if(s==='sr')frReq(i);else toast(s==='am'?'Ya sois amigos':s==='se'?'Ya has enviado una solicitud a esa cuenta':'Esa cuenta eres tú')}
+function frInv(i){const s=frSt(i);if(s!=='ok'){frNo(i,s);return}
+frPr(i,p=>`<b>Solicitar amistad</b>${frHd(p)}<textarea id=frx maxlength=140 rows=3 placeholder="Hola, ¿quieres ser mi amigo?"></textarea><div class=fra><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frSend('${i}')">Enviar solicitud</button></div>`)}
+async function frSend(i){if(ACB)return;ACB=1;
+try{const e=$('#frx'),x=((e?e.value:'')||'').replace(/[<>"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,140)||'Hola, ¿quieres ser mi amigo?';
+if(!await acLoad()){toast('No se pudo conectar con Firebase');return}
+const s=frSt(i);if(s!=='ok'){closeM();frNo(i,s);return}
+const t=Date.now();if(!await acPatch({[`cuentas/${ACC.id}/se/${i}`]:t,[`cuentas/${i}/sr/${ACC.id}`]:{x,t}})){toast('No se pudo enviar la solicitud');return}
+ACC.se[i]=t;closeM();toast('Solicitud enviada');frRp()}
+finally{ACB=0}}
+function frReq(i){const q=ACC.sr[i];if(!q){toast('Esa solicitud ya no existe');return}
+frPr(i,p=>`<b>Solicitud de amistad</b>${frHd(p)}<div class=frq>${escH(q.x)||'Hola, ¿quieres ser mi amigo?'}</div><div class=fra><button class=go style="flex:1;background:#26344f;color:#ff8a8a" onclick="frAns('${i}',0)">${gly('close',16)}Rechazar</button><button class=go style="flex:1" onclick="frAns('${i}',1)">${gly('check',16)}Aceptar</button></div>${frCl.replace('Cerrar','Decidir luego')}`)}
+async function frAns(i,ok){if(ACB||!ACC||!ACC.sr[i])return;ACB=1;
+try{const me=ACC.id,t=Date.now(),o={[`cuentas/${me}/sr/${i}`]:null,[`cuentas/${i}/se/${me}`]:null};
+if(ok){o[`cuentas/${me}/am/${i}`]=t;o[`cuentas/${i}/am/${me}`]=t;o[`cuentas/${me}/se/${i}`]=null;o[`cuentas/${i}/sr/${me}`]=null}
+if(!await acPatch(o)){toast('No se pudo completar. Inténtalo de nuevo');return}
+closeM();await acLoad();FRC={};toast(ok?'Ahora sois amigos':'Solicitud rechazada');if(frOn())render()}
+finally{ACB=0}}
+/* Elegir o cambiar el nombre público */
+function frAsk(){frMd(`<b>${ACC&&ACC.n?'Cambiar nombre':'Elige tu nombre'}</b><p class=st>Es el nombre que verán los demás al buscarte. De 3 a 20 caracteres: letras, números, _ y -. Puedes cambiarlo cuando quieras.</p><input id=acn maxlength=20 value="${escH(ACC?ACC.n:'')}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frName()"><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frName()">Guardar</button></div>`)}
+async function frName(){const e=$('#acn'),m=$('#acer');if(!e)return;const r=await acSetName(e.value.trim());if(r){if(m)m.textContent=r;return}closeM();toast('Nombre guardado');if(frOn())render()}
+/* Mientras se está en el menú, cada 30 s se mira si hay solicitudes nuevas (el bolito); no repinta con un campo de texto enfocado */
+setInterval(()=>{if(!frOn()||document.hidden||FRL||!ACC||ACD!==key())return;const n=frPend();FRL=1;
+acLoad().then(ok=>{FRL=0;if(ok&&frPend()!==n&&frOn()&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()},()=>{FRL=0})},30000);

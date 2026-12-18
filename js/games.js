@@ -28,22 +28,22 @@ else if(!x)err='Esa cuenta no existe. Si quieres una nueva, elige «Crear cuenta
 catch(z){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.'}
 finally{GLB=0}
 if(ok)glEnter(c);else render()}
-/* Menú de la cuenta (lo pinta render cuando hay cuenta y no hay partida abierta): cuenta y Salir arriba, secciones siempre visibles (GSS, estado GSC) y el contenido de la elegida; solo Partidas está hecha, el resto son pantallas «en construcción» (GSW) */
+/* Menú de la cuenta (lo pinta render cuando hay cuenta y no hay partida abierta): cuenta y Salir arriba, secciones siempre visibles (GSS, estado GSC) y el contenido de la elegida; Partidas y Amigos (friends.js) están hechas; Logros y Mensajes son pantallas «en construcción» (GSW) */
 const GSS=[['p','Partidas','planet','#8fa3c8'],['a','Amigos','friends'],['l','Logros','trophy'],['m','Mensajes','msg']],
-GSW={a:['friends','Amigos','Aquí podrás gestionar tus amigos.'],l:['trophy','Logros','Aquí verás los logros de tu cuenta.'],m:['msg','Mensajes','Aquí verás tus mensajes.']};
-function glSec(k){if(GSS.some(s=>s[0]===k)){GSC=k;render()}}
+GSW={l:['trophy','Logros','Aquí verás los logros de tu cuenta.'],m:['msg','Mensajes','Aquí verás tus mensajes.']};
+function glSec(k){if(GSS.some(s=>s[0]===k)){GSC=k;render();if(k==='a')frInit()}}
 function glWip(k){const w=GSW[k];return`<div class=gwp>${gly(w[0],44)}<b>${w[1]}</b><span class=glw>${gly('build',12)}En construcción</span><p class=st>${w[2]}</p></div>`}
 function glList(){const l=Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t),b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`;
 return l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b><span class="glf ${x.f?'fi':'en'}">${x.f?'Finalizada':'En curso'}</span></div><span class="st glt">${x.t?`<span>${new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</span>`:''}${q?`<span style="color:${q.c}">${gly(q.g,12)} ${q.n}</span>`:''}${x.a?`<span style="color:#ff8a8a">${gly('alien',12)} Rival IA</span>`:''}</span></div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`}).join(''):'<p class=st>Aún no tienes partidas. Crea la primera.</p>'}
 function glView(){const h=glHd(1);
 if(GAME&&!err)return h+`<p class=st style="text-align:center">${escH(st||'Cargando…')}</p>`;
 const p=GSC==='p';
-return`<div class=gmw>${h}<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1"><div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b></div><button type=button class=gso onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div></div><div class=gsn>${GSS.map(s=>`<button type=button class="${s[0]===GSC?'on':''}" onclick="glSec('${s[0]}')">${gly(s[2],20,s[3])}${s[1]}</button>`).join('')}</div>${p?'<p class=st style="margin:0">Tus partidas</p>':''}<div class=gml>${p?glList():glWip(GSC)}</div>${glEr()}${p?`<div class=gmb><button class=go onclick="glNew()">${gly('plus',18)}Crear partida</button></div>`:''}</div>`}
+return`<div class=gmw>${h}<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1"><div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b></div><button type=button class=gso onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div></div><div class=gsn>${GSS.map(s=>`<button type=button class="${s[0]===GSC?'on':''}" onclick="glSec('${s[0]}')">${gly(s[2],20,s[3])}${s[1]}${s[0]==='a'&&frPend()?'<i class=fdt></i>':''}</button>`).join('')}</div>${p?'<p class=st style="margin:0">Tus partidas</p>':''}<div class=gml>${p?glList():GSC==='a'?frView():glWip(GSC)}</div>${glEr()}${p?`<div class=gmb><button class=go onclick="glNew()">${gly('plus',18)}Crear partida</button></div>`:''}</div>`}
 /* Entrar con el código de cuenta (login y arranque): muestra el menú y, si hay última partida, pregunta si reanudarla */
 async function glEnter(c){c=(c||'').trim();if(!c||GLB)return;GLB=1;
 try{code=c;localStorage.setItem('je_code',code);GAME='';GSC='p';GIDX=null;S=null;ET=null;dirty=false;err='';st='Cargando…';render();
 if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';LGM='e';LGC=c;render();return}
-st='';render();if(GIDX.u)glAsk()}finally{GLB=0}}
+st='';render();frInit();if(GIDX.u)glAsk()}finally{GLB=0}}
 /* Modal al entrar: reanudar la última partida o quedarse en la cuenta (la ✕ equivale a «Ir a la cuenta») */
 function glAsk(){const x=GIDX&&GIDX.g[GIDX.u];if(!x)return;const m=$('#md');m.style.display='flex';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Última partida</b><p class=st>Tu última partida fue <b>${escH(x.n)}</b>${x.f?' (finalizada)':''}. ¿Quieres reanudarla o ir a tu cuenta?</p><div style="display:flex;gap:8px;margin-top:12px"><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Ir a la cuenta</button><button class=go style="flex:1" onclick="closeM();glGo('${GIDX.u}')">Reanudar partida</button></div></div>`}
