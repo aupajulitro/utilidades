@@ -220,3 +220,13 @@ html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
 .gnl{display:flex;align-items:baseline;gap:8px;min-width:0}.glf{flex:none;font-size:11px;font-weight:700}.glf.en{color:#6fcf97}.glf.fi{color:#e8a86a}
 .card.glr button.gib{width:36px;height:36px}.glr .gib .gi{width:18px;height:18px}.glr .gla{gap:6px}
 .gmb{display:flex;gap:8px}.gmb button{flex:1 1 0;width:auto;margin:0;display:flex;align-items:center;justify-content:center;gap:8px}
+/* Menú de la cuenta: secciones siempre visibles y pantallas en construcción */
+.gsn{display:flex;gap:6px}
+.gsn button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:11px;font-weight:600;line-height:1.15}
+.gsn button.on{border-color:var(--ok);background:var(--bg);color:var(--tx)}
+.gsn .gi{width:20px;height:20px;margin:0}
+.card button.gso{width:auto;flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#26344f;color:var(--tx);font-size:13px}
+.gso .gi{margin:0}
+.gwp{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 16px}
+.gwp>b{font-size:17px}.gwp p{margin:0;max-width:300px}
+.glw{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px dashed #e8a86a;border-radius:12px;color:#e8a86a;font-size:12px;font-weight:700}.glw .gi{margin:0}
