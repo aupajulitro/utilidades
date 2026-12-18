@@ -1,22 +1,23 @@
 /* account.js — Entidad «cuenta»: la identidad pública de quien juega, distinta del código (que es la llave y no se comparte). Aquí crecerán logros, hitos y lo social.
- * Lee/escribe: Firebase colonias/<key>/cu {id} (enlace código → id; se crea con if-match null_etag), cuentas/<id> {n,t,am,sr,se,ns} (perfil público: nombre, creación, amigos, solicitudes recibidas y enviadas, amigos nuevos sin ver) y nombres/<minúsculas> {i,n} (nombre único; con if-match null_etag). Variables de módulo: ACC (cuenta cargada {id,n,t,am,sr,se,ns}; id vacío = aún sin identidad), ACD (clave de la cuenta que la cargó), ACB (escritura en curso); nada en S ni localStorage.
+ * Lee/escribe: Firebase colonias/<key>/cu {id} (enlace código → id; se crea con if-match null_etag), cuentas/<id> {n,t,am,sr,se,ns,ch} (perfil público: nombre, creación, amigos, solicitudes recibidas y enviadas, amigos nuevos sin ver, chats {idAmigo:{t,l?}} con el ms del último mensaje y si hay sin leer; los escribe messages.js) y nombres/<minúsculas> {i,n} (nombre único; con if-match null_etag). Variables de módulo: ACC (cuenta cargada {id,n,t,am,sr,se,ns,ch}; id vacío = aún sin identidad), ACD (clave de la cuenta que la cargó), ACB (escritura en curso); nada en S ni localStorage.
  * NO debe: tocar S, guardar la partida, definir reglas de juego ni escribir el código en cuentas o nombres. */
 let ACC=null,ACD='',ACB=0;
 const acOk=n=>/^[A-Za-z0-9_-]{3,20}$/.test(n),acI=i=>/^c[a-z0-9]{9}$/.test(i),acK=n=>n.toLowerCase(),
 acU=i=>`${DB}/cuentas/${i}.json`,acL=()=>`${DB}/colonias/${key()}/cu.json`,acNU=n=>`${DB}/nombres/${acK(n)}.json`,
 acNew=()=>'c'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 /* Perfil de Firebase → forma segura (lo que llega de fuera pasa por san) */
-function acP(d){d=san(d);d=d&&typeof d==='object'?d:{};const o={n:typeof d.n==='string'&&acOk(d.n)?d.n:'',t:Math.max(0,+d.t||0),am:{},sr:{},se:{},ns:{}};
+function acP(d){d=san(d);d=d&&typeof d==='object'?d:{};const o={n:typeof d.n==='string'&&acOk(d.n)?d.n:'',t:Math.max(0,+d.t||0),am:{},sr:{},se:{},ns:{},ch:{}};
 for(const k in d.am)if(acI(k))o.am[k]=Math.max(1,+d.am[k]||1);
 for(const k in d.se)if(acI(k))o.se[k]=Math.max(1,+d.se[k]||1);
 for(const k in d.ns)if(acI(k))o.ns[k]=Math.max(1,+d.ns[k]||1);
+for(const k in d.ch){const x=d.ch[k];if(acI(k)&&x&&typeof x==='object'){o.ch[k]={t:Math.max(0,+x.t||0)};if(+x.l===1)o.ch[k].l=1}}
 for(const k in d.sr){const x=d.sr[k];if(acI(k)&&x&&typeof x==='object')o.sr[k]={x:typeof x.x==='string'?x.x.slice(0,140):'',t:Math.max(0,+x.t||0)}}
 return o}
 /* Perfil de la cuenta `i`; null si no se pudo leer (una cuenta que no existe da n vacío) */
 async function acGet(i){try{const r=await fetch(acU(i));return r.ok?acP(await r.json()):null}catch(e){return null}}
 /* Carga la cuenta de este código en ACC; false si falla */
 async function acLoad(){const c=key();
-try{const r=await fetch(acL());if(!r.ok)return false;const l=san(await r.json());let a={id:'',n:'',t:0,am:{},sr:{},se:{},ns:{}};
+try{const r=await fetch(acL());if(!r.ok)return false;const l=san(await r.json());let a={id:'',n:'',t:0,am:{},sr:{},se:{},ns:{},ch:{}};
 if(l&&acI(l.id)){const p=await acGet(l.id);if(!p)return false;a={id:l.id,...p}}
 if(key()!==c)return false;ACC=a;ACD=c;return true}catch(e){return false}}
 /* Escritura atómica en varias rutas a la vez (PATCH sobre la raíz); un valor null borra */

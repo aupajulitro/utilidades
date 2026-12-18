@@ -55,9 +55,39 @@
             ".validate": "$oid.matches(/^c[a-z0-9]{9}$/) && newData.isNumber() && newData.val() >= 1"
           }
         },
+        "ns": {
+          "$oid": {
+            ".validate": "$oid.matches(/^c[a-z0-9]{9}$/) && newData.isNumber() && newData.val() >= 1"
+          }
+        },
         "sr": {
           "$oid": {
             ".validate": "$oid.matches(/^c[a-z0-9]{9}$/) && newData.hasChildren(['x','t']) && newData.child('x').isString() && newData.child('x').val().length <= 140 && newData.child('t').isNumber()"
+          }
+        },
+        "ch": {
+          "$oid": {
+            ".validate": "$oid.matches(/^c[a-z0-9]{9}$/) && newData.hasChild('t')",
+            "t": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "l": { ".validate": "newData.val() === 1" },
+            "$otro": { ".validate": false }
+          }
+        },
+        "$otro": { ".validate": false }
+      }
+    },
+    "chats": {
+      "$par": {
+        ".read": "$par.matches(/^c[a-z0-9]{9}_c[a-z0-9]{9}$/)",
+        ".write": "$par.matches(/^c[a-z0-9]{9}_c[a-z0-9]{9}$/)",
+        "m": {
+          "$k": {
+            ".validate": "$k.matches(/^m[0-9]{13}[a-z0-9]{2}$/) && newData.hasChildren(['a','x','t'])",
+            "a": { ".validate": "newData.isString() && newData.val().matches(/^c[a-z0-9]{9}$/)" },
+            "x": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 256" },
+            "t": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "e": { ".validate": "newData.val() === 1" },
+            "$otro": { ".validate": false }
           }
         },
         "$otro": { ".validate": false }

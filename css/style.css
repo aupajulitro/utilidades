@@ -240,3 +240,19 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .frh{display:flex;align-items:center;gap:12px;margin:10px 0}.frh b{display:block;word-break:break-all}.frh .st{display:block}
 .fra{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .frq{margin:10px 0;padding:8px 10px;border-left:3px solid var(--ok);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px;word-break:break-word}
+/* Mensajes (messages.js): chat a pantalla completa, burbujas y contador */
+#mso{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;justify-content:center;overscroll-behavior:contain}
+#mso .msw{width:100%;max-width:640px;height:100%;display:flex;flex-direction:column;gap:8px;padding:calc(var(--sat) + 8px) 12px calc(8px + var(--sab))}
+.msh{display:flex;align-items:center;gap:10px}.msh b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msh button{flex:none;width:36px;height:36px;border-radius:50%;background:#26344f;color:var(--tx);border:0;font-size:14px;padding:0}
+.msl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:4px 0}
+.msm{display:flex;flex-direction:column;max-width:82%}.msm.me{align-self:flex-end;align-items:flex-end}.msm.th{align-self:flex-start;align-items:flex-start}
+.mbb{padding:8px 11px;border-radius:14px;font-size:14px;word-break:break-word}
+.msm.me .mbb{background:var(--ok);color:#06231a;border-bottom-right-radius:4px}.msm.th .mbb{background:var(--pn);border:1px solid var(--ln);border-bottom-left-radius:4px}
+.mst{font-size:10px;color:var(--mu);margin:2px 4px 0}
+.msa{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:44px}
+.mse{align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;background:var(--pn);border:1px solid #f2c94c}
+.mse button{flex:none}
+#mso button.gib{width:40px;height:40px;padding:0;display:grid;place-items:center;background:var(--pn);color:#8fa3c8;border:1px solid var(--ln);border-radius:10px}#mso button.gib.rd{color:#ff8a8a}
+#mso textarea{margin:0}
+.msf{display:flex;align-items:center;justify-content:space-between;gap:10px}.msf .go{width:auto;padding:10px 22px}
