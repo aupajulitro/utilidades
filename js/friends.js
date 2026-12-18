@@ -3,7 +3,7 @@
  * NO debe: tocar S, la partida ni localStorage, escribir fuera de cuentas y nombres ni definir reglas de juego. */
 let FRN={},FRS='b',FRQ='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0;
 const frOn=()=>!S&&!GAME&&!!code&&!!GIDX,frPend=()=>ACC&&ACD===key()?Object.keys(ACC.sr).length:0,
-frRaw=()=>ACC&&ACD===key()?Object.keys(ACC.ns).filter(i=>ACC.am[i]).length:0,frVw=()=>GSC==='a'&&FRS==='l',frNew=()=>frVw()?0:frRaw(),frDot=()=>frPend()+frNew(),
+frRaw=()=>ACC&&ACD===key()?Object.keys(ACC.ns).filter(i=>ACC.am[i]).length:0,frVw=()=>frOn()&&GSC==='a'&&FRS==='l',frNew=()=>frVw()?0:frRaw(),frDot=()=>frPend()+frNew(),
 frSt=i=>i===ACC.id?'yo':ACC.am[i]?'am':ACC.se[i]?'se':ACC.sr[i]?'sr':'ok',
 frD=t=>t?new Date(t).toLocaleDateString('es-ES'):'—',
 frB=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`,
@@ -88,6 +88,6 @@ finally{ACB=0}}
 /* Elegir o cambiar el nombre público */
 function frAsk(){frMd(`<b>${ACC&&ACC.n?'Cambiar nombre':'Elige tu nombre'}</b><p class=st>Es el nombre que verán los demás al buscarte. De 3 a 20 caracteres: letras, números, _ y -. Puedes cambiarlo cuando quieras.</p><input id=acn maxlength=20 value="${escH(ACC?ACC.n:'')}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frName()"><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frName()">Guardar</button></div>`)}
 async function frName(){const e=$('#acn'),m=$('#acer');if(!e)return;const r=await acSetName(e.value.trim());if(r){if(m)m.textContent=r;return}closeM();toast('Nombre guardado');if(frOn())render()}
-/* Mientras se está en el menú, cada 30 s se mira si hay solicitudes, amigos nuevos (el bolito) o amigos que te han eliminado; no repinta con un campo de texto enfocado */
-setInterval(()=>{if(!frOn()||document.hidden||FRL||!ACC||ACD!==key())return;const sg=()=>frPend()+'/'+frRaw()+'/'+Object.keys(ACC.am).length,n=sg();FRL=1;
+/* Con la cuenta cargada (en el menú o con una partida abierta), cada 30 s se mira si hay solicitudes, amigos nuevos (el bolito) o amigos que te han eliminado; solo repinta en el menú y no con un campo de texto enfocado (con partida abierta, `tick` actualiza el bolito del icono de perfil) */
+setInterval(()=>{if(!code||document.hidden||FRL||!ACC||ACD!==key())return;const sg=()=>frPend()+'/'+frRaw()+'/'+Object.keys(ACC.am).length,n=sg();FRL=1;
 acLoad().then(ok=>{FRL=0;if(ok&&sg()!==n&&frOn()&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()},()=>{FRL=0})},30000);

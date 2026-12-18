@@ -83,8 +83,8 @@ delete GIDX.g[id];if(GIDX.u===id)GIDX.u='';
 if(!await glSave()){await glIdx();render();toast('No se pudo borrar la partida');return}
 try{await fetch(`${DB}/colonias/${key()}/p/${id}.json`,{method:'DELETE'})}catch(e){}
 toast('Partida borrada: '+x.n);render()}finally{GLB=0}}
-/* Volver al menú: el botón de la cabecera abre la confirmación; toMenu guarda lo pendiente, suelta la sesión y muestra el menú */
-function glBack(){cfOpen({t:'Volver al menú',i:'¿Seguro que quieres volver al menú principal? Se guardará la partida antes de salir.',g:'Volver al menú',f:toMenu})}
+/* Volver al menú: el icono de perfil de la cabecera abre la confirmación; toMenu guarda lo pendiente, suelta la sesión y muestra el menú */
+function glBack(){cfOpen({t:'Salir de la partida',i:'Sales de la partida y vas al <b>menú principal de la cuenta</b>. Se guardará antes de salir.',g:'Ir al menú',f:toMenu})}
 const glWait=async()=>{while(SV)await new Promise(r=>setTimeout(r,200))};
 async function toMenu(){if(GLB)return;GLB=1;
 try{await glWait();if(S&&dirty){await save();await glWait();if(S&&dirty){toast('No se pudo guardar: sigues en la partida');return}}
