@@ -256,3 +256,6 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 #mso button.gib{width:40px;height:40px;padding:0;display:grid;place-items:center;background:var(--pn);color:#8fa3c8;border:1px solid var(--ln);border-radius:10px}#mso button.gib.rd{color:#ff8a8a}
 #mso textarea{margin:0}
 .msf{display:flex;align-items:center;justify-content:space-between;gap:10px}.msf .go{width:auto;padding:10px 22px}
+.glf{display:flex;flex-direction:column;gap:6px}.glf input{margin:0}
+.gfr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gfr::-webkit-scrollbar{display:none}
+.gfc{flex:none;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:16px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:12px;font-weight:600;white-space:nowrap}.gfc .gi{width:14px;height:14px;margin:0}.gfc.on{border-color:var(--sc);background:var(--bg);color:var(--tx)}
