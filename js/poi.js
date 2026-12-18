@@ -12,7 +12,7 @@ function poTick(now,f){let ch=false;S.po=S.po||[];
 if(!f){const n0=S.po.length;S.po=S.po.filter(p=>p.t>now||p.t+LVP.po.cd*36e5>now||S.mis.some(m=>m.to===p.id));if(S.po.length!==n0){poClean();ch=true}
 if(now<S.pn)return ch;S.pn=now+(LVP.po.pn[0]+Math.random()*LVP.po.pn[1])*1000}
 const g=fgGeo(),zs=Array.from(fgRv()).filter(i=>g.z[i]&&S.po.filter(p=>p.z===i).length<LVP.po.mx);if(!zs.length)return ch;
-const i=zs[Math.floor(Math.random()*zs.length)],z=g.z[i],id=S.pi++,r=rng(id*7919+5),v=z.po[Math.floor(r()*z.po.length)],t=.15+.4*r(),x=z.c[0]+t*(v[0]-z.c[0]),y=z.c[1]+t*(v[1]-z.c[1]),dist=Math.max(1,Math.round(Math.hypot(x,y)/MPR));
+const i=zs[Math.floor(Math.random()*zs.length)],z=g.z[i],id=S.pi++,r=rng(id*7919+5),v=z.po[Math.floor(r()*z.po.length)],t=.15+.4*r(),x=z.c[0]+t*(v[0]-z.c[0]),y=z.c[1]+t*(v[1]-z.c[1]),dist=Math.max(1,Math.round(Math.hypot(x-(S.hm?S.hm.x:0),y-(S.hm?S.hm.y:0))/MPR));
 S.po.push({id,z:i,k:PKS[Math.floor(Math.random()*PKS.length)],t:now,x:+x.toFixed(1),y:+y.toFixed(1),dist,rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+dist*.35))))});
 toast('Nueva señal detectada en '+z.name,null,'m');return true}
 /* Modo dios: convierte en puesto pirata el primer punto que no lo sea ni tenga una misión en camino (false si no hay ninguno) */
