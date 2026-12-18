@@ -227,6 +227,8 @@ html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
 .gsn .gi{width:20px;height:20px;margin:0}
 .card button.gso{width:auto;flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#26344f;color:var(--tx);font-size:13px}
 .gso .gi{margin:0}
+.gnm{display:block;font-size:17px;word-break:break-all}.gcd{display:block;font-size:11px;font-weight:400;color:var(--mu);word-break:break-all}
+.gca button.gib{width:36px;height:36px;flex:none}.gca .gib .gi{width:18px;height:18px}
 .gwp{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 16px}
 .gwp>b{font-size:17px}.gwp p{margin:0;max-width:300px}
 .glw{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px dashed #e8a86a;border-radius:12px;color:#e8a86a;font-size:12px;font-weight:700}.glw .gi{margin:0}
@@ -234,7 +236,6 @@ html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
 .gsn button{position:relative}
 .fdt{position:absolute;top:4px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
 .frt{margin:0 0 8px}.frt button{flex-direction:row;justify-content:center;gap:6px;padding:9px 4px}.frt .fdt{top:6px;left:auto;right:6px}
-.card.fro{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px}
 .card button.gib.on{border-color:var(--ok);color:var(--ok)}
 textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit;margin:10px 0 0;resize:none}
 .frh{display:flex;align-items:center;gap:12px;margin:10px 0}.frh b{display:block;word-break:break-all}.frh .st{display:block}

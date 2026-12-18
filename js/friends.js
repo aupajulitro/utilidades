@@ -41,9 +41,8 @@ function frBody(){return FRS==='b'?`<input id=frb placeholder="Buscar cuentas po
 function frView(){if(!ACC||ACD!==key()){
 if(FRE)return`<div class=gwp><b>No se pudo cargar</b><p class=st>Comprueba la conexión y que las reglas de Firebase permitan leer y escribir «cuentas» y «nombres».</p><button class=go style="width:auto;padding:10px 18px" onclick="frRetry()">Reintentar</button></div>`;
 frInit();return'<p class=st style="text-align:center">Cargando…</p>'}
-if(!ACC.n)return`<div class=gwp>${gly('friends',44)}<b>Elige el nombre de tu cuenta</b><p class=st>Es el nombre público con el que te encontrarán tus amigos. No es tu código, que sigue siendo secreto. Podrás cambiarlo cuando quieras.</p><button class=go style="width:auto;padding:10px 18px" onclick="frAsk()">Elegir nombre</button></div>`;
 if(frVw())frSee();const T=[['b','Añadir','plus'],['s','Solicitudes','errand'],['l','Amigos','friends']];
-return`<div class="card gca fro">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1"><div class=st>Tu nombre</div><b style="word-break:break-all">${escH(ACC.n)}</b></div>${frB('','edit','Cambiar nombre','frAsk()')}</div><div class="gsn frt">${T.map(t=>`<button type=button class="${t[0]===FRS?'on':''}" onclick="frSub('${t[0]}')">${gly(t[2],20)}${t[1]}${(t[0]==='s'?frPend():t[0]==='l'?frNew():0)?'<i class=fdt></i>':''}</button>`).join('')}</div><div>${frBody()}</div>`}
+return`<div class="gsn frt">${T.map(t=>`<button type=button class="${t[0]===FRS?'on':''}" onclick="frSub('${t[0]}')">${gly(t[2],20)}${t[1]}${(t[0]==='s'?frPend():t[0]==='l'?frNew():0)?'<i class=fdt></i>':''}</button>`).join('')}</div><div>${frBody()}</div>`}
 function frSub(k){FRS=k;FRC={};if(k!=='l')FRN={};render()}
 function frFil(v){FRQ=v;frRp()}
 /* Búsqueda por prefijo: se actualiza en sitio (sin render, para no perder el foco del campo) */
