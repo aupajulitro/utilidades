@@ -30,7 +30,7 @@ catch(z){err='No se pudo conectar con Firebase. Comprueba las reglas de la base 
 finally{GLB=0}
 if(ok)glEnter(c);else render()}
 /* Menú de la cuenta (lo pinta render cuando hay cuenta y no hay partida abierta): cuenta con su nombre público y Salir arriba (sin nombre, solo se ve la pantalla «Elige tu nombre»), secciones siempre visibles (GSS, estado GSC) y el contenido de la elegida; Partidas, Amigos (friends.js) y Mensajes (messages.js) están hechas; Logros es una pantalla «en construcción» (GSW) */
-const GSS=[['p','Partidas','planet','#8fa3c8'],['a','Amigos','friends'],['l','Logros','trophy'],['m','Mensajes','msg']],
+const GSS=[['p','Partidas','planet','#8fa3c8'],['a','Amigos','friends'],['m','Mensajes','msg'],['l','Logros','trophy']],
 GSW={l:['trophy','Logros','Aquí verás los logros de tu cuenta.']},
 GST={p:'Tus partidas',a:'Tus amigos',l:'Tus logros',m:'Tus mensajes'};
 function glSec(k){if(GSS.some(s=>s[0]===k)){GSC=k;if(k!=='a')FRN={};render();if(k==='a'||k==='m')frInit()}}
