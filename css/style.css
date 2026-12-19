@@ -265,5 +265,5 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .gfc{flex:none;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:16px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:12px;font-weight:600;white-space:nowrap}.gfc .gi{width:14px;height:14px;margin:0}.gfc.on{border-color:var(--sc);background:var(--bg);color:var(--tx)}
 /* Campos de búsqueda con ✕ (glIn de games.js): la ✕ solo se ve con texto */
 .inw{position:relative;margin:0 0 8px}.inw input{margin:0;padding-right:44px}
-.inx{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:var(--mu)}.inx .gi{width:14px;height:14px;margin:0}
-.inw input:placeholder-shown+.inx{display:none}
+.inw .inx{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:var(--mu)}.inw .inx .gi{width:14px;height:14px;margin:0}
+.inw input:placeholder-shown+.inx{display:none}.gd .inw{margin:10px 0}
