@@ -41,7 +41,7 @@ return l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`
 let GFQ='',GFS={},GFR={};
 const glFl=([,x])=>{const q=GFQ.trim().toLowerCase(),s=Object.keys(GFS).filter(k=>GFS[k]),r=Object.keys(GFR).filter(k=>GFR[k]);return(!q||x.n.toLowerCase().includes(q))&&(!s.length||s.includes(SDK.includes(x.s)?x.s:'std'))&&(!r.length||r.includes(x.a?'c':'s'))};
 function glFb(){const c=(g,k,n,ic,co,on)=>`<button type=button class="gfc${on?' on':''}" style="--sc:${co}" onclick="glFt('${g}','${k}',this)">${gly(ic,14,co)}${n}</button>`;
-return`<div class=glf><input id=glq placeholder="Buscar partida" maxlength=30 value="${escH(GFQ)}" oninput="glFil(this.value)" autocapitalize=off autocomplete=off><div class=gfr>${[['std','Estándar','planet','#8fa3c8'],...SDK.map(k=>[k,LVP.sd[k].n,LVP.sd[k].g,LVP.sd[k].c])].map(e=>c('s',e[0],e[1],e[2],e[3],GFS[e[0]])).join('')}${c('r','c','Rival IA','alien','#ff8a8a',GFR.c)}${c('r','s','Sin rival','user','#8fa3c8',GFR.s)}</div></div>`}
+return`<div class=glf><input id=glq placeholder="Filtrar partidas por nombre" maxlength=30 value="${escH(GFQ)}" oninput="glFil(this.value)" autocapitalize=off autocomplete=off><div class=gfr>${[['std','Estándar','planet','#8fa3c8'],...SDK.map(k=>[k,LVP.sd[k].n,LVP.sd[k].g,LVP.sd[k].c])].map(e=>c('s',e[0],e[1],e[2],e[3],GFS[e[0]])).join('')}${c('r','c','Rival IA','alien','#ff8a8a',GFR.c)}${c('r','s','Sin rival','user','#8fa3c8',GFR.s)}</div></div>`}
 function glFr(){const l=$('#gll');if(l)l.innerHTML=glList()}
 function glFil(v){GFQ=v;glFr()}
 function glFt(g,k,e){const o=g==='s'?GFS:GFR;o[k]=!o[k];e.classList.toggle('on',!!o[k]);glFr()}
