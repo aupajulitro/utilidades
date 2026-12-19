@@ -212,9 +212,12 @@ box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
 /* Menú de partidas: ventana de altura fija, partidas con scroll propio y botones siempre abajo */
 .gmw{height:calc(100vh - 24px - var(--sab));height:calc(100dvh - 24px - var(--sab));display:flex;flex-direction:column;gap:8px}
 html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
-.gmw .lg h1{font-size:20px;margin:0}.lgi.lgm{width:56px;margin:0 auto 4px;border-radius:14px}
+.lgi.lgm{width:56px;margin:0;border-radius:14px;flex:none}
+.gmh{display:flex;align-items:center;gap:10px}.gmh h1{flex:1;min-width:0;text-align:left;line-height:1.15}
 .gml{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.gml>p{margin:0}.gml .card.glr{padding:6px 8px;margin:0 0 6px}
+.gml>p{margin:0}.gml .card.glr{padding:6px 10px;margin:0 0 6px}
+/* Ritmo vertical del menú: bloques a 8 px, filas a 6 px, subtítulos a 10 px por encima y 6 por debajo, textos vacíos a 8 px */
+.gml p.st{margin:0 0 8px}.gml .gwp p.st{margin:0}.gml .gsh{margin:10px 0 6px}.gml .gsh:first-child{margin-top:0}
 .glt{display:flex;flex-wrap:wrap;gap:0 12px}.glt span{white-space:nowrap}.glt .gi{margin:0;vertical-align:-2px}
 .gnl{display:flex;align-items:baseline;gap:8px;min-width:0}.glf{flex:none;font-size:11px;font-weight:700}.glf.en{color:#6fcf97}.glf.fi{color:#e8a86a}
 .card.glr button.gib{width:36px;height:36px}.glr .gib .gi{width:18px;height:18px}.glr .gla{gap:6px}
@@ -225,7 +228,7 @@ html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
 .gsn button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:11px;font-weight:600;line-height:1.15}
 .gsn button.on{border-color:var(--ok);background:var(--bg);color:var(--tx)}
 .gsn .gi{width:20px;height:20px;margin:0}
-.card button.gso{width:auto;flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#26344f;color:var(--tx);font-size:13px}
+.gmh button.gso{width:auto;flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#26344f;color:var(--tx);border:0;border-radius:8px;font-size:13px}
 .gso .gi{margin:0}
 .gnm{display:block;font-size:17px;word-break:break-all}.gcd{display:block;font-size:11px;font-weight:400;color:var(--mu);word-break:break-all}
 .gca button.gib{width:36px;height:36px;flex:none}.gca .gib .gi{width:18px;height:18px}
@@ -257,6 +260,10 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 #mso button.gib{width:40px;height:40px;padding:0;display:grid;place-items:center;background:var(--pn);color:#8fa3c8;border:1px solid var(--ln);border-radius:10px}#mso button.gib.rd{color:#ff8a8a}
 #mso textarea{margin:0}
 .msf{display:flex;align-items:center;justify-content:space-between;gap:10px}.msf .go{width:auto;padding:10px 22px}
-.glf{display:flex;flex-direction:column;gap:6px}.glf input{margin:0}
+.gfb{display:flex;flex-direction:column;gap:8px}.gfb .inw{margin:0}
 .gfr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gfr::-webkit-scrollbar{display:none}
 .gfc{flex:none;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:16px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:12px;font-weight:600;white-space:nowrap}.gfc .gi{width:14px;height:14px;margin:0}.gfc.on{border-color:var(--sc);background:var(--bg);color:var(--tx)}
+/* Campos de búsqueda con ✕ (glIn de games.js): la ✕ solo se ve con texto */
+.inw{position:relative;margin:0 0 8px}.inw input{margin:0;padding-right:44px}
+.inx{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:var(--mu)}.inx .gi{width:14px;height:14px;margin:0}
+.inw input:placeholder-shown+.inx{display:none}
