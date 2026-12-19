@@ -24,6 +24,7 @@ const g=ix&&ix.g&&typeof ix.g==='object'?ix.g:{},ids=Object.keys(g).filter(k=>gl
 if(!ids.length)return{e:'No hay partidas con ese código. Revisa que esté bien escrito.'};
 mgMsg('Reclamando el código…',1);let q;
 try{q=await authFetch(mgM(o),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({u:AUT.uid,t:Date.now()})})}catch(x){return{e:AUNET}}
+if(q.status===401){try{const q2=await authFetch(mgM(o),{method:'PUT',body:JSON.stringify({u:AUT.uid,t:Date.now()})});if(q2.ok)q=q2}catch(x){}}
 if(q.status===412||q.status===401||q.status===403){let g,m=null;try{g=await authFetch(mgM(o));if(g.ok){const t=await g.text();m=t&&t!=='null'?JSON.parse(t):null}}catch(x){return{e:AUNET}}
 if(!g.ok){let d='';try{d=(await q.clone().text()).slice(0,120)}catch(z){}return{e:`La base ha rechazado el reclamo del código (error ${q.status}/${g.status}). Respuesta: ${d||'vacía'}. Token: ${mgTk()}.`}}if(!m)return{e:`No se pudo reclamar el código (error ${q.status}). Inténtalo de nuevo.`};if(m.u!==AUT.uid)return{e:'Ese código ya se migró a otra cuenta. Si es tuyo, entra con esa cuenta.'}}
 else if(!q.ok)return{e:'No se pudo reclamar el código. Inténtalo de nuevo.'};
