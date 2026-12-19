@@ -48,7 +48,7 @@ function glFr(){const l=$('#gll');if(l)l.innerHTML=glList()}
 function glFil(v){GFQ=v;glFr()}
 function glFt(g,k,e){const o=g==='s'?GFS:GFR;o[k]=!o[k];e.classList.toggle('on',!!o[k]);glFr()}
 /* Tarjeta de la cuenta: con nombre público, este va grande y sale el lápiz para cambiarlo (`frAsk`, friends.js); sin nombre, solo «Cuenta» (ni el correo ni el uid se muestran) (Salir está en la cabecera, `glMh`) */
-function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<b class=gnm>${escH(n)}</b>`:`<b>Cuenta</b>`}</div>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}</div></div>`}
+function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<b class=gnm>${escH(n)}</b>`:`<b>Cuenta</b>`}</div><button type=button class=gib aria-label="Cambiar contraseña" title="Cambiar contraseña" onclick="auPwOpen()">${gly('lock',18)}</button>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}</div></div>`}
 function glView(){const h=glMh();
 if(GAME&&!err)return glCg();
 const ld=ACC&&ACD===key(),nm=ld?ACC.n:'';
@@ -56,10 +56,10 @@ if(!nm&&!FRE){if(!ld)frInit();return`<div class=gmw>${h}${glAc('')}<div class=gm
 const p=GSC==='p',rs=p?Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t)[0]:0;
 return`<div class=gmw>${h}${glAc(nm)}<div class=gsn>${GSS.map(s=>`<button type=button class="${s[0]===GSC?'on':''}" onclick="glSec('${s[0]}')">${gly(s[2],20,s[3])}${s[1]}${(s[0]==='a'?frDotA():s[0]==='m'?msN():0)?'<i class=fdt></i>':''}</button>`).join('')}</div><p class=st style="margin:0">${GST[GSC]}</p>${p&&Object.keys(GIDX.g).length?glFb():''}<div class=gml${p?' id=gll':''}>${p?glList():GSC==='a'?frView():GSC==='m'?msView():glWip(GSC)}</div>${glEr()}${p?`<div class=gmb>${rs?`<button class=go onclick="glGo('${rs[0]}')">${gly('enter',18)}Reanudar partida</button>`:''}<button class=go${rs?' style="background:#26344f;color:var(--tx)"':''} onclick="glNew()">${gly('plus',18)}Crear partida</button></div>`:''}</div>`}
 /* Entrar en la cuenta con el uid de Firebase Auth (tras iniciar sesión y verificar el correo; `main.js` llama a `auBoot`, que pasa `auto` = 1 al recargar): muestra el menú de la cuenta y, con `auto` (recarga de la página) y última partida, la abre directamente; al iniciar sesión te quedas en la cuenta (ahí está «Reanudar partida») */
-async function glEnter(c,auto){c=(c||'').trim();if(!c||GLB)return;GLB=1;let go='';
+async function glEnter(c,auto,nm){c=(c||'').trim();if(!c||GLB)return;GLB=1;let go='';
 try{code=c;GAME='';GSC='p';GFQ='';GFS={};GFR={};GIDX=null;S=null;ET=null;dirty=false;err='';st='Cargando…';render();
 if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';LGM='e';render();return}
-st='';if(auto&&GIDX.u){go=GIDX.u;GAME=go}render();frInit()}finally{GLB=0}
+st='';if(auto&&GIDX.u){go=GIDX.u;GAME=go}render();frInit();if(!nm&&!go&&!Object.keys(GIDX.g).length)mgOpen()}finally{GLB=0}
 if(go)glGo(go)}
 /* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (la llama ai.js al caer tu último mundo) y glSync corrige el índice al abrir la partida si no coincide */
 async function glSync(){const f=S&&S.fin===1?1:0,g=GAME;if(!g||!GIDX||!GIDX.g[g]||(GIDX.g[g].f===1?1:0)===f)return;if(!await glIdx()||!GIDX.g[g])return;if(f)GIDX.g[g].f=1;else delete GIDX.g[g].f;await glSave()}

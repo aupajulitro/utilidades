@@ -1,4 +1,4 @@
-/* auth.js — Autenticación real (Firebase Authentication, email y contraseña, por REST): registro, acceso, correo de verificación, recuperar contraseña y token en cada petición a la base.
+/* auth.js — Autenticación real (Firebase Authentication, email y contraseña, por REST): registro, acceso, correo de verificación, recuperar contraseña, cambiar contraseña y token en cada petición a la base.
  * Lee: DB (storage.js), code, S, GAME, LGM, LGC, err. Escribe: localStorage je_auth (refresh token); Identity Toolkit (identitytoolkit.googleapis.com) y securetoken.googleapis.com. Variables de módulo: AUT (sesión: token, caducidad, uid, correo), AUB (arrancando con sesión guardada), AUR (ms del último correo de verificación), AUP (refresco en curso); nada en S.
  * NO debe: guardar la contraseña ni el token de acceso en ningún sitio, escribir el correo en Firebase, tocar S ni reglas de juego. Tras entrar, `code` vale el uid: así key(), gaU() y session.js no cambian. */
 const AUTH_KEY='PENDIENTE';/* a confirmar: Web API Key de Firebase (Configuración del proyecto → General); empieza por AIza */
@@ -62,6 +62,21 @@ t.style.color='#ff8a8a';if(!auMail(em)){t.textContent='Escribe un correo válido
 b.disabled=true;t.style.color='';t.textContent='Enviando…';const r=await auCall('sendOobCode',{requestType:'PASSWORD_RESET',email:em},auLoc);
 if(r.e&&r.c!=='EMAIL_NOT_FOUND'){t.style.color='#ff8a8a';t.textContent=r.e;b.disabled=false;return}
 t.style.color='#6fcf97';t.textContent='Si existe una cuenta con ese correo, te llegará un enlace en unos minutos. Revisa también el spam.'}
+/* Cambiar la contraseña (botón de la tarjeta de la cuenta): reautentica con la actual y luego cambia con el token fresco */
+function auPwOpen(){const m=$('#md');m.style.display='flex';
+m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Cambiar la contraseña</b><p class=st>Escribe tu contraseña actual y la nueva (8 caracteres o más).</p><input id=pw0 type=password placeholder="Contraseña actual" maxlength=100 autocomplete=current-password><input id=pw1 type=password placeholder="Contraseña nueva" maxlength=100 autocomplete=new-password style="margin-top:8px"><input id=pw2 type=password placeholder="Repite la contraseña nueva" maxlength=100 autocomplete=new-password style="margin-top:8px" onkeydown="if(event.key==='Enter')auPwSet()"><p class=st id=pwt style="min-height:16px;margin:8px 0 0"></p><div class=btr><button style="background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="background:#e8a86a" id=pwb onclick="auPwSet()">Cambiar</button></div></div>`}
+async function auPwSet(){const a=$('#pw0'),n=$('#pw1'),r=$('#pw2'),t=$('#pwt'),b=$('#pwb');if(!a||!n||!r||!t||!b||b.disabled)return;
+const m=(x,ok)=>{t.textContent=x;t.style.color=ok?'#6fcf97':'#ff8a8a'};
+if(!AUT.rt||!AUT.em)return m(AUSES);if(!a.value)return m('Escribe tu contraseña actual.');
+if(n.value.length<8)return m('La contraseña nueva debe tener 8 caracteres o más.');if(n.value===a.value)return m('La contraseña nueva debe ser distinta de la actual.');
+if(n.value!==r.value)return m('Las contraseñas nuevas no coinciden.');
+b.disabled=true;m('Comprobando…',1);
+const s=await auCall('signInWithPassword',{email:AUT.em,password:a.value,returnSecureToken:true});
+if(s.e){b.disabled=false;return m(['INVALID_PASSWORD','INVALID_LOGIN_CREDENTIALS'].includes(s.c)?'La contraseña actual no es correcta.':s.e)}
+if(!auSet(s.d.idToken,s.d.refreshToken,s.d.expiresIn,s.d.localId)){b.disabled=false;return m(AUSES)}
+const u=await auCall('update',{idToken:AUT.id,password:n.value,returnSecureToken:true});
+b.disabled=false;if(u.e)return m(u.e);
+auSet(u.d.idToken,u.d.refreshToken,u.d.expiresIn,u.d.localId);closeM();toast('Contraseña cambiada')}
 /* Arranque con sesión guardada (main.js): refresca el token y, si el correo está verificado, entra en la cuenta y abre la última partida */
 async function auBoot(){if(!AUB)return;const t=localStorage.getItem('je_auth');
 if(!t||!/^\S{20,2000}$/.test(t)){auOut();render();return}
