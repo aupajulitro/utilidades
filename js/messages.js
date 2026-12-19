@@ -21,16 +21,16 @@ function msRp(){const a=$('#msr'),b=$('#msv'),h=$('#msn');if(a)a.innerHTML=msRes
 function msRes(){if(!MSQ)return'';const l=Object.keys(ACC.am);msNm(l);const q=MSQ.toLowerCase(),r=l.map(i=>[i,frNmOf(i)]).filter(e=>e[1].toLowerCase().includes(q)).sort((a,b)=>a[1].localeCompare(b[1])).slice(0,8);
 if(!r.length)return'<p class=st>Ningún amigo coincide.</p>';
 return'<p class="st gsh">Resultados</p>'+r.map(([i,n])=>`<div class="card glr msrr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b></div><span class=st>${ACC.ch[i]?'Ya tenéis conversación':'Sin conversación todavía'}</span></div><div class=gla>${frB('','msg','Enviar mensaje',`msOpen('${i}')`)}</div></div></div>`).join('')}
-/* Conversaciones de tus amigos por último mensaje, con bolito si hay sin leer */
+/* Conversaciones de tus amigos por último mensaje, con la etiqueta «Mensaje nuevo» si hay sin leer */
 function msLst(){const l=Object.keys(ACC.ch).filter(i=>ACC.am[i]).sort((a,b)=>ACC.ch[b].t-ACC.ch[a].t);if(!l.length)return'<p class=st>Aún no tienes conversaciones. Busca a un amigo arriba para escribirle.</p>';msNm(l);
-return l.map(i=>`<div class="card glr" role=button style="cursor:pointer" onclick="msOpen('${i}')"><div class=row><div class=gln><div class=gnl><b>${escH(frNmOf(i))}</b>${ACC.ch[i].l?'<i class=fdt style="position:static;flex:none;align-self:center"></i>':''}</div><span class="st glt"><span>${msT(ACC.ch[i].t)}</span></span></div></div></div>`).join('')}
+return l.map(i=>`<div class="card glr" role=button style="cursor:pointer" onclick="msOpen('${i}')"><div class=row><div class=gln><div class=gnl><b>${escH(frNmOf(i))}</b>${ACC.ch[i].l?'<span class="glf en">Mensaje nuevo</span>':''}</div><span class="st glt"><span>${msT(ACC.ch[i].t)}</span></span></div></div></div>`).join('')}
 function msFil(v){MSQ=v.toLowerCase().replace(/[^a-z0-9_-]/g,'');msRp()}
 /* Contenido de la sección Mensajes (lo llama glView de games.js); sin la cuenta cargada, la pantalla de carga o de error de friends.js */
 function msView(){if(!ACC||ACD!==key())return frView();
 return`${glIn('msq','Buscar entre tus amigos',MSQ,'msFil','maxlength=20')}<div id=msr>${msRes()}</div><p class="st gsh">Conversaciones</p><div id=msv>${msLst()}</div>`}
 /* Chat a pantalla completa (capa #mso fuera de #md y de #app, bajo las modales) */
 function msOpen(i){if(!ACC||!acI(i)||!ACC.am[i]){toast('Solo puedes escribir a tus amigos');return}
-MSO=i;MSM=[];MSG='';MSE='';msNm([i]);
+frSeen(i);MSO=i;MSM=[];MSG='';MSE='';msNm([i]);
 let o=$('#mso');if(!o){o=document.createElement('div');o.id='mso';document.body.appendChild(o)}
 o.innerHTML=`<div class=msw><div class=msh><b id=msn>${escH(frNmOf(i))}</b><button type=button aria-label=Cerrar onclick="msClose()">✕</button></div><div id=msl class=msl><p class=st style="text-align:center">Cargando…</p></div><div id=msa class=msa></div><div id=mse class=mse style="display:none"></div><textarea id=msx maxlength=${MSC} rows=2 placeholder="Escribe un mensaje" oninput="msCn()"></textarea><div class=msf><span id=mscn class=st></span><button class=go id=mssb onclick="msSend()">Enviar</button></div></div>`;
 msCn();msLoad(1);clearInterval(MST);MST=setInterval(()=>{if(!document.hidden)msLoad(0)},10000)}
