@@ -205,8 +205,8 @@ box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -30px 50px #0005,0 6px 18px #0008}
 .lge{min-height:2.8em;margin:6px 0}
 .lgw .lgt{margin:6px 0 0}.lgt button{display:flex;align-items:center;justify-content:center;gap:8px}
 /* Selector de semilla de Crear partida */
-.sdg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.card button.sdb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-height:74px;padding:8px 2px 4px;background:#26344f;color:var(--tx);border:2px solid transparent;border-radius:10px;font-size:11px;font-weight:600;line-height:1.15}
+.sdg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.card button.sdb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-height:74px;padding:8px 1px 4px;background:#26344f;color:var(--tx);border:2px solid transparent;border-radius:10px;font-size:10.5px;font-weight:600;line-height:1.15}
 .card button.sdb.on{border-color:var(--sc);background:var(--bg)}
 .sdd{min-height:4.4em;margin:8px 0 0}
 /* Menú de partidas: ventana de altura fija, partidas con scroll propio y botones siempre abajo */
