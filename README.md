@@ -116,15 +116,47 @@ Cada archivo `.js` comienza con una cabecera estandarizada que define su contrat
 
 ---
 
-## Apéndice
+## GITHUB
  
-https://github.com/aupajulitro/utilidades (aupajulitro@gmail)
+https://github.com/aupajulitro/utilidades (login: aupajulitro@gmail)
 
-https://console.firebase.google.com/u/1/  (julio.gregorio.zgz@gmail.com)
+---
+
+## FIREBASE
+
+https://console.firebase.google.com/u/1/  (login: julio.gregorio.zgz@gmail.com)
+
 Key: 50918b9b21c889c4d0610e5adc9b81f979cd6aee6d4dfd0b923031d5eb45c972
 
-Apple (cnhprjhmvt@privaterelay.appleid.com) 
+### vieja ddbb (lista-compra-3e6a2   Número del proyecto 318630862271):  
+	
+	const firebaseConfig = {
+		apiKey: "AIzaSyCvuMySdCWkrXrqnShFH-GeKmskViXeK-U",
+		authDomain: "lista-compra-3e6a2.firebaseapp.com",
+		databaseURL: "https://lista-compra-3e6a2-default-rtdb.europe-west1.firebasedatabase.app",
+		projectId: "lista-compra-3e6a2",
+		storageBucket: "lista-compra-3e6a2.firebasestorage.app",
+		messagingSenderId: "318630862271",
+		appId: "1:318630862271:web:274daedb93fe6955ed150a"
+	};
+	
+### nueva ddbb (dominion-aebe6   Número del proyecto 462700497434): 
 
-Julio (julio.gregorio.zgz@gmail.com)  
+	const firebaseConfig = {
+		apiKey: "AIzaSyAimTsBnUKZuX8oy6kNjZYDk-UKKSCy60w",
+		authDomain: "dominion-aebe6.firebaseapp.com",
+		databaseURL: "https://dominion-aebe6-default-rtdb.europe-west1.firebasedatabase.app",
+		projectId: "dominion-aebe6",
+		storageBucket: "dominion-aebe6.firebasestorage.app",
+		messagingSenderId: "462700497434",
+		appId: "1:462700497434:web:53022c138facf257fd1fa3",
+		measurementId: "G-L4EHY86YET"
+	};
+	
+---
 
-Julitro (aupajulitro@gmail)
+## CUENTAS
+
+1. **Apple** (cnhprjhmvt@privaterelay.appleid.com) 
+2. **Julio** (julio.gregorio.zgz@gmail.com)  
+3. **Julitro** (aupajulitro@gmail)
