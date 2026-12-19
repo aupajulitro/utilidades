@@ -6,7 +6,7 @@
      recorre colonias × 5 pestañas (11 vistas con sus sub-pestañas) + modal de Objetivos y avisa de errores de JS, pestañas vacías y textos con undefined/NaN.
      También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis.
      Sin eval (CSP de index.html): ejecuta código en el iframe inyectando una etiqueta script en línea.
-     Lee/escribe: solo el iframe y localStorage (je_code/je_v/je_sp, que restaura al acabar). No entra en MODS.
+     Lee/escribe: solo el iframe y localStorage (je_auth/je_code/je_v/je_sp, que restaura al acabar). No entra en MODS.
      No debe: guardar en Firebase (red, save y sesión quedan anulados en el iframe). Requiere http(s), no file://. -->
 <style>
 body{font:14px/1.4 system-ui,sans-serif;background:#0b1220;color:#dbe4f3;max-width:780px;margin:20px auto;padding:0 12px}
@@ -22,7 +22,7 @@ code{background:#16213a;padding:1px 4px;border-radius:4px}
 <div id="sum"></div><div id="out"></div><div id="fr"></div>
 <script>
 const TABS=[["go('b')",'Colonia'],["go('i')",'Laboratorio'],["go('f')",'Astillero'],["go('m')",'Puerto · Colonización'],["go('r')",'Puerto · Saqueos'],["go('p');subGo('p','m')",'Puerto · Misiones'],["go('e');subGo('e','s')",'Imperio · Producciones'],["go('e');subGo('e','f')",'Imperio · Flota'],["go('e');subGo('e','h')",'Imperio · Eventos'],["go('k')",'Mercado'],["go('q')",'Imperio · Colas']];
-const LS=['je_code','je_v','je_sp'];let saved=null,txt='';
+const LS=['je_auth','je_code','je_v','je_sp'];let saved=null,txt='';
 const lsOut=()=>{if(saved)LS.forEach(k=>saved[k]==null?localStorage.removeItem(k):localStorage.setItem(k,saved[k]));saved=null};
 addEventListener('pagehide',lsOut);
 f.onchange=()=>{const r=new FileReader();r.onload=()=>{txt=r.result;go.disabled=false};r.readAsText(f.files[0])};
