@@ -6,6 +6,8 @@ const MGC=['s','c/s0','c/s1','c/s2','c/previa'],mgU=(k,p)=>`${DB}/colonias/${k}/
 const mgMsg=(t,ok)=>{const e=$('#mgt');if(e){e.textContent=t;e.style.color=ok?'#6fcf97':'#ff8a8a'}};
 /* GET de un nodo como texto ('' si no existe); lanza si falla la petición */
 async function mgGet(u){const r=await authFetch(u);if(!r.ok)throw new Error('mg');const t=await r.text();return t&&t!=='null'?t:''}
+/* Diagnóstico del token (sin uid ni correo): ¿verificado?, ¿su sub coincide con AUT.uid? */
+function mgTk(){try{const t=JSON.parse(atob(AUT.id.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return`verificado=${t.email_verified}, uid=${t.sub===AUT.uid?'ok':'distinto'}`}catch(x){return'ilegible'}}
 /* Modal sobre #md: se abre al entrar en una cuenta sin partidas (glEnter); «Empezar de cero» la cierra */
 function mgOpen(){const m=$('#md');if(m.style.display==='flex')return;m.style.display='flex';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>¿Tenías una cuenta antigua?</b><p class=st>Si jugabas con un código de cuenta, escríbelo y copiaremos sus partidas a esta cuenta. Lo antiguo no se borra.</p><input id=mgc maxlength=100 placeholder="Código de cuenta antiguo" value="${escH(localStorage.getItem('je_code')||'')}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')mgGo()"><p class=st id=mgt style="min-height:16px;margin:8px 0 0"></p><div class=btr><button id=mgz style="background:#26344f;color:var(--tx)" onclick="closeM()">Empezar de cero</button><button class=go style="background:#e8a86a" id=mgb onclick="mgGo()">Migrar</button></div></div>`}
@@ -23,7 +25,7 @@ if(!ids.length)return{e:'No hay partidas con ese código. Revisa que esté bien 
 mgMsg('Reclamando el código…',1);let q;
 try{q=await authFetch(mgM(o),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({u:AUT.uid,t:Date.now()})})}catch(x){return{e:AUNET}}
 if(q.status===412||q.status===401||q.status===403){let g,m=null;try{g=await authFetch(mgM(o));if(g.ok){const t=await g.text();m=t&&t!=='null'?JSON.parse(t):null}}catch(x){return{e:AUNET}}
-if(!g.ok)return{e:`La base ha rechazado el reclamo del código (error ${q.status}/${g.status}): o ya se migró a otra cuenta o las reglas de Firebase lo impiden.`};if(!m)return{e:`No se pudo reclamar el código (error ${q.status}). Inténtalo de nuevo.`};if(m.u!==AUT.uid)return{e:'Ese código ya se migró a otra cuenta. Si es tuyo, entra con esa cuenta.'}}
+if(!g.ok){let d='';try{d=(await q.clone().text()).slice(0,120)}catch(z){}return{e:`La base ha rechazado el reclamo del código (error ${q.status}/${g.status}). Respuesta: ${d||'vacía'}. Token: ${mgTk()}.`}}if(!m)return{e:`No se pudo reclamar el código (error ${q.status}). Inténtalo de nuevo.`};if(m.u!==AUT.uid)return{e:'Ese código ya se migró a otra cuenta. Si es tuyo, entra con esa cuenta.'}}
 else if(!q.ok)return{e:'No se pudo reclamar el código. Inténtalo de nuevo.'};
 const nw={};let i=0;
 for(const id of ids){mgMsg(`Copiando partida ${++i} de ${ids.length}…`,1);let ok=0;
