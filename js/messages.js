@@ -12,7 +12,7 @@ msClean=s=>(s||'').replace(/[<>"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,MSC
 function msP(d,p){d=san(d);const r=[];if(d&&typeof d==='object')for(const k in d){const x=d[k];if(/^m\d{13}[a-z0-9]{2}$/.test(k)&&x&&typeof x.x==='string'&&p.includes(x.a))r.push({k,a:x.a,x:x.x.slice(0,MSC),t:Math.max(0,+x.t||0),e:x.e===1})}
 return r.sort((a,b)=>a.k<b.k?-1:1)}
 /* Mensajes del chat con la cuenta `i`; null si no se pudo leer */
-async function msGet(i){try{const r=await fetch(`${DB}/chats/${msPr(i)}/m.json`);return r.ok?msP(await r.json(),[ACC.id,i]):null}catch(e){return null}}
+async function msGet(i){try{const r=await authFetch(`${DB}/chats/${msPr(i)}/m.json`);return r.ok?msP(await r.json(),[ACC.id,i]):null}catch(e){return null}}
 /* Nombres de amigos: se leen una vez (caché FRC de friends.js) y se repinta lo abierto */
 function msNm(ids){const m=ids.filter(i=>!FRC[i]);if(!m.length)return;m.forEach(i=>FRC[i]={n:'…'});
 Promise.all(m.map(async i=>{const p=await acGet(i);FRC[i]={n:p?p.n||'(sin nombre)':'?'}})).then(msRp)}

@@ -3,7 +3,7 @@
  * NO debe: contener reglas de juego. Campos nuevos de S: valor por defecto en norm/prep, nunca renombrar.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 
-const DB='https://lista-compra-3e6a2-default-rtdb.europe-west1.firebasedatabase.app';
+const DB='https://dominion-aebe6-default-rtdb.europe-west1.firebasedatabase.app';
 /* Seguridad de datos externos: todo lo que llega de Firebase o de un archivo pasa por san() (al principio de prep) y okS() antes de usarse */
 let SAN=0;
 const escH=s=>String(s).replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');

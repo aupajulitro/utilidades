@@ -1,8 +1,8 @@
 /* migrate.js — Migración de una cuenta antigua (por código) a la cuenta actual de Firebase Auth: copia sus partidas, copias e identidad pública.
- * Lee: AUT (uid), GIDX, DB, key, san, glOk, SDK, acI; localStorage je_code (legado: lo propone y lo borra al migrar ese código). Escribe: Firebase migrados/<código> (reclamo, una sola vez) y colonias/<uid>/{cu,i,p/<id>/s,p/<id>/c/*} copiando de colonias/<código>. Variable de módulo: MGB (migrando); nada en S.
- * NO debe: tocar S, borrar ni modificar el nodo antiguo, copiar la sesión (x), escribir el código antiguo fuera de migrados, usar fetch directo (todo por authFetch). */
+ * Lee: AUT (uid), GIDX, DB, key, san, glOk, SDK, acI; localStorage je_code (legado: lo propone y lo borra al migrar ese código). Escribe: Firebase migrados/<código> (reclamo, una sola vez), propietarios/<id> {u,c} (si copia la identidad: el código antiguo es la prueba que piden las reglas; sin lectura pública) y colonias/<uid>/{cu,i,p/<id>/s,p/<id>/c/*} copiando de colonias/<código>. Variable de módulo: MGB (migrando); nada en S.
+ * NO debe: tocar S, borrar ni modificar el nodo antiguo, copiar la sesión (x), escribir el código antiguo fuera de migrados y propietarios, usar fetch directo (todo por authFetch). */
 let MGB=0;
-const MGC=['s','c/s0','c/s1','c/s2','c/previa'],mgU=(k,p)=>`${DB}/colonias/${k}/${p}.json`,mgM=k=>`${DB}/migrados/${k}.json`;
+const MGC=['s','c/s0','c/s1','c/s2','c/previa'],mgU=(k,p)=>`${DB}/colonias/${k}/${p}.json`,mgM=k=>`${DB}/migrados/${k}.json`,mgP=i=>`${DB}/propietarios/${i}.json`;
 const mgMsg=(t,ok)=>{const e=$('#mgt');if(e){e.textContent=t;e.style.color=ok?'#6fcf97':'#ff8a8a'}};
 /* GET de un nodo como texto ('' si no existe); lanza si falla la petición */
 async function mgGet(u){const r=await authFetch(u);if(!r.ok)throw new Error('mg');const t=await r.text();return t&&t!=='null'?t:''}
@@ -22,7 +22,8 @@ const g=ix&&ix.g&&typeof ix.g==='object'?ix.g:{},ids=Object.keys(g).filter(k=>gl
 if(!ids.length)return{e:'No hay partidas con ese código. Revisa que esté bien escrito.'};
 mgMsg('Reclamando el código…',1);let q;
 try{q=await authFetch(mgM(o),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({u:AUT.uid,t:Date.now()})})}catch(x){return{e:AUNET}}
-if(q.status===412){let m;try{m=JSON.parse(await mgGet(mgM(o))||'null')}catch(x){return{e:AUNET}}if(!m||m.u!==AUT.uid)return{e:'Ese código ya se migró a otra cuenta. Si es tuyo, entra con esa cuenta.'}}
+if(q.status===412||q.status===401||q.status===403){let g,m=null;try{g=await authFetch(mgM(o));if(g.ok){const t=await g.text();m=t&&t!=='null'?JSON.parse(t):null}}catch(x){return{e:AUNET}}
+if(g.ok&&!m)return{e:'No se pudo reclamar el código. Inténtalo de nuevo.'};if(!g.ok||m.u!==AUT.uid)return{e:'Ese código ya se migró a otra cuenta. Si es tuyo, entra con esa cuenta.'}}
 else if(!q.ok)return{e:'No se pudo reclamar el código. Inténtalo de nuevo.'};
 const nw={};let i=0;
 for(const id of ids){mgMsg(`Copiando partida ${++i} de ${ids.length}…`,1);let ok=0;
@@ -33,6 +34,9 @@ if(!w.ok)return{e:'No se pudo copiar una partida. Vuelve a intentarlo.'};if(x===
 if(ok){const s=g[id],e={n:s.n.slice(0,30),t:Math.max(0,+s.t||0)};if(SDK.includes(s.s))e.s=s.s;if(s.a===1)e.a=1;if(s.f===1)e.f=1;nw[id]=e}}
 const n=Object.keys(nw).length;if(!n)return{e:'Las partidas de ese código están vacías.'};
 let cu=0;mgMsg('Copiando la identidad…',1);
-try{const a=await mgGet(mgU(o,'cu')),b=a?JSON.parse(a):null;if(b&&acI(b.id)){const w=await authFetch(mgU(d,'cu'),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({id:b.id})});if(w.status===412)cu=1;else if(!w.ok)return{e:'No se pudo copiar la identidad. Vuelve a intentarlo.'}}}catch(x){return{e:AUNET}}
+try{const a=await mgGet(mgU(o,'cu')),b=a?JSON.parse(a):null;if(b&&acI(b.id)){const t=await mgGet(mgU(d,'cu')),oc=t?JSON.parse(t):null;
+if(oc&&acI(oc.id)&&oc.id!==b.id)cu=1;
+else{const pw=await authFetch(mgP(b.id),{method:'PUT',body:JSON.stringify({u:AUT.uid,c:decodeURIComponent(o)})});if(!pw.ok)return{e:'No se pudo copiar la identidad. Vuelve a intentarlo.'};
+if(!oc){const w=await authFetch(mgU(d,'cu'),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({id:b.id})});if(w.status===412)cu=1;else if(!w.ok)return{e:'No se pudo copiar la identidad. Vuelve a intentarlo.'}}}}}catch(x){return{e:AUNET}}
 let w;try{w=await authFetch(mgU(d,'i'),{method:'PUT',body:JSON.stringify({u:'',g:nw})})}catch(x){return{e:AUNET}}
 return w.ok?{n,cu}:{e:'No se pudo guardar la lista de partidas. Vuelve a intentarlo.'}}
