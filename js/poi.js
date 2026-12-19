@@ -4,13 +4,14 @@
 const PKS=['ano','rui','res','aba'],PN={ano:'Anomalía',rui:'Ruinas',res:'Restos de batalla',aba:'Puesto abandonado'};
 const PD={ano:'Los instrumentos captan una señal que no encaja con nada conocido.',rui:'Estructuras rotas asoman entre el polvo. Alguien vivió aquí hace mucho.',res:'Cascos partidos y chatarra a la deriva: los restos de una batalla antigua.',aba:'Una instalación sin luces ni respuesta por radio. Parece vacía.',pir:'Naves sin bandera han hecho de este lugar su guarida y defienden su botín.'};
 /* Punto como «planeta» para U: si ya no existe (caducó o se resolvió) devuelve un marcador inofensivo, por si el historial lo menciona */
+function poCd(){return LVP.po.cd*36e5*sdV('et',1)}
 function poU(id){const p=(S.po||[]).find(x=>x.id===id),g=p?null:S.mis.find(m=>m.to===id&&m.rs&&m.rs.d);if(g)return{id,name:g.rs.nm,dist:g.rs.d,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1};return p?{id,name:(p.pir?'Puesto pirata':PN[p.k])+' '+(id-2999),dist:p.dist,rich:p.rich,dp:p.pir?LVP.po.dp:0,po:1,k:p.k,pir:p.pir?1:0,z:p.z,t:p.t}:{id,name:'Lugar de interés',dist:1,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1}}
 const poXY=id=>{const p=S.po.find(x=>x.id===id),g=p?null:S.mis.find(m=>m.to===id&&m.rs&&m.rs.d);return p?[p.x,p.y]:g?[g.rs.x,g.rs.y]:undefined};
 function poClean(){for(const k in S.rl){const i=+k.slice(1);if(i>=3000&&!S.po.some(p=>p.id===i))delete S.rl[k]}}
 /* Cada llamada de advance (con `f`, desde el modo dios, crea uno ya sin mirar S.pn ni las caducidades y sin tocar S.pn; sigue respetando el máximo por zona y devuelve false si no cabe): caducan los que nadie ha tocado (no los que tienen una misión en camino) y, cuando toca, aparece uno nuevo en una zona descubierta con hueco; con una ausencia larga solo sale uno */
 function poTick(now,f){let ch=false;S.po=S.po||[];
-if(!f){const n0=S.po.length;S.po=S.po.filter(p=>p.t>now||p.t+LVP.po.cd*36e5>now||S.mis.some(m=>m.to===p.id));if(S.po.length!==n0){poClean();ch=true}
-if(now<S.pn)return ch;S.pn=now+(LVP.po.pn[0]+Math.random()*LVP.po.pn[1])*1000}
+if(!f){const n0=S.po.length;S.po=S.po.filter(p=>p.t>now||p.t+poCd()>now||S.mis.some(m=>m.to===p.id));if(S.po.length!==n0){poClean();ch=true}
+if(now<S.pn)return ch;S.pn=now+(LVP.po.pn[0]+Math.random()*LVP.po.pn[1])*1000*sdV('et',1)}
 const g=fgGeo(),zs=Array.from(fgRv()).filter(i=>g.z[i]&&S.po.filter(p=>p.z===i).length<LVP.po.mx);if(!zs.length)return ch;
 const i=zs[Math.floor(Math.random()*zs.length)],z=g.z[i],id=S.pi++,r=rng(id*7919+5),v=z.po[Math.floor(r()*z.po.length)],t=.15+.4*r(),x=z.c[0]+t*(v[0]-z.c[0]),y=z.c[1]+t*(v[1]-z.c[1]),dist=Math.max(1,Math.round(Math.hypot(x-(S.hm?S.hm.x:0),y-(S.hm?S.hm.y:0))/MPR));
 S.po.push({id,z:i,k:PKS[Math.floor(Math.random()*PKS.length)],t:now,x:+x.toFixed(1),y:+y.toFixed(1),dist,rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+dist*.35))))});
@@ -52,7 +53,7 @@ return bm&&'xcr'.includes(bm.k)&&!rcOff(bm)?['red','']:['off',bm?'Ya está de vu
 function poTap(k,id){const[s,w]=poAct(id,k),bm=poM(id),u=poU(id);
 if(s==='ok'){u.pir?openRaid(id):exOpen(id);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}toast(w)}
-function poLn(u){const bm=poM(u.id);return bm?`${{x:'Explorando',r:'Atacando',b:'Volviendo'}[bm.k]||'En misión'} · <span data-end="${bm.end}"></span>`:`Desaparece en <span data-end="${u.t+LVP.po.cd*36e5}"></span>`}
+function poLn(u){const bm=poM(u.id);return bm?`${{x:'Explorando',r:'Atacando',b:'Volviendo'}[bm.k]||'En misión'} · <span data-end="${bm.end}"></span>`:`Desaparece en <span data-end="${u.t+poCd()}"></span>`}
 function poCard(u,mp){const id=u.id,bm=poM(id),kk=u.pir?'pir':u.k,inn=evInn(kk),sq=(k,ic,lb)=>rbSq(ic,poAct(id,k)[0],k,id,lb,'poTap',u.pir),zn=fgGeo().z[u.z],zr=zn?ztR(u.z):null;
 return`<div class=card style="border-color:${PIK[kk][1]}"><div class=pl style="min-height:60px"><span class=qi>${bm&&'xr'.includes(bm.k)?prg(inn,bm.end,mpDur(bm)):inn}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${u.name}</b><div class=st>Distancia ${u.dist}</div></div><div style="flex:none;text-align:right"><div class=st style="white-space:nowrap;font-size:11px">${u.pir?'Defensa':'Dificultad'} <b style="font-size:12px">${u.pir?rdDef(u):exDf(id)+'/5'}</b></div></div></div>
 <div class=st style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zn?zn.name+(zr?ztTk(zr):''):'Zona desconocida'}</div>
