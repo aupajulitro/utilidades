@@ -1,6 +1,6 @@
-/* account.js — Entidad «cuenta»: la identidad pública de quien juega, distinta del código (que es la llave y no se comparte). Aquí crecerán logros, hitos y lo social.
- * Lee/escribe: Firebase colonias/<key>/cu {id} (enlace código → id; se crea con if-match null_etag), cuentas/<id> {n,t,am,sr,se,ns,ch} (perfil público: nombre, creación, amigos, solicitudes recibidas y enviadas, amigos nuevos sin ver, chats {idAmigo:{t,l?}} con el ms del último mensaje y si hay sin leer; los escribe messages.js) y nombres/<minúsculas> {i,n} (nombre único; con if-match null_etag). Variables de módulo: ACC (cuenta cargada {id,n,t,am,sr,se,ns,ch}; id vacío = aún sin identidad), ACD (clave de la cuenta que la cargó), ACB (escritura en curso); nada en S ni localStorage.
- * NO debe: tocar S, guardar la partida, definir reglas de juego ni escribir el código en cuentas o nombres. */
+/* account.js — Entidad «cuenta»: la identidad pública de quien juega, distinta del uid de Firebase Auth y del correo (que nunca se escriben en cuentas ni nombres). Aquí crecerán logros, hitos y lo social.
+ * Lee/escribe: Firebase colonias/<uid>/cu {id} (enlace uid → id; se crea con if-match null_etag), cuentas/<id> {n,t,am,sr,se,ns,ch} (perfil público: nombre, creación, amigos, solicitudes recibidas (con v = 1 si ya la abriste) y enviadas, amigos nuevos sin ver, chats {idAmigo:{t,l?}} con el ms del último mensaje y si hay sin leer; los escribe messages.js) y nombres/<minúsculas> {i,n} (nombre único; con if-match null_etag). Variables de módulo: ACC (cuenta cargada {id,n,t,am,sr,se,ns,ch}; id vacío = aún sin identidad), ACD (clave de la cuenta que la cargó), ACB (escritura en curso); nada en S ni localStorage.
+ * NO debe: tocar S, guardar la partida, definir reglas de juego ni escribir el uid ni el correo en cuentas o nombres. */
 let ACC=null,ACD='',ACB=0;
 const acOk=n=>/^[A-Za-z0-9_-]{3,20}$/.test(n),acI=i=>/^c[a-z0-9]{9}$/.test(i),acK=n=>n.toLowerCase(),
 acU=i=>`${DB}/cuentas/${i}.json`,acL=()=>`${DB}/colonias/${key()}/cu.json`,acNU=n=>`${DB}/nombres/${acK(n)}.json`,
@@ -11,25 +11,25 @@ for(const k in d.am)if(acI(k))o.am[k]=Math.max(1,+d.am[k]||1);
 for(const k in d.se)if(acI(k))o.se[k]=Math.max(1,+d.se[k]||1);
 for(const k in d.ns)if(acI(k))o.ns[k]=Math.max(1,+d.ns[k]||1);
 for(const k in d.ch){const x=d.ch[k];if(acI(k)&&x&&typeof x==='object'){o.ch[k]={t:Math.max(0,+x.t||0)};if(+x.l===1)o.ch[k].l=1}}
-for(const k in d.sr){const x=d.sr[k];if(acI(k)&&x&&typeof x==='object')o.sr[k]={x:typeof x.x==='string'?x.x.slice(0,140):'',t:Math.max(0,+x.t||0)}}
+for(const k in d.sr){const x=d.sr[k];if(acI(k)&&x&&typeof x==='object'&&+x.t>0){o.sr[k]={x:typeof x.x==='string'?x.x.slice(0,140):'',t:Math.max(0,+x.t||0)};if(+x.v===1)o.sr[k].v=1}}
 return o}
 /* Perfil de la cuenta `i`; null si no se pudo leer (una cuenta que no existe da n vacío) */
-async function acGet(i){try{const r=await fetch(acU(i));return r.ok?acP(await r.json()):null}catch(e){return null}}
-/* Carga la cuenta de este código en ACC; false si falla */
+async function acGet(i){try{const r=await authFetch(acU(i));return r.ok?acP(await r.json()):null}catch(e){return null}}
+/* Carga en ACC la cuenta de este uid; false si falla */
 async function acLoad(){const c=key();
-try{const r=await fetch(acL());if(!r.ok)return false;const l=san(await r.json());let a={id:'',n:'',t:0,am:{},sr:{},se:{},ns:{},ch:{}};
+try{const r=await authFetch(acL());if(!r.ok)return false;const l=san(await r.json());let a={id:'',n:'',t:0,am:{},sr:{},se:{},ns:{},ch:{}};
 if(l&&acI(l.id)){const p=await acGet(l.id);if(!p)return false;a={id:l.id,...p}}
 if(key()!==c)return false;ACC=a;ACD=c;return true}catch(e){return false}}
 /* Escritura atómica en varias rutas a la vez (PATCH sobre la raíz); un valor null borra */
-async function acPatch(o){try{return(await fetch(`${DB}/.json`,{method:'PATCH',body:JSON.stringify(o)})).ok}catch(e){return false}}
+async function acPatch(o){try{return(await authFetch(`${DB}/.json`,{method:'PATCH',body:JSON.stringify(o)})).ok}catch(e){return false}}
 /* Elegir o cambiar el nombre público: devuelve '' si va bien o el texto del error. La primera vez crea además la identidad (id). Si se corta entre medias puede quedar un nombre reservado a esta cuenta, que se recupera al reintentarlo */
 async function acSetName(n){if(ACB)return'Espera un momento…';if(!ACC)return'La cuenta no está cargada';if(!acOk(n))return'Usa de 3 a 20 caracteres: letras, números, _ y -';
 ACB=1;
-try{if(!ACC.id){const id=acNew(),r=await fetch(acL(),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({id})});
+try{if(!ACC.id){const id=acNew(),r=await authFetch(acL(),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({id})});
 if(r.ok)ACC.id=id;else if(r.status===412){await acLoad();if(!ACC||!ACC.id)return'No se pudo crear la cuenta'}else return'No se pudo crear la cuenta'}
 const k=acK(n),o=ACC.n?acK(ACC.n):'',t=ACC.t||Date.now();
-if(k!==o){const q=await fetch(acNU(n),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({i:ACC.id,n})});
-if(!q.ok){if(q.status!==412)return'No se pudo guardar el nombre';const v=await fetch(acNU(n)),x=v.ok?san(await v.json()):null;if(!x||x.i!==ACC.id)return'Ese nombre ya está en uso'}}
+if(k!==o){const q=await authFetch(acNU(n),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({i:ACC.id,n})});
+if(!q.ok){if(q.status!==412)return'No se pudo guardar el nombre';const v=await authFetch(acNU(n)),x=v.ok?san(await v.json()):null;if(!x||x.i!==ACC.id)return'Ese nombre ya está en uso'}}
 const u={[`nombres/${k}`]:{i:ACC.id,n},[`cuentas/${ACC.id}/n`]:n,[`cuentas/${ACC.id}/t`]:t};if(o&&o!==k)u[`nombres/${o}`]=null;
 if(!await acPatch(u))return'No se pudo guardar el nombre';
 ACC.n=n;ACC.t=t;ACD=key();return''}

@@ -1,9 +1,9 @@
-/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (ver, aceptar, rechazar), lista de amigos con filtro, detalle y eliminar amigo (con confirmación; desaparece para los dos); el botón de mensaje abre el chat de messages.js.
- * Lee/escribe: Firebase cuentas/<id>/{am,sr,se,ns} con PATCH multi-ruta atómico (`acPatch` de account.js) y nombres (búsqueda por prefijo con orderBy="$key"). Variables de módulo: FRN (amigos nuevos que se marcan en la lista mientras se está en ella), FRS (sub-sección: b añadir, s solicitudes, l amigos), FRQ (filtro de la lista), FRB (búsqueda), FRR (resultados: null sin resultado, false si falló), FRC (caché de nombres ajenos), FRT/FRG (espera y número de la búsqueda), FRL (cargando), FRE (error de carga); nada en S ni localStorage.
+/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (con filtro por nombre; la etiqueta «Nueva» y el bolito se quitan al abrir la solicitud, `sr[..].v`; ver, aceptar, rechazar), cancelar las enviadas (desde los resultados de Añadir), lista de amigos con filtro, detalle y eliminar amigo (con confirmación; desaparece para los dos); el botón de mensaje abre el chat de messages.js.
+ * Lee/escribe: Firebase cuentas/<id>/{am,sr,se,ns} con PATCH multi-ruta atómico (`acPatch` de account.js) y nombres (búsqueda por prefijo con orderBy="$key"). Variables de módulo: FRS (sub-sección: b añadir, s solicitudes, l amigos), FRQ (filtro de la lista), FRX (filtro de solicitudes), FRB (búsqueda), FRR (resultados: null sin resultado, false si falló), FRC (caché de nombres ajenos), FRT/FRG (espera y número de la búsqueda), FRL (cargando), FRE (error de carga); nada en S ni localStorage.
  * NO debe: tocar S, la partida ni localStorage, escribir fuera de cuentas y nombres ni definir reglas de juego. */
-let FRN={},FRS='b',FRQ='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0;
-const frOn=()=>!S&&!GAME&&!!code&&!!GIDX,frPend=()=>ACC&&ACD===key()?Object.keys(ACC.sr).length:0,
-frRaw=()=>ACC&&ACD===key()?Object.keys(ACC.ns).filter(i=>ACC.am[i]).length:0,frVw=()=>frOn()&&GSC==='a'&&FRS==='l',frNew=()=>frVw()?0:frRaw(),frDotA=()=>frPend()+frNew(),frDot=()=>frDotA()+msN(),
+let FRS='b',FRQ='',FRX='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0;
+const frOn=()=>!S&&!GAME&&!!code&&!!GIDX,frPend=()=>ACC&&ACD===key()?Object.values(ACC.sr).filter(q=>!q.v).length:0,
+frRaw=()=>ACC&&ACD===key()?Object.keys(ACC.ns).filter(i=>ACC.am[i]).length:0,frDotA=()=>frPend()+frRaw(),frDot=()=>frDotA()+msN(),
 frSt=i=>i===ACC.id?'yo':ACC.am[i]?'am':ACC.se[i]?'se':ACC.sr[i]?'sr':'ok',
 frD=t=>t?new Date(t).toLocaleDateString('es-ES'):'—',
 frB=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`,
@@ -12,59 +12,61 @@ frNmOf=i=>(FRC[i]||{n:'…'}).n,
 frHd=p=>`<div class=frh>${gly('user',40,'#8fa3c8')}<div style="min-width:0"><b>${escH(p.n)}</b><span class=st>Cuenta creada el ${frD(p.t)} · ${Object.keys(p.am).length} ${Object.keys(p.am).length===1?'amigo':'amigos'}</span></div></div>`;
 /* Carga de la cuenta al entrar en el menú o en Amigos; reinicia lo de sesión si cambió de cuenta */
 async function frInit(){if(FRL)return;FRL=1;FRE=0;
-try{if(ACC&&ACD!==key()){ACC=null;ACD='';FRR=null;FRB='';FRQ='';FRS='b';FRN={}}FRC={};FRE=!await acLoad()}catch(e){FRE=1}finally{FRL=0}
+try{if(ACC&&ACD!==key()){ACC=null;ACD='';FRR=null;FRB='';FRQ='';FRX='';FRS='b'}FRC={};FRE=!await acLoad()}catch(e){FRE=1}finally{FRL=0}
 if(frOn())render()}
-/* Al ver la lista de amigos, los aceptados que aún no habías visto se marcan en FRN (solo en sesión) y se borran de Firebase (ns) */
-function frSee(){const k=Object.keys(ACC.ns);if(!k.length)return;k.forEach(i=>{if(ACC.am[i])FRN[i]=1});const o={};k.forEach(i=>o[`cuentas/${ACC.id}/ns/${i}`]=null);ACC.ns={};acPatch(o)}
+/* Un amigo recién aceptado (ns) mantiene su etiqueta «Nuevo» y su parte del bolito hasta que abres su ficha o le escribes: se borra de Firebase y de ACC y se repinta */
+function frSeen(i){if(!ACC||!ACC.ns[i])return;delete ACC.ns[i];acPatch({[`cuentas/${ACC.id}/ns/${i}`]:null});if(frOn())render()}
 function frRetry(){FRE=0;render()}
 /* Nombres de otras cuentas: se leen una vez y se repinta lo abierto */
 function frNm(ids){const m=ids.filter(i=>!FRC[i]);if(!m.length)return;m.forEach(i=>FRC[i]={n:'…'});
 Promise.all(m.map(async i=>{const p=await acGet(i);FRC[i]={n:p?p.n||'(sin nombre)':'?'}})).then(frRp)}
 function frRp(){const a=$('#frr'),b=$('#frl'),c=$('#frv');if(a)a.innerHTML=frRes();if(b)b.innerHTML=frLst();if(c)c.innerHTML=frSol()}
-function frRes(){if(!FRB)return'<p class=st>Escribe parte de un nombre para buscar cuentas.</p>';
+function frRes(){if(!FRB)return'';
 if(FRR===false)return'<p class=st style="color:#ff8a8a">No se pudo buscar. Comprueba la conexión y las reglas de Firebase.</p>';
 if(FRR===null)return'<p class=st>Buscando…</p>';
 if(!FRR.length)return'<p class=st>Ninguna cuenta empieza por ese nombre.</p>';
-return FRR.map(x=>{const s=frSt(x.i),T={yo:['user','Tú',''],am:['friends','Amigo','#5be3b0'],se:['clock','Solicitud enviada','#f2c94c'],sr:['clock','Te ha enviado una solicitud','#f2c94c']}[s],
-b=s==='ok'?frB('ok','plus','Enviar solicitud',`frInv('${x.i}')`):s==='am'?frB('','user','Detalle',`frDet('${x.i}')`):s==='sr'?frB('ok','user','Ver solicitud',`frReq('${x.i}')`):'';
-return`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b></div>${T?`<span class="st glt"><span style="color:${T[2]||'var(--mu)'}">${gly(T[0],12)} ${T[1]}</span></span>`:''}</div><div class=gla>${b}</div></div></div>`}).join('')}
+return'<p class="st gsh">Resultados</p>'+FRR.map(x=>{const s=frSt(x.i),T={yo:['user','Tú',''],am:['friends','Amigo','#5be3b0'],se:['clock','Solicitud enviada','#f2c94c'],sr:['clock','Te ha enviado una solicitud','#f2c94c']}[s],
+b=s==='ok'?frB('ok','plus','Enviar solicitud',`frInv('${x.i}')`):s==='se'?frB('rd','close','Cancelar solicitud',`frCanAsk('${x.i}')`):s==='am'?frB('','user','Detalle',`frDet('${x.i}')`):s==='sr'?frB('ok','user','Ver solicitud',`frReq('${x.i}')`):'';
+return`<div class="card glr msrr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b></div>${T?`<span class="st glt"><span style="color:${T[2]||'var(--mu)'}">${gly(T[0],12)} ${T[1]}</span></span>`:''}</div><div class=gla>${b}</div></div></div>`}).join('')}
 function frSol(){const l=Object.entries(ACC.sr).sort((a,b)=>b[1].t-a[1].t);if(!l.length)return'<p class=st>No tienes solicitudes pendientes.</p>';frNm(l.map(e=>e[0]));
-return l.map(([i,x])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(frNmOf(i))}</b></div><span class="st glt"><span>${frD(x.t)}</span></span></div><div class=gla>${frB('ok','user','Ver solicitud',`frReq('${i}')`)}</div></div></div>`).join('')}
+const q=FRX.toLowerCase(),r=l.filter(e=>frNmOf(e[0]).toLowerCase().includes(q));if(!r.length)return'<p class=st>Ninguna solicitud coincide.</p>';
+return r.map(([i,x])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(frNmOf(i))}</b>${x.v?'':'<span class="glf en">Nueva</span>'}</div><span class="st glt"><span>${frD(x.t)}</span></span></div><div class=gla>${frB('ok','user','Ver solicitud',`frReq('${i}')`)}</div></div></div>`).join('')}
 function frLst(){const l=Object.keys(ACC.am);if(!l.length)return'<p class=st>Aún no tienes amigos. Búscalos en «Añadir».</p>';frNm(l);
 const q=FRQ.toLowerCase(),r=l.map(i=>[i,frNmOf(i)]).filter(e=>e[1].toLowerCase().includes(q)).sort((a,b)=>a[1].localeCompare(b[1]));
 if(!r.length)return'<p class=st>Ningún amigo coincide.</p>';
-return r.map(([i,n])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b>${FRN[i]?'<i class=fdt style="position:static;flex:none;align-self:center"></i>':''}</div></div><div class=gla>${frB('','user','Detalle',`frDet('${i}')`)}${frB('','msg','Enviar mensaje',`frMsg('${i}')`)}${frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`)}</div></div></div>`).join('')}
-function frBody(){return FRS==='b'?`<input id=frb placeholder="Buscar cuentas por nombre" maxlength=20 value="${escH(FRB)}" oninput="frFind(this.value)" autocapitalize=off autocomplete=off><div id=frr>${frRes()}</div>`
-:FRS==='s'?`<div id=frv>${frSol()}</div>`
-:`${Object.keys(ACC.am).length?`<input id=frf placeholder="Filtrar amigos" value="${escH(FRQ)}" oninput="frFil(this.value)" autocapitalize=off autocomplete=off>`:''}<div id=frl>${frLst()}</div>`}
+return r.map(([i,n])=>`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b>${ACC.ns[i]?'<span class="glf en">Nuevo</span>':''}</div></div><div class=gla>${frB('','user','Detalle',`frDet('${i}')`)}${frB('','msg','Enviar mensaje',`frMsg('${i}')`)}${frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`)}</div></div></div>`).join('')}
+function frBody(){return FRS==='b'?`${glIn('frb','Buscar cuentas por nombre',FRB,'frFind','maxlength=20')}<div id=frr>${frRes()}</div>`
+:FRS==='s'?`${Object.keys(ACC.sr).length?glIn('frs','Filtrar solicitudes',FRX,'frFilS'):''}<div id=frv>${frSol()}</div>`
+:`${Object.keys(ACC.am).length?glIn('frf','Filtrar amigos',FRQ,'frFil'):''}<div id=frl>${frLst()}</div>`}
 /* Contenido de la sección Amigos (lo llama glView de games.js) */
 function frView(){if(!ACC||ACD!==key()){
 if(FRE)return`<div class=gwp><b>No se pudo cargar</b><p class=st>Comprueba la conexión y que las reglas de Firebase permitan leer y escribir «cuentas» y «nombres».</p><button class=go style="width:auto;padding:10px 18px" onclick="frRetry()">Reintentar</button></div>`;
 frInit();return'<p class=st style="text-align:center">Cargando…</p>'}
-if(frVw())frSee();const T=[['b','Añadir','plus'],['s','Solicitudes','errand'],['l','Amigos','friends']];
-return`<div class="gsn frt">${T.map(t=>`<button type=button class="${t[0]===FRS?'on':''}" onclick="frSub('${t[0]}')">${gly(t[2],20)}${t[1]}${(t[0]==='s'?frPend():t[0]==='l'?frNew():0)?'<i class=fdt></i>':''}</button>`).join('')}</div><div>${frBody()}</div>`}
-function frSub(k){FRS=k;FRC={};if(k!=='l')FRN={};render()}
+const T=[['b','Añadir','plus'],['s','Solicitudes','errand'],['l','Amigos','friends']];
+return`<div class="gsn frt">${T.map(t=>`<button type=button class="${t[0]===FRS?'on':''}" onclick="frSub('${t[0]}')">${gly(t[2],20)}${t[1]}${(t[0]==='s'?frPend():t[0]==='l'?frRaw():0)?'<i class=fdt></i>':''}</button>`).join('')}</div><div>${frBody()}</div>`}
+function frSub(k){FRS=k;FRC={};render()}
 function frFil(v){FRQ=v;frRp()}
+function frFilS(v){FRX=v;frRp()}
 /* Búsqueda por prefijo: se actualiza en sitio (sin render, para no perder el foco del campo) */
 function frFind(v){FRB=v.toLowerCase().replace(/[^a-z0-9_-]/g,'');clearTimeout(FRT);const g=++FRG;
 if(!FRB){FRR=null;frRp();return}
 frRp();
 FRT=setTimeout(async()=>{let r=null;
-try{const q=x=>encodeURIComponent(JSON.stringify(x)),u=await fetch(`${DB}/nombres.json?orderBy=${q('$key')}&startAt=${q(FRB)}&endAt=${q(FRB+'\uf8ff')}&limitToFirst=8`);
+try{const q=x=>encodeURIComponent(JSON.stringify(x)),u=await authFetch(`${DB}/nombres.json?orderBy=${q('$key')}&startAt=${q(FRB)}&endAt=${q(FRB+'\uf8ff')}&limitToFirst=8`);
 if(u.ok){const d=san(await u.json());r=Object.values(d&&typeof d==='object'?d:{}).filter(x=>x&&acI(x.i)&&typeof x.n==='string'&&acOk(x.n)).map(x=>({i:x.i,n:x.n})).sort((a,b)=>a.n.toLowerCase().localeCompare(b.n.toLowerCase()))}else r=false}catch(e){r=false}
 if(g!==FRG||FRS!=='b')return;FRR=r;frRp()},250)}
 /* Modales: el contenido va en #frm para que la ✕ común (hija directa de la tarjeta) no se borre al rellenarlo */
 function frMd(h){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><div id=frm>${h}</div></div>`}
 async function frPr(i,f){frMd('<p class=st>Cargando…</p>');const p=await acGet(i),b=$('#frm');if(!b)return;
 if(!p||!p.n){b.innerHTML=`<b>Cuenta</b><p class=st>No se pudo cargar la cuenta.</p>${frCl}`;return}b.innerHTML=f(p)}
-function frDet(i){frPr(i,p=>`<b>Detalle de la cuenta</b>${frHd(p)}<div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje',`frMsg('${i}')`)}${frSt(i)==='am'?frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`):''}</div>${frCl}`)}
+function frDet(i){frSeen(i);frPr(i,p=>`<b>Detalle de la cuenta</b>${frHd(p)}<div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje',`frMsg('${i}')`)}${frSt(i)==='am'?frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`):''}</div>${frCl}`)}
 /* Eliminar amigo: confirmación con cfOpen y PATCH atómico que lo quita de las dos cuentas (am y ns) */
 function frDelAsk(i){if(!ACC||!ACC.am[i]){toast('Ya no sois amigos');return}const n=escH((FRC[i]||{}).n||'esta cuenta');cfOpen({t:'Eliminar amigo',i:`<b>${n}</b> dejará de ser tu amigo y tú el suyo: desaparecerá de la lista de los dos. Para volver a serlo habrá que enviar una solicitud nueva.`,g:'Eliminar',c:'#ff8a8a',f:()=>frDel(i)})}
 async function frDel(i){if(ACB||!ACC)return;ACB=1;
 try{if(!await acLoad()){toast('No se pudo conectar con Firebase');return}
 if(!ACC.am[i]){toast('Ya no sois amigos');if(frOn())render();return}
 const me=ACC.id;if(!await acPatch({[`cuentas/${me}/am/${i}`]:null,[`cuentas/${i}/am/${me}`]:null,[`cuentas/${me}/ns/${i}`]:null,[`cuentas/${i}/ns/${me}`]:null})){toast('No se pudo eliminar. Inténtalo de nuevo');return}
-delete ACC.am[i];delete ACC.ns[i];delete FRN[i];toast('Amigo eliminado');if(frOn())render()}
+delete ACC.am[i];delete ACC.ns[i];toast('Amigo eliminado');if(frOn())render()}
 finally{ACB=0}}
 function frMsg(i){closeM();msOpen(i)}
 function frNo(i,s){if(s==='sr')frReq(i);else toast(s==='am'?'Ya sois amigos':s==='se'?'Ya has enviado una solicitud a esa cuenta':'Esa cuenta eres tú')}
@@ -77,7 +79,16 @@ const s=frSt(i);if(s!=='ok'){closeM();frNo(i,s);return}
 const t=Date.now();if(!await acPatch({[`cuentas/${ACC.id}/se/${i}`]:t,[`cuentas/${i}/sr/${ACC.id}`]:{x,t}})){toast('No se pudo enviar la solicitud');return}
 ACC.se[i]=t;closeM();toast('Solicitud enviada');frRp()}
 finally{ACB=0}}
+/* Cancelar una solicitud enviada: confirmación con cfOpen y PATCH atómico que la borra de las dos cuentas (se y sr); relee antes por si ya la han aceptado */
+function frCanAsk(i){if(!ACC||!ACC.se[i]){toast('Esa solicitud ya no existe');frRp();return}const n=escH(frNmOf(i)||'esta cuenta');cfOpen({t:'Cancelar solicitud',i:`Se retirará tu solicitud de amistad a <b>${n}</b>. Podrás enviarle otra cuando quieras.`,g:'Cancelar solicitud',c:'#ff8a8a',f:()=>frCan(i)})}
+async function frCan(i){if(ACB||!ACC)return;ACB=1;
+try{if(!await acLoad()){toast('No se pudo conectar con Firebase');return}
+const s=frSt(i);if(s!=='se'){toast(s==='am'?'Ya sois amigos':'Esa solicitud ya no existe');if(frOn())render();return}
+if(!await acPatch({[`cuentas/${ACC.id}/se/${i}`]:null,[`cuentas/${i}/sr/${ACC.id}`]:null})){toast('No se pudo cancelar. Inténtalo de nuevo');return}
+delete ACC.se[i];toast('Solicitud cancelada');frRp()}
+finally{ACB=0}}
 function frReq(i){const q=ACC.sr[i];if(!q){toast('Esa solicitud ya no existe');return}
+if(!q.v){q.v=1;acPatch({[`cuentas/${ACC.id}/sr/${i}/v`]:1});if(frOn())render()}
 frPr(i,p=>`<b>Solicitud de amistad</b>${frHd(p)}<div class=frq>${escH(q.x)||'Hola, ¿quieres ser mi amigo?'}</div><div class=fra><button class=go style="flex:1;background:#26344f;color:#ff8a8a" onclick="frAns('${i}',0)">${gly('close',16)}Rechazar</button><button class=go style="flex:1" onclick="frAns('${i}',1)">${gly('check',16)}Aceptar</button></div>${frCl.replace('Cerrar','Decidir luego')}`)}
 async function frAns(i,ok){if(ACB||!ACC||!ACC.sr[i])return;ACB=1;
 try{const me=ACC.id,t=Date.now(),o={[`cuentas/${me}/sr/${i}`]:null,[`cuentas/${i}/se/${me}`]:null};

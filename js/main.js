@@ -7,4 +7,4 @@ setInterval(()=>{if(dirty)save()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty)save()}else seBack()});
 setInterval(()=>{if(!document.hidden)seCheck()},20000);
 render();
-if(code)glEnter(code,1);
+auBoot();
