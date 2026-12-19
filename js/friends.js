@@ -52,7 +52,7 @@ function frFind(v){FRB=v.toLowerCase().replace(/[^a-z0-9_-]/g,'');clearTimeout(F
 if(!FRB){FRR=null;frRp();return}
 frRp();
 FRT=setTimeout(async()=>{let r=null;
-try{const q=x=>encodeURIComponent(JSON.stringify(x)),u=await fetch(`${DB}/nombres.json?orderBy=${q('$key')}&startAt=${q(FRB)}&endAt=${q(FRB+'\uf8ff')}&limitToFirst=8`);
+try{const q=x=>encodeURIComponent(JSON.stringify(x)),u=await authFetch(`${DB}/nombres.json?orderBy=${q('$key')}&startAt=${q(FRB)}&endAt=${q(FRB+'\uf8ff')}&limitToFirst=8`);
 if(u.ok){const d=san(await u.json());r=Object.values(d&&typeof d==='object'?d:{}).filter(x=>x&&acI(x.i)&&typeof x.n==='string'&&acOk(x.n)).map(x=>({i:x.i,n:x.n})).sort((a,b)=>a.n.toLowerCase().localeCompare(b.n.toLowerCase()))}else r=false}catch(e){r=false}
 if(g!==FRG||FRS!=='b')return;FRR=r;frRp()},250)}
 /* Modales: el contenido va en #frm para que la ✕ común (hija directa de la tarjeta) no se borre al rellenarlo */

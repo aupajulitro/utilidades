@@ -1,14 +1,14 @@
-/* games.js — Acceso (crear cuenta / entrar) y menú de partidas de la cuenta (la cuenta es el código `code`): lista con iconos (entrar, copias, borrar), crear con nombre único y volver al menú.
- * Lee/escribe: Firebase colonias/<key>/i (índice {u,g:{id:{n,t,s?,f?}}}, f = partida finalizada; crear cuenta lo escribe vacío con if-match null_etag); al borrar, quita colonias/<key>/p/<id> (partida, copias y sesión). Variables de módulo: GAME (id de la partida abierta), GIDX (índice), GLB (ocupado), LGM (acceso: '' sin elegir, 'e' entrar, 'c' crear), LGC (código escrito), GSC (sección del menú de cuenta: p Partidas, a Amigos, l Logros, m Mensajes), GFQ/GFS/GFR (búsqueda por nombre y filtros por semilla y rival de Partidas); nada en S ni localStorage.
+/* games.js — Acceso (crear cuenta / entrar) y menú de partidas de la cuenta (la cuenta es el uid de Firebase Auth, `code`): lista con iconos (entrar, copias, borrar), crear con nombre único y volver al menú.
+ * Lee/escribe: Firebase colonias/<uid>/i (índice {u,g:{id:{n,t,s?,f?}}}, f = partida finalizada; sin nodo, la cuenta no tiene partidas); al borrar, quita colonias/<key>/p/<id> (partida, copias y sesión). Variables de módulo: GAME (id de la partida abierta), GIDX (índice), GLB (ocupado), LGM (acceso: '' sin elegir, 'e' entrar, 'c' crear), LGC (correo escrito), GSC (sección del menú de cuenta: p Partidas, a Amigos, l Logros, m Mensajes), GFQ/GFS/GFR (búsqueda por nombre y filtros por semilla y rival de Partidas); nada en S ni localStorage.
  * NO debe: tocar S salvo dejarla en null al salir, definir reglas de juego ni guardar la partida (lo hace storage.js). */
 let GAME='',GIDX=null,GLB=0,LGM='',LGC='',GSC='p';
 const glOk=k=>/^g[a-z0-9]{6,20}$/.test(k),glUrl=c=>`${DB}/colonias/${key(c)}/i.json`,
 glId=()=>'g'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 /* Índice de la cuenta: se lee siempre antes de cambiarlo (otro dispositivo pudo tocarlo) */
-async function glIdx(){try{const r=await fetch(glUrl());if(!r.ok)return false;let d=san(await r.json());d=d&&typeof d==='object'?d:{};const g={};
+async function glIdx(){try{const r=await authFetch(glUrl());if(!r.ok)return false;let d=san(await r.json());d=d&&typeof d==='object'?d:{};const g={};
 if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1;if(g[k]&&x.a===1)g[k].a=1}
 GIDX={u:typeof d.u==='string'&&g[d.u]?d.u:'',g};return true}catch(e){return false}}
-async function glSave(){try{return(await fetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
+async function glSave(){try{return(await authFetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
 /* Acceso: dos caminos explícitos, Entrar y Crear cuenta (pestañas bajo el título, con huecos de altura fija); la cuenta debe existir para entrar y no existir para crearla */
 const glPl=()=>`<div class=lgp>${planet(0,150)}</div>`,
 glHd=()=>`<div class=lg><img class=lgi src="img/login/hero.webp" alt="" onerror="this.outerHTML=glPl()"><h1>Colonias Estelares</h1></div>`,
@@ -20,21 +20,17 @@ glCg=()=>`<p class=st style="text-align:center;margin:40vh 0 0">${escH(st||'Carg
 glEr=()=>err?`<p class=st style="color:#ff8a8a;text-align:center">${escH(err)}</p>`:'';
 /* Vacía un campo de glIn, repinta lo que filtra (dispara su oninput) y le devuelve el foco */
 function glClr(i){const e=$('#'+i);if(!e)return;e.value='';e.dispatchEvent(new Event('input'));e.focus()}
-function glLogView(){if(code&&!err)return glCg();
-const m=LGM,c=m==='c',v=escH(LGC||code),hd=m?'':'visibility:hidden',tx=!m?'Elige arriba qué quieres hacer: entrar en tu cuenta o crear una nueva.':c?'Elige el código de tu cuenta nueva. Es la llave: quien lo conozca podrá entrar, así que usa uno largo.':'Escribe el código de tu cuenta para ver tus partidas.';
-return`<div class=lgw>${glHd()}<div class=lgt><button type=button class="${m==='e'?'on':''}" onclick="glMode('e')">${gly('enter',18,'#5be3b0')}Entrar</button><button type=button class="${c?'on':''}" onclick="glMode('c')">${gly('user',18,'#e8a86a')}Crear cuenta</button></div><p class="st lgs">${tx}</p><input id=cd placeholder="Código de la cuenta" value="${v}" maxlength=40 style="${hd}"${m?'':' disabled'} ${c?'oninput="cdHint()" ':''}onkeydown="if(event.key==='Enter')glLogin()" autocapitalize=off autocomplete=off><button type=button class=lgd style="${c?'':'visibility:hidden'}"${c?'':' disabled tabindex=-1'} onclick="cdGen()">${gly('dice',22,'#e8a86a')}Generar un código largo</button><p class="st lgs" id=cdw style="color:#f2c94c">${c&&cdWeak(v)?'Código corto: cualquiera podría adivinarlo y entrar en tu cuenta. Usa uno largo.':''}</p><button class=go style="${hd}"${m?'':' disabled'} onclick="glLogin()">${c?'Crear cuenta':'Entrar'}</button><div class=lge>${glEr()}</div></div>`}
+function glLogView(){if((code||AUB)&&!err)return glCg();
+const m=LGM,c=m==='c',hd=m?'':'visibility:hidden',dis=m?'':' disabled',tx=!m?'Elige arriba qué quieres hacer: entrar en tu cuenta o crear una nueva.':c?'Crea tu cuenta con tu correo y una contraseña. Te enviaremos un enlace para verificar el correo.':'Entra con tu correo y tu contraseña.',kd='onkeydown="if(event.key===\'Enter\')glLogin()"';
+return`<div class=lgw>${glHd()}<div class=lgt><button type=button class="${m==='e'?'on':''}" onclick="glMode('e')">${gly('enter',18,'#5be3b0')}Entrar</button><button type=button class="${c?'on':''}" onclick="glMode('c')">${gly('user',18,'#e8a86a')}Crear cuenta</button></div><p class="st lgs">${tx}</p><input id=cd type=email placeholder="Correo electrónico" value="${escH(LGC)}" maxlength=100 style="${hd}"${dis} autocapitalize=off autocomplete=email><input id=cp1 type=password placeholder="Contraseña" maxlength=100 style="${hd}"${dis} autocomplete="${c?'new-password':'current-password'}" ${c?'':kd}><input id=cp2 type=password placeholder="Repite la contraseña" maxlength=100 style="${c?'':'visibility:hidden'}"${c?'':' disabled tabindex=-1'} autocomplete=new-password ${c?kd:''}><button type=button class=lgd style="${m==='e'?'':'visibility:hidden'}"${m==='e'?'':' disabled tabindex=-1'} onclick="auForgot()">${gly('lock',22,'#8fa3c8')}¿Has olvidado tu contraseña?</button><p class="st lgs" style="color:#8fa3c8">${c?'Mínimo 8 caracteres.':''}</p><button class=go style="${hd}"${dis} onclick="glLogin()">${c?'Crear cuenta':'Entrar'}</button><div class=lge>${glEr()}</div></div>`}
 function glMode(m){const e=$('#cd');if(e)LGC=e.value;LGM=m;err='';render()}
-/* Existe la cuenta? true / false; null si no se pudo leer */
-async function glHas(c){try{const r=await fetch(glUrl(c));return r.ok?(await r.json())!==null:null}catch(e){return null}}
-async function glLogin(){const e=$('#cd'),c=(e?e.value:'').trim();if(!c){toast('Escribe el código de la cuenta');return}
-if(GLB)return;GLB=1;LGC=c;err='';let ok=0;const ya='Esa cuenta ya existe. Si es tuya, elige «Entrar».';
-try{const x=await glHas(c);
-if(x===null)err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';
-else if(LGM==='c'){if(x)err=ya;else{const r=await fetch(glUrl(c),{method:'PUT',headers:{'if-match':'null_etag'},body:JSON.stringify({u:''})});if(r.ok)ok=1;else err=r.status===412?ya:'No se pudo crear la cuenta.'}}
-else if(!x)err='Esa cuenta no existe. Si quieres una nueva, elige «Crear cuenta».';else ok=1}
-catch(z){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.'}
-finally{GLB=0}
-if(ok)glEnter(c);else render()}
+async function glLogin(){const e=$('#cd'),a=$('#cp1'),b=$('#cp2'),em=(e?e.value:'').trim().toLowerCase(),pw=a?a.value:'',c=LGM==='c';
+if(!em||!pw){toast('Escribe el correo y la contraseña');return}
+if(!auMail(em)){toast('Escribe un correo válido');return}
+if(c){if(pw.length<8){toast('La contraseña debe tener 8 caracteres o más');return}if(pw!==(b?b.value:'')){toast('Las contraseñas no coinciden');return}}
+if(GLB)return;GLB=1;LGC=em;err='';let ok=0;
+try{const r=await(c?auSignUp(em,pw):auSignIn(em,pw));if(r.e)err=r.e;else ok=1}finally{GLB=0}
+if(ok)auAfter(c);else render()}
 /* Menú de la cuenta (lo pinta render cuando hay cuenta y no hay partida abierta): cabecera con Salir y tarjeta con su nombre público (sin nombre, solo se ve la pantalla «Elige tu nombre»), secciones siempre visibles (GSS, estado GSC) y el contenido de la elegida; Partidas, Amigos (friends.js) y Mensajes (messages.js) están hechas; Logros es una pantalla «en construcción» (GSW) */
 const GSS=[['p','Partidas','planet','#8fa3c8'],['a','Amigos','friends'],['m','Mensajes','msg'],['l','Logros','trophy']],
 GSW={l:['trophy','Logros','Aquí verás los logros de tu cuenta.']},
@@ -51,18 +47,18 @@ return`<div class=gfb>${glIn('glq','Filtrar partidas por nombre',GFQ,'glFil','ma
 function glFr(){const l=$('#gll');if(l)l.innerHTML=glList()}
 function glFil(v){GFQ=v;glFr()}
 function glFt(g,k,e){const o=g==='s'?GFS:GFR;o[k]=!o[k];e.classList.toggle('on',!!o[k]);glFr()}
-/* Tarjeta de la cuenta: con nombre público, este va grande y el código debajo, pequeño y gris, y sale el lápiz para cambiarlo (`frAsk`, friends.js); sin nombre, solo el código (Salir está en la cabecera, `glMh`) */
-function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<b class=gnm>${escH(n)}</b><span class=gcd>${escH(code)}</span>`:`<div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b>`}</div>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}</div></div>`}
+/* Tarjeta de la cuenta: con nombre público, este va grande y sale el lápiz para cambiarlo (`frAsk`, friends.js); sin nombre, solo «Cuenta» (ni el correo ni el uid se muestran) (Salir está en la cabecera, `glMh`) */
+function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<b class=gnm>${escH(n)}</b>`:`<b>Cuenta</b>`}</div>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}</div></div>`}
 function glView(){const h=glMh();
 if(GAME&&!err)return glCg();
 const ld=ACC&&ACD===key(),nm=ld?ACC.n:'';
-if(!nm&&!FRE){if(!ld)frInit();return`<div class=gmw>${h}${glAc('')}<div class=gml>${ld?`<div class=gwp>${gly('friends',44)}<b>Elige tu nombre público</b><p class=st>Es el nombre con el que te encontrarán tus amigos. No es tu código, que sigue siendo secreto. Necesitas uno para entrar en el menú y podrás cambiarlo cuando quieras.</p><button class=go style="width:auto;padding:10px 18px" onclick="frAsk()">Elegir nombre</button></div>`:'<p class=st style="text-align:center">Cargando…</p>'}</div></div>`}
+if(!nm&&!FRE){if(!ld)frInit();return`<div class=gmw>${h}${glAc('')}<div class=gml>${ld?`<div class=gwp>${gly('friends',44)}<b>Elige tu nombre público</b><p class=st>Es el nombre con el que te encontrarán tus amigos. No es tu correo, que no se muestra a nadie. Necesitas uno para entrar en el menú y podrás cambiarlo cuando quieras.</p><button class=go style="width:auto;padding:10px 18px" onclick="frAsk()">Elegir nombre</button></div>`:'<p class=st style="text-align:center">Cargando…</p>'}</div></div>`}
 const p=GSC==='p',rs=p?Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t)[0]:0;
 return`<div class=gmw>${h}${glAc(nm)}<div class=gsn>${GSS.map(s=>`<button type=button class="${s[0]===GSC?'on':''}" onclick="glSec('${s[0]}')">${gly(s[2],20,s[3])}${s[1]}${(s[0]==='a'?frDotA():s[0]==='m'?msN():0)?'<i class=fdt></i>':''}</button>`).join('')}</div><p class=st style="margin:0">${GST[GSC]}</p>${p&&Object.keys(GIDX.g).length?glFb():''}<div class=gml${p?' id=gll':''}>${p?glList():GSC==='a'?frView():GSC==='m'?msView():glWip(GSC)}</div>${glEr()}${p?`<div class=gmb>${rs?`<button class=go onclick="glGo('${rs[0]}')">${gly('enter',18)}Reanudar partida</button>`:''}<button class=go${rs?' style="background:#26344f;color:var(--tx)"':''} onclick="glNew()">${gly('plus',18)}Crear partida</button></div>`:''}</div>`}
-/* Entrar con el código de cuenta (login y arranque): muestra el menú de la cuenta y, con `auto` (recarga de la página) y última partida, la abre directamente; al iniciar sesión te quedas en la cuenta (ahí está «Reanudar partida») */
+/* Entrar en la cuenta con el uid de Firebase Auth (tras iniciar sesión y verificar el correo; `main.js` llama a `auBoot`, que pasa `auto` = 1 al recargar): muestra el menú de la cuenta y, con `auto` (recarga de la página) y última partida, la abre directamente; al iniciar sesión te quedas en la cuenta (ahí está «Reanudar partida») */
 async function glEnter(c,auto){c=(c||'').trim();if(!c||GLB)return;GLB=1;let go='';
-try{code=c;localStorage.setItem('je_code',code);GAME='';GSC='p';GFQ='';GFS={};GFR={};GIDX=null;S=null;ET=null;dirty=false;err='';st='Cargando…';render();
-if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';LGM='e';LGC=c;render();return}
+try{code=c;GAME='';GSC='p';GFQ='';GFS={};GFR={};GIDX=null;S=null;ET=null;dirty=false;err='';st='Cargando…';render();
+if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';LGM='e';render();return}
 st='';if(auto&&GIDX.u){go=GIDX.u;GAME=go}render();frInit()}finally{GLB=0}
 if(go)glGo(go)}
 /* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (la llama ai.js al caer tu último mundo) y glSync corrige el índice al abrir la partida si no coincide */
@@ -96,13 +92,13 @@ try{if(!await glIdx()){toast('No se pudo conectar con Firebase');return}
 const x=GIDX.g[id];if(!x){render();return}
 delete GIDX.g[id];if(GIDX.u===id)GIDX.u='';
 if(!await glSave()){await glIdx();render();toast('No se pudo borrar la partida');return}
-try{await fetch(`${DB}/colonias/${key()}/p/${id}.json`,{method:'DELETE'})}catch(e){}
+try{await authFetch(`${DB}/colonias/${key()}/p/${id}.json`,{method:'DELETE'})}catch(e){}
 toast('Partida borrada: '+x.n);render()}finally{GLB=0}}
 /* Volver al menú: el icono de perfil de la cabecera abre la confirmación; toMenu guarda lo pendiente, suelta la sesión y muestra el menú */
 function glBack(){cfOpen({t:'Salir de la partida',i:'Sales de la partida y vas al <b>menú principal de la cuenta</b>. Se guardará antes de salir.',g:'Ir al menú',f:toMenu})}
 const glWait=async()=>{while(SV)await new Promise(r=>setTimeout(r,200))};
 async function toMenu(){if(GLB)return;GLB=1;
 try{await glWait();if(S&&dirty){await save();await glWait();if(S&&dirty){toast('No se pudo guardar: sigues en la partida');return}}
-if(S&&SES.ok&&!SES.out)try{await fetch(seUrl(),{method:'DELETE'})}catch(e){}
+if(S&&SES.ok&&!SES.out)try{await authFetch(seUrl(),{method:'DELETE'})}catch(e){}
 S=null;dirty=false;ET=null;if(typeof EVQ!=='undefined')EVQ.length=0;GAME='';GSC='p';err='';st='';render();
 if(!await glIdx())err='No se pudo leer tu lista de partidas. Comprueba la conexión.';else if(GIDX.u){GIDX.u='';render();await glSave();return}render()}finally{GLB=0}}
