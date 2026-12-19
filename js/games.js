@@ -61,7 +61,7 @@ try{code=c;GAME='';GSC='p';GFQ='';GFS={};GFR={};GIDX=null;S=null;ET=null;dirty=f
 if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.';LGM='e';render();return}
 st='';if(auto&&GIDX.u){go=GIDX.u;GAME=go}render();frInit();if(!nm&&!go&&!Object.keys(GIDX.g).length)mgOpen()}finally{GLB=0}
 if(go)glGo(go)}
-/* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (la llama ai.js al caer tu último mundo) y glSync corrige el índice al abrir la partida si no coincide */
+/* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (la llaman ai.js al caer tu último mundo o al caer la IA, y galaxy.js con «Un nuevo comienzo») y glSync corrige el índice al abrir la partida si no coincide */
 async function glSync(){const f=S&&S.fin===1?1:0,g=GAME;if(!g||!GIDX||!GIDX.g[g]||(GIDX.g[g].f===1?1:0)===f)return;if(!await glIdx()||!GIDX.g[g])return;if(f)GIDX.g[g].f=1;else delete GIDX.g[g].f;await glSave()}
 async function glFin(){if(!S||S.fin===1)return;S.fin=1;dirty=true;await glSync()}
 async function glGo(id){if(GLB)return;GLB=1;
