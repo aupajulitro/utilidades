@@ -11,9 +11,15 @@ GIDX={u:typeof d.u==='string'&&g[d.u]?d.u:'',g};return true}catch(e){return fals
 async function glSave(){try{return(await fetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
 /* Acceso: dos caminos explícitos, Entrar y Crear cuenta (pestañas bajo el título, con huecos de altura fija); la cuenta debe existir para entrar y no existir para crearla */
 const glPl=()=>`<div class=lgp>${planet(0,150)}</div>`,
-glHd=s=>`<div class=lg><img class="lgi${s?' lgm':''}" src="img/login/hero.webp" alt="" onerror="${s?'this.remove()':'this.outerHTML=glPl()'}"><h1>Colonias Estelares</h1></div>`,
+glHd=()=>`<div class=lg><img class=lgi src="img/login/hero.webp" alt="" onerror="this.outerHTML=glPl()"><h1>Colonias Estelares</h1></div>`,
+/* Cabecera del menú de la cuenta: imagen y título a la izquierda, Salir a la derecha; sin imagen, no se pinta */
+glMh=()=>`<div class=gmh><img class="lgi lgm" src="img/login/hero.webp" alt="" onerror="this.remove()"><h1>Colonias Estelares</h1><button type=button class=gso onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div>`,
+/* Campo de búsqueda con ✕ para vaciarlo (CSS la oculta sin texto): `i` id, `p` placeholder, `v` valor, `f` función de oninput, `x` atributos extra */
+glIn=(i,p,v,f,x)=>`<div class=inw><input id=${i} placeholder="${p}" value="${escH(v)}" oninput="${f}(this.value)" autocapitalize=off autocomplete=off ${x||''}><button type=button class=inx aria-label="Vaciar" title="Vaciar" onpointerdown="event.preventDefault()" onclick="glClr('${i}')">${gly('close',14)}</button></div>`,
 glCg=()=>`<p class=st style="text-align:center;margin:40vh 0 0">${escH(st||'Cargando…')}</p>`,
 glEr=()=>err?`<p class=st style="color:#ff8a8a;text-align:center">${escH(err)}</p>`:'';
+/* Vacía un campo de glIn, repinta lo que filtra (dispara su oninput) y le devuelve el foco */
+function glClr(i){const e=$('#'+i);if(!e)return;e.value='';e.dispatchEvent(new Event('input'));e.focus()}
 function glLogView(){if(code&&!err)return glCg();
 const m=LGM,c=m==='c',v=escH(LGC||code),hd=m?'':'visibility:hidden',tx=!m?'Elige arriba qué quieres hacer: entrar en tu cuenta o crear una nueva.':c?'Elige el código de tu cuenta nueva. Es la llave: quien lo conozca podrá entrar, así que usa uno largo.':'Escribe el código de tu cuenta para ver tus partidas.';
 return`<div class=lgw>${glHd()}<div class=lgt><button type=button class="${m==='e'?'on':''}" onclick="glMode('e')">${gly('enter',18,'#5be3b0')}Entrar</button><button type=button class="${c?'on':''}" onclick="glMode('c')">${gly('user',18,'#e8a86a')}Crear cuenta</button></div><p class="st lgs">${tx}</p><input id=cd placeholder="Código de la cuenta" value="${v}" maxlength=40 style="${hd}"${m?'':' disabled'} ${c?'oninput="cdHint()" ':''}onkeydown="if(event.key==='Enter')glLogin()" autocapitalize=off autocomplete=off><button type=button class=lgd style="${c?'':'visibility:hidden'}"${c?'':' disabled tabindex=-1'} onclick="cdGen()">${gly('dice',22,'#e8a86a')}Generar un código largo</button><p class="st lgs" id=cdw style="color:#f2c94c">${c&&cdWeak(v)?'Código corto: cualquiera podría adivinarlo y entrar en tu cuenta. Usa uno largo.':''}</p><button class=go style="${hd}"${m?'':' disabled'} onclick="glLogin()">${c?'Crear cuenta':'Entrar'}</button><div class=lge>${glEr()}</div></div>`}
@@ -29,7 +35,7 @@ else if(!x)err='Esa cuenta no existe. Si quieres una nueva, elige «Crear cuenta
 catch(z){err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.'}
 finally{GLB=0}
 if(ok)glEnter(c);else render()}
-/* Menú de la cuenta (lo pinta render cuando hay cuenta y no hay partida abierta): cuenta con su nombre público y Salir arriba (sin nombre, solo se ve la pantalla «Elige tu nombre»), secciones siempre visibles (GSS, estado GSC) y el contenido de la elegida; Partidas, Amigos (friends.js) y Mensajes (messages.js) están hechas; Logros es una pantalla «en construcción» (GSW) */
+/* Menú de la cuenta (lo pinta render cuando hay cuenta y no hay partida abierta): cabecera con Salir y tarjeta con su nombre público (sin nombre, solo se ve la pantalla «Elige tu nombre»), secciones siempre visibles (GSS, estado GSC) y el contenido de la elegida; Partidas, Amigos (friends.js) y Mensajes (messages.js) están hechas; Logros es una pantalla «en construcción» (GSW) */
 const GSS=[['p','Partidas','planet','#8fa3c8'],['a','Amigos','friends'],['m','Mensajes','msg'],['l','Logros','trophy']],
 GSW={l:['trophy','Logros','Aquí verás los logros de tu cuenta.']},
 GST={p:'Tus partidas',a:'Tus amigos',l:'Tus logros',m:'Tus mensajes'};
@@ -41,13 +47,13 @@ return l.length?l.map(([id,x])=>{const q=SDK.includes(x.s)?LVP.sd[x.s]:0;return`
 let GFQ='',GFS={},GFR={};
 const glFl=([,x])=>{const q=GFQ.trim().toLowerCase(),s=Object.keys(GFS).filter(k=>GFS[k]),r=Object.keys(GFR).filter(k=>GFR[k]);return(!q||x.n.toLowerCase().includes(q))&&(!s.length||s.includes(SDK.includes(x.s)?x.s:'std'))&&(!r.length||r.includes(x.a?'c':'s'))};
 function glFb(){const c=(g,k,n,ic,co,on)=>`<button type=button class="gfc${on?' on':''}" style="--sc:${co}" onclick="glFt('${g}','${k}',this)">${gly(ic,14,co)}${n}</button>`;
-return`<div class=glf><input id=glq placeholder="Filtrar partidas por nombre" maxlength=30 value="${escH(GFQ)}" oninput="glFil(this.value)" autocapitalize=off autocomplete=off><div class=gfr>${[['std','Estándar','planet','#8fa3c8'],...SDK.map(k=>[k,LVP.sd[k].n,LVP.sd[k].g,LVP.sd[k].c])].map(e=>c('s',e[0],e[1],e[2],e[3],GFS[e[0]])).join('')}${c('r','c','Rival IA','alien','#ff8a8a',GFR.c)}${c('r','s','Sin rival','user','#8fa3c8',GFR.s)}</div></div>`}
+return`<div class=gfb>${glIn('glq','Filtrar partidas por nombre',GFQ,'glFil','maxlength=30')}<div class=gfr>${[['std','Estándar','planet','#8fa3c8'],...SDK.map(k=>[k,LVP.sd[k].n,LVP.sd[k].g,LVP.sd[k].c])].map(e=>c('s',e[0],e[1],e[2],e[3],GFS[e[0]])).join('')}${c('r','c','Rival IA','alien','#ff8a8a',GFR.c)}${c('r','s','Sin rival','user','#8fa3c8',GFR.s)}</div></div>`}
 function glFr(){const l=$('#gll');if(l)l.innerHTML=glList()}
 function glFil(v){GFQ=v;glFr()}
 function glFt(g,k,e){const o=g==='s'?GFS:GFR;o[k]=!o[k];e.classList.toggle('on',!!o[k]);glFr()}
-/* Tarjeta de la cuenta: con nombre público, este va grande y el código debajo, pequeño y gris, y sale el lápiz para cambiarlo (`frAsk`, friends.js); sin nombre, solo el código; Salir siempre */
-function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<b class=gnm>${escH(n)}</b><span class=gcd>${escH(code)}</span>`:`<div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b>`}</div>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}<button type=button class=gso onclick="logout()" title="Salir de la cuenta">${gly('logout',18)}Salir</button></div></div>`}
-function glView(){const h=glHd(1);
+/* Tarjeta de la cuenta: con nombre público, este va grande y el código debajo, pequeño y gris, y sale el lápiz para cambiarlo (`frAsk`, friends.js); sin nombre, solo el código (Salir está en la cabecera, `glMh`) */
+function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<b class=gnm>${escH(n)}</b><span class=gcd>${escH(code)}</span>`:`<div class=st>Cuenta</div><b style="word-break:break-all">${escH(code)}</b>`}</div>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}</div></div>`}
+function glView(){const h=glMh();
 if(GAME&&!err)return glCg();
 const ld=ACC&&ACD===key(),nm=ld?ACC.n:'';
 if(!nm&&!FRE){if(!ld)frInit();return`<div class=gmw>${h}${glAc('')}<div class=gml>${ld?`<div class=gwp>${gly('friends',44)}<b>Elige tu nombre público</b><p class=st>Es el nombre con el que te encontrarán tus amigos. No es tu código, que sigue siendo secreto. Necesitas uno para entrar en el menú y podrás cambiarlo cuando quieras.</p><button class=go style="width:auto;padding:10px 18px" onclick="frAsk()">Elegir nombre</button></div>`:'<p class=st style="text-align:center">Cargando…</p>'}</div></div>`}

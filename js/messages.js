@@ -20,14 +20,14 @@ function msRp(){const a=$('#msr'),b=$('#msv'),h=$('#msn');if(a)a.innerHTML=msRes
 /* Buscador: solo entre tus amigos, con un único botón (enviar mensaje); los resultados llevan cabecera «Resultados», borde discontinuo y si ya hay conversación */
 function msRes(){if(!MSQ)return'';const l=Object.keys(ACC.am);msNm(l);const q=MSQ.toLowerCase(),r=l.map(i=>[i,frNmOf(i)]).filter(e=>e[1].toLowerCase().includes(q)).sort((a,b)=>a[1].localeCompare(b[1])).slice(0,8);
 if(!r.length)return'<p class=st>Ningún amigo coincide.</p>';
-return'<p class=st style="margin:6px 0">Resultados</p>'+r.map(([i,n])=>`<div class="card glr msrr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b></div><span class=st>${ACC.ch[i]?'Ya tenéis conversación':'Sin conversación todavía'}</span></div><div class=gla>${frB('','msg','Enviar mensaje',`msOpen('${i}')`)}</div></div></div>`).join('')}
+return'<p class="st gsh">Resultados</p>'+r.map(([i,n])=>`<div class="card glr msrr"><div class=row><div class=gln><div class=gnl><b>${escH(n)}</b></div><span class=st>${ACC.ch[i]?'Ya tenéis conversación':'Sin conversación todavía'}</span></div><div class=gla>${frB('','msg','Enviar mensaje',`msOpen('${i}')`)}</div></div></div>`).join('')}
 /* Conversaciones de tus amigos por último mensaje, con bolito si hay sin leer */
 function msLst(){const l=Object.keys(ACC.ch).filter(i=>ACC.am[i]).sort((a,b)=>ACC.ch[b].t-ACC.ch[a].t);if(!l.length)return'<p class=st>Aún no tienes conversaciones. Busca a un amigo arriba para escribirle.</p>';msNm(l);
 return l.map(i=>`<div class="card glr" role=button style="cursor:pointer" onclick="msOpen('${i}')"><div class=row><div class=gln><div class=gnl><b>${escH(frNmOf(i))}</b>${ACC.ch[i].l?'<i class=fdt style="position:static;flex:none;align-self:center"></i>':''}</div><span class="st glt"><span>${msT(ACC.ch[i].t)}</span></span></div></div></div>`).join('')}
 function msFil(v){MSQ=v.toLowerCase().replace(/[^a-z0-9_-]/g,'');msRp()}
 /* Contenido de la sección Mensajes (lo llama glView de games.js); sin la cuenta cargada, la pantalla de carga o de error de friends.js */
 function msView(){if(!ACC||ACD!==key())return frView();
-return`<input id=msq placeholder="Buscar entre tus amigos" maxlength=20 value="${escH(MSQ)}" oninput="msFil(this.value)" autocapitalize=off autocomplete=off><div id=msr>${msRes()}</div><p class=st style="margin:6px 0 0">Conversaciones</p><div id=msv>${msLst()}</div>`}
+return`${glIn('msq','Buscar entre tus amigos',MSQ,'msFil','maxlength=20')}<div id=msr>${msRes()}</div><p class="st gsh">Conversaciones</p><div id=msv>${msLst()}</div>`}
 /* Chat a pantalla completa (capa #mso fuera de #md y de #app, bajo las modales) */
 function msOpen(i){if(!ACC||!acI(i)||!ACC.am[i]){toast('Solo puedes escribir a tus amigos');return}
 MSO=i;MSM=[];MSG='';MSE='';msNm([i]);
