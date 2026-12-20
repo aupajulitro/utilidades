@@ -234,7 +234,6 @@ html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
 .gca button.gib{width:36px;height:36px;flex:none}.gca .gib .gi{width:18px;height:18px}
 .gwp{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 16px}
 .gwp>b{font-size:17px}.gwp p{margin:0;max-width:300px}
-.glw{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px dashed #e8a86a;border-radius:12px;color:#e8a86a;font-size:12px;font-weight:700}.glw .gi{margin:0}
 /* Amigos (friends.js): bolito de pendientes, barra de sub-secciones, cabecera de cuenta, botones de modal y cita de la solicitud */
 .gsn button{position:relative}
 .fdt{position:absolute;top:4px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
@@ -267,3 +266,10 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .inw{position:relative;margin:0 0 8px}.inw input{margin:0;padding-right:44px}
 .inw .inx{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:var(--mu)}.inw .inx .gi{width:14px;height:14px;margin:0}
 .inw input:placeholder-shown+.inx{display:none}.gd .inw{margin:10px 0}
+/* Logros (achievements.js): cuadrícula de casillas grises que se iluminan y ficha de detalle de altura fija */
+.achc{min-height:96px;margin:0 0 8px}.achc .ai{flex:none}.achc p.st{margin:8px 0 0}
+.achg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.achg button.ach{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-height:92px;margin:0;padding:8px 2px 6px;background:var(--pn);color:var(--mu);border:2px solid var(--ln);border-radius:10px;font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;word-break:break-word}
+.achg button.ach.on{background:var(--bg);color:var(--tx);border-color:#e8a86a}.achg button.ach.sel{border-color:var(--tx)}
+.ai{width:44px;height:44px;display:grid;place-items:center}.ai .gi{margin:0}.ai img{width:100%;height:100%;border-radius:8px}
+.ach:not(.on) .ai,.achc .ai.off{filter:grayscale(1) brightness(.7);opacity:.55}
