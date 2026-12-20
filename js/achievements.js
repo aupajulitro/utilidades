@@ -1,4 +1,4 @@
-/* achievements.js — Logros de la cuenta (sección Logros del menú de la cuenta): ganar partidas de cada tipo y ganar N partidas, y logros de partida (saquear, comerciar, espiar, explorar, completar cada tipo de lugar de interés, civilizar nativos y someter puestos N veces entre todas tus partidas; completar el Arca, el Libro de crónicas, llegar a la nueva galaxia y reunir los artefactos) y logros de pico («máximo»: el valor más alto que alcanzas en una sola partida, como colonias a la vez, zonas dominadas, tecnologías al máximo o producción por hora). Casillas grises que se iluminan al desbloquearse; al tocar una sale cómo se logra, cuándo se desbloqueó y los puntos que da. Los puntos de los logros desbloqueados suman el nivel de la cuenta (caja con estrella y barra sobre los logros): subir del nivel N al siguiente cuesta `ACHN`×N puntos. Cada logro puede llevar su imagen `img/achievements/<clave>.webp` (128×128; si falta, un icono de `GLY`). Textos a aprobar.
+/* achievements.js — Logros de la cuenta (sección Logros del menú de la cuenta): ganar partidas de cada tipo y ganar N partidas, y logros de partida (saquear, comerciar, espiar, explorar, completar cada tipo de lugar de interés, civilizar nativos y someter puestos N veces entre todas tus partidas; completar el Arca, el Libro de crónicas, llegar a la nueva galaxia y reunir los artefactos) logros de contadores de partida (refugiados, edificios, investigaciones, naves, misiones, saqueo, tributos, encargos, Contrabando, desafíos, retos y objetivos) y logros de pico («máximo»: el valor más alto que alcanzas en una sola partida, como colonias a la vez, zonas dominadas, tecnologías al máximo o producción por hora). Casillas grises que se iluminan al desbloquearse; al tocar una sale cómo se logra, cuándo se desbloqueó y los puntos que da. Los puntos de los logros desbloqueados suman el nivel de la cuenta (caja con estrella y barra sobre los logros): subir del nivel N al siguiente cuesta `ACHN`×N puntos. Cada logro puede llevar su imagen `img/achievements/<clave>.webp` (128×128; si falta, un icono de `GLY`). Textos a aprobar.
  * Lee/escribe: Firebase cuentas/<id>/vg/<idPartida> = {t,s?,a?} (una victoria: ms, clave de semilla y 1 si había rival IA; público, como el resto del perfil, para que otros jugadores vean los logros; lo escribe `achReg` con `acPatch`) Firebase cuentas/<id>/pg/<idPartida> = {t, y marcadores de 2-3 letras minúsculas con un entero de 1 a 1.000.000} (foto pública de los marcadores de una partida: contadores de `S.cnt` (saqueos, comercios, espionajes, exploraciones, lugares de interés completados por tipo, civilizaciones y sumisiones), hitos de 1 (Arca, nueva galaxia, 12 artefactos, Libro de crónicas, bloques de tecnología, colonia con todos los edificios, luna, puesto de avanzada) y picos calculados del estado (`achDv`: colonias, planetas, zonas, vasallos, tecnologías al máximo, políticas, gobernadores y producción por hora); la reescribe `achPg`, como mucho cada 5 min por partida, solo si algo cambió y sin bajar nunca un valor) y, en el índice de la cuenta (games.js), `w` = ms de una victoria que no se pudo registrar y `achSync` reintenta. Los logros no se guardan: se calculan al leer desde `vg` y `pg`, así que una victoria o una partida no cuenta dos veces y un logro nuevo se aplica a lo ya registrado. Variables de módulo: ACHS (logro abierto, por defecto el primero), ACHI (claves con imagen cargada); nada en S ni localStorage.
  * NO debe: escribir en S (solo la lee para la foto de partida; las funciones de otros módulos que usa `achDv` solo se llaman en ejecución), definir reglas de juego ni escribir fuera de cuentas/<id>/vg y /pg. */
 let ACHS='g1';
@@ -71,13 +71,51 @@ ACHM=[['co3','Colono','planet','#5be3b0','co',3,10,'Llega a tener 3 colonias a l
 ['lb','Base lunar completa','moon','#8fa3c8','lb',1,20,'Construye los cinco edificios lunares en una misma colonia.'],
 ['pu','Fortaleza avanzada','shield','#5be3b0','pu',1,20,'Ten un puesto de avanzada con guarnición y con Torretas y Escudo al máximo.'],
 ...[['qm','metal','build','#e8a86a',['Fundición','Gran fundición','Titán del metal']],['qc','cristal','anomaly','#76d6f2',['Cristalería','Gran cristalería','Titán del cristal']],['qg','gas','storm','#b9a2ff',['Extractor','Gran extractor','Titán del gas']]].flatMap(([s,r,g,c,nm])=>[1e3,5e3,2e4].map((q,i)=>[s+(i+1),nm[i],g,c,s,q,10*(i+1),`Alcanza ${String(q).replace(/\B(?=(\d{3})+$)/g,'.')} de ${r} por hora entre todas tus colonias, en una partida.`]))],
+/* Logros de contadores de partida, de suma entre partidas (mismos campos que ACHP): rf refugiados acogidos, bl edificios construidos, iv investigaciones, sh naves, mi misiones completadas, lo recursos saqueados, tb tributos cobrados, er encargos de vasallos, bu unidades de Contrabando, dc desafíos diarios, wc retos semanales y ob objetivos reclamados */
+ACHC=[['rf1','Acogedor','refugee','#5be3b0','rf',3,10,'Acoge refugiados 3 veces, sumando todas tus partidas.'],
+['rf2','Hogar de refugiados','refugee','#5be3b0','rf',10,20,'Acoge refugiados 10 veces, sumando todas tus partidas.'],
+['rf3','Puerto de esperanza','refugee','#5be3b0','rf',25,30,'Acoge refugiados 25 veces, sumando todas tus partidas.'],
+['bl1','Constructor','build','#e8a86a','bl',50,10,'Termina 50 obras de edificios, sumando todas tus partidas.'],
+['bl2','Arquitecto','build','#e8a86a','bl',250,20,'Termina 250 obras de edificios, sumando todas tus partidas.'],
+['bl3','Maestro de obras','build','#e8a86a','bl',1000,30,'Termina 1.000 obras de edificios, sumando todas tus partidas.'],
+['iv1','Investigador','research','#76d6f2','iv',25,10,'Completa 25 investigaciones, sumando todas tus partidas.'],
+['iv2','Científico','research','#76d6f2','iv',100,20,'Completa 100 investigaciones, sumando todas tus partidas.'],
+['iv3','Gran sabio','research','#76d6f2','iv',400,30,'Completa 400 investigaciones, sumando todas tus partidas.'],
+['sh1','Astillero activo','ship','#8fa3c8','sh',25,10,'Construye 25 naves, sumando todas tus partidas.'],
+['sh2','Flotista','ship','#8fa3c8','sh',100,20,'Construye 100 naves, sumando todas tus partidas.'],
+['sh3','Almirante de astillero','ship','#8fa3c8','sh',500,30,'Construye 500 naves, sumando todas tus partidas.'],
+['mi1','Mensajero','queue','#b9a2ff','mi',25,10,'Completa 25 misiones (las que llegan a su destino), sumando todas tus partidas.'],
+['mi2','Capitán de rutas','queue','#b9a2ff','mi',100,20,'Completa 100 misiones (las que llegan a su destino), sumando todas tus partidas.'],
+['mi3','Señor de las rutas','queue','#b9a2ff','mi',500,30,'Completa 500 misiones (las que llegan a su destino), sumando todas tus partidas.'],
+['lo1','Rapiñador','raid','#ff8a8a','lo',20000,10,'Saquea 20.000 de recursos a puestos rivales, sumando todas tus partidas.'],
+['lo2','Gran saqueador','raid','#ff8a8a','lo',200000,20,'Saquea 200.000 de recursos a puestos rivales, sumando todas tus partidas.'],
+['lo3','Fortuna robada','raid','#ff8a8a','lo',1000000,30,'Saquea 1.000.000 de recursos a puestos rivales, sumando todas tus partidas.'],
+['tb1','Cobrador','cargo','#e8a86a','tb',5,10,'Cobra 5 tributos exigidos a puestos rivales, sumando todas tus partidas.'],
+['tb2','Recaudador','cargo','#e8a86a','tb',25,20,'Cobra 25 tributos exigidos a puestos rivales, sumando todas tus partidas.'],
+['tb3','Señor del tributo','cargo','#e8a86a','tb',100,30,'Cobra 100 tributos exigidos a puestos rivales, sumando todas tus partidas.'],
+['er1','Buen vasallo','errand','#5be3b0','er',3,10,'Cumple 3 encargos de tus vasallos, sumando todas tus partidas.'],
+['er2','Hombre de confianza','errand','#5be3b0','er',10,20,'Cumple 10 encargos de tus vasallos, sumando todas tus partidas.'],
+['er3','Protector de vasallos','errand','#5be3b0','er',30,30,'Cumple 30 encargos de tus vasallos, sumando todas tus partidas.'],
+['bu1','Contrabandista','cargo','#76d6f2','bu',5000,10,'Recibe 5.000 unidades de recursos en el Mercado negro, sumando todas tus partidas.'],
+['bu2','Traficante','cargo','#76d6f2','bu',50000,20,'Recibe 50.000 unidades de recursos en el Mercado negro, sumando todas tus partidas.'],
+['bu3','Barón del Mercado negro','cargo','#76d6f2','bu',500000,30,'Recibe 500.000 unidades de recursos en el Mercado negro, sumando todas tus partidas.'],
+['dc1','Constante','reward','#e8a86a','dc',5,10,'Reclama 5 desafíos diarios, sumando todas tus partidas.'],
+['dc2','Disciplinado','reward','#e8a86a','dc',25,20,'Reclama 25 desafíos diarios, sumando todas tus partidas.'],
+['dc3','Incansable','reward','#e8a86a','dc',100,30,'Reclama 100 desafíos diarios, sumando todas tus partidas.'],
+['wc1','Semanal','reward','#e8a86a','wc',3,10,'Reclama 3 retos semanales, sumando todas tus partidas.'],
+['wc2','Retador','reward','#e8a86a','wc',10,20,'Reclama 10 retos semanales, sumando todas tus partidas.'],
+['wc3','Campeón de la semana','reward','#e8a86a','wc',30,30,'Reclama 30 retos semanales, sumando todas tus partidas.'],
+['ob1','Aspirante','reward','#6fcf97','ob',5,10,'Reclama 5 recompensas de objetivos, sumando todas tus partidas.'],
+['ob2','Cumplidor','reward','#6fcf97','ob',15,20,'Reclama 15 recompensas de objetivos, sumando todas tus partidas.'],
+['ob3','Leyenda de objetivos','reward','#6fcf97','ob',40,30,'Reclama 40 recompensas de objetivos, sumando todas tus partidas.']],
 /* Lista de logros: k clave (y de la imagen), n nombre, g icono, col color, q victorias que exige (de las que cumplen f), p puntos que da (10 los de modificadores; 10, 20, 30 y 40 los de ganar N), f filtro de victoria {t,s,a}, d cómo se logra */
 achList=()=>[...[1,5,10,25].map((q,i)=>({k:'g'+q,n:q>1?q+' victorias':'Primera victoria',g:'trophy',col:'#e8a86a',q,f:()=>1,p:10*(i+1),d:q>1?`Gana ${q} partidas, de cualquier tipo.`:'Gana una partida, de cualquier tipo. '+ACHW})),
 {k:'sd_std',n:'Victoria estándar',g:'planet',col:'#8fa3c8',q:1,p:10,f:w=>!SDK.includes(w.s),d:'Gana una partida sin semilla (Estándar).'},
 ...SDK.map(k=>{const s=LVP.sd[k];return{k:'sd_'+k,n:'Victoria: '+s.n,g:s.g,col:s.c,q:1,p:10,f:w=>w.s===k,d:`Gana una partida con la semilla ${s.n}.`}}),
 {k:'rival',n:'Victoria sobre el rival',g:'alien',col:'#ff8a8a',q:1,p:10,f:w=>w.a===1,d:'Gana una partida con rival IA.'},
 ...ACHP.map(([k,n,g,col,s,q,p,d])=>({k,n,g,col,s,q,p,d})),
-...ACHM.map(([k,n,g,col,s,q,p,d])=>({k,n,g,col,s,q,p,d,m:1}))];
+...ACHM.map(([k,n,g,col,s,q,p,d])=>({k,n,g,col,s,q,p,d,m:1})),
+...ACHC.map(([k,n,g,col,s,q,p,d])=>({k,n,g,col,s,q,p,d}))];
 /* Logros de un conjunto de victorias `vg` y de fotos de partida `pg` (por defecto, las del mismo perfil, `ACPG`): cada uno con `v` (cuántas victorias cumplen, lo sumado entre las partidas o, en los de pico, el máximo de una partida) y `t` (ms en que se alcanzó el número exigido, 0 si no; en los de partida, la hora de la foto que lo completó) */
 function achCalc(vg,pg){const ws=Object.values(vg||{}).sort((a,b)=>a.t-b.t),ps=Object.values(pg||ACPG.get(vg)||{}).sort((a,b)=>a.t-b.t);return achList().map(e=>{if(e.s){let v=0,t=0;for(const x of ps){const y=x[e.s]||0;v=e.m?Math.max(v,y):v+y;if(!t&&v>=e.q)t=x.t}return{...e,v,t}}const l=ws.filter(e.f);return{...e,v:l.length,t:l.length>=e.q?l[e.q-1].t:0}})}
 const achIm=(e,s)=>ACHI.has(e.k)?`<img src="img/achievements/${e.k}.webp" alt="">`:gly(e.g,Math.round(s*.8),e.col),
@@ -111,8 +149,8 @@ const bk=Object.keys(B).filter(k=>!B[k].lu&&k!=='r');if(cs.some(p=>bk.every(k=>l
 st('po',new Set(cs.map(p=>p.pl&&p.pl.k).filter(Boolean)).size);st('gv',new Set(cs.flatMap(p=>gvA(p))).size);
 if(cs.some(p=>p.mn&&lxDone(p)))o.lx=1;const lk=Array.from(LUK);if(cs.some(p=>p.mn&&lk.every(k=>(p.b[k]||0)>=1)))o.lb=1;
 const am=S.am||{},gr=S.gr||{};if(Object.keys(S.av||{}).some(z=>{const m=am[z]||{};return(m.t||0)>=LVP.am.t.x&&(m.e||0)>=LVP.am.e.x&&Object.values(gr[z]||{}).some(n=>n>0)}))o.pu=1;
-[['qm',0],['qc',1],['qg',2]].forEach(([k,i])=>st(k,cs.reduce((a,p)=>a+prod(p,i),0)*3600))}catch(e){}return o};
-const achSn=()=>{const c=S.cnt||{},o=achDv();[['sa','sac'],['tr','trd'],['sn','snd'],['ex','exp'],['an','pan'],['ru','pru'],['re','pre'],['ab','pab'],['ci','civ'],['su','sub']].forEach(([k,n])=>{const v=Math.min(1e6,Math.floor(+c[n]||0));if(v>0)o[k]=v});if(S.ark&&arkDone())o.ar=1;if(S.gx&&S.gx.a>=1)o.gx=1;if(S.af&&S.af.length>=12)o.af=1;if(typeof crOrd==='function'&&crOrd().length>=crTot())o.cr=1;return o},APT={};
+[['qm',0],['qc',1],['qg',2]].forEach(([k,i])=>st(k,cs.reduce((a,p)=>a+prod(p,i),0)*3600));st('tb',Object.values(S.tb||{}).reduce((a,x)=>a+(+x.n||0),0))}catch(e){}return o};
+const achSn=()=>{const c=S.cnt||{},o=achDv();[['sa','sac'],['tr','trd'],['sn','snd'],['ex','exp'],['an','pan'],['ru','pru'],['re','pre'],['ab','pab'],['ci','civ'],['su','sub'],['rf','ref'],['bl','bld'],['iv','inv'],['sh','shp'],['mi','mis'],['lo','loot'],['er','erc'],['bu','bmu'],['dc','dcc'],['wc','wcc'],['ob','obc']].forEach(([k,n])=>{const v=Math.min(1e6,Math.floor(+c[n]||0));if(v>0)o[k]=v});if(S.ark&&arkDone())o.ar=1;if(S.gx&&S.gx.a>=1)o.gx=1;if(S.af&&S.af.length>=12)o.af=1;if(typeof crOrd==='function'&&crOrd().length>=crTot())o.cr=1;return o},APT={};
 /* Escribe la foto de la partida abierta en `cuentas/<id>/pg/<idPartida>`: la llama `save` (como mucho cada 5 min por partida) y `toMenu` (con `f`, sin espera); solo si algo cambió y sin bajar ningún valor (una copia restaurada no quita logros); avisa de los logros nuevos */
 async function achPg(f){try{const g=GAME;if(!S||!g||!ACC||ACD!==key()||!ACC.id)return;const now=Date.now();if(!f&&now-(APT[g]||0)<3e5)return;
 if(!ACC.pg){ACC.pg={};ACPG.set(ACC.vg,ACC.pg)}const o=ACC.pg[g]||{},n=achSn();for(const k in o)if(k!=='t')n[k]=Math.max(n[k]||0,o[k]);const ks=Object.keys(n);if(!ks.length||ks.every(k=>n[k]===o[k]))return;

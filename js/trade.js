@@ -37,4 +37,4 @@ function trade(){const p=P(SP),g=rate();if(TA<1){toast('Indica una cantidad');re
 if(R(p)[TF]<TA){toast(`No tienes suficiente ${RN[TF]} (tienes ${fmt(Math.floor(R(p)[TF]))})`);return}
 if(g<1){toast(`Con esa cantidad no recibes ni 1 de ${RN[TT]}`);return}
 if(TA>tMx().g){toast(`El almacén de ${RN[TT]} no tiene sitio para tanto`);return}
-R(p)[TF]-=TA;R(p)[TT]+=g;S.cnt.trd++;toast(`Cambiados ${TA} de ${RN[TF]} por ${g} de ${RN[TT]}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
+R(p)[TF]-=TA;R(p)[TT]+=g;S.cnt.trd++;S.cnt.bmu=(S.cnt.bmu||0)+g;toast(`Cambiados ${TA} de ${RN[TF]} por ${g} de ${RN[TT]}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}

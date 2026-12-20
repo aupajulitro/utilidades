@@ -31,7 +31,7 @@ function erUpd(){const b=$('#erb');if(b)b.innerHTML=erTx();const g=$('#erg');if(
 function erGo(){const q=S.er;if(!q||!q.p||!dmSm(q.p)||q.x<=Date.now()||!erCan())return erUpd();
 const h=S.cs[0],id=q.p,u=U(id),s=S.sm['p'+id],r0=dmRl(id),c0=ctV(id),zi=fgGeo().of[id],ce=S.ct&&S.ct['z'+zi];
 if(q.k==='f')h.fl.r-=q.f;else{const r=R(h);for(const k in q.c)r[k]-=q.c[k]}
-s.fv=Math.min(LVP.er[9],(s.fv||0)+LVP.er[5]);if(ce)ce.v=Math.min(LVP.ct[0],ce.v+LVP.er[4]);
+s.fv=Math.min(LVP.er[9],(s.fv||0)+LVP.er[5]);S.cnt.erc=(S.cnt.erc||0)+1;if(ce)ce.v=Math.min(LVP.ct[0],ce.v+LVP.er[4]);
 const r1=dmRl(id),c1=ctV(id),a=afDrop(0,'Como agradecimiento te entregan un artefacto'),
 tx=`Encargo de ${u.name} cumplido: relación ${ERN[r0+1]}${r1!==r0?' → '+ERN[r1+1]:''}, control ${c0}${c1!==c0?' → '+c1:''}/${LVP.ct[0]}.${a?' '+a:''}`;
 erNext(Date.now());closeM();histAdd('e',id,tx,0,'er');toast(tx);change()}
