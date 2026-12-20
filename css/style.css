@@ -278,3 +278,5 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .achl{position:relative;width:52px;height:52px;flex:none}.achl .gi{width:52px;height:52px;margin:0;fill:currentColor}
 .achl b{position:absolute;inset:0;display:grid;place-items:center;padding-top:3px;color:#1a1305;font-size:17px}
 .achp{height:8px;margin:6px 0 4px;background:#26344f;border-radius:4px;overflow:hidden}.achp i{display:block;height:100%;background:#e8a86a;border-radius:4px}
+/* Logros: la caja de nivel y la ficha quedan fijas arriba y solo la cuadrícula se desplaza */
+.gml:has(#achb){display:flex;flex-direction:column;overflow:hidden}#achb{flex:1;min-height:0;display:flex;flex-direction:column}#achb>.achs,#achb>.achc{flex:none}.achg{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
