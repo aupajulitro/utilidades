@@ -245,6 +245,56 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `aiv` | La caída del Dominio Vorn | `a broken red alien emblem lying on the map surface, an amber star rising behind it` |
 | `por` | Un Arca en cada mundo | `a great starship ark seen from the front, with several small glowing portal rings connected to it by thin cyan beams` | 
 
+### Logros
+
+* **Ruta:** `img/achievements/` | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Logro | Motivo (Prompt) | 
+| `g1` | Primera victoria (nueva) | `A single small golden laurel wreath around a tiny planet` | 
+| `g5` | 5 victorias (nueva) | `A bronze trophy cup with a small star on it` | 
+| `g10` | 10 victorias (nueva) | `A silver trophy cup with two small stars` | 
+| `g25` | 25 victorias (nueva) | `A large golden trophy cup with a crown of stars above it` | 
+| `sd_std` | Victoria estándar (nueva) | `A calm blue planet with a small amber flag planted on it` | 
+| `sd_h` | Victoria: Frontera hostil (nueva) | `A rugged red-tinted planet with crossed blades and an amber flag` | 
+| `sd_r` | Victoria: Universo rico | `A planet overflowing with glowing amber crystals and ore` | 
+| `sd_a` | Victoria: Ritmo acelerado (nueva) | `A planet with a bright speed trail and a small hourglass in amber` | 
+| `sd_x` | Victoria: Ritmo extremo (nueva) | `A planet wrapped in blazing cyan speed streaks and a cracked hourglass` | 
+| `rival` | Victoria sobre el rival (nueva) | `A fallen alien warship breaking apart in space, with an amber flag above it` | 
+| `sa10` | Saqueador (nueva) | `A small corsair spaceship carrying a single glowing cargo crate, amber crate` | 
+| `sa50` | Azote de puestos (nueva) | `Two corsair spaceships flying together, each with an amber cargo crate, a small cyan spark between them` | 
+| `sa200` | Terror de la galaxia (nueva) | `A fleet of three corsair spaceships in a V formation behind a large glowing amber crate, with a small star burst` | 
+| `tr10` | Mercader (nueva) | `A single cargo freighter spaceship with one cyan crate on top, a small amber coin beside it` | 
+| `tr50` | Magnate del comercio (nueva) | `A large cargo freighter spaceship with a stack of three crates and a pile of amber coins, a small cyan star above` | 
+| `sn10` | Espía (nueva) | `A round probe drone with a single big cyan eye lens and a small antenna, amber ring around the lens` | 
+| `sn50` | Ojo del Dominio (nueva) | `A large cyan eye inside a hexagonal frame with amber rays radiating outward, a tiny alien-red dot in the pupil` | 
+| `ex25` | Explorador (nueva) | `A small scout ship with a thin amber trail flying toward a small ringed planet` | 
+| `ex100` | Cartógrafo estelar (nueva) | `A rolled star chart with an amber constellation of connected dots and a cyan compass rose` | 
+| `arca` | Arca completa (nueva) | `A sleek ark spaceship seen in profile with six glowing amber segments along its hull, cyan engine glow` | 
+| `gal` | Hacia el horizonte (nueva) | `A small ark spaceship flying toward a distant spiral galaxy glowing cyan and amber on the horizon` | 
+| `art` | Coleccionista | `A faceted cyan relic gem on a small pedestal surrounded by a ring of twelve tiny amber dots` | 
+| `sn200` | Maestro espía (nueva) | `a glowing eye inside a ring of orbiting scanner beams, purple accent` | 
+| `ex200` | Cartógrafo legendario (nueva) | `an ornate golden star chart compass over a fully drawn map, green accent` | 
+| `tr200` | Rey del mercado (nueva) | `a golden crown resting on a stack of cargo crates, cyan accent` | 
+| `an5` | Curioso de anomalías (nueva) | `a small swirling purple energy anomaly, faint glow` | 
+| `an20` | Cazador de anomalías (nueva) | `a purple anomaly caught in a targeting reticle` | 
+| `an50` | Maestro de anomalías (nueva) | `a large radiant purple vortex with a gold laurel ring` | 
+| `ru5` | Explorador de ruinas (nueva) | `a few broken amber stone columns` | 
+| `ru20` | Arqueólogo (nueva) | `an ancient amber ruined temple with a brush and magnifier` | 
+| `ru50` | Gran arqueólogo (nueva) | `a grand ancient amber city ruin with a golden laurel ring` | 
+| `re5` | Rescatador (nueva) | `a few scattered steel blue hull fragments` | 
+| `re20` | Recuperador de restos (nueva) | `a wrecked steel blue spaceship towed by a small grapple` | 
+| `re50` | Señor de los restos (nueva) | `a huge steel blue wreck crowned with a gold laurel ring` | 
+| `ab5` | Buscador de puestos (nueva) | `a small abandoned cyan outpost module` | 
+| `ab20` | Rastreador de puestos (nueva) | `a cyan abandoned outpost with a tracking signal pulse` | 
+| `ab50` | Dueño de lo abandonado (nueva) | `a cyan outpost with a gold flag planted on top and a laurel ring` | 
+| `ci5` | Primeros contactos (nueva) | `a purple tipi with a small handshake spark` | 
+| `ci20` | Civilizador (nueva) | `a purple tipi village with a glowing lantern` | 
+| `ci50` | Madre de pueblos (nueva) | `a large purple settlement beneath a golden sun, laurel ring` | 
+| `su5` | Mano de hierro (nueva) | `a green armored gauntlet gripping a small puppet outpost` | 
+| `su15` | Señor de vasallos (nueva) | `a green puppet on strings held by a metallic hand, small crown` | 
+| `su40` | Soberano de puestos (nueva) | `a golden crown over several green puppet strings, laurel ring` | 
+| `cr` | Cronista (nueva) | `an amber stone chronicle tablet with a quill and a golden seal` | 
+
 ### Otros Módulos y Sistema
 
 * **Formatos:** `256×256 .webp` salvo las ilustraciones grandes (`512×512`).
@@ -256,3 +306,6 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `arrival` | Llegada del Arca | `img/galaxy/` | A | 256×256 | `a vast ark spaceship approaching a small glowing blue-green planet, warm amber engine glow` | 
 | `icon` | Icono de la App | `img/app/` | B | 256×256 | `a ringed planet in steel blue with an amber ring, a tiny cyan-lit colony dome on its surface and a small ship orbiting along the ring, centered with generous margin` | 
 | `hero` | Portada de acceso | `img/login/` | C | 512×512 | `a small human colony on an alien planet with a glowing ring, seen from orbit, a tiny ship approaching, stars in the background` | 
+
+
+
