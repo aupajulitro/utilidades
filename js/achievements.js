@@ -17,6 +17,8 @@ achDet=e=>`<div class=row style="justify-content:flex-start;gap:12px"><div class
 /* Nivel de la cuenta: pasar del nivel N al N+1 cuesta ACHN×N puntos (10, 20, 30…), así que el nivel L empieza en ACHN×L×(L−1)/2 puntos (nivel 2: 10, 3: 30, 4: 60, 5: 100, 6: 150…); no tiene tope. `achLv(p)` da el nivel `L`, los puntos hechos del nivel `i` y los que pide `n` */
 const ACHN=10,achCum=L=>ACHN*L*(L-1)/2,achPt=l=>l.reduce((a,e)=>a+(e.t?e.p:0),0);
 function achLv(p){let L=1;while(p>=achCum(L+1))L++;return{p,L,i:p-achCum(L),n:ACHN*L}}
+/* Nivel de la cuenta con esas victorias, y la insignia pequeña (estrella ámbar con el nivel) que se pinta junto al nombre de un jugador; '' si no hay nivel (todavía sin cargar) */
+const achOf=vg=>achLv(achPt(achCalc(vg))).L,achSt=L=>L?`<span class=lvb title="Nivel ${L}">${gly('star',13,'#e8a86a')}<em>${L}</em></span>`:'';
 /* Caja de puntos y nivel: estrella ámbar con el nivel, puntos y barra del nivel actual */
 const achBx=l=>{const v=achLv(achPt(l));return`<div class="card achs"><div class=achl>${gly('star',52,'#e8a86a')}<b>${v.L}</b></div><div style="min-width:0;flex:1"><b>${v.p} puntos</b><div class=achp><i style="width:${Math.round(v.i/v.n*100)}%"></i></div><span class=st style="display:block">${v.i} / ${v.n} para el nivel ${v.L+1}</span></div></div>`};
 /* Contenido de la sección para unas victorias `vg` (propias hoy; otro jugador, mañana) y el logro abierto `sel` */
