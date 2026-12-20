@@ -104,7 +104,7 @@ const aiDfC=id=>{const c=S.ai.cs.find(x=>x.id===id);return c?aiCtx(()=>dfD(c)):0
 function aiSnd(m){const u=U(m.to),a=S.ai,z=m.to>=1000,r=Math.random();let tx;
 if(r>=m.pr)tx=`Sondeo fallido en ${u.name}: se pierde ${m.n>1?m.n+' exploradores':'el explorador'}`;
 else if(!aiSn(m.to))tx=`Sondeo de ${u.name}: ya no hay nada que sondear`;
-else{const cs=aiKs(m.to),l=aiLv(r,m.pr);cs.forEach(k=>{const ks=Object.keys(a.sd);if(!a.sd[k]&&ks.length>=60){ks.sort((x,y)=>a.sd[x].t-a.sd[y].t);delete a.sd[ks[0]]}a.sd[k]=aiMg(a.sd[k],k[0]==='z'?aiPhA(+k.slice(1),m.end,l):aiPh(a.cs.find(c=>aiKy(c.id)===k),m.end,l))});dirty=true;
+else{S.cnt.snd=(S.cnt.snd||0)+1;const cs=aiKs(m.to),l=aiLv(r,m.pr);cs.forEach(k=>{const ks=Object.keys(a.sd);if(!a.sd[k]&&ks.length>=60){ks.sort((x,y)=>a.sd[x].t-a.sd[y].t);delete a.sd[ks[0]]}a.sd[k]=aiMg(a.sd[k],k[0]==='z'?aiPhA(+k.slice(1),m.end,l):aiPh(a.cs.find(c=>aiKy(c.id)===k),m.end,l))});dirty=true;
 const fo=aiFo(m.to),nv=fo.reduce((q,e)=>q+aiNv(e.f),0),pw=fo.reduce((q,e)=>q+e.pw,0);tx=`Sondeo de ${u.name} completado: ${fmt(nv)} naves, fuerza ${fmt(pw)}${z?'':', defensa '+fmt(fo[0].df)}${aiLt(l)}`}
 histAdd('x',m.to,tx,0,'exp');toast(tx,null,'m')}
 /* sondeo de la IA a una colonia tuya (misión x con sp, que resuelve aiTurn fuera de aiCtx, con tu estado): una tirada con m.pr, los exploradores ya se gastaron al salir; con éxito guarda en S.ai.sp la foto de ahora (aiSh con tus reglas) con la hora de llegada, hasta 60 colonias; no se te avisa, igual que ella no sabe cuándo la sondeas */

@@ -98,6 +98,7 @@ function glBack(){cfOpen({t:'Salir de la partida',i:'Sales de la partida y vas a
 const glWait=async()=>{while(SV)await new Promise(r=>setTimeout(r,200))};
 async function toMenu(){if(GLB)return;GLB=1;
 try{await glWait();if(S&&dirty){await save();await glWait();if(S&&dirty){toast('No se pudo guardar: sigues en la partida');return}}
+if(S)await achPg(1);
 if(S&&SES.ok&&!SES.out)try{await authFetch(seUrl(),{method:'DELETE'})}catch(e){}
 S=null;dirty=false;ET=null;if(typeof EVQ!=='undefined')EVQ.length=0;GAME='';GSC='p';err='';st='';render();
 if(!await glIdx())err='No se pudo leer tu lista de partidas. Comprueba la conexión.';else if(GIDX.u){GIDX.u='';render();await glSave();return}render()}finally{GLB=0}}
