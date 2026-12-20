@@ -267,7 +267,7 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .inw .inx{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:var(--mu)}.inw .inx .gi{width:14px;height:14px;margin:0}
 .inw input:placeholder-shown+.inx{display:none}.gd .inw{margin:10px 0}
 /* Logros (achievements.js): cuadrícula de casillas grises que se iluminan y ficha de detalle de altura fija */
-.achc{min-height:96px;margin:0 0 8px}.achc .ai{flex:none}.achc p.st{margin:8px 0 0}
+.achc{height:124px;overflow:hidden;box-sizing:border-box;margin:0 0 8px}.achc .ai{flex:none}.achc p.st{margin:8px 0 0}
 .achg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .achg button.ach{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-height:92px;margin:0;padding:8px 2px 6px;background:var(--pn);color:var(--mu);border:2px solid var(--ln);border-radius:10px;font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;word-break:break-word}
 .achg button.ach.on{background:var(--bg);color:var(--tx);border-color:#e8a86a}.achg button.ach.sel{border-color:var(--tx)}
