@@ -127,20 +127,8 @@ https://github.com/aupajulitro/utilidades (login: aupajulitro@gmail)
 https://console.firebase.google.com/u/1/  (login: julio.gregorio.zgz@gmail.com)
 
 Key: 50918b9b21c889c4d0610e5adc9b81f979cd6aee6d4dfd0b923031d5eb45c972
-
-### vieja ddbb (lista-compra-3e6a2   Número del proyecto 318630862271):  
 	
-	const firebaseConfig = {
-		apiKey: "AIzaSyCvuMySdCWkrXrqnShFH-GeKmskViXeK-U",
-		authDomain: "lista-compra-3e6a2.firebaseapp.com",
-		databaseURL: "https://lista-compra-3e6a2-default-rtdb.europe-west1.firebasedatabase.app",
-		projectId: "lista-compra-3e6a2",
-		storageBucket: "lista-compra-3e6a2.firebasestorage.app",
-		messagingSenderId: "318630862271",
-		appId: "1:318630862271:web:274daedb93fe6955ed150a"
-	};
-	
-### nueva ddbb (dominion-aebe6   Número del proyecto 462700497434): 
+### firebase ddbb (dominion-aebe6   Número del proyecto 462700497434): 
 
 	const firebaseConfig = {
 		apiKey: "AIzaSyAimTsBnUKZuX8oy6kNjZYDk-UKKSCy60w",
