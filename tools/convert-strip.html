@@ -18,7 +18,7 @@ ol b{color:#e8eefb}
 .er{color:#ff8a8a}
 </style></head><body><main>
 <h1>Convertir y montar tira</h1>
-<p>Arrastra aquí una lista de imágenes de cualquier formato (o pulsa para elegirlas). Se ordenan por el nombre del archivo original (alfabético natural: 2 antes que 10). Las que no son WebP se recortan al centro y se reducen a 256×256; las WebP también se ajustan a 256×256 si no lo son. Todas se colocan de izquierda a derecha en una sola tira WebP.</p>
+<p>Arrastra aquí una lista de imágenes de cualquier formato (o pulsa para elegirlas). Se ordenan por el nombre del archivo original (alfabético natural: 2 antes que 10). Las que no son WebP se recortan al centro y se reducen a 256×256; las WebP también se ajustan a 256×256 si no lo son. Todas se colocan de izquierda a derecha en una tira WebP; si son más de 60, se reparten en tiras de 60 (nombre1, nombre2…), porque WebP no admite más de 16.383 px de ancho.</p>
 <div id="dz">Arrastra las imágenes aquí o pulsa para elegirlas</div>
 <input id="f" type="file" accept="image/*" multiple hidden>
 <div class="st" style="margin-top:10px">Nombre de la tira (nombre del archivo, sin extensión)</div>
@@ -27,11 +27,10 @@ ol b{color:#e8eefb}
 <input id="q" type="range" min="60" max="100" value="85" style="width:100%">
 <div id="info" class="st"></div>
 <ol id="ls"></ol>
-<canvas id="cv" width="256" height="256" hidden></canvas>
-<button id="dl" disabled>Descargar tira .webp</button>
+<div id="ts"></div>
 </main>
 <script>
-const $=s=>document.querySelector(s),cv=$('#cv'),cx=cv.getContext('2d'),T=256;let it=[];
+const $=s=>document.querySelector(s),T=256,M=60;let it=[];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function load(files){const fs=[...files].filter(f=>f.type.startsWith('image/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
 $('#info').textContent='';
@@ -40,14 +39,17 @@ function draw(){const ok=it.filter(x=>x.im),n=ok.length;
 $('#ls').innerHTML=it.map(x=>{if(!x.im)return'<li class="er"><b>'+esc(x.f.name)+'</b> · no se ha podido leer (se omite)</li>';
 const w=x.im.naturalWidth,h=x.im.naturalHeight,wp=x.f.type==='image/webp',same=wp&&w===T&&h===T;
 return'<li><b>'+esc(x.f.name)+'</b> · '+(same?'WebP '+T+'×'+T+', sin cambios':'<span class="cv">'+(wp?'WebP '+w+'×'+h+' → ajustada':x.f.type.replace('image/','').toUpperCase()+' '+w+'×'+h+' → convertida')+'</span>')+'</li>'}).join('');
-if(!n){cv.hidden=true;$('#dl').disabled=true;if(it.length)$('#info').textContent='No hay ninguna imagen válida.';return}
-cv.width=T*n;cv.height=T;cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';
-ok.forEach((x,i)=>{const im=x.im,s=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-s)/2,sy=(im.naturalHeight-s)/2;cx.drawImage(im,sx,sy,s,s,i*T,0,T,T)});
-cv.hidden=false;$('#dl').disabled=false;$('#info').textContent=n+' imagen'+(n>1?'es':'')+' → '+cv.width+'×'+T}
+const ts=$('#ts');ts.innerHTML='';if(!n){if(it.length)$('#info').textContent='No hay ninguna imagen válida.';return}
+const k=Math.ceil(n/M);
+for(let i=0;i<k;i++){const g=ok.slice(i*M,(i+1)*M),c=document.createElement('canvas'),d=document.createElement('div'),b=document.createElement('button'),cx=(c.width=T*g.length,c.height=T,c.getContext('2d'));cx.imageSmoothingQuality='high';
+g.forEach((x,j)=>{const im=x.im,s=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-s)/2,sy=(im.naturalHeight-s)/2;cx.drawImage(im,sx,sy,s,s,j*T,0,T,T)});
+d.className='st';d.style.marginTop='10px';d.textContent=(k>1?'Tira '+(i+1)+' de '+k+': ':'')+g.length+' imagen'+(g.length>1?'es':'')+' → '+c.width+'×'+T+' · '+g[0].f.name+(g.length>1?' … '+g[g.length-1].f.name:'');
+b.textContent='Descargar tira'+(k>1?' '+(i+1)+' de '+k:'')+' .webp';b.onclick=()=>dl(c,i,k);ts.append(d,c,b)}
+$('#info').textContent=n+' imagen'+(n>1?'es':'')+(k>1?' → '+k+' tiras de hasta '+M+' casillas':' → 1 tira')}
 const dz=$('#dz'),f=$('#f');dz.onclick=()=>f.click();f.onchange=()=>load(f.files);
 dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
 dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');load(e.dataTransfer.files)};
 $('#q').oninput=e=>{$('#qv').textContent=e.target.value};
-$('#dl').onclick=()=>{const id=$('#id').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!id){$('#info').textContent='Escribe el nombre de la tira.';$('#id').focus();return}
-cv.toBlob(b=>{if(!b||b.type!=='image/webp'){$('#info').textContent='Este navegador no exporta WebP; usa Chrome, Edge o Firefox.';return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.webp';a.click()},'image/webp',$('#q').value/100)};
+function dl(c,i,k){const id=$('#id').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!id){$('#info').textContent='Escribe el nombre de la tira.';$('#id').focus();return}
+c.toBlob(b=>{if(!b||b.type!=='image/webp'){$('#info').textContent='Este navegador no exporta WebP; usa Chrome, Edge o Firefox.';return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+(k>1?i+1:'')+'.webp';a.click()},'image/webp',$('#q').value/100)}
 </script></body></html>

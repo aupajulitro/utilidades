@@ -4,7 +4,7 @@
 <title>Smoke test · Colonias Estelares</title>
 <!-- Smoke test: abre ../index.html en un iframe, le inyecta una partida exportada (JSON),
      recorre colonias × 5 pestañas (11 vistas con sus sub-pestañas) + modal de Objetivos y avisa de errores de JS, pestañas vacías y textos con undefined/NaN.
-     También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis, y comprueba que cada tira de img/strips/ (STRIP_ITEMS de strips.js) mide N × 128 de ancho y 128 de alto (si no existe, aviso: el juego usa los iconos).
+     También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis, y comprueba que cada tira de img/strips/ (STRIP_ITEMS de strips.js, también las de logros) tiene casillas cuadradas de 128 px o más y mide N × alto de ancho (si no existe, aviso: el juego usa los iconos).
      Sin eval (CSP de index.html): ejecuta código en el iframe inyectando una etiqueta script en línea.
      Lee/escribe: solo el iframe y localStorage (je_auth/je_code/je_v/je_sp, que restaura al acabar). No entra en MODS.
      No debe: guardar en Firebase (red, save y sesión quedan anulados en el iframe). Requiere http(s), no file://. -->
@@ -42,7 +42,7 @@ async function chkStrips(si){const o=[];
       if(r.status===404){o.push([nm,'wa','no existe: el juego usa los iconos']);continue}
       if(!r.ok)throw new Error(r.status);
       const b=await createImageBitmap(await r.blob());
-      o.push(b.height===128&&b.width===n*128?[nm,'ok','']:[nm,'ko','mide '+b.width+'×'+b.height+' y debería medir '+n*128+'×128 (¿falta o sobra una clave en STRIP_ITEMS?)'])}
+      o.push(b.height>=128&&b.width===n*b.height?[nm,'ok','']:[nm,'ko','mide '+b.width+'×'+b.height+' y debería ser N × alto con casillas cuadradas de 128 px o más, N = '+n+' (¿falta o sobra una imagen o una clave en STRIP_ITEMS?)'])}
     catch(e){o.push([nm,'ko','no se pudo leer: '+e.message])}}
   return o;
 }
