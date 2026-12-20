@@ -4,7 +4,7 @@
 <title>Smoke test · Colonias Estelares</title>
 <!-- Smoke test: abre ../index.html en un iframe, le inyecta una partida exportada (JSON),
      recorre colonias × 5 pestañas (11 vistas con sus sub-pestañas) + modal de Objetivos y avisa de errores de JS, pestañas vacías y textos con undefined/NaN.
-     También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis.
+     También lee (fetch, solo lectura) los .js de MODS y repite las dos búsquedas de CONVENTIONS: sin confirm/alert/prompt y sin emojis, y comprueba que cada tira de img/strips/ (STRIP_ITEMS de strips.js) mide N × 128 de ancho y 128 de alto (si no existe, aviso: el juego usa los iconos).
      Sin eval (CSP de index.html): ejecuta código en el iframe inyectando una etiqueta script en línea.
      Lee/escribe: solo el iframe y localStorage (je_auth/je_code/je_v/je_sp, que restaura al acabar). No entra en MODS.
      No debe: guardar en Firebase (red, save y sesión quedan anulados en el iframe). Requiere http(s), no file://. -->
@@ -35,6 +35,16 @@ async function scan(mods){
     try{const r=await fetch('../js/'+m+'.js?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);t=await r.text()}catch(e){fail+=' '+m+'.js ('+e.message+')';continue}
     t.split('\n').forEach((l,i)=>R.forEach((q,j)=>{if(q[1].test(l))H[j].push(m+'.js:'+(i+1)+' <code>'+esc(l.trim().slice(0,90))+'</code>')}))}
   return R.map((q,j)=>fail?[q[0],'ko','no se pudo leer:'+esc(fail)]:H[j].length?[q[0],'ko',H[j].length+' coincidencia(s):<br>'+H[j].slice(0,15).join('<br>')+(H[j].length>15?'<br>…y '+(H[j].length-15)+' más':'')]:[q[0],'ok','']);
+}
+async function chkStrips(si){const o=[];
+  for(const c of Object.keys(si)){const n=si[c].length,nm='Tira img/strips/'+c+'.webp ('+n+' casillas)';
+    try{const r=await fetch('../img/strips/'+c+'.webp?t='+Date.now(),{cache:'no-store'});
+      if(r.status===404){o.push([nm,'wa','no existe: el juego usa los iconos']);continue}
+      if(!r.ok)throw new Error(r.status);
+      const b=await createImageBitmap(await r.blob());
+      o.push(b.height===128&&b.width===n*128?[nm,'ok','']:[nm,'ko','mide '+b.width+'×'+b.height+' y debería medir '+n*128+'×128 (¿falta o sobra una clave en STRIP_ITEMS?)'])}
+    catch(e){o.push([nm,'ko','no se pudo leer: '+e.message])}}
+  return o;
 }
 async function run(){
   go.disabled=true;out.innerHTML='';sum.textContent='Ejecutando…';
@@ -76,9 +86,12 @@ async function run(){
   const mods=ev('typeof MODS!=="undefined"?MODS:null',1);
   if(!Array.isArray(mods)){rows.push(['Búsquedas de CONVENTIONS','ko','no encuentro la lista MODS en index.html']);bad++}
   else for(const r of await scan(mods)){if(r[1]==='ko')bad++;rows.push(r)}
+  const si=ev('typeof STRIP_ITEMS!=="undefined"?STRIP_ITEMS:null',1);let ns=0;
+  if(!si){rows.push(['Tiras de imágenes','ko','no encuentro STRIP_ITEMS (strips.js)']);bad++}
+  else{ns=Object.keys(si).length;for(const r of await chkStrips(si)){if(r[1]==='ko')bad++;rows.push(r)}}
   fr.remove();lsOut();
   const wa=rows.filter(r=>r[1]==='wa').length;
-  sum.innerHTML=bad?'<span class=ko>✗ '+bad+' fallo(s)</span>':'<span class=ok>✓ Todo bien</span>'+(wa?' <span class=wa>· '+wa+' aviso(s)</span>':'')+' <span style="font-weight:400">· '+n+' colonia(s) × 11 vistas + 1 modal + 2 búsquedas</span>';
+  sum.innerHTML=bad?'<span class=ko>✗ '+bad+' fallo(s)</span>':'<span class=ok>✓ Todo bien</span>'+(wa?' <span class=wa>· '+wa+' aviso(s)</span>':'')+' <span style="font-weight:400">· '+n+' colonia(s) × 11 vistas + 1 modal + 2 búsquedas + '+ns+' tiras</span>';
   const show=rows.filter(r=>r[1]!=='ok');
   out.innerHTML=show.length?'<table><tr><th>Paso</th><th>Resultado</th></tr>'+show.map(r=>'<tr><td>'+r[0]+'</td><td class='+r[1]+'>'+(r[1]==='ko'?'✗ ':'⚠ ')+r[2]+'</td></tr>').join('')+'</table>':'';
   go.disabled=false;
