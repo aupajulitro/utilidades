@@ -1,5 +1,5 @@
 /* ui-art.js — Dibujo: iconos SVG (BI, TI, SI, icon), imágenes de edificios (BLD, bic), planetas (planet, orb), progreso en la imagen de lo que está en curso (prg, prgUpd).
- * Lee: S solo para pintar. Escribe: INV, INVN, NAV, NAVN, BLD, BLDN. Carga img/buildings/<id>.webp, img/research/<id>.webp e img/ships/<id>.webp.
+ * Lee: S solo para pintar. Escribe: BLD, BLDN. Carga img/buildings/<id>.webp; las imágenes de investigaciones y naves son casillas de las tiras de strips.js.
  * NO debe: mutar S ni contener reglas.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const icon=(p,c)=>`<div class="ic ${c||''}"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
@@ -51,14 +51,10 @@ f:`<path d="M24 4l8 14v14l-8 10-8-10V18z"/><path d="M16 28l-8 8M32 28l8 8M24 14v
 k:`<rect x="12" y="12" width="24" height="26" rx="3"/><path d="M12 22h24M20 38v4M28 38v4M18 6h12"/>`,
 a:`<path d="M24 4l10 12v18l-10 10-10-10V16z"/><path d="M8 22l6 4v10l-6-6zM40 22l-6 4v10l6-6zM24 12v22"/>`,
 s:`<path d="M6 32h36l-5 9H11z"/><rect x="12" y="18" width="10" height="10"/><rect x="26" y="18" width="10" height="10"/><path d="M17 18v10M31 18v10M22 41v3M26 41v3"/>`};
-/* Imágenes de investigaciones: img/research/<id>.webp (128x128), una por clave de T. Si falta o no carga, se usa el SVG de TI. Se repinta una sola vez al terminar de probarlas todas. */
-const INV=new Set();let INVN=0;
-if(typeof Image!=='undefined'){const tot=Object.keys(T).length,fin=()=>{if(++INVN===tot&&S)render()};for(const k in T){const im=new Image();im.onload=()=>{INV.add(k);fin()};im.onerror=fin;im.src='img/research/'+k+'.webp'}}
-const tic=k=>INV.has(k)?`<div class="ic im"><img src="img/research/${k}.webp" alt=""></div>`:icon(TI[k]);
-/* Imágenes de naves: img/ships/<id>.webp (128x128), una por clave de SH. Mismo esquema que tic: si falta o no carga, el SVG de SI. */
-const NAV=new Set();let NAVN=0;
-if(typeof Image!=='undefined'){const tot=Object.keys(SH).length,fin=()=>{if(++NAVN===tot&&S)render()};for(const k in SH){const im=new Image();im.onload=()=>{NAV.add(k);fin()};im.onerror=fin;im.src='img/ships/'+k+'.webp'}}
-const sic=k=>NAV.has(k)?`<div class="ic im"><img src="img/ships/${k}.webp" alt=""></div>`:icon(SI[k]);
+/* Imágenes de investigaciones: casilla `k` de la tira img/strips/research.webp (strips.js, una por clave de T). Si falta o no carga, se usa el SVG de TI. */
+const tic=k=>stpOk('research',k)?`<div class="ic im">${stp('research',k)}</div>`:icon(TI[k]);
+/* Imágenes de naves: casilla `k` de la tira img/strips/ships.webp (una por clave de SH). Mismo esquema que tic: si falta o no carga, el SVG de SI. */
+const sic=k=>stpOk('ships',k)?`<div class="ic im">${stp('ships',k)}</div>`:icon(SI[k]);
 /* Imágenes de edificios: img/buildings/<id>.webp = tira horizontal de N variantes cuadradas (128x128 cada una; N = ancho/alto, se lee de la propia imagen). Variante por nivel: 1-4 la primera, 5-7 la segunda, 8 o más la tercera (si hay menos variantes, la última). Si falta o no carga, se usa el SVG de BI. */
 Object.assign(BI,{n:`<path d="M8 40h32"/><path d="M12 40l6-14 6 8 6-12 6 18"/><circle cx="36" cy="12" r="4"/>`,e:`<path d="M10 40h28"/><path d="M24 8v24M16 16l8-8 8 8"/><path d="M14 40v-6h20v6"/>`,b:`<path d="M8 40V28a16 12 0 0132 0v12z"/><path d="M20 40V31h8v9"/>`,i:`<path d="M24 40V24M16 40h16"/><path d="M14 18a14 14 0 0120 0M18 22a8 8 0 0112 0"/><circle cx="24" cy="24" r="2"/>`,j:`<path d="M19 8h10M21 8v12L11 38a3 3 0 003 4h20a3 3 0 003-4L27 20V8"/><path d="M16 32h16"/>`});
 const BLD={};let BLDN=0;
