@@ -130,50 +130,8 @@
             "t": {
               ".validate": "newData.isNumber() && newData.val() > 0"
             },
-            "sa": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "tr": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "sn": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "ex": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "ar": {
-              ".validate": "newData.val() === 1"
-            },
-            "gx": {
-              ".validate": "newData.val() === 1"
-            },
-            "an": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "ru": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "re": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "ab": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "ci": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "su": {
-              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
-            },
-            "af": {
-              ".validate": "newData.val() === 1"
-            },
-            "cr": {
-              ".validate": "newData.val() === 1"
-            },
-            "$other": {
-              ".validate": false
+            "$k": {
+              ".validate": "$k.matches(/^[a-z]{2,3}$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
             }
           }
         },
