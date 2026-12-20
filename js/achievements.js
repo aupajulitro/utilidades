@@ -40,8 +40,8 @@ function achGrid(vg,sel){const l=achCalc(vg),x=l.find(e=>e.k===sel)||l[0];
 return`${achBx(l)}<div class="card achc">${achDet(x)}</div><div class=achg>${l.map(e=>`<button type=button class="ach${e.t?' on':''}${e.k===x.k?' sel':''}" onclick="achSel('${e.k}')"><span class=ai>${achIm(e,44)}</span>${e.n}</button>`).join('')}</div>`}
 function achView(){if(!ACC||ACD!==key())return typeof FRE!=='undefined'&&FRE?`<p class=st>No se pudieron cargar tus logros.</p><button class=go style="width:auto;padding:10px 18px" onclick="frRetry()">Reintentar</button>`:'<p class=st style="text-align:center">Cargando…</p>';
 return`<div id=achb>${achGrid(ACC.vg,ACHS)}</div>`}
-/* Repinta en sitio (sin render, para no mover el scroll) */
-function achRp(){const e=$('#achb');if(e&&ACC)e.innerHTML=achGrid(ACC.vg,ACHS)}
+/* Repinta en sitio (sin render, para no mover el scroll; conserva el de la cuadrícula, que es lo único que se desplaza: la caja de nivel y la ficha quedan fijas arriba) */
+function achRp(){const e=$('#achb');if(e&&ACC){const g=e.querySelector('.achg'),y=g?g.scrollTop:0;e.innerHTML=achGrid(ACC.vg,ACHS);const n=e.querySelector('.achg');if(n)n.scrollTop=y}}
 function achSel(k){ACHS=k;achRp()}
 /* Registra la victoria de la partida `g` (semilla `s`, rival `a`, ms `t`) en la cuenta, una sola vez por partida; avisa de los logros nuevos. true si queda registrada */
 async function achReg(g,s,a,t){try{if(!ACC||ACD!==key())await acLoad();if(!ACC||ACD!==key()||!ACC.id)return false;if(ACC.vg[g])return true;
