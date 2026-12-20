@@ -250,19 +250,19 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 * **Ruta:** `img/achievements/` | **Estilo:** A | **Formato:** `256×256 .webp`
 
 | ID | Logro | Motivo (Prompt) | 
-| `g1` | Primera victoria (nueva) | `A single small golden laurel wreath around a tiny planet` | 
-| `g5` | 5 victorias (nueva) | `A bronze trophy cup with a small star on it` | 
-| `g10` | 10 victorias (nueva) | `A silver trophy cup with two small stars` | 
-| `g25` | 25 victorias (nueva) | `A large golden trophy cup with a crown of stars above it` | 
-| `sd_std` | Victoria estándar (nueva) | `A calm blue planet with a small amber flag planted on it` | 
-| `sd_h` | Victoria: Frontera hostil (nueva) | `A rugged red-tinted planet with crossed blades and an amber flag` | 
+| `g1` | Primera victoria | `A single small golden laurel wreath around a tiny planet` | 
+| `g5` | 5 victorias | `A bronze trophy cup with a small star on it` | 
+| `g10` | 10 victorias | `A silver trophy cup with two small stars` | 
+| `g25` | 25 victorias | `A large golden trophy cup with a crown of stars above it` | 
+| `sd_std` | Victoria estándar | `A calm blue planet with a small amber flag planted on it` | 
+| `sd_h` | Victoria: Frontera hostil | `A rugged red-tinted planet with crossed blades and an amber flag` | 
 | `sd_r` | Victoria: Universo rico | `A planet overflowing with glowing amber crystals and ore` | 
-| `sd_a` | Victoria: Ritmo acelerado (nueva) | `A planet with a bright speed trail and a small hourglass in amber` | 
-| `sd_x` | Victoria: Ritmo extremo (nueva) | `A planet wrapped in blazing cyan speed streaks and a cracked hourglass` | 
-| `rival` | Victoria sobre el rival (nueva) | `A fallen alien warship breaking apart in space, with an amber flag above it` | 
-| `sa10` | Saqueador (nueva) | `A small corsair spaceship carrying a single glowing cargo crate, amber crate` | 
-| `sa50` | Azote de puestos (nueva) | `Two corsair spaceships flying together, each with an amber cargo crate, a small cyan spark between them` | 
-| `sa200` | Terror de la galaxia (nueva) | `A fleet of three corsair spaceships in a V formation behind a large glowing amber crate, with a small star burst` | 
+| `sd_a` | Victoria: Ritmo acelerado | `A planet with a bright speed trail and a small hourglass in amber` | 
+| `sd_x` | Victoria: Ritmo extremo | `A planet wrapped in blazing cyan speed streaks and a cracked hourglass` | 
+| `rival` | Victoria sobre el rival | `A fallen alien warship breaking apart in space, with an amber flag above it` | 
+| `sa10` | Saqueador | `A small corsair spaceship carrying a single glowing cargo crate, amber crate` | 
+| `sa50` | Azote de puestos | `Two corsair spaceships flying together, each with an amber cargo crate, a small cyan spark between them` | 
+| `sa200` | Terror de la galaxia | `A fleet of three corsair spaceships in a V formation behind a large glowing amber crate, with a small star burst` | 
 | `tr10` | Mercader (nueva) | `A single cargo freighter spaceship with one cyan crate on top, a small amber coin beside it` | 
 | `tr50` | Magnate del comercio (nueva) | `A large cargo freighter spaceship with a stack of three crates and a pile of amber coins, a small cyan star above` | 
 | `sn10` | Espía (nueva) | `A round probe drone with a single big cyan eye lens and a small antenna, amber ring around the lens` | 
