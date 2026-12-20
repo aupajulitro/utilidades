@@ -1,41 +1,90 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Montar tira de edificio</title>
+<title>Tiras de imágenes</title>
 <style>
 body{margin:0;padding:16px;background:#0d1523;color:#e8eefb;font:15px/1.4 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto}
 h1{font-size:20px;margin:0 0 8px}
 p,.st{color:#93a4c4;font-size:13px}
-#dz{border:2px dashed #2a3b5e;border-radius:12px;padding:28px;text-align:center;background:#16213a;cursor:pointer}
-#dz.on{border-color:#5be3b0}
-input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid #2a3b5e;background:#16213a;color:#e8eefb;font:inherit;margin:6px 0 10px}
+.tb{display:flex;gap:8px;margin:10px 0}
+.tb button{margin:0;background:#26344f;color:#93a4c4}
+.tb button.on{background:#e8a86a;color:#111}
+.dz{border:2px dashed #2a3b5e;border-radius:12px;padding:28px;text-align:center;background:#16213a;cursor:pointer}
+.dz.on{border-color:#5be3b0}
+input[type=text],select{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #2a3b5e;background:#16213a;color:#e8eefb;font:inherit;margin:6px 0 10px}
 button{width:100%;background:#5be3b0;color:#06231a;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:600;cursor:pointer;margin-top:8px}
 button:disabled{background:#26344f;color:#93a4c4;cursor:default}
 canvas{max-width:100%;border:1px solid #2a3b5e;border-radius:8px;background:#0d1523;margin-top:10px}
+ol{margin:8px 0 0;padding-left:28px;font-size:13px;color:#93a4c4}ol b{color:#e8eefb}
+.er{color:#ff8a8a}.ok{color:#5be3b0}
+code{background:#16213a;padding:2px 5px;border-radius:4px;word-break:break-all}
+.rw{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:13px}.rw canvas{width:64px;height:64px;margin:0}.rw button{width:auto;margin:0 0 0 auto;padding:8px 12px}
 </style></head><body><main>
-<h1>Montar tira de edificio</h1>
-<p>Arrastra aquí las variantes de UN edificio (o pulsa para elegirlas). Se colocan de izquierda a derecha por orden alfabético del nombre del archivo (<b>1.png, 2.png, 3.png</b>…): la primera es la de los niveles 1-4, la segunda la de 5-7 y la tercera la de 8 o más. Cada una se recorta al centro y se reduce a 256×256.</p>
-<div id="dz">Arrastra las imágenes aquí o pulsa para elegirlas</div>
-<input id="f" type="file" accept="image/*" multiple hidden>
-<div class="st" style="margin-top:10px">Id del edificio (nombre del archivo: z, m, u, o, k, w, t, d, v, p, h, r)</div>
-<input id="id" type="text" placeholder="p. ej. w" maxlength="2">
+<h1>Tiras de imágenes</h1>
+<div class="tb"><button id="b1" class="on">Carpeta</button><button id="b2">Dividir tira</button></div>
 <div class="st">Calidad WebP: <b id="qv">85</b></div>
 <input id="q" type="range" min="60" max="100" value="85" style="width:100%">
-<div id="info" class="st"></div>
+<div id="p1">
+<p>Arrastra todas las imágenes de UNA carpeta (<code>img-src/&lt;carpeta&gt;/</code>). El nombre del archivo sin extensión es la clave. Se ordenan igual que el juego (alfabético natural), cada una se recorta al centro y se ajusta a 256×256, y se monta una tira con una casilla por imagen. Compara la lista de claves con <code>STRIP_ITEMS</code> de strips.js.</p>
+<div class="dz" id="dz1">Arrastra las imágenes aquí o pulsa para elegirlas</div>
+<input id="f1" type="file" accept="image/*" multiple hidden>
+<div class="st" style="margin-top:10px">Nombre de la tira (carpeta: buildings, city, research…)</div>
+<input id="id" type="text" placeholder="p. ej. buildings" maxlength="40">
+<div id="i1" class="st"></div>
+<ol id="l1"></ol>
+<div id="k1" class="st"></div>
 <canvas id="cv" width="256" height="256" hidden></canvas>
-<button id="dl" disabled>Descargar tira .webp</button>
+<button id="d1" disabled>Descargar tira .webp</button>
+</div>
+<div id="p2" hidden>
+<p>Arrastra las tiras antiguas de <code>img/buildings</code> o <code>img/city</code> (N variantes por edificio; el nombre del archivo es la clave). De cada una se conserva UNA variante y se descarga como <code>&lt;clave&gt;.webp</code> de 256×256, lista para guardar en <code>img-src/&lt;carpeta&gt;/</code>.</p>
+<div class="dz" id="dz2">Arrastra las tiras aquí o pulsa para elegirlas</div>
+<input id="f2" type="file" accept="image/*" multiple hidden>
+<div class="st" style="margin-top:10px">Variante que se conserva</div>
+<select id="vs"><option value="1">1.ª (niveles 1-4)</option><option value="2" selected>2.ª (niveles 5-7)</option><option value="3">3.ª (niveles 8 o más)</option></select>
+<div id="i2" class="st"></div>
+<div id="l2"></div>
+<button id="d2" disabled>Descargar todas</button>
+</div>
 </main>
 <script>
-const $=s=>document.querySelector(s),cv=$('#cv'),cx=cv.getContext('2d');let imgs=[];
-function load(files){const fs=[...files].filter(f=>f.type.startsWith('image/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-Promise.all(fs.map(f=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=URL.createObjectURL(f)}))).then(a=>{imgs=a;draw()}).catch(()=>{$('#info').textContent='No se ha podido leer alguna imagen.'})}
-function draw(){const n=imgs.length;if(!n){cv.hidden=true;$('#dl').disabled=true;return}
-cv.width=256*n;cv.height=256;cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';
-imgs.forEach((im,i)=>{const s=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-s)/2,sy=(im.naturalHeight-s)/2;cx.drawImage(im,sx,sy,s,s,i*256,0,256,256)});
-cv.hidden=false;$('#dl').disabled=false;$('#info').textContent=n+' variante'+(n>1?'s':'')+' → '+cv.width+'×256'}
-const dz=$('#dz'),f=$('#f');dz.onclick=()=>f.click();f.onchange=()=>load(f.files);
-dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
-dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');load(e.dataTransfer.files)};
+const $=s=>document.querySelector(s),T=256,MX=63;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=f=>f.name.replace(/\.[^.]+$/,'');
+const nat=(a,b)=>a.localeCompare(b,'en',{numeric:true});
+const rd=f=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=URL.createObjectURL(f)});
+const imgs=files=>[...files].filter(f=>f.type.startsWith('image/'));
+function save(c,name,inf){return new Promise(ok=>c.toBlob(b=>{if(!b||b.type!=='image/webp'){inf.textContent='Este navegador no exporta WebP; usa Chrome, Edge o Firefox.';ok();return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();ok()},'image/webp',$('#q').value/100))}
+function dz(d,f,fn){d.onclick=()=>f.click();f.onchange=()=>fn(f.files);d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');d.ondrop=e=>{e.preventDefault();d.classList.remove('on');fn(e.dataTransfer.files)}}
 $('#q').oninput=e=>{$('#qv').textContent=e.target.value};
-$('#dl').onclick=()=>{const id=($('#id').value||'edificio').trim().toLowerCase();cv.toBlob(b=>{if(!b||b.type!=='image/webp'){$('#info').textContent='Este navegador no exporta WebP; usa Chrome, Edge o Firefox.';return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.webp';a.click()},'image/webp',$('#q').value/100)};
+function mode(m){$('#p1').hidden=m!==1;$('#p2').hidden=m!==2;$('#b1').className=m===1?'on':'';$('#b2').className=m===2?'on':''}
+$('#b1').onclick=()=>mode(1);$('#b2').onclick=()=>mode(2);
+/* Modo Carpeta */
+let ci=[],cc=null;
+async function loadC(files){const fs=imgs(files),a=await Promise.all(fs.map(async f=>({k:key(f),im:await rd(f)})));
+ci=a.filter(x=>x.im).sort((x,y)=>nat(x.k,y.k));drawC(a.length-ci.length)}
+function drawC(bad){const n=ci.length,cv=$('#cv'),ks=ci.map(x=>x.k),dup=ks.filter((k,i)=>ks.indexOf(k)!==i);
+$('#l1').innerHTML=ci.map(x=>'<li><b>'+esc(x.k)+'</b> · '+x.im.naturalWidth+'×'+x.im.naturalHeight+(x.im.naturalWidth===T&&x.im.naturalHeight===T?'':' → ajustada a '+T+'×'+T)+'</li>').join('');
+let m='';if(bad)m+='<div class="er">'+bad+' archivo(s) no se han podido leer (se omiten).</div>';
+if(dup.length)m+='<div class="er">Claves repetidas: '+esc([...new Set(dup)].join(', '))+'</div>';
+if(n>MX)m+='<div class="er">'+n+' imágenes: WebP no pasa de 16.383 px de ancho ('+MX+' casillas de '+T+'). Usa convert-strip.html, que las reparte en tiras de 60.</div>';
+$('#i1').innerHTML=m;
+if(!n){cv.hidden=true;$('#d1').disabled=true;$('#k1').textContent='';return}
+cv.width=T*n;cv.height=T;const cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';
+ci.forEach((x,i)=>{const im=x.im,s=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-s)/2,sy=(im.naturalHeight-s)/2;cx.drawImage(im,sx,sy,s,s,i*T,0,T,T)});
+cv.hidden=false;$('#d1').disabled=!!dup.length||n>MX;
+$('#k1').innerHTML=n+' casilla'+(n>1?'s':'')+' → '+cv.width+'×'+T+'. Claves en este orden:<br><code>'+esc(ks.map(k=>"'"+k+"'").join(','))+'</code>'}
+$('#d1').onclick=()=>{const id=$('#id').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!id){$('#i1').innerHTML='<div class="er">Escribe el nombre de la tira.</div>';$('#id').focus();return}save($('#cv'),id+'.webp',$('#i1'))};
+dz($('#dz1'),$('#f1'),loadC);
+/* Modo Dividir tira */
+let dv=[];
+async function loadD(files){const fs=imgs(files),a=await Promise.all(fs.map(async f=>({k:key(f).toLowerCase(),im:await rd(f)})));dv=a.filter(x=>x.im).sort((x,y)=>nat(x.k,y.k));drawD(a.length-dv.length)}
+function cut(x,v){const im=x.im,h=im.naturalHeight,n=Math.max(1,Math.round(im.naturalWidth/h)),i=Math.min(v-1,n-1),sw=im.naturalWidth/n,s=Math.min(sw,h),c=document.createElement('canvas');c.width=c.height=T;const cx=c.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(im,i*sw+(sw-s)/2,(h-s)/2,s,s,0,0,T,T);return{c,n,i}}
+function drawD(bad){const v=+$('#vs').value,l=$('#l2');l.innerHTML='';$('#i2').innerHTML=bad?'<div class="er">'+bad+' archivo(s) no se han podido leer (se omiten).</div>':'';
+dv.forEach(x=>{const r=cut(x,v),d=document.createElement('div'),t=document.createElement('span'),b=document.createElement('button');d.className='rw';r.c.style.cssText='width:64px;height:64px';
+t.innerHTML='<b>'+esc(x.k)+'</b> · '+r.n+' variante'+(r.n>1?'s':'')+(v>r.n?' (usa la '+(r.i+1)+'.ª, la última)':'');b.textContent='Descargar';b.onclick=()=>save(r.c,x.k+'.webp',$('#i2'));d.append(r.c,t,b);l.append(d)});
+$('#d2').disabled=!dv.length}
+$('#vs').onchange=()=>drawD(0);
+$('#d2').onclick=async()=>{const v=+$('#vs').value;for(const x of dv){await save(cut(x,v).c,x.k+'.webp',$('#i2'));await new Promise(r=>setTimeout(r,300))}};
+dz($('#dz2'),$('#f2'),loadD);
 </script></body></html>
