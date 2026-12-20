@@ -3,10 +3,10 @@
  * NO debe: tocar S, definir reglas de juego ni escribir fuera de cuentas/<id>/vg. */
 let ACHS='';
 const ACHI=new Set(),
-/* Qué es ganar */
-ACHW='Una victoria es derrotar al Dominio Vorn, o llegar con el Arca a la nueva galaxia y confirmar «Un nuevo comienzo».',
+/* Qué es ganar (lo dice la ficha de Primera victoria) */
+ACHW='Ganar es derrotar al Dominio Vorn o llegar con el Arca a la nueva galaxia y confirmar «Un nuevo comienzo».',
 /* Lista de logros: k clave (y de la imagen), n nombre, g icono, col color, q victorias que exige (de las que cumplen f), f filtro de victoria {t,s,a}, d cómo se logra */
-achList=()=>[...[1,5,10,25].map(q=>({k:'g'+q,n:q>1?q+' victorias':'Primera victoria',g:'trophy',col:'#e8a86a',q,f:()=>1,d:q>1?`Gana ${q} partidas, de cualquier tipo.`:'Gana una partida, de cualquier tipo.'})),
+achList=()=>[...[1,5,10,25].map(q=>({k:'g'+q,n:q>1?q+' victorias':'Primera victoria',g:'trophy',col:'#e8a86a',q,f:()=>1,d:q>1?`Gana ${q} partidas, de cualquier tipo.`:'Gana una partida, de cualquier tipo. '+ACHW})),
 {k:'sd_std',n:'Victoria estándar',g:'planet',col:'#8fa3c8',q:1,f:w=>!SDK.includes(w.s),d:'Gana una partida sin semilla (Estándar).'},
 ...SDK.map(k=>{const s=LVP.sd[k];return{k:'sd_'+k,n:'Victoria: '+s.n,g:s.g,col:s.c,q:1,f:w=>w.s===k,d:`Gana una partida con la semilla ${s.n}.`}}),
 {k:'rival',n:'Victoria sobre el rival',g:'alien',col:'#ff8a8a',q:1,f:w=>w.a===1,d:'Gana una partida con rival IA.'}];
@@ -16,7 +16,7 @@ const achIm=(e,s)=>ACHI.has(e.k)?`<img src="img/achievements/${e.k}.webp" alt=""
 achDet=e=>`<div class=row style="justify-content:flex-start;gap:12px"><div class="ai${e.t?'':' off'}" style="width:52px;height:52px">${achIm(e,52)}</div><div style="min-width:0"><b>${e.n}</b><span class=st style="display:block">${e.d}</span></div></div><p class=st style="color:${e.t?'#6fcf97':'#e8a86a'}">${e.t?'Desbloqueado el '+new Date(e.t).toLocaleDateString('es-ES',{dateStyle:'long'}):'Sin desbloquear'+(e.q>1?` · llevas ${Math.min(e.v,e.q)} de ${e.q}`:'')}</p>`;
 /* Contenido de la sección para unas victorias `vg` (propias hoy; otro jugador, mañana) y el logro abierto `sel` */
 function achGrid(vg,sel){const l=achCalc(vg),n=l.filter(e=>e.t).length,w=Object.keys(vg||{}).length,x=l.find(e=>e.k===sel);
-return`<p class=st style="margin:0 0 8px"><b>${n}/${l.length}</b> logros · ${w} ${w===1?'victoria':'victorias'}</p><div class="card achc">${x?achDet(x):`<p class=st style="margin:0">Toca un logro para ver cómo se consigue y cuándo lo desbloqueaste.</p><p class=st>${ACHW}</p>`}</div><div class=achg>${l.map(e=>`<button type=button class="ach${e.t?' on':''}${e.k===sel?' sel':''}" onclick="achSel('${e.k}')"><span class=ai>${achIm(e,44)}</span>${e.n}</button>`).join('')}</div>`}
+return`<div class="card achc">${x?achDet(x):`<p class=st style="margin:0">Toca un logro para ver cómo se consigue y cuándo lo desbloqueaste.</p><p class=st><b>${n}/${l.length}</b> logros · ${w} ${w===1?'victoria':'victorias'}</p>`}</div><div class=achg>${l.map(e=>`<button type=button class="ach${e.t?' on':''}${e.k===sel?' sel':''}" onclick="achSel('${e.k}')"><span class=ai>${achIm(e,44)}</span>${e.n}</button>`).join('')}</div>`}
 function achView(){if(!ACC||ACD!==key())return typeof FRE!=='undefined'&&FRE?`<p class=st>No se pudieron cargar tus logros.</p><button class=go style="width:auto;padding:10px 18px" onclick="frRetry()">Reintentar</button>`:'<p class=st style="text-align:center">Cargando…</p>';
 return`<div id=achb>${achGrid(ACC.vg,ACHS)}</div>`}
 /* Repinta en sitio (sin render, para no mover el scroll) */
