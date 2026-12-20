@@ -124,6 +124,38 @@
             }
           }
         },
+        "pg": {
+          "$g": {
+            ".validate": "$g.matches(/^g[a-z0-9]{6,20}$/) && newData.hasChild('t')",
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() > 0"
+            },
+            "sa": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "tr": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "sn": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "ex": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "gx": {
+              ".validate": "newData.val() === 1"
+            },
+            "af": {
+              ".validate": "newData.val() === 1"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
         "ch": {
           "$o": {
             ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$o+'/u').val() === auth.uid && (!newData.exists() || root.child('cuentas/'+$id+'/am/'+$o).exists())",
