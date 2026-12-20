@@ -2,11 +2,11 @@
  * Lee: BUILD (index.html), S y render (al acabar las pruebas), afDraw (relics.js). Escribe: STP (1 = la tira de esa carpeta cargó y mide N × alto; solo de sesión). Una sola prueba de carga por tira, al arrancar; las de logros (`STRIP_LAZY`) solo se prueban cuando `stpLoad` las pide. Si falla, todo cae a los iconos de siempre. Nada se guarda.
  * NO debe: tocar S, guardado, reglas ni localStorage. Una imagen nueva = su clave en STRIP_ITEMS (en cualquier sitio de la lista) y regenerar la tira; nunca índices a mano. */
 /* Claves de los edificios (las de B de data.js; strips.js se carga antes que ui-art): una casilla por edificio en `buildings` y en `city`. Un edificio nuevo = su clave aquí. */
-const BK=['z','m','c','g','a','s','l','u','p','o','k','w','t','h','d','v','r','n','e','b','i','j'];
+const BK2=['z','m','c','g','a','s','l','u','p','o','k','w','t','h','d','v','r','n','e','b','i','j'];
 const STRIP_ITEMS={
 ark:['s','m','c','h','w','a'],
-buildings:BK.slice(),
-city:BK.slice(),
+buildings:BK2.slice(),
+city:BK2.slice(),
 dominion:['outpost'],
 events:['storm','met','find','tech','vis','rf','reb','cx','pir','ano','rui','inv','ivw','res','er','aba','aia','aiw','ail','exp','col','rai','sup','ivp','spy'],
 relics:['core','prism','lattice','codex','lens','crystal','aegis','plate','beacon','compass','chest','coin'],
