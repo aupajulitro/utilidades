@@ -77,7 +77,7 @@ const r=R(p),cu=cuCo();for(const k in c)r[k]-=c[k];S.cu-=cu;selFl().c-=n;S.mis.p
 /* v275: la sumisión se resuelve al llegar la flota al puesto (la llama `advance`); `m.rs` la marca resuelta y la vuelta solo trae las naves */
 function dmArr(m){const u=U(m.to),fl=mFl(m);let tx;m.rs=1;
 if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to)||dmOv(m.to))tx=`${u.name}: ya no se puede someter; la flota vuelve.`+cuBack(m);
-else if(Math.random()<rdPct(fl,u)){S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end-travT(m.to,mOr(m).id)*1000)};S.cx=S.cx.filter(c=>c.from!==m.to);delete m.cu;tx=`${u.name} se somete y pasa a ser un puesto títere: ya no es saqueable ni ataca`}
+else if(Math.random()<rdPct(fl,u)){if(!AIX)S.cnt.sub=(S.cnt.sub||0)+1;S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end-travT(m.to,mOr(m).id)*1000)};S.cx=S.cx.filter(c=>c.from!==m.to);delete m.cu;tx=`${u.name} se somete y pasa a ser un puesto títere: ya no es saqueable ni ataca`}
 else{const lo={},left={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));left[x]=n-lo[x]});m.f=left;m.n=rdN(left);const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);tx=`Sumisión fallida en ${u.name}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.')+cuBack(m)}
 histAdd('r',m.to,tx,0,'rai');toast(tx,null,'r')}
 /* v298 (v301: uno o varios, que suben el éxito y se gastan todos; v302: la misión ya no cuesta cultura; la paga la nave al construirse, `SH.m.cu`): civilizar nativos. Un Misionero (nave `m`) viaja a un planeta colonizable (explorado, no colonizado) de una zona dominada; con éxito (`exPc('c')`) pasa a ser un pueblo civilizado (`S.sm[..]` con `nt:1`, `dmDone`) que se comporta como un títere. Las misiones anteriores a v302 que pagaron cultura (`m.cu`) la recuperan si fallan o se cancelan. Asimilarlo es colonizarlo con un colonizador como siempre (engine.js `done` lo quita de `S.sm`) */
@@ -96,7 +96,7 @@ function dmCivGo(id,n){const w=dmCivWhy(id);if(w){toast(w);return}n=Math.max(1,M
 /* Llegada de una misión de puesto de avanzada (`av`) o vuelta de una de someter (`sb`); la llama `done` de engine.js. Sin tocar S.rd, S.wr ni S.cnt */
 function dmDone(m){const u=U(m.to),o=mOr(m);let tx;
 if(m.nt){if(P(m.to)||dmSm(m.to)||dmOv(m.to)){o.fl.m=(o.fl.m||0)+(m.n||1);tx=`${u.name} ya no se puede civilizar; ${m.n>1?`los ${m.n} misioneros vuelven`:'el misionero vuelve'}.`+cuBack(m)}
-else if(Math.random()<m.pr){S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end),nt:1};delete m.cu;tx=`${u.name}: los nativos se civilizan y pasan a ser un pueblo que te paga tributo`}
+else if(Math.random()<m.pr){if(!AIX)S.cnt.civ=(S.cnt.civ||0)+1;S.sm=S.sm||{};S.sm['p'+m.to]={t:Math.min(Date.now(),m.end),nt:1};delete m.cu;tx=`${u.name}: los nativos se civilizan y pasan a ser un pueblo que te paga tributo`}
 else tx=`Civilización fallida en ${u.name}: ${m.n>1?`se pierden los ${m.n} misioneros`:'se pierde el misionero'}.`+cuBack(m);
 histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
 if(m.av){const i=m.to-1000,nm=(fgGeo().z[i]||u).name,bk=()=>{let w='';if(m.res){for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}return w};S.av=S.av||{};

@@ -141,6 +141,7 @@ n=>`El ${LVP.ai.n} perdió su última colonia y su último puesto. Sus naves, si
 n=>`Cayó el último bastión del ${LVP.ai.n}. Los cronistas anotaron la fecha con tinta firme: el imperio ya no tenía rival.`]]
 ];
 const crD=k=>CRH.find(h=>h[0]===k),
+crTot=()=>CRH.filter(h=>h[0]!=='aiv'||S.ia===1).length,
 crHs=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h},
 crDt=t=>t?new Date(t).toLocaleString('es-ES',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Fecha perdida en los archivos';
 /* Icono de GLY de cada hito para el marco de la página mientras no exista img/chronicle/<clave>.webp */
@@ -154,7 +155,7 @@ function crPrep(){const o=Array.isArray(S.cr),a=[];if(o)for(const e of S.cr)if(e
 function crTx(e,pv){const h=crD(e.k),n=crN(e.p)||'un mundo lejano';let s=h[4][crHs(e.k+(e.p||0))%h[4].length](n);if(pv){const r=crD(pv.k)[3](crN(pv.p)||'un mundo lejano');s=[`Tras ${r}, la historia no se detuvo.`,`Pasado ${r}, los cronistas pasaron la página.`,`Con ${r} aún fresco en la memoria, el imperio siguió adelante.`][crHs(e.k+'b')%3]+' '+s}return s}
 const crOrd=()=>(S.cr||[]).filter(e=>crD(e.k)).sort((x,y)=>(x.t||0)-(y.t||0)||CRH.indexOf(crD(x.k))-CRH.indexOf(crD(y.k)));
 /* Páginas del libro: una por hito {e,pv} en orden cronológico y, si faltan hitos o no hay ninguno, una última de cristal apagado {z: cuántos faltan} */
-function crPgs(){const a=crOrd(),f=CRH.length-a.length,r=a.map((e,i)=>({e,pv:a[i-1]}));if(f||!r.length)r.push({z:f});return r}
+function crPgs(){const a=crOrd(),f=Math.max(0,crTot()-a.length),r=a.map((e,i)=>({e,pv:a[i-1]}));if(f||!r.length)r.push({z:f});return r}
 function crPg(g){if(g.z!=null)return `<div class="crp cr0"><div class=crda>Páginas en blanco</div><div class=crt>Lo que aún no ha ocurrido</div><div class=crf>${gly('chron',44,'#8fa3c8')}</div><div class=crx>${g.z>1?'Quedan '+g.z+' páginas':g.z?'Queda 1 página':'Todo está escrito'} por escribir. La historia continúa: cada hito que logres aparecerá aquí, en su sitio.</div></div>`;
 const e=g.e,k=e.k,im=CRM.has(k)?`<img src="img/chronicle/${k}.webp" alt="">`:gly(CRG[k]&&GLY[CRG[k]]?CRG[k]:'chron',44,'#e8a86a');
 return `<div class=crp><div class=crda>${crDt(e.t)}</div><div class=crt>${crD(k)[1]}</div><div class=crf>${im}</div><div class=crx>${crTx(e,g.pv)}</div></div>`}
@@ -173,4 +174,4 @@ function crProbe(){if(CRP)return;CRP=1;for(const h of CRH){const i=new Image();i
 function openChron(){const m=$('#md'),a=crPgs(),un=S.crn||[];let i=a.findIndex(x=>x.e&&un.includes(x.e.k));if(i<0){i=a.length-1;if(i>0&&a[i].z!=null)i--}CRI=i;
 m.innerHTML=`<div class=card id=crc><div class=crh>${gly('chron',20,'#e8a86a')} Libro de crónicas</div><div id=crb></div></div>`;m.style.display='flex';crProbe();crDraw()}
 /* Entrada de Imperio → Eventos: abre el libro; punto verde si hay páginas sin leer */
-function crView(){const a=crOrd();return `<div class=card style="cursor:pointer;margin-top:8px;border:1px solid #e8a86a55" onclick="openChron()"><div class=row><b>${gly('chron',18,'#e8a86a')} Libro de crónicas${(S.crn||[]).length?' <span class=crbd></span>':''}</b><span class=st>${a.length}/${CRH.length} ›</span></div></div>`}
+function crView(){const a=crOrd();return `<div class=card style="cursor:pointer;margin-top:8px;border:1px solid #e8a86a55" onclick="openChron()"><div class=row><b>${gly('chron',18,'#e8a86a')} Libro de crónicas${(S.crn||[]).length?' <span class=crbd></span>':''}</b><span class=st>${a.length}/${crTot()} ›</span></div></div>`}
