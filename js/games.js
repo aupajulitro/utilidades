@@ -46,7 +46,7 @@ function glFr(){const l=$('#gll');if(l)l.innerHTML=glList()}
 function glFil(v){GFQ=v;glFr()}
 function glFt(g,k,e){const o=g==='s'?GFS:GFR;o[k]=!o[k];e.classList.toggle('on',!!o[k]);glFr()}
 /* Tarjeta de la cuenta: con nombre público, este va grande y sale el lápiz para cambiarlo (`frAsk`, friends.js); sin nombre, solo «Cuenta» (ni el correo ni el uid se muestran) (Salir está en la cabecera, `glMh`) */
-function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<div class=gnn><b class=gnm>${escH(n)}</b>${achSt(ACC&&ACD===key()?achOf(ACC.vg):0)}</div>`:`<b>Cuenta</b>`}</div><button type=button class=gib aria-label="Cambiar contraseña" title="Cambiar contraseña" onclick="auPwOpen()">${gly('lock',18)}</button>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}</div></div>`}
+function glAc(n){return`<div class="card gca" style="margin:0;padding:8px 10px"><div class=row style="justify-content:flex-start;gap:10px">${(n&&ACC&&ACD===key()&&achSt(achOf(ACC.vg),34))||gly('user',22,'#8fa3c8')}<div style="min-width:0;flex:1">${n?`<b class=gnm>${escH(n)}</b>`:`<b>Cuenta</b>`}</div><button type=button class=gib aria-label="Cambiar contraseña" title="Cambiar contraseña" onclick="auPwOpen()">${gly('lock',18)}</button>${n?`<button type=button class=gib aria-label="Cambiar nombre" title="Cambiar nombre" onclick="frAsk()">${gly('edit',18)}</button>`:''}</div></div>`}
 function glView(){const h=glMh();
 if(GAME&&!err)return glCg();
 const ld=ACC&&ACD===key(),nm=ld?ACC.n:'';
