@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convertir y montar tira</title>
+<style>
+body{margin:0;padding:16px;background:#0d1523;color:#e8eefb;font:15px/1.4 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:0 0 8px}
+p,.st{color:#93a4c4;font-size:13px}
+#dz{border:2px dashed #2a3b5e;border-radius:12px;padding:28px;text-align:center;background:#16213a;cursor:pointer}
+#dz.on{border-color:#5be3b0}
+input[type=text]{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #2a3b5e;background:#16213a;color:#e8eefb;font:inherit;margin:6px 0 10px}
+button{width:100%;background:#5be3b0;color:#06231a;border:0;border-radius:8px;padding:12px;font:inherit;font-weight:600;cursor:pointer;margin-top:8px}
+button:disabled{background:#26344f;color:#93a4c4;cursor:default}
+canvas{max-width:100%;border:1px solid #2a3b5e;border-radius:8px;background:#0d1523;margin-top:10px}
+ol{margin:8px 0 0;padding-left:28px;font-size:13px;color:#93a4c4}
+ol b{color:#e8eefb}
+.cv{color:#e8a86a}
+.er{color:#ff8a8a}
+</style></head><body><main>
+<h1>Convertir y montar tira</h1>
+<p>Arrastra aquí una lista de imágenes de cualquier formato (o pulsa para elegirlas). Se ordenan por el nombre del archivo original (alfabético natural: 2 antes que 10). Las que no son WebP se recortan al centro y se reducen a 256×256; las WebP también se ajustan a 256×256 si no lo son. Todas se colocan de izquierda a derecha en una sola tira WebP.</p>
+<div id="dz">Arrastra las imágenes aquí o pulsa para elegirlas</div>
+<input id="f" type="file" accept="image/*" multiple hidden>
+<div class="st" style="margin-top:10px">Nombre de la tira (nombre del archivo, sin extensión)</div>
+<input id="id" type="text" placeholder="p. ej. research" maxlength="40">
+<div class="st">Calidad WebP: <b id="qv">85</b></div>
+<input id="q" type="range" min="60" max="100" value="85" style="width:100%">
+<div id="info" class="st"></div>
+<ol id="ls"></ol>
+<canvas id="cv" width="256" height="256" hidden></canvas>
+<button id="dl" disabled>Descargar tira .webp</button>
+</main>
+<script>
+const $=s=>document.querySelector(s),cv=$('#cv'),cx=cv.getContext('2d'),T=256;let it=[];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function load(files){const fs=[...files].filter(f=>f.type.startsWith('image/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+$('#info').textContent='';
+Promise.all(fs.map(f=>new Promise(ok=>{const im=new Image();im.onload=()=>ok({f,im});im.onerror=()=>ok({f,im:null});im.src=URL.createObjectURL(f)}))).then(a=>{it=a;draw()})}
+function draw(){const ok=it.filter(x=>x.im),n=ok.length;
+$('#ls').innerHTML=it.map(x=>{if(!x.im)return'<li class="er"><b>'+esc(x.f.name)+'</b> · no se ha podido leer (se omite)</li>';
+const w=x.im.naturalWidth,h=x.im.naturalHeight,wp=x.f.type==='image/webp',same=wp&&w===T&&h===T;
+return'<li><b>'+esc(x.f.name)+'</b> · '+(same?'WebP '+T+'×'+T+', sin cambios':'<span class="cv">'+(wp?'WebP '+w+'×'+h+' → ajustada':x.f.type.replace('image/','').toUpperCase()+' '+w+'×'+h+' → convertida')+'</span>')+'</li>'}).join('');
+if(!n){cv.hidden=true;$('#dl').disabled=true;if(it.length)$('#info').textContent='No hay ninguna imagen válida.';return}
+cv.width=T*n;cv.height=T;cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingQuality='high';
+ok.forEach((x,i)=>{const im=x.im,s=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-s)/2,sy=(im.naturalHeight-s)/2;cx.drawImage(im,sx,sy,s,s,i*T,0,T,T)});
+cv.hidden=false;$('#dl').disabled=false;$('#info').textContent=n+' imagen'+(n>1?'es':'')+' → '+cv.width+'×'+T}
+const dz=$('#dz'),f=$('#f');dz.onclick=()=>f.click();f.onchange=()=>load(f.files);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');load(e.dataTransfer.files)};
+$('#q').oninput=e=>{$('#qv').textContent=e.target.value};
+$('#dl').onclick=()=>{const id=$('#id').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!id){$('#info').textContent='Escribe el nombre de la tira.';$('#id').focus();return}
+cv.toBlob(b=>{if(!b||b.type!=='image/webp'){$('#info').textContent='Este navegador no exporta WebP; usa Chrome, Edge o Firefox.';return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=id+'.webp';a.click()},'image/webp',$('#q').value/100)};
+</script></body></html>
