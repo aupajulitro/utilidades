@@ -71,9 +71,6 @@
         "t": {
           ".validate": "newData.isNumber()"
         },
-        "pc": {
-          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000 && (!data.exists() || newData.val() >= data.val())"
-        },
         "am": {
           "$o": {
             ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$o+'/u').val() === auth.uid && (!newData.exists() || root.child('cuentas/'+$id+'/se/'+$o).exists())",
@@ -123,7 +120,7 @@
               ".validate": "newData.val() === 1"
             },
             "x": {
-              ".validate": "newData.val() === 'i' || newData.val() === 'a'"
+              ".validate": "newData.isString() && newData.val().matches(/^[ia]$/)"
             },
             "$other": {
               ".validate": false
@@ -139,6 +136,11 @@
             "$k": {
               ".validate": "$k.matches(/^[a-z]{2,3}$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
             }
+          }
+        },
+        "pc": {
+          "$g": {
+            ".validate": "$g.matches(/^g[a-z0-9]{6,20}$/) && newData.isNumber() && newData.val() > 0"
           }
         },
         "ch": {
