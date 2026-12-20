@@ -107,6 +107,23 @@
             }
           }
         },
+        "vg": {
+          "$g": {
+            ".validate": "$g.matches(/^g[a-z0-9]{6,20}$/) && newData.hasChild('t')",
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() > 0"
+            },
+            "s": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z]$/)"
+            },
+            "a": {
+              ".validate": "newData.val() === 1"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
         "ch": {
           "$o": {
             ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$o+'/u').val() === auth.uid && (!newData.exists() || root.child('cuentas/'+$id+'/am/'+$o).exists())",
