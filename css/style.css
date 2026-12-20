@@ -273,3 +273,8 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .achg button.ach.on{background:var(--bg);color:var(--tx);border-color:#e8a86a}.achg button.ach.sel{border-color:var(--tx)}
 .ai{width:44px;height:44px;display:grid;place-items:center}.ai .gi{margin:0}.ai img{width:100%;height:100%;border-radius:8px}
 .ach:not(.on) .ai,.achc .ai.off{filter:grayscale(1) brightness(.7);opacity:.55}
+/* Caja de puntos y nivel de la cuenta (achievements.js): estrella con el nivel, puntos y barra */
+.achs{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:10px 12px}
+.achl{position:relative;width:52px;height:52px;flex:none}.achl .gi{width:52px;height:52px;margin:0;fill:currentColor}
+.achl b{position:absolute;inset:0;display:grid;place-items:center;padding-top:3px;color:#1a1305;font-size:17px}
+.achp{height:8px;margin:6px 0 4px;background:#26344f;border-radius:4px;overflow:hidden}.achp i{display:block;height:100%;background:#e8a86a;border-radius:4px}
