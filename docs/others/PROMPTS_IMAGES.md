@@ -263,10 +263,10 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `sa10` | Saqueador | `A small corsair spaceship carrying a single glowing cargo crate, amber crate` | 
 | `sa50` | Azote de puestos | `Two corsair spaceships flying together, each with an amber cargo crate, a small cyan spark between them` | 
 | `sa200` | Terror de la galaxia | `A fleet of three corsair spaceships in a V formation behind a large glowing amber crate, with a small star burst` | 
-| `tr10` | Mercader (nueva) | `A single cargo freighter spaceship with one cyan crate on top, a small amber coin beside it` | 
-| `tr50` | Magnate del comercio (nueva) | `A large cargo freighter spaceship with a stack of three crates and a pile of amber coins, a small cyan star above` | 
-| `sn10` | Espía (nueva) | `A round probe drone with a single big cyan eye lens and a small antenna, amber ring around the lens` | 
-| `sn50` | Ojo del Dominio (nueva) | `A large cyan eye inside a hexagonal frame with amber rays radiating outward, a tiny alien-red dot in the pupil` | 
+| `tr10` | Mercader | `A single cargo freighter spaceship with one cyan crate on top, a small amber coin beside it` | 
+| `tr50` | Magnate del comercio | `A large cargo freighter spaceship with a stack of three crates and a pile of amber coins, a small cyan star above` | 
+| `sn10` | Espía | `A round probe drone with a single big cyan eye lens and a small antenna, amber ring around the lens` | 
+| `sn50` | Ojo del Dominio | `A large cyan eye inside a hexagonal frame with amber rays radiating outward, a tiny alien-red dot in the pupil` | 
 | `ex25` | Explorador (nueva) | `A small scout ship with a thin amber trail flying toward a small ringed planet` | 
 | `ex100` | Cartógrafo estelar (nueva) | `A rolled star chart with an amber constellation of connected dots and a cyan compass rose` | 
 | `arca` | Arca completa (nueva) | `A sleek ark spaceship seen in profile with six glowing amber segments along its hull, cyan engine glow` | 
