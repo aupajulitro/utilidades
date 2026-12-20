@@ -271,7 +271,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `ex100` | Cartógrafo estelar (nueva) | `A rolled star chart with an amber constellation of connected dots and a cyan compass rose` | 
 | `arca` | Arca completa (nueva) | `A sleek ark spaceship seen in profile with six glowing amber segments along its hull, cyan engine glow` | 
 | `gal` | Hacia el horizonte (nueva) | `A small ark spaceship flying toward a distant spiral galaxy glowing cyan and amber on the horizon` | 
-| `art` | Coleccionista | `A faceted cyan relic gem on a small pedestal surrounded by a ring of twelve tiny amber dots` | 
+| `art` | Coleccionista (nueva) | `A faceted cyan relic gem on a small pedestal surrounded by a ring of twelve tiny amber dots` | 
 | `sn200` | Maestro espía (nueva) | `a glowing eye inside a ring of orbiting scanner beams, purple accent` | 
 | `ex200` | Cartógrafo legendario (nueva) | `an ornate golden star chart compass over a fully drawn map, green accent` | 
 | `tr200` | Rey del mercado (nueva) | `a golden crown resting on a stack of cargo crates, cyan accent` | 
