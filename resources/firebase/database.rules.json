@@ -148,7 +148,28 @@
             "gx": {
               ".validate": "newData.val() === 1"
             },
+            "an": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "ru": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "re": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "ab": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "ci": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
+            "su": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+            },
             "af": {
+              ".validate": "newData.val() === 1"
+            },
+            "cr": {
               ".validate": "newData.val() === 1"
             },
             "$other": {
