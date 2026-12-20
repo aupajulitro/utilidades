@@ -230,7 +230,7 @@ html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
 .gsn .gi{width:20px;height:20px;margin:0}
 .gmh button.gso{width:auto;flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#26344f;color:var(--tx);border:0;border-radius:8px;font-size:13px}
 .gso .gi{margin:0}
-.gnm{display:block;font-size:17px;word-break:break-all}.gcd{display:block;font-size:11px;font-weight:400;color:var(--mu);word-break:break-all}
+.gnm{display:block;font-size:17px;word-break:break-all}.gnn{display:flex;align-items:center;gap:8px;min-width:0}.gnn b{min-width:0}.lvb{flex:none;display:inline-flex;align-items:center;gap:2px;color:#e8a86a;font-size:12px}.lvb em{font-style:normal;font-weight:700}.gcd{display:block;font-size:11px;font-weight:400;color:var(--mu);word-break:break-all}
 .gca button.gib{width:36px;height:36px;flex:none}.gca .gib .gi{width:18px;height:18px}
 .gwp{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 16px}
 .gwp>b{font-size:17px}.gwp p{margin:0;max-width:300px}
@@ -246,8 +246,8 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 /* Mensajes (messages.js): chat a pantalla completa, burbujas y contador */
 #mso{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;justify-content:center;overscroll-behavior:contain}
 #mso .msw{width:100%;max-width:640px;height:100%;display:flex;flex-direction:column;gap:8px;padding:calc(var(--sat) + 8px) 12px calc(8px + var(--sab))}
-.msh{display:flex;align-items:center;gap:10px}.msh b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msh button{flex:none;width:36px;height:36px;border-radius:50%;background:#26344f;color:var(--tx);border:0;font-size:14px;padding:0}
+.msh{display:flex;align-items:center;gap:10px}.msh b{flex:0 1 auto;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msh button{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:#26344f;color:var(--tx);border:0;font-size:14px;padding:0}
 .msl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:4px 0}
 .msm{display:flex;flex-direction:column;max-width:82%}.msm.me{align-self:flex-end;align-items:flex-end}.msm.th{align-self:flex-start;align-items:flex-start}
 .mbb{padding:8px 11px;border-radius:14px;font-size:14px;word-break:break-word}
