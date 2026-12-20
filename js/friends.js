@@ -92,14 +92,14 @@ function frReq(i){const q=ACC.sr[i];if(!q){toast('Esa solicitud ya no existe');r
 if(!q.v){q.v=1;acPatch({[`cuentas/${ACC.id}/sr/${i}/v`]:1});if(frOn())render()}
 frPr(i,p=>`<b>Solicitud de amistad</b>${frHd(p)}<div class=frq>${escH(q.x)||'Hola, ¿quieres ser mi amigo?'}</div><div class=fra><button class=go style="flex:1;background:#26344f;color:#ff8a8a" onclick="frAns('${i}',0)">${gly('close',16)}Rechazar</button><button class=go style="flex:1" onclick="frAns('${i}',1)">${gly('check',16)}Aceptar</button></div>${frCl.replace('Cerrar','Decidir luego')}`)}
 async function frAns(i,ok){if(ACB||!ACC||!ACC.sr[i])return;ACB=1;
-try{const me=ACC.id,t=Date.now(),o={[`cuentas/${me}/sr/${i}`]:null,[`cuentas/${i}/se/${me}`]:null};
+try{const s0=ok?achSnap():null,me=ACC.id,t=Date.now(),o={[`cuentas/${me}/sr/${i}`]:null,[`cuentas/${i}/se/${me}`]:null};
 if(ok){o[`cuentas/${me}/am/${i}`]=t;o[`cuentas/${i}/am/${me}`]=t;o[`cuentas/${me}/se/${i}`]=null;o[`cuentas/${i}/sr/${me}`]=null;o[`cuentas/${i}/ns/${me}`]=t}
 if(!await acPatch(o)){toast('No se pudo completar. Inténtalo de nuevo');return}
-closeM();await acLoad();FRC={};toast(ok?'Ahora sois amigos':'Solicitud rechazada');if(frOn())render()}
+closeM();await acLoad();achNote(s0);FRC={};toast(ok?'Ahora sois amigos':'Solicitud rechazada');if(frOn())render()}
 finally{ACB=0}}
 /* Elegir o cambiar el nombre público */
 function frAsk(){frMd(`<b>${ACC&&ACC.n?'Cambiar nombre':'Elige tu nombre'}</b><p class=st>Es el nombre que verán los demás al buscarte. De 3 a 20 caracteres: letras, números, _ y -. Puedes cambiarlo cuando quieras.</p><input id=acn maxlength=20 value="${escH(ACC?ACC.n:'')}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frName()"><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frName()">Guardar</button></div>`)}
 async function frName(){const e=$('#acn'),m=$('#acer');if(!e)return;const r=await acSetName(e.value.trim());if(r){if(m)m.textContent=r;return}closeM();toast('Nombre guardado');if(frOn())render()}
 /* Con la cuenta cargada (en el menú o con una partida abierta), cada 30 s se mira si hay solicitudes, amigos nuevos (el bolito) o amigos que te han eliminado; solo repinta en el menú y no con un campo de texto enfocado (con partida abierta, `tick` actualiza el bolito del icono de perfil) */
-setInterval(()=>{if(!code||document.hidden||FRL||!ACC||ACD!==key())return;const sg=()=>frPend()+'/'+frRaw()+'/'+Object.keys(ACC.am).length+'/'+msSg(),n=sg();FRL=1;
-acLoad().then(ok=>{FRL=0;if(ok&&sg()!==n&&frOn()&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()},()=>{FRL=0})},30000);
+setInterval(()=>{if(!code||document.hidden||FRL||!ACC||ACD!==key())return;const sg=()=>frPend()+'/'+frRaw()+'/'+Object.keys(ACC.am).length+'/'+msSg(),n=sg(),s0=achSnap();FRL=1;
+acLoad().then(ok=>{FRL=0;if(ok)achNote(s0);if(ok&&sg()!==n&&frOn()&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()},()=>{FRL=0})},30000);

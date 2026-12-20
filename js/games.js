@@ -6,7 +6,7 @@ const glOk=k=>/^g[a-z0-9]{6,20}$/.test(k),glUrl=c=>`${DB}/colonias/${key(c)}/i.j
 glId=()=>'g'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 /* Índice de la cuenta: se lee siempre antes de cambiarlo (otro dispositivo pudo tocarlo) */
 async function glIdx(){try{const r=await authFetch(glUrl());if(!r.ok)return false;let d=san(await r.json());d=d&&typeof d==='object'?d:{};const g={};
-if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1;if(g[k]&&x.a===1)g[k].a=1;if(g[k]&&+x.w>0)g[k].w=Math.floor(+x.w)}
+if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1;if(g[k]&&x.a===1)g[k].a=1;if(g[k]&&+x.w>0)g[k].w=Math.floor(+x.w);if(g[k]&&(x.v==='i'||x.v==='a'))g[k].v=x.v}
 GIDX={u:typeof d.u==='string'&&g[d.u]?d.u:'',g};return true}catch(e){return false}}
 async function glSave(){try{return(await authFetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
 /* Acceso: dos caminos explícitos, Entrar y Crear cuenta (pestañas bajo el título, con huecos de altura fija); la cuenta debe existir para entrar y no existir para crearla */
@@ -60,9 +60,9 @@ if(!await glIdx()){err='No se pudo conectar con Firebase. Comprueba las reglas d
 st='';if(auto&&GIDX.u){go=GIDX.u;GAME=go}render();frInit();achSync();if(!nm&&!go&&!Object.keys(GIDX.g).length)mgOpen()}finally{GLB=0}
 if(go)glGo(go)}
 /* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (la llaman ai.js al caer tu último mundo, sin argumento, o al caer la IA, y galaxy.js con «Un nuevo comienzo»; esas dos son victorias y llaman a `glFin(1)`, que las registra en la cuenta con `achReg` de achievements.js) y glSync corrige el índice al abrir la partida si no coincide */
-async function glSync(w){const f=S&&S.fin===1?1:0,g=GAME;if(!g||!GIDX||!GIDX.g[g]||((GIDX.g[g].f===1?1:0)===f&&!w))return;if(!await glIdx()||!GIDX.g[g])return;if(f)GIDX.g[g].f=1;else delete GIDX.g[g].f;if(w)GIDX.g[g].w=w;await glSave()}
+async function glSync(w,v){const f=S&&S.fin===1?1:0,g=GAME;if(!g||!GIDX||!GIDX.g[g]||((GIDX.g[g].f===1?1:0)===f&&!w))return;if(!await glIdx()||!GIDX.g[g])return;if(f)GIDX.g[g].f=1;else delete GIDX.g[g].f;if(w){GIDX.g[g].w=w;if(v)GIDX.g[g].v=v}await glSave()}
 /* Con `win`, la victoria se registra en la cuenta; si no se puede, el índice guarda `w` y `achSync` la reintenta al entrar en la cuenta */
-async function glFin(win){if(!S||S.fin===1)return;S.fin=1;dirty=true;const g=GAME,x=GIDX&&GIDX.g[g],t=win?Date.now():0,ok=t&&g?await achReg(g,x&&x.s,x&&x.a,t):0;await glSync(t&&!ok?t:0)}
+async function glFin(win){const v=win==='i'?'i':'a';if(!S||S.fin===1)return;S.fin=1;dirty=true;const g=GAME,x=GIDX&&GIDX.g[g],t=win?Date.now():0,ok=t&&g?await achReg(g,x&&x.s,x&&x.a,t,v):0;await glSync(t&&!ok?t:0,v)}
 async function glGo(id){if(GLB)return;GLB=1;
 try{if(!await glIdx()){GAME='';toast('No se pudo conectar con Firebase');render();return}
 if(!GIDX.g[id]){GAME='';toast('Esa partida ya no existe');render();return}
@@ -81,9 +81,9 @@ async function glMake(){const n=($('#gnn').value||'').replace(/[<>"'`]/g,'').rep
 if(GLB)return;GLB=1;
 try{if(!await glIdx()){toast('No se pudo conectar con Firebase');return}
 if(Object.values(GIDX.g).some(x=>x.n.toLowerCase()===n.toLowerCase())){toast('Ya tienes una partida con ese nombre');return}
-const id=glId();GIDX.g[id]={n,t:Date.now()};if(GSD)GIDX.g[id].s=GSD;if(GIA)GIDX.g[id].a=1;GIDX.u=id;
+const pc=Math.max(ACC&&ACD===key()&&ACC.pc||0,Object.keys(GIDX.g).length)+1,id=glId();GIDX.g[id]={n,t:Date.now()};if(GSD)GIDX.g[id].s=GSD;if(GIA)GIDX.g[id].a=1;GIDX.u=id;
 if(!await glSave()){delete GIDX.g[id];toast('No se pudo crear la partida');return}
-closeM();GAME=id;err='';load(code)}finally{GLB=0}}
+closeM();GAME=id;err='';achPc(pc);load(code)}finally{GLB=0}}
 /* Borrar partida: el botón abre la confirmación y glDel hace el borrado */
 function glDelAsk(id){const x=GIDX&&GIDX.g[id];if(!x)return;cfOpen({t:'Borrar partida',i:`Se borrará <b>${escH(x.n)}</b> con sus copias de seguridad. No se puede deshacer.`,g:'Borrar',c:'#ff8a8a',f:()=>glDel(id)})}
 async function glDel(id){if(GLB)return;GLB=1;

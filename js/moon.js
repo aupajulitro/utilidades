@@ -60,7 +60,7 @@ function lpBd(p){const x=LP[p.lp.k];return`<div onclick="lxOpen()" aria-label="S
 /* Acción real: gasta el explorador y fija el fin de la exploración */
 function lpGo(){const p=P(SP);if(!S||!p||!p.mn)return;const w=lpWhy(p);if(w){toast(w);return}const y=$('#app').scrollTop;p.fl.e--;p.lp.e=Date.now()+LVP.lp.ex*1000;toast(`Exploración de la señal lunar: ${LP[p.lp.k].n} (${fmtT(LVP.lp.ex)})`);change();$('#app').scrollTop=y;lxLive()}
 /* Recompensa: producción de la colonia × 60 × minutos × reparto (como `poDone`), sin pasar de `capN`, a los recursos de la propia colonia; los restos de nave pueden dejar un artefacto */
-function lpPay(p,q){const k=q.k,mn=LVP.lp.mn[0]+LVP.lp.mn[1]*(S.tech.s||0),w=LVP.lp.rw[k],g={},r=R(p);for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(p,i)*60*mn*w[i],capN(p,c)-r[c])));r[c]+=g[c]}
+function lpPay(p,q){S.cnt.lun=(S.cnt.lun||0)+1;const k=q.k,mn=LVP.lp.mn[0]+LVP.lp.mn[1]*(S.tech.s||0),w=LVP.lp.rw[k],g={},r=R(p);for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(p,i)*60*mn*w[i],capN(p,c)-r[c])));r[c]+=g[c]}
 let tx=`Exploración de la señal lunar (${LP[k].n}) en ${U(p.id).name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;if(k==='res')tx+=' '+afDrop();tx=tx.trim();histAdd('x',p.id,tx,0,k==='res'?'res':'exp');toast(tx,p.id,'b')}
 /* La llama `lxRun` (y esta `advance`): paga las exploraciones terminadas y devuelve el explorador, caduca las señales sin explorar y, cuando toca, crea una nueva (como mucho una por luna; con una ausencia larga solo sale una) */
 function lpRun(now){let ch=false;S.cs.forEach(p=>{if(!p.mn||!lxDone(p))return;let q=p.lp;

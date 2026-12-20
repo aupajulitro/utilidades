@@ -22,16 +22,16 @@ function ivEnd(x,pid){S.ev=x;histAdd('i',pid,x,0,'ivw');evShow('ivw',pid,x)}
 function ivDone(m){const u=U(m.to),fl=mFl(m),z=m.to-2000,back=()=>{const f=mOr(m).fl;rdTy().forEach(x=>{f[x]=(f[x]||0)+(fl[x]||0)})};
 if(m.rs){back();return}
 if(!ivHas(m.to)){back();toast('El punto de incursión de '+ivNm(z)+' ya no existe: tu flota vuelve',null,'r');return}
-if(Math.random()<rdPct(fl,u)){back();S.iv.pts=S.iv.pts.filter(x=>x!==z);const q=S.iv.pts.length,tx=`Punto de incursión destruido en ${ivNm(z)}: esa zona recupera su producción. `+(q?`Quedan ${q}.`:'Era el último: la incursión alienígena ha terminado.');
-if(!q){S.iv.ne=m.end+LVP.iv[0]*1000*sdV('et',1);ivEnd(tx,m.to);return}histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r');return}
+if(Math.random()<rdPct(fl,u)){back();S.iv.pts=S.iv.pts.filter(x=>x!==z);S.cnt.ipt=(S.cnt.ipt||0)+1;const q=S.iv.pts.length,tx=`Punto de incursión destruido en ${ivNm(z)}: esa zona recupera su producción. `+(q?`Quedan ${q}.`:'Era el último: la incursión alienígena ha terminado.');
+if(!q){S.cnt.iaz=(S.cnt.iaz||0)+1;S.iv.ne=m.end+LVP.iv[0]*1000*sdV('et',1);ivEnd(tx,m.to);return}histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r');return}
 const lo={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));{const f=mOr(m).fl;f[x]=(f[x]||0)+n-lo[x]}});
 const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`),tx=`Ataque fallido al punto de incursión de ${ivNm(z)}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.');
 histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r')}
 /* Llegada de la flota a un punto de incursión (v222; la llama advance al pasar la mitad del viaje): el resultado se tira ya y `ivDone` solo devuelve la flota al volver; `m.rs` marca la misión como resuelta y nunca va vacío (Firebase descartaría `{}`) */
 function ivArr(m){const u=U(m.to),fl=mFl(m),z=m.to-2000;m.rs={m:0,c:0,g:0};
 if(!ivHas(m.to)){toast('El punto de incursión de '+ivNm(z)+' ya no existe: tu flota vuelve',null,'r');return}
-if(Math.random()<rdPct(fl,u)){S.iv.pts=S.iv.pts.filter(x=>x!==z);const q=S.iv.pts.length,tx=`Punto de incursión destruido en ${ivNm(z)}: esa zona recupera su producción. La flota vuelve a casa. `+(q?`Quedan ${q}.`:'Era el último: la incursión alienígena ha terminado.');
-if(!q){S.iv.ne=m.end+LVP.iv[0]*1000*sdV('et',1);ivEnd(tx,m.to);return}histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r');return}
+if(Math.random()<rdPct(fl,u)){S.iv.pts=S.iv.pts.filter(x=>x!==z);S.cnt.ipt=(S.cnt.ipt||0)+1;const q=S.iv.pts.length,tx=`Punto de incursión destruido en ${ivNm(z)}: esa zona recupera su producción. La flota vuelve a casa. `+(q?`Quedan ${q}.`:'Era el último: la incursión alienígena ha terminado.');
+if(!q){S.cnt.iaz=(S.cnt.iaz||0)+1;S.iv.ne=m.end+LVP.iv[0]*1000*sdV('et',1);ivEnd(tx,m.to);return}histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r');return}
 const lo={},nf={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));nf[x]=n-lo[x]});m.f=nf;m.n=rdN(nf);
 const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`),tx=`Ataque fallido al punto de incursión de ${ivNm(z)}: `+(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.');
 histAdd('i',m.to,tx,0,'ivp');S.ev=tx;toast(tx,null,'r')}

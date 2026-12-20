@@ -102,7 +102,7 @@ histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
 if(m.av){const i=m.to-1000,nm=(fgGeo().z[i]||u).name,bk=()=>{let w='';if(m.res){for(const k in m.res)R(o)[k]+=m.res[k];w='; los recursos vuelven a '+U(o.id).name}return w};S.av=S.av||{};
 if(dmHas(i)){o.fl.c+=m.n||1;tx=`${nm} ya tiene un puesto de avanzada`+bk()+'.'+cuBack(m)}
 else if(dmOth(i)){o.fl.c+=m.n||1;tx=`${nm} ya no está libre: otro jugador se te ha adelantado`+bk()+'.'+cuBack(m)}
-else if(Math.random()<m.pr){S.av['z'+i]=m.end;delete m.cu;tx=`Puesto de avanzada construido en ${nm}: la zona queda dominada`}
+else if(Math.random()<m.pr){S.av['z'+i]=m.end;if(!AIX)S.cnt.avb=(S.cnt.avb||0)+1;delete m.cu;tx=`Puesto de avanzada construido en ${nm}: la zona queda dominada`}
 else tx=`Puesto de avanzada fallido en ${nm}: se pierde el colonizador`+bk()+'.'+cuBack(m);
 histAdd('x',m.to,tx,0,'col');toast(tx,null,'m');return}
 if(!m.rs)dmArr(m);const fl=mFl(m);rdTy().forEach(x=>{o.fl[x]=(o.fl[x]||0)+(fl[x]||0)});toast(`La flota vuelve de ${u.name}`,null,'r')}
