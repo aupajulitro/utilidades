@@ -1,9 +1,9 @@
-/* ui-art.js — Dibujo: iconos SVG (BI, TI, SI, icon), imágenes de edificios (BLD, bic), planetas (planet, orb), progreso en la imagen de lo que está en curso (prg, prgUpd).
- * Lee: S solo para pintar. Escribe: BLD, BLDN. Carga img/buildings/<id>.webp; las imágenes de investigaciones y naves son casillas de las tiras de strips.js.
+/* ui-art.js — Dibujo: iconos SVG (BI, TI, SI, icon), imágenes de edificios (bic), planetas (planet, orb), progreso en la imagen de lo que está en curso (prg, prgUpd).
+ * Lee: S solo para pintar. Escribe: nada. Las imágenes de edificios, investigaciones y naves son casillas de las tiras de strips.js.
  * NO debe: mutar S ni contener reglas.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const icon=(p,c)=>`<div class="ic ${c||''}"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
-const bic=(k,L,dm)=>k in BLD?`<div class="ic sp bs${L?'':' off'}${dm?' dmg':''}" style="background-image:url(img/buildings/${k}.webp);background-size:${BLD[k]*100}% 100%;background-position:${BLD[k]>1?Math.min(L>7?2:L>4?1:0,BLD[k]-1)*100/(BLD[k]-1):0}% 0"></div>`:icon(BI[k],k in IDX?k:'');
+const bic=(k,L,dm)=>stpOk('buildings',k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}">${stp('buildings',k)}</div>`:icon(BI[k],k in IDX?k:'');
 const BI={z:`<path d="M24 6l16 8v10c0 10-8 16-16 18C16 40 8 34 8 24V14z"/><path d="M18 24l4 4 8-9"/>`,
 m:`<path d="M6 40L18 18l8 12 6-8 10 18z"/><path d="M14 8l20 8M24 6l-6 12"/>`,
 c:`<path d="M24 6l10 10-10 26L14 16z"/><path d="M14 16h20M24 6v36"/>`,
@@ -55,10 +55,8 @@ s:`<path d="M6 32h36l-5 9H11z"/><rect x="12" y="18" width="10" height="10"/><rec
 const tic=k=>stpOk('research',k)?`<div class="ic im">${stp('research',k)}</div>`:icon(TI[k]);
 /* Imágenes de naves: casilla `k` de la tira img/strips/ships.webp (una por clave de SH). Mismo esquema que tic: si falta o no carga, el SVG de SI. */
 const sic=k=>stpOk('ships',k)?`<div class="ic im">${stp('ships',k)}</div>`:icon(SI[k]);
-/* Imágenes de edificios: img/buildings/<id>.webp = tira horizontal de N variantes cuadradas (128x128 cada una; N = ancho/alto, se lee de la propia imagen). Variante por nivel: 1-4 la primera, 5-7 la segunda, 8 o más la tercera (si hay menos variantes, la última). Si falta o no carga, se usa el SVG de BI. */
+/* Imágenes de edificios: casilla `k` de la tira img/strips/buildings.webp (strips.js, una por edificio, sin variantes por nivel; apagado y dañado se hacen por CSS). Si falta o no carga, se usa el SVG de BI. */
 Object.assign(BI,{n:`<path d="M8 40h32"/><path d="M12 40l6-14 6 8 6-12 6 18"/><circle cx="36" cy="12" r="4"/>`,e:`<path d="M10 40h28"/><path d="M24 8v24M16 16l8-8 8 8"/><path d="M14 40v-6h20v6"/>`,b:`<path d="M8 40V28a16 12 0 0132 0v12z"/><path d="M20 40V31h8v9"/>`,i:`<path d="M24 40V24M16 40h16"/><path d="M14 18a14 14 0 0120 0M18 22a8 8 0 0112 0"/><circle cx="24" cy="24" r="2"/>`,j:`<path d="M19 8h10M21 8v12L11 38a3 3 0 003 4h20a3 3 0 003-4L27 20V8"/><path d="M16 32h16"/>`});
-const BLD={};let BLDN=0;
-if(typeof Image!=='undefined'){const ks=Object.keys(BI),fin=()=>{if(++BLDN===ks.length&&S)render()};ks.forEach(k=>{const im=new Image();im.onload=()=>{BLD[k]=Math.max(1,Math.round(im.naturalWidth/im.naturalHeight));fin()};im.onerror=fin;im.src='img/buildings/'+k+'.webp'})}
 /* Progreso en la imagen (estándar para todo lo que tiene imagen y cuenta atrás: obra, investigación, nave). prg(img,end,seg): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho, con el % en el centro; end = fin en ms, seg = duración total en segundos (de tB/tT/tS). prgUpd() la llama tick cada segundo y no repinta la vista. */
 const prg=(img,end,seg)=>`<div class=pg data-pe="${end}" data-pt="${Math.round(seg*1000)}">${img}<i class=pgs></i><b class=pgp></b></div>`;
 function prgUpd(){const n=Date.now();document.querySelectorAll('.pg[data-pe]').forEach(e=>{const t=+e.dataset.pt,x=t>0?Math.min(1,Math.max(0,1-(e.dataset.pe-n)/t)):0;e.style.setProperty('--p',(x*100).toFixed(1)+'%');const b=e.querySelector('.pgp'),q=Math.floor(x*100)+'%';if(b.textContent!==q)b.textContent=q})}
