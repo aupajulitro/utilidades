@@ -1,5 +1,5 @@
 /* account.js — Entidad «cuenta»: la identidad pública de quien juega, distinta del uid de Firebase Auth y del correo (que nunca se escriben en cuentas ni nombres). Aquí crecerán logros, hitos y lo social.
- * Lee/escribe: Firebase colonias/<uid>/cu {id} (enlace uid → id; se crea con if-match null_etag), cuentas/<id> {n,t,am,sr,se,ns,ch,vg,pg} (perfil público: nombre, creación, victorias vg {idPartida:{t,s?,a?}} y fotos de partida pg {idPartida:{t, y marcadores de 2-3 letras minúsculas con un entero 1 a 1.000.000}} (las escriben achievements.js), amigos, solicitudes recibidas (con v = 1 si ya la abriste) y enviadas, amigos nuevos sin ver, chats {idAmigo:{t,l?}} con el ms del último mensaje y si hay sin leer; los escribe messages.js) y nombres/<minúsculas> {i,n} (nombre único; con if-match null_etag) y propietarios/<id> {u} (enlaza el id público con el uid; sin lectura pública, solo lo leen las reglas de la base para saber quién es dueño de cada id; se escribe antes que cu). Variables de módulo: ACC (cuenta cargada {id,n,t,am,sr,se,ns,ch,vg,pg}; id vacío = aún sin identidad), ACD (clave de la cuenta que la cargó), ACB (escritura en curso), ACPG (WeakMap: el `pg` de cada perfil, ligado a su objeto `vg`, para que `achCalc(vg)` y `achOf(vg)` lo vean sin cambiar a quien los llama); nada en S ni localStorage.
+ * Lee/escribe: Firebase colonias/<uid>/cu {id} (enlace uid → id; se crea con if-match null_etag), cuentas/<id> {n,t,am,sr,se,ns,ch,vg,pg,pc,vis} (perfil público: nombre, creación, victorias vg {idPartida:{t,s?,a?}} y fotos de partida pg {idPartida:{t, y marcadores de 2-3 letras minúsculas con un entero 1 a 1.000.000}} (las escriben achievements.js), amigos, solicitudes recibidas (con v = 1 si ya la abriste) y enviadas, amigos nuevos sin ver, chats {idAmigo:{t,l?}} con el ms del último mensaje y si hay sin leer; los escribe messages.js) y nombres/<minúsculas> {i,n} (nombre único; con if-match null_etag) y propietarios/<id> {u} (enlaza el id público con el uid; sin lectura pública, solo lo leen las reglas de la base para saber quién es dueño de cada id; se escribe antes que cu). Variables de módulo: ACC (cuenta cargada {id,n,t,am,sr,se,ns,ch,vg,pg}; id vacío = aún sin identidad), ACD (clave de la cuenta que la cargó), ACB (escritura en curso), ACPG (WeakMap: el `pg` de cada perfil, ligado a su objeto `vg`, para que `achCalc(vg)` y `achOf(vg)` lo vean sin cambiar a quien los llama); nada en S ni localStorage.
  * NO debe: tocar S, guardar la partida, definir reglas de juego ni escribir el uid ni el correo fuera de propietarios (nunca en cuentas ni nombres). */
 let ACC=null,ACD='',ACB=0;
 const ACPG=new WeakMap(),ACX=new WeakMap();
@@ -7,7 +7,8 @@ const acOk=n=>/^[A-Za-z0-9_-]{3,20}$/.test(n),acI=i=>/^c[a-z0-9]{9}$/.test(i),ac
 acU=i=>`${DB}/cuentas/${i}.json`,acPU=i=>`${DB}/propietarios/${i}.json`,acL=()=>`${DB}/colonias/${key()}/cu.json`,acNU=n=>`${DB}/nombres/${acK(n)}.json`,
 acNew=()=>'c'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 /* Perfil de Firebase → forma segura (lo que llega de fuera pasa por san) */
-function acP(d){d=san(d);d=d&&typeof d==='object'?d:{};const o={n:typeof d.n==='string'&&acOk(d.n)?d.n:'',t:Math.max(0,+d.t||0),am:{},sr:{},se:{},ns:{},ch:{},vg:{},pg:{},pc:Math.min(1e6,Math.max(0,Math.floor(+d.pc||0)))};
+function acP(d){d=san(d);d=d&&typeof d==='object'?d:{};const o={n:typeof d.n==='string'&&acOk(d.n)?d.n:'',t:Math.max(0,+d.t||0),am:{},sr:{},se:{},ns:{},ch:{},vg:{},pg:{},pc:Math.min(1e6,Math.max(0,Math.floor(+d.pc||0))),vis:{}};
+for(const k in d.vis)if(/^[a-z0-9_]{1,12}$/.test(k)&&+d.vis[k]===1)o.vis[k]=1;
 for(const k in d.am)if(acI(k))o.am[k]=Math.max(1,+d.am[k]||1);
 for(const k in d.se)if(acI(k))o.se[k]=Math.max(1,+d.se[k]||1);
 for(const k in d.ns)if(acI(k))o.ns[k]=Math.max(1,+d.ns[k]||1);
@@ -20,9 +21,9 @@ ACPG.set(o.vg,o.pg);ACX.set(o.vg,o);return o}
 async function acGet(i){try{const r=await authFetch(acU(i));return r.ok?acP(await r.json()):null}catch(e){return null}}
 /* Carga en ACC la cuenta de este uid; false si falla */
 async function acLoad(){const c=key();
-try{const r=await authFetch(acL());if(!r.ok)return false;const l=san(await r.json());let a={id:'',n:'',t:0,am:{},sr:{},se:{},ns:{},ch:{},vg:{},pg:{},pc:0};ACPG.set(a.vg,a.pg);
+try{const r=await authFetch(acL());if(!r.ok)return false;const l=san(await r.json());let a={id:'',n:'',t:0,am:{},sr:{},se:{},ns:{},ch:{},vg:{},pg:{},pc:0,vis:{}};ACPG.set(a.vg,a.pg);
 if(l&&acI(l.id)){const p=await acGet(l.id);if(!p)return false;a={id:l.id,...p}}
-if(key()!==c)return false;ACX.set(a.vg,a);ACC=a;ACD=c;return true}catch(e){return false}}
+if(key()!==c)return false;ACX.set(a.vg,a);ACC=a;ACD=c;await achSeed();return true}catch(e){return false}}
 /* Escritura atómica en varias rutas a la vez (PATCH sobre la raíz); un valor null borra */
 async function acPatch(o){try{return(await authFetch(`${DB}/.json`,{method:'PATCH',body:JSON.stringify(o)})).ok}catch(e){return false}}
 /* Elegir o cambiar el nombre público: devuelve '' si va bien o el texto del error. La primera vez crea además la identidad (id). Si se corta entre medias puede quedar un nombre reservado a esta cuenta, que se recupera al reintentarlo */
@@ -36,5 +37,5 @@ if(k!==o){const q=await authFetch(acNU(n),{method:'PUT',headers:{'if-match':'nul
 if(!q.ok){if(q.status!==412)return'No se pudo guardar el nombre';const v=await authFetch(acNU(n)),x=v.ok?san(await v.json()):null;if(!x||x.i!==ACC.id)return'Ese nombre ya está en uso'}}
 const u={[`nombres/${k}`]:{i:ACC.id,n},[`cuentas/${ACC.id}/n`]:n,[`cuentas/${ACC.id}/t`]:t};if(o&&o!==k)u[`nombres/${o}`]=null;
 if(!await acPatch(u))return'No se pudo guardar el nombre';
-ACC.n=n;ACC.t=t;ACD=key();return''}
+ACC.n=n;ACC.t=t;ACD=key();await achSeed();return''}
 catch(e){return'No se pudo conectar con Firebase'}finally{ACB=0}}
