@@ -241,6 +241,10 @@ html.sc #app:has(.gmw){padding-bottom:calc(12px + var(--sab))}
 textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit;margin:10px 0 0;resize:none}
 .frh{display:flex;align-items:center;gap:12px;margin:10px 0}.frh b{display:block;word-break:break-all}.frh .st{display:block}
 .fra{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.frvs{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:baseline;margin:8px 0 10px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:13px}.frvs span{color:var(--mu)}.frvs i{font-style:normal;font-size:11px;color:var(--mu);text-align:right;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frvs b{text-align:right;min-width:36px}.frvs b.w{color:#e8a86a}
+.achg.frhz{flex:none;overflow:visible;margin:6px 0 10px}
+/* Logros de un amigo: la tarjeta ocupa el alto y solo se desplaza la cuadrícula */
+#md>.card:has(#achf){height:100%;display:flex;flex-direction:column;overflow:hidden}#md>.card:has(#achf)>#frm,#achf{flex:1;min-height:0;display:flex;flex-direction:column}#achf>.achs,#achf>.achc{flex:none}#achf>.achc{height:140px}.frt2{display:block;margin:0 36px 8px 0;word-break:break-all}
 .frq{margin:10px 0;padding:8px 10px;border-left:3px solid var(--ok);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px;word-break:break-word}
 /* Mensajes (messages.js): chat a pantalla completa, burbujas y contador */
 #mso{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;justify-content:center;overscroll-behavior:contain}

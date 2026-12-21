@@ -1,7 +1,7 @@
-/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (con filtro por nombre; la etiqueta «Nueva» y el bolito se quitan al abrir la solicitud, `sr[..].v`; ver, aceptar, rechazar), cancelar las enviadas (desde los resultados de Añadir), lista de amigos con filtro, detalle y eliminar amigo (con confirmación; desaparece para los dos); el botón de mensaje abre el chat de messages.js.
- * Lee/escribe: Firebase cuentas/<id>/{am,sr,se,ns} con PATCH multi-ruta atómico (`acPatch` de account.js) y nombres (búsqueda por prefijo con orderBy="$key"). Variables de módulo: FRS (sub-sección: b añadir, s solicitudes, l amigos), FRQ (filtro de la lista), FRX (filtro de solicitudes), FRB (búsqueda), FRR (resultados: null sin resultado, false si falló), FRC (caché de nombres ajenos), FRT/FRG (espera y número de la búsqueda), FRL (cargando), FRE (error de carga); nada en S ni localStorage.
+/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (con filtro por nombre; la etiqueta «Nueva» y el bolito se quitan al abrir la solicitud, `sr[..].v`; ver, aceptar, rechazar), cancelar las enviadas (desde los resultados de Añadir), lista de amigos con filtro, detalle (cara a cara contigo, sus mejores logros y su cuadrícula de logros) y eliminar amigo (con confirmación; desaparece para los dos); el botón de mensaje abre el chat de messages.js.
+ * Lee/escribe: Firebase cuentas/<id>/{am,sr,se,ns} con PATCH multi-ruta atómico (`acPatch` de account.js) y nombres (búsqueda por prefijo con orderBy="$key"). Variables de módulo: FRS (sub-sección: b añadir, s solicitudes, l amigos), FRQ (filtro de la lista), FRX (filtro de solicitudes), FRB (búsqueda), FRR (resultados: null sin resultado, false si falló), FRC (caché de nombres ajenos), FRT/FRG (espera y número de la búsqueda), FRL (cargando), FRE (error de carga), FRP (ficha de amigo abierta {i,p,k}); nada en S ni localStorage.
  * NO debe: tocar S, la partida ni localStorage, escribir fuera de cuentas y nombres ni definir reglas de juego. */
-let FRS='b',FRQ='',FRX='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0;
+let FRS='b',FRQ='',FRX='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0,FRP=null;
 const frOn=()=>!S&&!GAME&&!!code&&!!GIDX,frPend=()=>ACC&&ACD===key()?Object.values(ACC.sr).filter(q=>!q.v).length:0,
 frRaw=()=>ACC&&ACD===key()?Object.keys(ACC.ns).filter(i=>ACC.am[i]).length:0,frDotA=()=>frPend()+frRaw(),frDot=()=>frDotA()+msN()+achNew().length,
 frSt=i=>i===ACC.id?'yo':ACC.am[i]?'am':ACC.se[i]?'se':ACC.sr[i]?'sr':'ok',
@@ -60,7 +60,22 @@ if(g!==FRG||FRS!=='b')return;FRR=r;frRp()},250)}
 function frMd(h){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><div id=frm>${h}</div></div>`}
 async function frPr(i,f){frMd('<p class=st>Cargando…</p>');const p=await acGet(i),b=$('#frm');if(!b)return;
 if(!p||!p.n){b.innerHTML=`<b>Cuenta</b><p class=st>No se pudo cargar la cuenta.</p>${frCl}`;return}b.innerHTML=f(p)}
-function frDet(i){frSeen(i);frPr(i,p=>`<b>Detalle de la cuenta</b>${frHd(p)}<div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje',`frMsg('${i}')`)}${frSt(i)==='am'?frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`):''}</div>${frCl}`)}
+function frDet(i){frSeen(i);frPr(i,p=>{FRP={i,p,k:''};stpLoad('achievements',frImg);return frCard()})}
+/* Cifras de una cuenta: nivel, puntos, logros, victorias y partidas creadas */
+function frNums(vg,pc){const l=achCalc(vg),n=achPt(l);return[achLv(n).L,n,l.filter(e=>e.t).length,Object.keys(vg).length,pc||0]}
+/* Ficha del amigo: cara a cara contigo (en ámbar el que va por delante) y sus cuatro logros de más puntos; tocar uno abre la cuadrícula en él */
+function frCard(){const{i,p}=FRP,a=frNums(p.vg,p.pc),b=frNums(ACC.vg,ACC.pc),top=achCalc(p.vg).filter(e=>e.t).sort((x,y)=>y.p-x.p||y.t-x.t).slice(0,4);
+return`<div id=frc><b>Detalle de la cuenta</b>${frHd(p)}${ACC.am[i]?`<p class=st>Sois amigos desde el ${frD(ACC.am[i])}</p>`:''}<div class=frvs><span>Cara a cara</span><i>${escH(p.n)}</i><i>Tú</i>${['Nivel','Puntos','Logros','Victorias','Partidas creadas'].map((t,j)=>`<span>${t}</span><b class="${a[j]>b[j]?'w':''}">${a[j]}</b><b class="${b[j]>a[j]?'w':''}">${b[j]}</b>`).join('')}</div>
+${top.length?`<span class=st>Sus mayores hazañas</span><div class="achg frhz">${top.map(e=>`<button type=button class="ach on" onclick="frAch('${e.k}')"><span class=ai>${achIm(e,44)}</span>${e.n}</button>`).join('')}</div>`:'<p class=st>Aún no ha desbloqueado ningún logro.</p>'}
+<button type=button class=go onclick="frAch()">${gly('trophy',16)}Ver sus logros</button><div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje',`frMsg('${i}')`)}${frSt(i)==='am'?frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`):''}</div>${frCl}</div>`}
+/* Cuadrícula de logros del amigo en la misma modal; si ya está abierta se repinta en sitio y conserva su scroll */
+function frAch(k){const m=$('#frm');if(!m||!FRP)return;if(k)FRP.k=k;const e=$('#achf'),h=achGrid(FRP.p.vg,FRP.k,'frAch');
+if(e){const y=e.querySelector('.achg').scrollTop;e.innerHTML=h;e.querySelector('.achg').scrollTop=y;return}
+m.innerHTML=`<b class=frt2>Logros de ${escH(FRP.p.n)}</b><div id=achf>${h}</div><button type=button class=go style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="frBack()">Volver</button>`;
+if(k){const s=$('#achf .ach.sel');if(s)s.scrollIntoView({block:'nearest'})}}
+function frBack(){const m=$('#frm');if(m&&FRP)m.innerHTML=frCard()}
+/* Al cargar las tiras de imágenes, repinta lo que esté abierto de la ficha */
+function frImg(){if($('#achf'))frAch();else if($('#frc'))frBack()}
 /* Eliminar amigo: confirmación con cfOpen y PATCH atómico que lo quita de las dos cuentas (am y ns) */
 function frDelAsk(i){if(!ACC||!ACC.am[i]){toast('Ya no sois amigos');return}const n=escH((FRC[i]||{}).n||'esta cuenta');cfOpen({t:'Eliminar amigo',i:`<b>${n}</b> dejará de ser tu amigo y tú el suyo: desaparecerá de la lista de los dos. Para volver a serlo habrá que enviar una solicitud nueva.`,g:'Eliminar',c:'#ff8a8a',f:()=>frDel(i)})}
 async function frDel(i){if(ACB||!ACC)return;ACB=1;
