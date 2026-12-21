@@ -1,5 +1,5 @@
 /* barter.js — Comercio por misión (v337): destinos (puestos rivales explorados, títeres y pueblos civilizados al alcance), fichas con la tasa, modal con sliders enlazados y lanzamiento de la misión k:'q' (ida y vuelta con Cargueros); el Mercado negro (trade.js) no cambia.
- * Lee: S.ru, S.rk, S.u, S.sm, S.mis, S.tech, p.fl (Cargueros `k`), R(p). Escribe: al lanzar, R(origen), p.fl.k y S.mis; al llegar (bzDone), R(origen), p.fl.k y S.cnt.trd. Estado propio de sesión, no se guarda: BZM, SUBK (sub-pestaña de Mercado) y BZS (recurso que das / recibes elegidos en Intercambios, -1 = cualquiera).
+ * Lee: S.ru, S.rk, S.u, S.sm, S.mis, S.tech, p.fl (Cargueros `k`), R(p). Escribe: al lanzar, R(origen), p.fl.k y S.mis; al llegar (bzDone), R(origen), p.fl.k, S.cnt.trd y S.cnt.itc. Estado propio de sesión, no se guarda: BZM, SUBK (sub-pestaña de Mercado) y BZS (recurso que das / recibes elegidos en Intercambios, -1 = cualquiera).
  * NO debe: definir fórmulas (están en rules: bzE, bzP, bzRel, bzR, bzBm, bzCap), tocar colas ni guardado. Acoplamientos: toast, change, closeM, qtyOpen. */
 let BZM=null,SUBK='c',BZS={a:-1,b:-1};
 const bzK=['m','c','g'],bzF=x=>String(Math.round(x*100)/100).replace('.',','),
@@ -45,7 +45,7 @@ function bzSend(){const b=BZM,w=bzWhy(b.id,b.a,b.b,b.n,b.g);if(w)return toast(w)
 function bzGo(to,a,b,n,g){if(bzWhy(to,a,b,n,g))return;const p=P(SP),u=U(to),f=selFl(),A=bzK[a],B=bzK[b];g=Math.floor(g);const t=Math.floor(g*bzR(u,a,b)+1e-9),T=travT(to,SP);
 R(p)[A]-=g;f.k-=n;S.mis.push({k:'q',to,end:Date.now()+2*T*1000,n,f:{k:n},o:SP,res:{[A]:g},gt:{[B]:t}});
 toast(`Cargueros en camino a ${u.name}: das ${fmt(g)} de ${RN[A]} y recibes ${fmt(t)} de ${RN[B]} (vuelven en ${fmtT(2*T)})`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
-/* Llegada de la vuelta (la llama done de engine): cobra lo recibido sin pasar de capN, devuelve los Cargueros y suma un intercambio */
+/* Llegada de la vuelta (la llama done de engine): cobra lo recibido sin pasar de capN, devuelve los Cargueros y suma un comercio (`trd`) y un intercambio (`itc`, para los logros) */
 function bzDone(m){const o=mOr(m),f=o.fl,n=(m.f||{}).k||m.n||1;f.k=(f.k||0)+n;const pool=R(o),tx=[];let lost=0;
 for(const k in m.gt||{}){const x=Math.max(0,Math.min(m.gt[k],Math.floor(capN(o,k)-pool[k])));pool[k]+=x;lost+=m.gt[k]-x;tx.push(`${fmt(x)} de ${RN[k]}`)}
-S.cnt.trd=(S.cnt.trd||0)+1;toast(`Comercio con ${U(m.to).name} terminado: recibes ${tx.join(', ')}${lost>0?` (${fmt(lost)} no caben en el almacén)`:''}; vuelven ${n>1?n+' Cargueros':'el Carguero'} a ${U(o.id).name}`,null,'k')}
+S.cnt.trd=(S.cnt.trd||0)+1;S.cnt.itc=(S.cnt.itc||0)+1;toast(`Comercio con ${U(m.to).name} terminado: recibes ${tx.join(', ')}${lost>0?` (${fmt(lost)} no caben en el almacén)`:''}; vuelven ${n>1?n+' Cargueros':'el Carguero'} a ${U(o.id).name}`,null,'k')}
