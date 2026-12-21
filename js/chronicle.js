@@ -1,5 +1,5 @@
 /* chronicle.js — Libro de crónicas: los grandes hitos del imperio (primera colonia, primera luna, el Arca…) con su fecha, y el relato épico que se compone al pintarlos, en un libro de páginas de piedra o cristal que se abre desde el icono de la cabecera (`openChron`) y desde una entrada de Imperio → Eventos (`crView`).
- * Lee/Escribe: S.cr [{k,t,p?}] (hito, ms de cuando ocurrió o 0 si se dedujo de una partida antigua, id de planeta o zona) y S.crn [k] (páginas sin leer: `crChk` las añade al escribirlas en vivo y `crDraw` las quita al verlas); solo lee el resto de S. La llaman advance (engine, `crChk`), prep (storage, `crPrep`), render (cabecera) e histView (history, `crView`). Estado de sesión: CRI (página abierta), CRM (hitos con imagen), CRP, CRT (gesto); nada de eso se guarda.
+ * Lee/Escribe: S.cr [{k,t,p?}] (hito, ms de cuando ocurrió o 0 si se dedujo de una partida antigua, id de planeta o zona) y S.crn [k] (páginas sin leer: `crChk` las añade al escribirlas en vivo y `crDraw` las quita al verlas); solo lee el resto de S. La llaman advance (engine, `crChk`), prep (storage, `crPrep`), render (cabecera) e histView (history, `crView`). Estado de sesión: CRI (página abierta), CRT (gesto); nada de eso se guarda. Las ilustraciones salen de la tira `chronicle` (strips.js, `stp`), que se pide al abrir el libro.
  * NO debe: guardar prosa en S (el texto se compone al leer), tocar colas, recursos, reglas ni localStorage. Textos épicos: a aprobar. */
 const crN=id=>{if(!Number.isInteger(id))return'';try{const u=U(id);return u&&u.name?escH(u.name):''}catch(e){return''}},
 crI=(k,e)=>{const h=S.hist.find(x=>x.k===k&&(!e||x.e===e));return h?{p:h.pid,t:h.t}:0},
@@ -144,9 +144,9 @@ const crD=k=>CRH.find(h=>h[0]===k),
 crTot=()=>CRH.filter(h=>h[0]!=='aiv'||S.ia===1).length,
 crHs=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h},
 crDt=t=>t?new Date(t).toLocaleString('es-ES',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Fecha perdida en los archivos';
-/* Icono de GLY de cada hito para el marco de la página mientras no exista img/chronicle/<clave>.webp */
+/* Icono de GLY de cada hito para el marco de la página si la tira `chronicle` no está */
 const CRG={col:'planet',red:'net',lab:'research',ast:'ship',uni:'culture',pla:'planet',zon:'fog',zon5:'map',col3:'city',col5:'city',riv:'raid',cor:'shipm',sac:'raid',sac10:'raid',reb:'warn',cx:'shield',ano:'anomaly',rui:'city',pir:'raid',vis:'cargo',tra:'cargo',ref:'refugee',bw:'tgw',bo:'tgo',bz:'tgz',erd:'errand',tit:'puppet',nat:'native',ava:'outpost',pol:'govern',gov:'govern',art:'relic',lun:'moon',lxd:'moon',inc:'alien',ivw:'shield',art6:'relic',art12:'relic',log:'reward',ark0:'ark',ark5:'ark',ark:'ark',por:'ark',aiv:'alien'};
-let CRI=0,CRP=0,CRT=0;const CRM=new Set();
+let CRI=0,CRT=0;
 /* Anota los hitos cumplidos que aún no están (la llama advance cada segundo); `back` = deducción de una partida antigua: sin fecha (0) salvo lo que sale del historial, y sin aviso */
 function crChk(now,back){try{const a=S.cr||(S.cr=[]);for(const h of CRH){if(a.some(e=>e.k===h[0]))continue;const r=h[2]();if(!r)continue;const e={k:h[0],t:r.t||(back?0:now)};if(Number.isInteger(r.p))e.p=r.p;a.push(e);dirty=true;if(!back){(S.crn||(S.crn=[])).push(h[0])}if(!back)toast('Nueva página en el Libro de crónicas: '+h[1])}}catch(x){console.warn('crChk',x)}}
 /* Sanea S.cr y S.crn al cargar (la llama prep): descarta lo mal formado y repetido (S.crn, lo que no esté en S.cr) y, si S.cr no existía, deduce los hitos ya cumplidos (sin páginas sin leer) */
@@ -157,7 +157,7 @@ const crOrd=()=>(S.cr||[]).filter(e=>crD(e.k)).sort((x,y)=>(x.t||0)-(y.t||0)||CR
 /* Páginas del libro: una por hito {e,pv} en orden cronológico y, si faltan hitos o no hay ninguno, una última de cristal apagado {z: cuántos faltan} */
 function crPgs(){const a=crOrd(),f=Math.max(0,crTot()-a.length),r=a.map((e,i)=>({e,pv:a[i-1]}));if(f||!r.length)r.push({z:f});return r}
 function crPg(g){if(g.z!=null)return `<div class="crp cr0"><div class=crda>Páginas en blanco</div><div class=crt>Lo que aún no ha ocurrido</div><div class=crf>${gly('chron',44,'#8fa3c8')}</div><div class=crx>${g.z>1?'Quedan '+g.z+' páginas':g.z?'Queda 1 página':'Todo está escrito'} por escribir. La historia continúa: cada hito que logres aparecerá aquí, en su sitio.</div></div>`;
-const e=g.e,k=e.k,im=CRM.has(k)?`<img src="img/chronicle/${k}.webp" alt="">`:gly(CRG[k]&&GLY[CRG[k]]?CRG[k]:'chron',44,'#e8a86a');
+const e=g.e,k=e.k,im=stpOk('chronicle',k)?stp('chronicle',k,'border-radius:6px'):gly(CRG[k]&&GLY[CRG[k]]?CRG[k]:'chron',44,'#e8a86a');
 return `<div class=crp><div class=crda>${crDt(e.t)}</div><div class=crt>${crD(k)[1]}</div><div class=crf>${im}</div><div class=crx>${crTx(e,g.pv)}</div></div>`}
 /* Pinta la página CRI en #crb (`d` = 'l' o 'r': sentido de la animación) y la da por leída (la quita de S.crn y, si era la última, el punto de la cabecera) */
 function crDraw(d){const m=$('#crb');if(!m)return;const a=crPgs(),n=a.length;CRI=Math.max(0,Math.min(n-1,CRI));const g=a[CRI];
@@ -168,10 +168,8 @@ function crGo(d){const i=CRI+d;if(i<0||i>=crPgs().length)return;CRI=i;crDraw(d>0
 /* Desliz horizontal sobre la página (≥ 50 px, claramente más horizontal que vertical, ≤ 800 ms); swipe.js no actúa con una modal abierta */
 function crTs(e){const t=e.changedTouches[0];CRT={x:t.clientX,y:t.clientY,t:Date.now()}}
 function crTe(e){if(!CRT)return;const t=e.changedTouches[0],dx=t.clientX-CRT.x,dy=t.clientY-CRT.y,ms=Date.now()-CRT.t;CRT=0;if(Math.abs(dx)>=50&&Math.abs(dx)>Math.abs(dy)*1.5&&ms<=800)crGo(dx<0?1:-1)}
-/* Prueba una vez, al abrir el libro, qué ilustraciones img/chronicle/<clave>.webp existen; las que no, usan el icono de CRG */
-function crProbe(){if(CRP)return;CRP=1;for(const h of CRH){const i=new Image();i.onload=()=>{CRM.add(h[0]);if($('#crb'))crDraw()};i.src='img/chronicle/'+h[0]+'.webp'}}
 /* Abre el libro sobre #md (card #crc con #crb dentro, para no borrar la ✕ común) en la primera página sin leer o, si no hay, en la última escrita */
 function openChron(){const m=$('#md'),a=crPgs(),un=S.crn||[];let i=a.findIndex(x=>x.e&&un.includes(x.e.k));if(i<0){i=a.length-1;if(i>0&&a[i].z!=null)i--}CRI=i;
-m.innerHTML=`<div class=card id=crc><div class=crh>${gly('chron',20,'#e8a86a')} Libro de crónicas</div><div id=crb></div></div>`;m.style.display='flex';crProbe();crDraw()}
+m.innerHTML=`<div class=card id=crc><div class=crh>${gly('chron',20,'#e8a86a')} Libro de crónicas</div><div id=crb></div></div>`;m.style.display='flex';stpLoad('chronicle',()=>{if($('#crb'))crDraw()});crDraw()}
 /* Entrada de Imperio → Eventos: abre el libro; punto verde si hay páginas sin leer */
 function crView(){const a=crOrd();return `<div class=card style="cursor:pointer;margin-top:8px;border:1px solid #e8a86a55" onclick="openChron()"><div class=row><b>${gly('chron',18,'#e8a86a')} Libro de crónicas${(S.crn||[]).length?' <span class=crbd></span>':''}</b><span class=st>${a.length}/${crTot()} ›</span></div></div>`}
