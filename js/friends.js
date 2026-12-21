@@ -9,7 +9,7 @@ frD=t=>t?new Date(t).toLocaleDateString('es-ES'):'—',
 frB=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`,
 frCl='<button class=go style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button>',
 frNmOf=i=>(FRC[i]||{n:'…'}).n,frLv=i=>achSt((FRC[i]||{}).l,34,1),
-frHd=p=>`<div class=frh>${achSt(achOf(p.vg),40)}<div style="min-width:0"><b>${escH(p.n)}</b><span class=st>Cuenta creada el ${frD(p.t)} · ${Object.keys(p.am).length} ${Object.keys(p.am).length===1?'amigo':'amigos'}</span></div></div>`;
+frHd=(p,a)=>`<div class=frh>${achSt(achOf(p.vg),40)}<div style="min-width:0"><b>${escH(p.n)}</b><span class=st>Cuenta creada el ${frD(p.t)} · ${Object.keys(p.am).length} ${Object.keys(p.am).length===1?'amigo':'amigos'}</span></div>${a?`<div style="display:flex;gap:6px;margin-left:auto">${a}</div>`:''}</div>`;
 /* Carga de la cuenta al entrar en el menú o en Amigos; reinicia lo de sesión si cambió de cuenta */
 async function frInit(){if(FRL)return;FRL=1;FRE=0;
 try{if(ACC&&ACD!==key()){ACC=null;ACD='';FRR=null;FRB='';FRQ='';FRX='';FRS='b'}FRC={};FRE=!await acLoad()}catch(e){FRE=1}finally{FRL=0}
@@ -65,9 +65,10 @@ function frDet(i){frSeen(i);frPr(i,p=>{FRP={i,p,k:''};stpLoad('achievements',frI
 function frNums(vg,pc){const l=achCalc(vg),n=achPt(l);return[achLv(n).L,n,l.filter(e=>e.t).length,Object.keys(vg).length,pc||0]}
 /* Ficha del amigo: cara a cara contigo (en ámbar el que va por delante) y sus cuatro logros de más puntos; tocar uno abre la cuadrícula en él */
 function frCard(){const{i,p}=FRP,a=frNums(p.vg,p.pc),b=frNums(ACC.vg,ACC.pc),top=achCalc(p.vg).filter(e=>e.t).sort((x,y)=>y.p-x.p||y.t-x.t).slice(0,4);
-return`<div id=frc><b>Detalle de la cuenta</b>${frHd(p)}${ACC.am[i]?`<p class=st>Sois amigos desde el ${frD(ACC.am[i])}</p>`:''}<div class=frvs><span>Cara a cara</span><i>${escH(p.n)}</i><i>Tú</i>${['Nivel','Puntos','Logros','Victorias','Partidas creadas'].map((t,j)=>`<span>${t}</span><b class="${a[j]>b[j]?'w':''}">${a[j]}</b><b class="${b[j]>a[j]?'w':''}">${b[j]}</b>`).join('')}</div>
+return`<div id=frc><b>Detalle de la cuenta</b>${frHd(p,frB('','msg','Enviar mensaje',`frMsg('${i}')`)+(frSt(i)==='am'?frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`):''))}${ACC.am[i]?`<p class=st>Sois amigos desde el ${frD(ACC.am[i])}</p>`:''}<div class=frvs><span>Cara a cara</span><i>${escH(p.n)}</i><i>Tú</i>${['Nivel','Puntos','Logros','Victorias','Partidas creadas'].map((t,j)=>`<span>${t}</span><b class="${a[j]>b[j]?'w':''}">${a[j]}</b><b class="${b[j]>a[j]?'w':''}">${b[j]}</b>`).join('')}</div>
+<button type=button class=go onclick="frAch()">${gly('trophy',16)}Ver sus logros</button>
 ${top.length?`<span class=st>Sus mayores hazañas</span><div class="achg frhz">${top.map(e=>`<button type=button class="ach on" onclick="frAch('${e.k}')"><span class=ai>${achIm(e,44)}</span>${e.n}</button>`).join('')}</div>`:'<p class=st>Aún no ha desbloqueado ningún logro.</p>'}
-<button type=button class=go onclick="frAch()">${gly('trophy',16)}Ver sus logros</button><div class=fra>${frB('on','user','Detalle','')}${frB('','msg','Enviar mensaje',`frMsg('${i}')`)}${frSt(i)==='am'?frB('rd','trash','Eliminar amigo',`frDelAsk('${i}')`):''}</div>${frCl}</div>`}
+${frCl}</div>`}
 /* Cuadrícula de logros del amigo en la misma modal; si ya está abierta se repinta en sitio y conserva su scroll */
 function frAch(k){const m=$('#frm');if(!m||!FRP)return;if(k)FRP.k=k;const e=$('#achf'),h=achGrid(FRP.p.vg,FRP.k,'frAch');
 if(e){const y=e.querySelector('.achg').scrollTop;e.innerHTML=h;e.querySelector('.achg').scrollTop=y;return}
