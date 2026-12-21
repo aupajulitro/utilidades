@@ -1,4 +1,4 @@
-/* choices.js — Sucesos con decisión: al terminar de explorar una anomalía de Lugares o una señal lunar se elige entre el premio seguro y uno mayor que puede fallar (LVP.ch). La ventana no tiene ✕ ni «Decidir luego»: sale de una en una y vuelve a salir hasta decidir.
+/* choices.js — Sucesos con decisión: al terminar de explorar una anomalía de Lugares o una señal lunar se elige entre el premio seguro y uno mayor que puede fallar (LVP.ch). Se elige pulsando la caja del premio (verde la segura, amarilla la arriesgada). La ventana no tiene ✕ ni «Decidir luego»: sale de una en una y vuelve a salir hasta decidir.
  * Lee/Escribe: S.ch `[{k,to,t,s?,r?}]` (k = ano o tipo de LP; to = punto de interés o colonia; t = llegada; s = segundos de bonus; r = {m,c,g} premio seguro). Al elegir escribe además S.bo, los recursos de la colonia, S.af (afDrop) y S.hist, y guarda.
  * Los llaman poDone (poi) y lpPay (moon) con chAdd, y evNext (evcard) con chNext, chOpen y chStale. chPick está en RO (readonly).
  * NO debe: tirar el azar antes de elegir, tocar colas ni definir cifras (LVP) o fórmulas (rules). Los textos son nuevos, a aprobar. */
@@ -27,9 +27,9 @@ if(q.k==='ano')ch.push(['anomaly',`+${LVT.p(LVP.bo)} % de producción · ${fmtT(
 if((q.k==='ano'||q.k==='res')&&(S.af||[]).length<AF.length)ch.push(['relic','Posible artefacto','#76d6f2']);
 return{t,s:'+',r:q.r?chMul(q.r,m):0,ch}}
 function chFull(q){const p=q.r&&S.cs.find(x=>x.id===q.to);return p&&['m','c','g'].some(k=>q.r[k]*LVP.ch.x>capN(p,k)-R(p)[k])}
-function chOpen(){const q=chNext();if(!q)return;const m=$('#md'),pick=chRnd(q,1),a=pick(CHT.a[q.k]),b=pick(CHT.b[q.k==='ano'?'ano':'lun']),c=pick(CHT.c),s='Asegurar el hallazgo',x='Tentar a la suerte';
+function chOpen(){const q=chNext();if(!q)return;const m=$('#md'),op=(n,g)=>`<button type=button class="chb${n?' chx':''}" onclick="chPick(${n})">${evRw(g)}</button>`,pick=chRnd(q,1),a=pick(CHT.a[q.k]),b=pick(CHT.b[q.k==='ano'?'ano':'lun']),c=pick(CHT.c),s='Asegurar el hallazgo',x='Tentar a la suerte';
 m.style.display='flex';
-m.innerHTML=`<div class="card evx" id=evc data-k=ch data-ch="${chKey(q)}" style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div><b style="font-size:18px">${chName(q)}</b><p style="font-style:italic">${a} ${b} ${c}</p>${evRw([chGain(q,1,s),chGain(q,LVP.ch.x,x)])}${chFull(q)?'<p class=st><b style="color:#f2c94c">Solo entra lo que quepa en el almacén.</b></p>':''}<button class=go style="background:#6fcf97" onclick="chPick(0)">${s}</button><button class=go style="margin-top:8px" onclick="chPick(1)">${x}</button></div>`}
+m.innerHTML=`<div class="card evx" id=evc data-k=ch data-ch="${chKey(q)}" style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div><b style="font-size:18px">${chName(q)}</b><p style="font-style:italic">${a} ${b} ${c}</p>${op(0,chGain(q,1,s))}${op(1,chGain(q,LVP.ch.x,x))}${chFull(q)?'<p class=st><b style="color:#f2c94c">Solo entra lo que quepa en el almacén.</b></p>':''}</div>`}
 /* Acción real: tira el riesgo, entrega, anota y guarda al momento (recargar no permite repetir la tirada) */
 function chPick(risk){const c=$('#evc'),q=chNext();if(!q||!c||chKey(q)!==c.dataset.ch){closeM();return}
 advance(Date.now());S.ch=S.ch.filter(e=>e!==q);
@@ -39,4 +39,4 @@ else{const p=S.cs.find(e=>e.id===q.to),r=R(p),w=chMul(q.r,m),g={};for(const k of
 if(q.k==='ano'||q.k==='res'){const a=afDrop();if(a){tx+=' '+a;rw.ch.push(...afCh(a))}}}
 histAdd('x',q.to,tx,0,q.k==='ano'?'ano':q.k==='res'?'res':'exp');dirty=true;
 const y=$('#app').scrollTop;change();$('#app').scrollTop=y;save();
-$('#md').innerHTML=`<div class=card id=evc data-k=chr style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div><b style="font-size:18px${win?'':';color:#ff8a8a'}">${line}</b><div style="font-size:13px;margin:8px 0">${tx}</div>${win?evRw(rw):''}<button class=go onclick="evOk()">Entendido</button></div>`}
+$('#md').innerHTML=`<div class=card id=evc data-k=chr style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div><b style="font-size:18px${win?'':';color:#ff8a8a'}">${line}</b>${win?`<div style="font-size:13px;margin:8px 0">${tx}</div>`:''}${win?evRw(rw):''}<button class=go onclick="evOk()">Entendido</button></div>`}

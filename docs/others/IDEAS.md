@@ -16,13 +16,10 @@ BUGS:
 
 
 YA:
-- Manteniendo q todas las cuadritos de logro tengan el mismo tamaño en los logros q son de repetir N veces podrían tener una barra de progreso  ademas del icono y en nombre y que la barra tenga colores según % siguiente la convención que no sea muy grande algo sutil pero visible para si ves que de uno te falta poco puedas centrarte en conseguirlo
-
 
 
 MEJORAS:
-- Bautizar colonias: ponerles tu propio nombre, que saldría también en la crónica y el mapa. Riesgo bajo, con un campo nuevo.
-Final de partida
+- Bautizar colonias: ponerles tu propio nombre, que saldría también en la crónica y el mapa. Riesgo bajo, con un campo nuevo (maximo 10 caracteres).
 
 - Mercader errante: aparece unas horas en el mapa y ofrece algo raro, como un artefacto o aceleradores a cambio de muchos recursos. Riesgo medio.
 

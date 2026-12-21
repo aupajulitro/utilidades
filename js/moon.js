@@ -58,7 +58,14 @@ return`${b?'<div>':'<div class=card>'}<div class=row><b style="font-size:16px">$
 /* Insignia tocable de la señal en la vista Luna: abre la modal */
 function lpBd(p){const x=LP[p.lp.k];return`<div onclick="lxOpen()" aria-label="Señal lunar" style="position:absolute;left:10%;top:8%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#1a2336;border:2px solid ${x.c};cursor:pointer;display:flex;align-items:center;justify-content:center">${gly(x.g,22,x.c)}</div>`}
 /* Acción real: gasta el explorador y fija el fin de la exploración */
-function lpGo(){const p=P(SP);if(!S||!p||!p.mn)return;const w=lpWhy(p);if(w){toast(w);return}const y=$('#app').scrollTop;p.fl.e--;p.lp.e=Date.now()+LVP.lp.ex*1000;toast(`Exploración de la señal lunar: ${LP[p.lp.k].n} (${fmtT(LVP.lp.ex)})`);change();$('#app').scrollTop=y;lxLive()}
+function lpGo(id){const p=P(id===undefined?SP:id);if(!S||!p||!p.mn)return;const w=lpWhy(p);if(w){toast(w);return}const y=$('#app').scrollTop;p.fl.e--;p.lp.e=Date.now()+LVP.lp.ex*1000;toast(`Exploración de la señal lunar: ${LP[p.lp.k].n} (${fmtT(LVP.lp.ex)})`);change();$('#app').scrollTop=y;lxLive()}
+/* Señales de todas las colonias, fuera de la luna: fichas de Puerto → Lugares (`lpPc`) y de Misiones en curso (`lpMs`, solo las que se exploran) */
+const lpAll=()=>S.cs.filter(p=>p.mn&&p.lp&&p.lp.k),
+lpIm=p=>{const x=LP[p.lp.k],im=`<div class=ic>${gly(x.g,30,x.c)}</div>`;return`<span class=qi>${p.lp.e>0?prg(im,p.lp.e,LVP.lp.ex):im}</span>`},
+lpSq=(st,f,lb,ic)=>`<div role=button aria-label="${lb}" onclick="${f}" style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[st]}">${gly(ic,22)}</div>`;
+function lpPc(p){const q=p.lp,w=lpWhy(p),run=q.e>0;
+return`<div class=card><div class=row><div class=pl>${lpIm(p)}<div><b>Señal lunar: ${LP[q.k].n}</b><div class=st>Luna de ${U(p.id).name}</div></div></div>${lpSq(run?'run':w?'off':'ok',w?`toast('${w}')`:`lpGo(${p.id})`,'Explorar señal','scout')}</div><div class=st style="margin-top:6px">${run?'Explorando':'Desaparece en'} <span data-end="${run?q.e:q.t+LVP.lp.cd*36e5}"></span></div></div>`}
+function lpMs(p){return`<div class=card><div class=row><div class=pl>${lpIm(p)}<div><b>Explorando señal lunar: ${LP[p.lp.k].n}</b><div class=st>Luna de ${U(p.id).name}</div></div></div><div style="display:flex;align-items:center;gap:8px"><span class=lv data-end="${p.lp.e}"></span>${lpSq('off',"toast('Esta exploración no se puede cancelar')",'Cancelar misión','recall')}</div></div></div>`}
 /* Premio seguro de la señal: producción de la colonia × 60 × minutos × reparto; queda pendiente de decisión (choices.js), que lo entrega sin pasar de `capN` */
 function lpPay(p,q){S.cnt.lun=(S.cnt.lun||0)+1;const k=q.k,mn=LVP.lp.mn[0]+LVP.lp.mn[1]*(S.tech.s||0),w=LVP.lp.rw[k],g={};for(let i=0;i<3;i++)g['mcg'[i]]=Math.max(0,Math.round(prod(p,i)*60*mn*w[i]));
 chAdd({k,to:p.id,t:q.e,r:g});toast(`Señal lunar (${LP[k].n}) en ${U(p.id).name} explorada: espera tu decisión.`,p.id,'b')}
