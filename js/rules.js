@@ -112,3 +112,5 @@ const TBK=[.25,216e5],tbN=id=>((S.tb||{})['p'+id]||{}).n||0,tbW=(id,now=Date.now
 const bzE=(u,i)=>{const r=u.rich,m=(r[0]+r[1]+r[2])/3;let z=0;try{z=(ztB(u.id,i)-1)/LVP.zt[0]}catch(e){}return Math.max(-LVP.bt[3],Math.min(LVP.bt[3],(r[i]-m)/LVP.bt[5]+z*LVP.bt[4]))},bzP=(u,i)=>W['mcg'[i]]*(1-bzE(u,i)),
 bzRel=u=>{const s=(S.sm||{})['p'+u.id];if(s){const r=dmRl(u.id);return r<0?{ok:0,tx:'Mala relación'}:{ok:1,mg:r>0?comm()*LVP.bt[0]:comm(),tx:r>0?'Buena relación':'Relación neutra'}}const n=cxN(u.id);return n>=LVP.bt[2]?{ok:0,tx:'Recuerda tus saqueos'}:{ok:1,mg:comm()+LVP.bt[1]*n,tx:n?'Recela de ti':'Sin conflictos'}},
 bzR=(u,a,b)=>bzP(u,a)/bzP(u,b)*(1-bzRel(u).mg),bzBm=(a,b)=>W['mcg'[a]]/W['mcg'[b]]*(1-comm()),bzCap=n=>xfCg({k:n});
+/* Sucesos con decisión (choices.js): `chAnoS(e)` segundos del bonus seguro de una anomalía de Lugares con Espionaje `e`; `chMul(r,m)` premio {m,c,g} por el multiplicador `m` */
+const chAnoS=e=>(LVP.ch.an[0]+LVP.ch.an[1]*e)*60,chMul=(r,m)=>({m:r.m*m,c:r.c*m,g:r.g*m});

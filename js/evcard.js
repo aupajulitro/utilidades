@@ -40,9 +40,10 @@ return `<div style="margin:8px 0;font-size:13px;color:var(--tx)">${r.rp!=null?`<
 function evShow(k,pid,x,r,w){if(LOG){LOG.push(x);return}if(k!=='rf'&&EVQ.length<8)EVQ.push({k,pid,x,r,w});evNext()}
 const evLeft=()=>fmtT(Math.max(0,Math.round((S.rf.exp-Date.now())/1000)));
 function evNext(){if(!S||LOG)return;const md=$('#md'),open=md.style.display==='flex',c=open&&$('#evc');
-if(c){const d=c.dataset.k;if(d==='rf'){const t=$('#evt');if(!S.rf)closeM();else if(t)t.textContent=evLeft()}else if(d==='er'){if(!S.er||!S.er.p||S.er.x<=Date.now())closeM();else erUpd()}return}
+if(c){const d=c.dataset.k;if(d==='rf'){const t=$('#evt');if(!S.rf)closeM();else if(t)t.textContent=evLeft()}else if(d==='ch'){if(chStale(c))closeM()}else if(d==='er'){if(!S.er||!S.er.p||S.er.x<=Date.now())closeM();else erUpd()}return}
 if(open)return;
 const f=S.rf;if(f&&f.exp>Date.now()&&P(f.pid)){const r=P(f.pid);evOpen('rf',f.pid,`Aceptarlos cuesta ${f.c.m} de metal, ${f.c.c} de cristal y ${f.c.g} de gas, pero reduce la rebelión del planeta (−${LVP.rg[0]}% ahora${r.rb0>0?' y −'+LVP.rg[1]+'% de forma permanente en su base':''}). Si no respondes, se marchan: <span id=evt>${evLeft()}</span>.`,0,[{t:'Aceptarlos cuesta',s:'−',r:f.c},{t:'Si los aceptas',s:'+',ch:[['shield',`Rebelión −${LVP.rg[0]} %`,'#6fcf97']].concat(r.rb0>0?[['shield',`−${LVP.rg[1]} % en su base`,'#6fcf97']]:[])}]);return}
+if(chNext()){chOpen();return}
 {const q=S.er;if(q&&q.p&&q.x>Date.now()&&dmSm(q.p)&&ERP!==q.x){erOpen();return}}
 const e=EVQ.shift();if(e)evOpen(e.k,e.pid,e.x,e.r,e.w)}
 function evOpen(k,pid,x,r,w){const e=EVT[k],rf=k==='rf',er=k==='er',ia=k==='aia',lo=k==='ail',m=$('#md');m.style.display='flex';
