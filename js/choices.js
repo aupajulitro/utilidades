@@ -11,8 +11,6 @@ res:['Un casco sin nombre duerme medio enterrado desde antes de tu Hogar.','La e
 b:{ano:['La señal crece cada vez que te acercas.','Tus científicos discuten a gritos qué significa.','Los motores zumban con una energía prestada.','El fenómeno parece devolverte la mirada.','Nadie a bordo se atreve a parpadear.'],
 lun:['Lo que está a mano es fácil de cargar.','Más abajo se adivina algo mucho mejor.','El suelo cruje con cada paso de más.','Tu explorador marca el sitio y pide órdenes.','Las paredes no parecen muy firmes.']},
 c:['¿Recoges lo seguro o aprietas un poco más?','Basta con retirarse ahora. O no.','La prudencia tira de un brazo y la ambición del otro.','El explorador aguarda tu palabra.','Quien no arriesga vuelve entero, pero nunca cuenta historias.','Decide deprisa, aunque nadie te obligue a ello.'],
-s:['Jugar sobre seguro','Tomar lo cierto','No tentar a la suerte','Retirarse a tiempo','Conformarse con esto'],
-x:['Tentar a la suerte','Apurar hasta el fondo','Dar un paso más','Jugársela','Forzar la mano'],
 ok:['La apuesta sale redonda.','El universo, por una vez, paga sus deudas.','Tu audacia tiene premio.','Contra todo pronóstico, aguanta.','Esta noche en la cantina no se hablará de otra cosa.'],
 ko:['Todo se deshace entre los dedos.','El momento pasa y no queda nada que recoger.','Un crujido, una nube de polvo y adiós al premio.','La suerte miraba hacia otro lado.','Tu explorador vuelve con las manos vacías y una buena historia.'],
 sf:['Sin alardes, pero con las bodegas en orden.','Lo que se tiene en la mano no se escapa.','La prudencia también gana batallas.','Misión cumplida, sin sobresaltos.','Mañana habrá más ocasiones de ser valiente.']};
@@ -29,9 +27,9 @@ if(q.k==='ano')ch.push(['anomaly',`+${LVT.p(LVP.bo)} % de producción · ${fmtT(
 if((q.k==='ano'||q.k==='res')&&(S.af||[]).length<AF.length)ch.push(['relic','Posible artefacto','#76d6f2']);
 return{t,s:'+',r:q.r?chMul(q.r,m):0,ch}}
 function chFull(q){const p=q.r&&S.cs.find(x=>x.id===q.to);return p&&['m','c','g'].some(k=>q.r[k]*LVP.ch.x>capN(p,k)-R(p)[k])}
-function chOpen(){const q=chNext();if(!q)return;const m=$('#md'),pick=chRnd(q,1),a=pick(CHT.a[q.k]),b=pick(CHT.b[q.k==='ano'?'ano':'lun']),c=pick(CHT.c),s=pick(CHT.s),x=pick(CHT.x),pc=Math.round(LVP.ch.p*100);
+function chOpen(){const q=chNext();if(!q)return;const m=$('#md'),pick=chRnd(q,1),a=pick(CHT.a[q.k]),b=pick(CHT.b[q.k==='ano'?'ano':'lun']),c=pick(CHT.c),s='Asegurar el hallazgo',x='Tentar a la suerte';
 m.style.display='flex';
-m.innerHTML=`<div class="card evx" id=evc data-k=ch data-ch="${chKey(q)}" style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div><b style="font-size:18px">${chName(q)}</b><p style="font-style:italic">${a} ${b} ${c}</p>${evRw([chGain(q,1,'Seguro'),chGain(q,LVP.ch.x,`Arriesgado, si sale bien (<b style="color:${semC(pc,70,40)}">${pc} %</b>)`)])}<p class=st>Si el riesgo falla, no recibes nada.${chFull(q)?' <b style="color:#f2c94c">Solo entra lo que quepa en el almacén.</b>':''}</p><button class=go style="background:#6fcf97" onclick="chPick(0)">${s} · seguro</button><button class=go style="margin-top:8px" onclick="chPick(1)">${x} · ${pc} %</button></div>`}
+m.innerHTML=`<div class="card evx" id=evc data-k=ch data-ch="${chKey(q)}" style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div><b style="font-size:18px">${chName(q)}</b><p style="font-style:italic">${a} ${b} ${c}</p>${evRw([chGain(q,1,s),chGain(q,LVP.ch.x,x)])}${chFull(q)?'<p class=st><b style="color:#f2c94c">Solo entra lo que quepa en el almacén.</b></p>':''}<button class=go style="background:#6fcf97" onclick="chPick(0)">${s}</button><button class=go style="margin-top:8px" onclick="chPick(1)">${x}</button></div>`}
 /* Acción real: tira el riesgo, entrega, anota y guarda al momento (recargar no permite repetir la tirada) */
 function chPick(risk){const c=$('#evc'),q=chNext();if(!q||!c||chKey(q)!==c.dataset.ch){closeM();return}
 advance(Date.now());S.ch=S.ch.filter(e=>e!==q);

@@ -1,9 +1,9 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 23:00
+Apple (cnhprjhmvt@privaterelay.appleid.com): 4:00
 
 
-Julitro: 23:10
+Julitro: 4:10
 
 
 Julio: 23:40
@@ -16,10 +16,6 @@ BUGS:
 
 
 YA:
-- Porque el puesto pirata desaparece de lugares de interés cuando sale el ataque mientras q el resto solo desaparecen cuando ya la misión llega? Entiendo q es un bug?
-
-- Sobra el texto que hay en el acordeón de lugares de interés en la pestaña de puerto q explica q desaparecen y todo eso… solo debe salir la lista
-
 - Manteniendo q todas las cuadritos de logro tengan el mismo tamaño en los logros q son de repetir N veces podrían tener una barra de progreso  ademas del icono y en nombre y que la barra tenga colores según % siguiente la convención que no sea muy grande algo sutil pero visible para si ves que de uno te falta poco puedas centrarte en conseguirlo
 
 

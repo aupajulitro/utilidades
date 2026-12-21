@@ -60,4 +60,4 @@ return`<div class=card style="border-color:${PIK[kk][1]}"><div class=pl style="m
 ${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${PD[kk]}</div>`}
 <div style="display:flex;gap:8px;margin-top:10px">${sq('r',u.pir?'raid':'scout',u.pir?'Atacar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${poLn(u)}</div></div>`}
-function poView(){const a=(S.po||[]).slice().sort((x,y)=>x.t-y.t);return a.length?`<p class=st style="margin-top:12px">Lugares de interés: ${a.length}. Aparecen en las zonas descubiertas y desaparecen si no los visitas. Explorarlos puede dar recompensas, pero también ser una emboscada.</p>`+a.map(p=>poCard(poU(p.id))).join(''):''}
+function poView(){const a=(S.po||[]).slice().sort((x,y)=>x.t-y.t);return a.map(p=>poCard(poU(p.id))).join('')}
