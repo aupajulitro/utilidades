@@ -2,6 +2,9 @@
 
 Juego estático (HTML + JS clásico + CSS); hoy sin build ni librerías. Publicado en GitHub Pages (https://juliozgz.github.io/utilidades/). Persistencia: Firebase Realtime Database por REST (`authFetch`, sin SDK) + localStorage; acceso con Firebase Authentication (correo y contraseña) por REST. Peticiones externas: Google Fonts y los servidores de Firebase Auth. Reglas de seguridad de la base: `database.rules.json` (se pega en la consola de Firebase; ver STATE.md).
 
+## Publicación
+`.github/workflows/pages.yml` publica en Pages con cada cambio en `master`: une los `js` en el orden de `MODS` en `js/app.js`, comprueba la sintaxis, lo minifica con esbuild (versión fija en el workflow, sin renombrar globales ni ofuscar) y cambia en el `index.html` publicado la carga de `MODS` por ese único archivo (`MODS` sigue definida). El repo no cambia: abierto tal cual carga los ficheros sueltos, que también se publican (los usa el smoke test). Si un paso falla, sigue publicada la versión anterior.
+
 ## Orden de carga y reglas por módulo
 Los scripts se cargan en este orden desde la lista `MODS` de `index.html` (un `<script>` inline escribe `js/<m>.js?v=BUILD`). Un módulo solo puede usar lo de los anteriores **al cargarse**; en ejecución todo es global.
 
