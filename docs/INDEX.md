@@ -727,7 +727,11 @@ Solo genera HTML; no muta S.
 - `gdTo(i,j)` cambia de tema; con `j` abre y resalta ese bloque · `gdStep(d)` · `gdGo(v,s)` cierra la guía y va a la sección (con `s`, a esa sub-pestaña si `tabVis('m')` o `tabVis('r')`; si no, `tabGo`) · → closeM,tabVis,tabGo,go
 
 ## readonly.js
-- `RO` · nombres de las funciones globales de orden del jugador (obras, investigaciones, naves, misiones, comercio, objetivos, políticas, módulos de los puestos de avanzada, Arca, conquistas y las acciones del modo dios) · (al cargarse) envuelve cada una declarada con `function` con `if(S&&S.fin===1){toast('Partida finalizada: solo lectura');return}`; las que no existen o están declaradas con `const` salen en la consola («readonly: no se puede envolver X») · es el único sitio que rechaza órdenes en una partida finalizada; una orden nueva se añade a `RO`
+- `RO` · nombres de las funciones globales de orden del jugador (obras, investigaciones, naves, misiones, comercio, objetivos, políticas, módulos de los puestos de avanzada, Arca, conquistas y las acciones del modo dios) · es el único sitio que rechaza órdenes en una partida finalizada; una orden nueva se añade a `RO` y el control que la lanza, a `ROU`
+- `roOn()` ¿`S.fin` = 1? · `roW(n,g)` envuelve la función global `n`: con la partida finalizada ejecuta `g` en su lugar (las declaradas con `const` o ausentes salen en la consola) · (al cargarse) las de `RO` no hacen nada, sin aviso
+- `roSkip()` · EVQ · sustituye a `erOpen` y a `evOpen('rf')`: refugiados y encargos no se abren y pasa el siguiente aviso de la cola
+- `ROU` funciones de `onclick`/`oninput` que lanzan una orden o abren su modal · `ROV` casillas de consulta que quedan activas (`cbTap` g, s, p; `zpTap` r, p)
+- `roMark()` · marca esos controles cada vez que cambia el DOM (`MutationObserver`): `.ro` gris (y `disabled` en los `input`), `.rob` conserva el color (casillas de nivel o de cola sin `data-rc`) · un `click` en captura descarta el de cualquiera de los dos
 
 ## scroll.js
 - (arranque) añade la clase `sc` a `<html>`; style.css (`html.sc #app`) hace de `#app` un contenedor fijo con scroll y deja el documento sin scroll · ya no redefine `window.scrollY` ni `window.scrollTo`: `trade`, `diplomacy`, `dismantle`, `demolish` y `recall` guardan y restauran el scroll con `const y=$('#app').scrollTop;change();$('#app').scrollTop=y` y `go` de ui-core hace `$('#app').scrollTop=0`
