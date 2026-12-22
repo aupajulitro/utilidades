@@ -290,3 +290,6 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .achh{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12px;color:var(--mu)}.achh:first-child{margin-top:0}.achh b{color:var(--tx);font-weight:600}.achh span{margin-left:auto}.gtt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.gtt #acct{white-space:nowrap}
 /* Partida finalizada (readonly.js): controles de orden inactivos */
 .ro,.rob{cursor:default!important}.ro:not(.card):not(input){background:#26344f!important;color:var(--mu)!important;border-color:#2c3a58!important;box-shadow:none!important}.ro.card,input.ro{opacity:.45}
+/* Onda de choque del mapa (shockwave.js) */
+.swv{animation:swv 2.6s cubic-bezier(.2,.6,.4,1) both}@keyframes swv{0%{transform:scale(0);opacity:1}70%{opacity:.7}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.swv{animation-name:swf}@keyframes swf{from{transform:scale(.05);opacity:1}to{transform:scale(.05);opacity:0}}}
