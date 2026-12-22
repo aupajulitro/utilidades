@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-23 · v524 · [visible] Las pestañas En curso / Finalizadas / Todas van en negrita y la elegida en verde; la guía del menú de la cuenta ya habla de correo y contraseña. Toca style.css, guide.js, index.html (BUILD 523→524) y CHANGELOG. Probar: pestañas en el móvil y Guía → Tu cuenta.
 - 2026-12-23 · v523 · [visible] La guía explica las pestañas y los filtros de partidas. Toca guide.js, index.html (BUILD 522→523) y CHANGELOG. Probar: Guía → Tu cuenta → Partidas y buscador («filtrar»).
 - 2026-12-23 · v522 · [visible] Menú de partidas: el botón de quitar filtros es rojo y deja todo como al entrar (filtros, texto del buscador y pestaña de estado). Toca games.js, style.css, index.html (BUILD 521→522) y CHANGELOG, INDEX. Probar: cambiar de pestaña, buscar y filtrar, y pulsar el botón rojo.
 - 2026-12-23 · v521 · [visible] Menú de partidas: filtrar es un botón con icono y contador, con otro al lado para quitar los filtros; la modal de filtros lleva iconos. Toca games.js, icons.js, style.css, index.html (BUILD 520→521) y CHANGELOG, INDEX. Probar: marcar y quitar filtros desde los dos botones y la modal, móvil estrecho.
