@@ -46,17 +46,22 @@ glNf=()=>GFL.reduce((n,f)=>n+glOn(f.k).length,0),
 /* ¿Pasa la búsqueda y los filtros? `sin` = grupo que no se mira (para contar sus opciones) */
 glFl=(x,sin)=>{const q=GFQ.trim().toLowerCase();return(!q||x.n.toLowerCase().includes(q))&&GFL.every(f=>{const s=f.k===sin?[]:glOn(f.k);return!s.length||s.includes(f.v(x))})},
 glSt=(x,e)=>e==='all'||(e==='fi')===!!x.f,
-glEs=()=>GFE||(Object.values(GIDX.g).some(x=>!x.f)?'en':'all');
+glEd=()=>Object.values(GIDX.g).some(x=>!x.f)?'en':'all',
+glEs=()=>GFE||glEd(),
+/* ¿Hay algo distinto de como se entra? (filtros, texto o pestaña de estado) */
+glCh=()=>!!(glNf()||GFQ||glEs()!==glEd());
 /* Pestañas de estado, con las partidas que pasan la búsqueda y los filtros */
 function glTabs(){const l=Object.values(GIDX.g).filter(x=>glFl(x)),es=glEs();return[['en','En curso'],['fi','Finalizadas'],['all','Todas']].map(([k,n])=>`<button type=button class="${k===es?'on':''}" aria-pressed=${k===es} onclick="glEst('${k}')">${n} <span>${l.filter(x=>glSt(x,k)).length}</span></button>`).join('')}
 function glBt(){const n=glNf();return`${gly('filter',20)}${n?`<i class=gfn>${n}</i>`:''}`}
 function glChips(){return GFL.map(f=>f.o().filter(o=>glOn(f.k).includes(o[0])).map(o=>`<button type=button class="gfc on" style="--sc:${o[3]}" title="Quitar filtro" onclick="glFt('${f.k}','${o[0]}')">${gly(o[2],14,o[3])}${o[1]}${gly('close',12)}</button>`).join('')).join('')}
-function glFb(){return`<div class=gfb><div class=gfe id=gfe>${glTabs()}</div><div class=gfs>${glIn('glq','Buscar por nombre',GFQ,'glFil','maxlength=30')}<button type=button id=gfbt class="gfbt${glNf()?' on':''}" aria-label="Filtrar" title="Filtrar" onclick="glFmOpen()">${glBt()}</button><button type=button id=gfbx class=gfbt aria-label="Quitar filtros" title="Quitar filtros"${glNf()?'':' disabled'} onclick="glFclr()">${gly('filteroff',20)}</button></div><div class=gfr id=gfa>${glChips()}</div></div>`}
-function glFr(){const l=$('#gll'),e=$('#gfe'),a=$('#gfa'),b=$('#gfbt'),x=$('#gfbx'),m=$('#gfm');if(l)l.innerHTML=glList();if(e)e.innerHTML=glTabs();if(a)a.innerHTML=glChips();if(b){b.innerHTML=glBt();b.classList.toggle('on',!!glNf())}if(x)x.disabled=!glNf();if(m)m.innerHTML=glFmH()}
+function glFb(){return`<div class=gfb><div class=gfe id=gfe>${glTabs()}</div><div class=gfs>${glIn('glq','Buscar por nombre',GFQ,'glFil','maxlength=30')}<button type=button id=gfbt class="gfbt${glNf()?' on':''}" aria-label="Filtrar" title="Filtrar" onclick="glFmOpen()">${glBt()}</button><button type=button id=gfbx class="gfbt rd" aria-label="Quitar todos los filtros" title="Quitar todos los filtros"${glCh()?'':' disabled'} onclick="glRst()">${gly('filteroff',20)}</button></div><div class=gfr id=gfa>${glChips()}</div></div>`}
+function glFr(){const l=$('#gll'),e=$('#gfe'),a=$('#gfa'),b=$('#gfbt'),x=$('#gfbx'),m=$('#gfm');if(l)l.innerHTML=glList();if(e)e.innerHTML=glTabs();if(a)a.innerHTML=glChips();if(b){b.innerHTML=glBt();b.classList.toggle('on',!!glNf())}if(x)x.disabled=!glCh();if(m)m.innerHTML=glFmH()}
 function glFil(v){GFQ=v;glFr()}
 function glEst(k){GFE=k;glFr();const l=$('#gll');if(l)l.scrollTop=0}
 function glFt(g,k){const o=GFT[g]||(GFT[g]={});o[k]=!o[k];glFr()}
 function glFclr(){GFT={};glFr()}
+/* Botón rojo de fuera de la modal: filtros, texto y pestaña de estado como al entrar */
+function glRst(){const q=$('#glq'),l=$('#gll');GFQ='';GFE='';if(q)q.value='';glFclr();if(l)l.scrollTop=0}
 /* Modal de filtros: solo las opciones que tiene alguna partida (o ya marcadas), cada una con cuántas habría en la pestaña actual */
 function glFmH(){const all=Object.values(GIDX.g),es=glEs(),n=all.filter(x=>glSt(x,es)&&glFl(x)).length;
 return`<b>${gly('filter',18)} Filtrar partidas</b>${GFL.map(f=>{const s=glOn(f.k),op=f.o().filter(o=>s.includes(o[0])||all.some(x=>f.v(x)===o[0]));return op.length?`<p class=st style="margin:12px 0 6px">${gly(f.g,14)} ${f.n}</p><div class=gfo>${op.map(o=>`<button type=button class="gfc${s.includes(o[0])?' on':''}" style="--sc:${o[3]}" aria-pressed=${s.includes(o[0])} onclick="glFt('${f.k}','${o[0]}')">${gly(o[2],14,o[3])}${o[1]} <span>${all.filter(x=>glSt(x,es)&&glFl(x,f.k)&&f.v(x)===o[0]).length}</span></button>`).join('')}</div>`:''}).join('')}<div style="display:flex;gap:8px;margin-top:14px"><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="glFclr()">${gly('filteroff',18)}Quitar filtros</button><button class=go style="flex:1" onclick="closeM()">${gly('eye',18)}Ver ${n} ${n===1?'partida':'partidas'}</button></div>`}
