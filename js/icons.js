@@ -52,6 +52,8 @@ backup:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8
 logout:'<path d="M10 4H5v16h5"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
+filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+filteroff:'<path d="M3 4h16l-6 7v7l-4 2v-9z"/><path d="M16 15l5 5M21 15l-5 5"/>',
 friends:'<circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.8c3.3-.3 6 1.4 6 5.2"/>',
 trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v1.5A3.5 3.5 0 007.5 11M16 6h4v1.5a3.5 3.5 0 01-3.5 3.5"/><path d="M12 13v4M9.5 17h5M8 21h8"/>',
 msg:'<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
