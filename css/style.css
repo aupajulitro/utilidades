@@ -271,7 +271,7 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .gfe{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--pn);border:1px solid var(--ln)}
 .gfe button{flex:1 1 auto;min-width:0;padding:7px 4px;border:0;border-radius:8px;background:transparent;color:var(--mu);font-size:12px;font-weight:600;white-space:nowrap}.gfe button.on{background:#26344f;color:var(--tx)}.gfe span{font-weight:400;opacity:.75}
 .gfs{display:flex;gap:6px}.gfs .inw{flex:1;min-width:0}
-.gfbt{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font-size:13px;font-weight:600;white-space:nowrap}.gfbt .gi{margin:0}.gfbt.on{border-color:var(--ok)}
+.gfbt{flex:none;position:relative;width:44px;display:grid;place-items:center;padding:0;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx)}.gfbt .gi{width:20px;height:20px;margin:0}.gfbt.on{border-color:var(--ok);color:var(--ok)}.gfbt:disabled{opacity:.35}.gfn{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--ok);color:#06231a;font-size:11px;font-weight:700;font-style:normal;line-height:17px;text-align:center}
 /* Campos de búsqueda con ✕ (glIn de games.js): la ✕ solo se ve con texto */
 .inw{position:relative;margin:0 0 8px}.inw input{margin:0;padding-right:44px}
 .inw .inx{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:var(--mu)}.inw .inx .gi{width:14px;height:14px;margin:0}
