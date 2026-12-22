@@ -687,6 +687,13 @@ Fichas de planeta (`pgView` y `mpPanel`); altura fija, solo lectura.
 - `poArr(m)` · S.po,S.mis,S.ev,S.hist · la llama `advance` al llegar la flota a un puesto pirata: pone `m.rs` ({m,c,g} y, si hay éxito, `x,y,d,nm` del punto); éxito (`rdPct`): quita el punto (`poClean`), guarda el botín `rdLoot` en `m.rs`, `histAdd('r',…,'rai')` y `toast`; fallo: quita las pérdidas de `m.f`/`m.n` (`rdLost`) y el punto sigue; sin el punto, `toast` y la flota vuelve · `poDone(m)` con `m.rs`: devuelve la flota y suma el botín al Hogar con `toast` · `poU`/`poXY` usan la copia `m.rs.{x,y,d,nm}` de la misión que vuelve cuando el punto ya no existe
 - `poDone` (exploración con éxito de ruinas o anomalías) añade a su texto la frase de `afDrop()` si cae un artefacto, antes de `histAdd` y `evShow`
 
+## merchant.js
+Mercader errante. Estado en `S.mc`; cifras en `LVP.mc` (`pn` segundos mínimos y aleatorios entre apariciones, `d` duración, `p` probabilidad de artefacto, `acc` aceleradores, `af` y `ac` precios, `up` recargo por artefacto ya conseguido). Id de destino `MCID` = 6000.
+- `mcOn()` ¿presente? · `mcXY()` posición · `mcU(id)` destino para `U` · `mcSg()` firma para `mpSg` · `mcK()` oferta vigente (con 12 artefactos, aceleradores) · `mcOf()` su texto · `mcPr()` precio · `mcN()` Cargueros necesarios
+- `mcTick(now,f)` · S.mc · aparición (la llama `advance`; `f` = modo dios)
+- `mcBd(sel)` insignia del mapa · `mcPn()` panel del mapa · `mcCs(p,c)` costes con `lack` · `mcOpen()`, `mcDraw()` modal (repinta cada segundo, `MCT`) · `mcWhy()` motivo · `mcSend()`
+- `mcGo()` · S.mis,p.fl,R(origen),S.mc · acción real · `mcDone(m)` · p.fl,S.acc,S.af,S.hist · la llama `done` al volver
+
 ## choices.js
 Sucesos con decisión. Estado en `S.ch`; nada más. Textos a aprobar.
 - `CHT` · trozos de frase (arranque por suceso, desarrollo, dilema y frases de resultado) · `chRnd(q,n)` elige con `rng` sembrado por la entrada · `chKey(q)`, `chName(q)`, `chPic(q)` identificador, título e imagen
