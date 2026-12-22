@@ -1,6 +1,6 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 4:00
+Apple (cnhprjhmvt@privaterelay.appleid.com): 11:30
 
 
 Julitro: 4:10
@@ -12,17 +12,13 @@ Julio: 4:40
 PREGUNTAS: 
 
 
-BUGS:
-Cuando la partida esta finalizada los botones de desmantelar, reparar, abandnar colonia salen activos, tambien los de astillero tanto desantelar flotas como crear, tambien en puerto/lugares, lo mismo en el mapa, deberian estar todos inactivos y sobra el toast de partida en solo lectura. 
-
+BUGS: 
 bug mapa en imagens del PC
 
 YA:
 
 
 MEJORAS:
-- Por coherencia en los refugiados las pastillas esas deben ser clicables y no haber botones como en eventos con decision no? y en los eventos con decision al fracasar no me gusta la ventana..no se si le falta algo de padding al botton o que pero no me gusta....
-
 - Bautizar colonias: ponerles tu propio nombre, que saldría también en la crónica y el mapa. Riesgo bajo, con un campo nuevo (maximo 10 caracteres).
 
 - Mercader errante: aparece unas horas en el mapa y ofrece algo raro, como un artefacto o aceleradores a cambio de muchos recursos. Riesgo medio.
