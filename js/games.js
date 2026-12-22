@@ -62,7 +62,7 @@ if(go)glGo(go)}
 /* Partida finalizada: S.fin es lo que manda y el índice solo lo copia para la etiqueta del menú; glFin la marca (la llaman ai.js al caer tu último mundo, sin argumento, o al caer la IA, y galaxy.js con «Un nuevo comienzo»; esas dos son victorias y llaman a `glFin(1)`, que las registra en la cuenta con `achReg` de achievements.js) y glSync corrige el índice al abrir la partida si no coincide */
 async function glSync(w,v){const f=S&&S.fin===1?1:0,g=GAME;if(!g||!GIDX||!GIDX.g[g]||((GIDX.g[g].f===1?1:0)===f&&!w))return;if(!await glIdx()||!GIDX.g[g])return;if(f)GIDX.g[g].f=1;else delete GIDX.g[g].f;if(w){GIDX.g[g].w=w;if(v)GIDX.g[g].v=v}await glSave()}
 /* Con `win`, la victoria se registra en la cuenta; si no se puede, el índice guarda `w` y `achSync` la reintenta al entrar en la cuenta */
-async function glFin(win){const v=win==='i'?'i':'a';if(!S||S.fin===1)return;S.fin=1;dirty=true;const g=GAME,x=GIDX&&GIDX.g[g],t=win?Date.now():0,ok=t&&g?await achReg(g,x&&x.s,x&&x.a,t,v):0;await glSync(t&&!ok?t:0,v)}
+async function glFin(win){const v=win==='i'?'i':'a';if(!S||S.fin===1)return;S.fin=1;dirty=true;if(win)sumEnd(v);const g=GAME,x=GIDX&&GIDX.g[g],t=win?Date.now():0,ok=t&&g?await achReg(g,x&&x.s,x&&x.a,t,v):0;await glSync(t&&!ok?t:0,v)}
 async function glGo(id){if(GLB)return;GLB=1;
 try{if(!await glIdx()){GAME='';toast('No se pudo conectar con Firebase');render();return}
 if(!GIDX.g[id]){GAME='';toast('Esa partida ya no existe');render();return}

@@ -13,7 +13,7 @@ for(let t=0,nm;t<50;t++){u.length=1;nm=new Set();
 for(let i=1;i<=30;i++){let n;do n=sy[Math.floor(r()*12)]+sy[Math.floor(r()*12)].toLowerCase()+'-'+(1+Math.floor(r()*9));while(nm.has(n));nm.add(n);
 u.push({id:i,name:n,dist:Math.max(1,Math.ceil(Math.sqrt(r())*15)),rich:[0,1,2].map(()=>Math.max(2,Math.min(rm,Math.round(2+r()*10)+rc)))})}
 if(ru){hm=hmPick(u,ru,mpLay([...u,...ru]),r);if(hm)break}else if(uvOk(u,0))break}
-return{sd,ia:ia===1?1:0,t:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
+return{sd,ia:ia===1?1:0,t:Date.now(),t0:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
 cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}],...(ia===1?{ru,...(hm?{hm}:{})}:{})}}
 
 function done(m){if(m.k==='b')return rcDone(m);S.cnt.mis=(S.cnt.mis||0)+1;const u=U(m.to);if(m.to>=3000)return poDone(m);if(m.cq)return aiDone(m);if(m.sb||m.av||m.nt)return dmDone(m);
@@ -53,8 +53,10 @@ function advance(now){if(S.fin)return false;const dt=Math.min((now-S.t)/1000,172
 let ch=advPl(now,dt,dp,1);
 S.mis.forEach(m=>{if(m.cq&&m.k==='r'&&!m.rs&&(m.end<=now||rcOff(m))){aiArr(m);ch=true}if(m.sb&&m.k==='r'&&!m.rs&&(m.end<=now||rcOff(m))){dmArr(m);ch=true}if(m.k==='r'&&m.to>=2000&&!m.rs&&(m.end<=now||rcOff(m))){m.to>=3000?poArr(m):ivArr(m);ch=true}});S.mis=S.mis.filter(m=>{if(m.end>now)return true;ch=true;done(m);return false});if(SVB.length)S.mis.push(...SVB.splice(0));if(S.rf&&S.rf.exp<=now){histRes('Los refugiados se marcharon sin que decidieras.');delete S.rf;ch=true}if(S.nv<=now){visitor();S.nv=now+(900+Math.random()*900)*1000*sdV('et',1)/(1+LVP.pt*S.cs.reduce((a,p)=>a+lv(p,'p'),0));ch=true}if(evento(now,dt))ch=true;if(cxRun(now,dt))ch=true;if(ivRun(now,dt))ch=true;if(poTick(now))ch=true;if(lxRun(now))ch=true;if(gxRun(now))ch=true;dmPay(now,dt);if(erRun(now,dt))ch=true;if(aiRun(now,dt))ch=true;if(ocRun(now,dt))ch=true;phTake(now);crChk(now);sync();return ch}
 
-/* Histórico de producción: cada PHI ms anota la producción por hora del imperio (suma de todas las colonias) y la cultura por hora (`cu`, v322) en S.ph y deja las últimas PHN; lo dibuja stats.js */
-const PHI=6e5,PHN=144;
-function phTake(now){const a=S.ph||(S.ph=[]);while(a.length&&a[a.length-1].t>now)a.pop();if(a.length&&now-a[a.length-1].t<PHI)return;const o={t:now,m:0,c:0,g:0};S.cs.forEach(p=>{for(let i=0;i<3;i++)o['mcg'[i]]+=prod(p,i)*3600*(p.oc?LVP.ai.p[6]:1)});for(const k of'mcg')o[k]=Math.round(o[k]);o.cu=Math.round((+cuRate()||0)*100)/100;a.push(o);if(a.length>PHN)a.splice(0,a.length-PHN);dirty=true}
+/* Histórico de producción: cada PHI ms anota la producción por hora del imperio (suma de todas las colonias) y la cultura por hora (`cu`, v322) en S.ph y deja las últimas PHN; lo dibuja stats.js. S.phl guarda lo mismo de toda la partida (para el resumen de victoria): como mucho PHL puntos separados `s` ms; al pasarse, quita uno de cada dos y dobla `s` */
+const PHI=6e5,PHN=144,PHL=100;
+function phSnap(now){const o={t:now,m:0,c:0,g:0};S.cs.forEach(p=>{for(let i=0;i<3;i++)o['mcg'[i]]+=prod(p,i)*3600*(p.oc?LVP.ai.p[6]:1)});for(const k of'mcg')o[k]=Math.round(o[k]);o.cu=Math.round((+cuRate()||0)*100)/100;return o}
+function phAdd(o,f){const l=S.phl;let a=l.a;while(a.length&&a[a.length-1].t>=o.t)a.pop();if(!f&&a.length&&o.t-a[a.length-1].t<l.s-5000)return;a.push(o);if(a.length>PHL){l.a=a.filter((x,i)=>!(i%2));l.s*=2}}
+function phTake(now){const a=S.ph||(S.ph=[]);while(a.length&&a[a.length-1].t>now)a.pop();if(a.length&&now-a[a.length-1].t<PHI)return;const o=phSnap(now);a.push(o);if(a.length>PHN)a.splice(0,a.length-PHN);phAdd({...o});dirty=true}
 
 function genRU(f){const r=rng(Date.now()),sy=['Gor','Skar','Vyl','Drax','Nor','Hesk','Ruk','Thal'];return Array.from({length:16},(_,i)=>{const u={id:100+i,name:sy[Math.floor(r()*8)]+sy[Math.floor(r()*8)].toLowerCase()+'-R'+(i+1),dist:Math.max(1,Math.ceil(Math.sqrt(r())*9)),rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*10))))};if(f){const d=Math.max(1,Math.ceil(Math.sqrt(r())*9));u.df=Math.ceil(d*d/2)}return u})}
