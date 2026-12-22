@@ -265,8 +265,13 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 #mso textarea{margin:0}
 .msf{display:flex;align-items:center;justify-content:space-between;gap:10px}.msf .go{width:auto;padding:10px 22px}
 .gfb{display:flex;flex-direction:column;gap:8px}.gfb .inw{margin:0}
-.gfr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gfr::-webkit-scrollbar{display:none}
-.gfc{flex:none;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:16px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:12px;font-weight:600;white-space:nowrap}.gfc .gi{width:14px;height:14px;margin:0}.gfc.on{border-color:var(--sc);background:var(--bg);color:var(--tx)}
+.gfr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gfr::-webkit-scrollbar{display:none}.gfr:empty{display:none}
+.gfc,.card button.gfc{flex:none;width:auto;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:16px;border:1px solid var(--ln);background:var(--pn);color:var(--mu);font-size:12px;font-weight:600;white-space:nowrap}.gfc .gi{width:14px;height:14px;margin:0}.gfc.on,.card button.gfc.on{border-color:var(--sc);background:var(--bg);color:var(--tx)}
+.gfo{display:flex;flex-wrap:wrap;gap:6px}.gfo span{color:var(--mu);font-weight:400}
+.gfe{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--pn);border:1px solid var(--ln)}
+.gfe button{flex:1 1 auto;min-width:0;padding:7px 4px;border:0;border-radius:8px;background:transparent;color:var(--mu);font-size:12px;font-weight:600;white-space:nowrap}.gfe button.on{background:#26344f;color:var(--tx)}.gfe span{font-weight:400;opacity:.75}
+.gfs{display:flex;gap:6px}.gfs .inw{flex:1;min-width:0}
+.gfbt{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font-size:13px;font-weight:600;white-space:nowrap}.gfbt .gi{margin:0}.gfbt.on{border-color:var(--ok)}
 /* Campos de búsqueda con ✕ (glIn de games.js): la ✕ solo se ve con texto */
 .inw{position:relative;margin:0 0 8px}.inw input{margin:0;padding-right:44px}
 .inw .inx{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:var(--mu)}.inw .inx .gi{width:14px;height:14px;margin:0}
