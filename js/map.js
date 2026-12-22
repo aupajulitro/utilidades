@@ -74,7 +74,7 @@ if(MPF.poi)(S.po||[]).forEach(p=>{s+=poBd(poU(p.id),MPS===p.id)});s+=mcBd(MPS===
 s+=gxBd();
 S.mis.forEach(m=>{const d=mpDot(m,now),c=MPK[mpKy(m)]||MPK.b;if(d&&mpSm(m))s+=`<g id="mpd${m.to}_${m.end}" data-d="1" data-x="${d[0].toFixed(1)}" data-y="${d[1].toFixed(1)}" data-a="${d[2].toFixed(1)}" transform="translate(${d[0].toFixed(1)} ${d[1].toFixed(1)}) rotate(${d[2].toFixed(1)}) scale(${MPGS.toFixed(4)})" data-mn="${m.to}_${m.end}"><circle r="16" fill="transparent"/>${MPN===m.to+'_'+m.end?'<circle r="15" fill="none" stroke="#fff" stroke-width="1.5"/>':''}<svg x="-10" y="-10" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d1523" stroke-width="5.5">${GLY.shipm}</g><g stroke="${c}" stroke-width="2.2" fill="${c}" fill-opacity=".55">${GLY.shipm}</g></svg></g>`});
 if(aiOn())S.ai.mis.forEach(m=>{const d=m.at&&mpAi(m,now);if(d)s+=`<g id="mpa${m.to}_${m.end}" data-d="1" data-x="${d[0].toFixed(1)}" data-y="${d[1].toFixed(1)}" data-a="${d[2].toFixed(1)}" transform="translate(${d[0].toFixed(1)} ${d[1].toFixed(1)}) rotate(${d[2].toFixed(1)}) scale(${MPGS.toFixed(4)})" pointer-events="none"><svg x="-10" y="-10" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0d1523" stroke-width="5.5">${GLY.shipm}</g><g stroke="${LVP.ai.c}" stroke-width="2.2" fill="${LVP.ai.c}" fill-opacity=".55">${GLY.shipm}</g></svg></g>`});
-return s+'</svg>'}
+return s+swSvg()+'</svg>'}
 /* Misión de cualquier tipo por su clave `to_end` (también las de vuelta `k:'b'`). */
 /* Nave de la IA en un ataque a una colonia tuya (`S.ai.mis` con `at`): ida y vuelta entre `st` y `end`, sin `travT` (la IA usa su propia Propulsión) */
 const mpAi=(m,now)=>{const a=mpXY(m.o),b=mpXY(m.to),d=m.end-m.st;if(!a||!b||!(d>0))return null;const f0=Math.max(0,Math.min(1,(now-m.st)/d)),f=f0<.5?f0*2:(1-f0)*2;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+(f0>=.5?180:0)]};
@@ -128,7 +128,7 @@ const mpSg=()=>JSON.stringify([S.mis.map(m=>m.k+m.to+m.end),S.known.length,S.rk.
 /* Abre el mapa a pantalla completa en su propia capa #mpo (bajo #md, para que las modales de las órdenes se abran encima). */
 function mpOpen(){if(!S)return;MPCO=0;let o=$('#mpo');if(!o){o=document.createElement('div');o.id='mpo';document.body.appendChild(o)}
 o.innerHTML=`<div id=mpmap>${mpSvg()}</div><div class=mph><div class=mpf id=mpf>${mpPills()}</div><div class=mpi id=mpin>${mpIn()}</div></div><button class=mpx type=button aria-label=Cerrar onclick="mpClose()">✕</button><div class=mpz>${matchMedia('(pointer:coarse)').matches?'':'<button type=button onclick="mpZ(1.4)">＋</button><button type=button onclick="mpZ(1/1.4)">－</button>'}<button type=button aria-label="Centrar" onclick="mpCen()">${MPIC}</button></div><div id=mpan>${mpPnX()}</div>`;
-MPQ=mpSg();mpApply();if(S.hm&&MPV.o!==S.hm.x+','+S.hm.y)mpCen();if(!MPT)MPT=setInterval(mpLive,1000)}
+MPQ=mpSg();mpApply();if(S.hm&&MPV.o!==S.hm.x+','+S.hm.y)mpCen();if(!MPT)MPT=setInterval(mpLive,1000);swRun()}
 /* Abre el mapa centrado en `id` con su panel, sin cambiar la colonia actual (v314; chincheta de Puerto → Lugares); si las colonias estaban ocultas, las muestra */
 function mpGo(id){MPF.col=1;MPS=id;MPN=null;mpOpen();mpCen()}
 function mpClose(){MPCO=0;const o=$('#mpo');if(o)o.remove();MPP.clear();MPG=null;clearTimeout(MPL)}
@@ -140,7 +140,7 @@ S.mis.forEach(m=>{const e=$('#mpd'+m.to+'_'+m.end),d=mpDot(m,n);if(e&&d)mpSh(e,d
 if(aiOn())S.ai.mis.forEach(m=>{const e=m.at&&$('#mpa'+m.to+'_'+m.end),d=e&&mpAi(m,n);if(d)mpSh(e,d)});
 const ge=$('#mpdgx');if(ge&&gxFly())mpSh(ge,gxDot(n));
 document.querySelectorAll('#mpan [data-end]').forEach(e=>{e.textContent=fmtT(Math.max(0,Math.ceil((+e.dataset.end-n)/1000)))});
-const q=mpSg();if(q!==MPQ&&$('#md').style.display==='none'&&!MPP.size){MPQ=q;mpRef()}}
+const q=mpSg();if(q!==MPQ&&$('#md').style.display==='none'&&!MPP.size){MPQ=q;mpRef()}swRun()}
 /* ✕ sobre la tarjeta inferior (v314): fila propia encima del panel, para no tapar los datos de la derecha; solo esa casilla recibe toques */
 function mpPnX(){const h=mpPanel();return h?`<div style="display:flex;justify-content:flex-end;position:sticky;top:0;z-index:2;margin-bottom:6px;pointer-events:none"><button type=button aria-label="Cerrar tarjeta" onclick="mpX()" style="pointer-events:auto;width:36px;height:36px;padding:0;border-radius:50%;background:#0d1523;color:#e6edf9;border:1px solid #4a6aa3;font-size:16px;line-height:1;cursor:pointer">✕</button></div>`+h:''}
 function mpX(){MPS=null;MPN=null;mpRef()}

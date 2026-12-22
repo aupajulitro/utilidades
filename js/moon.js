@@ -73,4 +73,5 @@ chAdd({k,to:p.id,t:q.e,r:g});toast(`Señal lunar (${LP[k].n}) en ${U(p.id).name}
 function lpRun(now){let ch=false;S.cs.forEach(p=>{if(!p.mn||!lxDone(p))return;let q=p.lp;
 if(q.e>0){if(q.e>now)return;lpPay(p,q);p.fl.e++;q=p.lp={k:'',t:0,e:0,n:q.n};ch=true}
 else if(q.k&&now>q.t+LVP.lp.cd*36e5){q=p.lp={k:'',t:0,e:0,n:q.n};ch=true}
-if(!q.n)q.n=now+lpT();else if(now>=q.n){q.n=now+lpT();if(!q.k){q.k=LPK[Math.floor(Math.random()*LPK.length)];q.t=now;ch=true;toast('Nueva señal lunar en '+U(p.id).name+': '+LP[q.k].n,p.id,'b')}}});return ch}
+if(!q.n)q.n=now+lpT();else if(now>=q.n){q.n=now+lpT();if(!q.k){q.k=LPK[Math.floor(Math.random()*LPK.length)];q.t=now;ch=true;toast('Nueva señal lunar en '+U(p.id).name+': '+LP[q.k].n,p.id,'b')}}
+if(q.k&&!q.e&&now-q.t<5000)swAdd(p.id,LP[q.k].c,'lp'+p.id+'_'+q.t)});return ch}
