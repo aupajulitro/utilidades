@@ -92,7 +92,7 @@ Fórmulas puras: leen `S` y las tablas de data.js, no escriben nada. Dos funcion
 ## events.js
 - `warnP(p)` · p.b,p.dm · preaviso de los sucesos: `LVP.vg[0]` × nivel de Estación de vigilancia más `LVP.lu[3]` con Radar lunar, sin pasar de `LVP.vg[1]` · `dmTx(p,k)` · p.dc · texto «Dañado por un ataque rebelde / un meteorito / un contraataque rival» según `p.dc[k]` ('Dañado' si no hay causa); lo usan `view` (tarjeta de Colonia) e `infoB`
 - `evento(now,dt,fk)` · S.ne,S.ev,S.cs,S.tech,S.ta · p.st,p.dm,p.dc,p.b · evento aleatorio (el intervalo hasta el siguiente y la duración de la tormenta se multiplican por `sdV('et',1)`): tormenta solar, meteorito (anota la causa `m` y no daña edificios lunares), hallazgo de tecnología (solo de bloques abiertos, `tgOf`/`tgOn`) o de recursos (con probabilidad `LVP.ta[2]` pone `S.ta` = máx(`S.ta`, ahora + `LVP.ta[1]` s) y añade una frase al texto); usa `LVP.ts`, `LVP.ea` y `LVP.ei` · con `fk` (`storm`, `met`, `find`, `tech`) lo lanza ya, sobre la colonia seleccionada y sin tocar `S.ne` ni mirar `dt`; con `tech` y sin tecnologías posibles sale un hallazgo de recursos · muestra el suceso con `evShow` (tipos storm, met, tech, find) · → warnP,prod,evShow,histAdd
-- `exEvt(to,end)` · S.tech,S.bo,S.sh,S.cs · evento al explorar con éxito (si sale `exEvP`; cifras de `LVP`: `pi`, `ro`, `ra`, `an`, `rn`, `bo`): piratas (solo al explorar un planeta o puesto, `to` < 1000; `sdV('pi',LVP.pi[0])` % − 3 pts × Espionaje (25 % sin semilla); roban (12 − 2 × Espionaje) % del Hogar, mín. 2 %; el escudo los anula), anomalía (reparto 40:35 con las ruinas; +25 % de producción en todas las colonias durante 20 + 5 × Espionaje min, `S.bo`) o ruinas (10 + 2 × Espionaje min de producción del Hogar); anomalía y ruinas pueden dejar un artefacto con `afDrop()`; muestra con `evRet` (tipos pir, ano, rui) y devuelve el texto ('' si no hay); la anomalía lanza la onda del mapa con `swAdd(to,…)` · → exEvP,prod,R,U,afDrop,evRet
+- `exEvt(to,end)` · S.tech,S.bo,S.sh,S.cs · evento al explorar con éxito (si sale `exEvP`; cifras de `LVP`: `pi`, `ro`, `ra`, `an`, `rn`, `bo`): piratas (solo al explorar un planeta o puesto, `to` < 1000; `sdV('pi',LVP.pi[0])` % − 3 pts × Espionaje (25 % sin semilla); roban (12 − 2 × Espionaje) % del Hogar, mín. 2 %; el escudo los anula), anomalía (reparto 40:35 con las ruinas; +25 % de producción en todas las colonias durante 20 + 5 × Espionaje min, `S.bo`) o ruinas (10 + 2 × Espionaje min de producción del Hogar); anomalía y ruinas pueden dejar un artefacto con `afDrop()`; muestra con `evRet` (tipos pir, ano, rui) y devuelve el texto ('' si no hay) · → exEvP,prod,R,U,afDrop,evRet
 
 ## counter.js
 - `cxPlan(to,n)` · S.cx,S.tr · resta los saqueos olvidados (`cxE`) y, con n efectivo ≥ 3, probabilidad `cxPct(n)` (15 % + 10 % por saqueo extra, máx. 60 %); programa el golpe a 5-10 min con el n efectivo · → cxE,cxPct
@@ -595,10 +595,10 @@ Mapa a pantalla completa en su capa `#mpo`. Solo lectura (salvo `selPlanet` con 
 
 ## shockwave.js
 Onda de choque del mapa. Estado solo en memoria.
-- `SWD`, `SWL` (ms de la onda y retardo del eco) · `SWV` (cola, máx. 8, `{g,x,y,c,r,t}`; `t` = inicio, 0 pendiente) · `SWK` (claves de sucesos ya encolados)
-- `swAdd(id,c,k)` · encola una onda en el punto `id` (`mpXY`, así que vale aunque el punto desaparezca después) con el color `c`; `k` opcional evita repetirla; nada dentro de `aiCtx` · → mpXY
-- `swG(w,n)` SVG de una onda (anillo y eco, con retardo negativo según lo transcurrido) · `swSvg()` las que están en marcha, para `mpSvg`; quita las terminadas
-- `swRun()` · arranca las pendientes de la partida abierta tras dos pasadas seguidas con el mapa a la vista y sin modal
+- `SWD` (ms de la onda) · `SWV` (cola, máx. 8, `{g,x,y,c,v,r,t}`; `t` = inicio, 0 pendiente) · `SWK` (claves de sucesos ya encolados)
+- `swAdd(id,c,v,k)` · encola una onda en el punto `id` (`mpXY`, así que vale aunque el punto desaparezca después) con el color `c`; `v()` dice si el suceso sigue pendiente; `k` opcional evita repetirla; nada dentro de `aiCtx` · → mpXY
+- `swG(w,n)` SVG de una onda (un anillo fino, con retardo negativo según lo transcurrido) · `swSvg()` las que están en marcha, para `mpSvg`; quita las terminadas
+- `swRun()` · descarta las pendientes cuyo `v()` ya es falso (señal lunar explorada o caducada, punto de incursión destruido) y arranca las demás de la partida abierta tras dos pasadas seguidas con el mapa a la vista y sin modal
 
 ## moon.js
 - `MNI` (1 si `img/moon/moon.webp` está cargada; se prueba al arrancar; no se guarda) · `mnPc(x)` fracción → «45 %»
@@ -697,7 +697,7 @@ Notas de campo de los puntos de interés. Sin estado. Textos a aprobar.
 
 ## poi.js
 - `poSt(u)` · S.cnt,p.fl · línea fija de la ficha: emboscada (`semC(pc,20,40)`), escolta y veteranía ('' en un puesto pirata); colonia de origen de la misión o la seleccionada · `poDone` usa `poPa`, `poVm` (minutos de premio y duración de la anomalía) y añade `fnResult`; `poCard` usa `fnNote`
-- `poDone` con anomalía no paga: lanza la onda del mapa (`swAdd`), llama a `chAdd` (choices.js), quita el punto y suma `S.cnt.pan`
+- `poDone` con anomalía no paga: llama a `chAdd` (choices.js), quita el punto y suma `S.cnt.pan`
 - `PKS` (['ano','rui','res','aba']; la usa `prep`) · `PN` nombres de los cuatro tipos · `PD` descripciones breves (a aprobar)
 - `poCd()` ms que dura un punto sin tocar (`LVP.po.cd` horas × `sdV('et',1)`) · `poU(id)` · S.po · punto de interés como «planeta» para `U` (ids ≥ 3000): `{id,name,dist,rich,dp,po:1,k,pir,z,t}`; `name` = tipo (o «Puesto pirata») + nº; `dp` = `LVP.po.dp` si es puesto pirata (lo suma `rdDef`); si el punto ya no existe devuelve un marcador «Lugar de interés» con `gone:1` · `poXY(id)` · S.po · `[x,y]` en el mapa (lo usa `mpXY`) · `poAmb(now)` · S.po,S.mis · modo dios: convierte en puesto pirata el primer punto sin pirata ni misión en camino (false si no hay) · `poClean()` · S.rl,S.po · borra de `S.rl` las entradas de puntos que ya no existen
 - `poTick(now,f)` · con `f` (modo dios) crea uno ya, sin mirar `S.pn` ni caducidades ni tocar `S.pn` (false si no cabe) · S.po,S.pn,S.pi,S.mis · la llama `advance` justo después de `ivRun`: caducan los puntos de más de `poCd()` sin misión en camino; si `now ≥ S.pn`, reprograma `S.pn` (`LVP.po.pn` × `sdV('et',1)`) y crea un punto en una zona desvelada (`fgRv`) con menos de `LVP.po.mx`: tipo al azar, posición dentro de la zona (hacia un vértice del polígono de `fgGeo`), `dist` = anillos desde el Hogar (`S.hm`; el centro sin él), `rich` de `rng`; solo uno por llamada · → fgGeo,fgRv,rng,toast
