@@ -87,7 +87,7 @@ Desde v442: `hm` = {x,y} posición de tu Hogar en el mapa (plan «Hogares aleato
 
 Desde v506: `ch[]` decisiones pendientes `{k,to,t,s?,r?}` (`k` = `ano` o clave de `LP`; `to` = id del punto de interés, o de la colonia en las señales lunares; `t` = ms de llegada del explorador; `s` = segundos del bonus seguro, solo `ano`; `r` = {m,c,g} premio seguro sin recortar al almacén, solo señales); `[]` por defecto en `prep`, que descarta lo mal formado y deja las 20 últimas. Sin caducidad; las de señales de una colonia que ya no es tuya se borran. Firebase descarta los arrays vacíos: al cargar puede faltar.
 
-`cnt.pir` (puestos piratas de interés derrotados) y `cnt.lun` (señales lunares exploradas) son contadores de `S.cnt`, con `||0`.
+`cnt.pir` (puestos piratas de interés derrotados) y `cnt.lun` (señales lunares exploradas) son contadores de `S.cnt`, con `||0`. También `cnt.ipt` (puntos de incursión destruidos) y `cnt.iaz` (incursiones alienígenas terminadas), con `||0`.
 
 Desde v515: `t0` = ms de creación de la partida (lo pone `newGame`; 0 por defecto en `prep`, así que en las anteriores la duración es desconocida) · `phl` = {s,a} producción de toda la partida: `a` muestras `{t,m,c,g,cu?}` con la forma de `ph`, como mucho 100 (`PHL`), separadas al menos `s` ms (empieza en `PHI`); al pasarse se quita una de cada dos y `s` se dobla; `prep` lo sanea y, si está vacío, lo siembra con `ph` (Firebase descarta `a` vacío) · `fw` = {x,t} victoria de la partida (`x` = `'i'` IA derrotada o `'a'` Arca; `t` = ms: la derrota de la IA o la llegada del Arca), la escribe `sumEnd` (summary.js) desde `glFin`; `null` por defecto en `prep`, que en las partidas ya ganadas lo deduce de `ai.dv` o de `gx` (sin entrada `ail` en `hist`).
 
