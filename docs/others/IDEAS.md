@@ -1,15 +1,15 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 11:30
+Apple (cnhprjhmvt@privaterelay.appleid.com): 17:20
 
 
 Julitro: limite agotado hasta 25 a las 6:00
 
 
-Julio: 11:50
+Julio: 18:20
 
 
-OrtilujZGZ: 12:20
+OrtilujZGZ: 18:40
 
 
 PREGUNTAS: 
@@ -20,12 +20,6 @@ bug mapa en imagens del PC
 
 
 MEJORAS:
-- Mercader errante: aparece unas horas en el mapa y ofrece algo raro, como un artefacto o aceleradores a cambio de muchos recursos. Riesgo medio.
-
-- Cuando hay un evento grande (tregua, señal lunar, anomalía, oleada), una onda de choque visual recorre el mapa desde el origen.
-
-- Notas de campo en puntos de interés (S.po): un pequeño texto contextual o variante de resolución según el estado del imperio (p. ej. reputación o flota disponible) para que repetir zonas no se sienta idéntico — poi, rules, ui-views — riesgo: bajo.
-
 - Repensar filtros de partidas porque puede q aparezcan muchos.. finalizadas , en curso, nuevos modificadores, escenarios… hay q pensar en algo más escalable…
 
 - Escenarios: partidas con una condición especial, como una sola colonia, sin comercio o la incursión constante. Se apoyan en las semillas que ya tienes.
@@ -47,4 +41,3 @@ OTROS:
 
 ARQUITECTURA:
 - Responsive Versión tablet y PC
-
