@@ -13,7 +13,7 @@ function ivRun(now,dt,f){const v=S.iv;if(!FGON||!v||v.pts.length||!f&&(v.ne>now|
 if(!f){v.ne=now+LVP.iv[0]*1000*sdV('et',1);dirty=true;if(Math.random()>=sdV('iv',LVP.iv[1]))return false}
 const zs=Array.from(fgRv()).filter(i=>i>0);if(zs.length<LVP.iv[3][0])return false;
 const n=Math.min(zs.length,Math.max(LVP.iv[3][0],Math.min(LVP.iv[3][1],Math.floor(zs.length/LVP.iv[2])))),pts=[];
-while(pts.length<n)pts.push(zs.splice(Math.floor(Math.random()*zs.length),1)[0]);pts.sort((a,b)=>a-b);v.pts=pts;pts.forEach(z=>swAdd(2000+z,'#ff8a8a'));
+while(pts.length<n)pts.push(zs.splice(Math.floor(Math.random()*zs.length),1)[0]);pts.sort((a,b)=>a-b);v.pts=pts;pts.forEach(z=>swAdd(2000+z,'#ff8a8a',()=>ivHas(2000+z)));
 const x=`Hay ${n} puntos de incursión en ${pts.map(ivNm).join(', ')}. Mientras sigan activos, las colonias de esas zonas producen un ${Math.round(100*LVP.iv[4])} % menos. Destrúyelos con tu flota de saqueo desde el mapa.`;
 S.ev=x;histAdd('i',2000+pts[0],x,0,'inv');evShow('inv',2000+pts[0],x);return true}
 /* Fin de la incursión (v219): anota el historial (subtipo ivw) y abre la modal de victoria; la llaman ivDone al caer el último punto y gmEv (modo dios) */
