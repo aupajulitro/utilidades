@@ -39,4 +39,4 @@ else{const p=S.cs.find(e=>e.id===q.to),r=R(p),w=chMul(q.r,m),g={};for(const k of
 if(q.k==='ano'||q.k==='res'){const a=afDrop();if(a){tx+=' '+a;rw.ch.push(...afCh(a))}}}
 histAdd('x',q.to,tx,0,q.k==='ano'?'ano':q.k==='res'?'res':'exp');dirty=true;
 const y=$('#app').scrollTop;change();$('#app').scrollTop=y;save();
-$('#md').innerHTML=`<div class=card id=evc data-k=chr style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div><b style="font-size:18px${win?'':';color:#ff8a8a'}">${line}</b>${win?`<div style="font-size:13px;margin:8px 0">${tx}</div>`:''}${win?evRw(rw):''}<button class=go onclick="evOk()">Entendido</button></div>`}
+$('#md').innerHTML=`<div class=card id=evc data-k=chr style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div class=big>${chPic(q)}</div>${win?`<b style="font-size:18px">${line}</b><div style="font-size:13px;margin:8px 0">${tx}</div>${evRw(rw)}`:`<b style="font-size:18px">${name}</b><div class="rw rwl chko"><div class=rwt>Sin premio</div>${line}</div>`}<button class=go onclick="evOk()">Entendido</button></div>`}
