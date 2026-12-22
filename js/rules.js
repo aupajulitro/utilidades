@@ -113,4 +113,6 @@ const bzE=(u,i)=>{const r=u.rich,m=(r[0]+r[1]+r[2])/3;let z=0;try{z=(ztB(u.id,i)
 bzRel=u=>{const s=(S.sm||{})['p'+u.id];if(s){const r=dmRl(u.id);return r<0?{ok:0,tx:'Mala relación'}:{ok:1,mg:r>0?comm()*LVP.bt[0]:comm(),tx:r>0?'Buena relación':'Relación neutra'}}const n=cxN(u.id);return n>=LVP.bt[2]?{ok:0,tx:'Recuerda tus saqueos'}:{ok:1,mg:comm()+LVP.bt[1]*n,tx:n?'Recela de ti':'Sin conflictos'}},
 bzR=(u,a,b)=>bzP(u,a)/bzP(u,b)*(1-bzRel(u).mg),bzBm=(a,b)=>W['mcg'[a]]/W['mcg'[b]]*(1-comm()),bzCap=n=>xfCg({k:n});
 /* Sucesos con decisión (choices.js): `chAnoS(e)` segundos del bonus seguro de una anomalía de Lugares con Espionaje `e`; `chMul(r,m)` premio {m,c,g} por el multiplicador `m` */
+/* Puntos de interés (poi.js): escolta (poder con Armamento de la flota en casa de la colonia que explora) y veteranía (n = lugares completados de ese tipo) */
+const poEsc=p=>aiMy(p.fl)>=LVP.po.esc[0],poPa=p=>poEsc(p)?LVP.po.esc[1]:LVP.po.pa,poVet=n=>Math.min(LVP.po.vet[2],Math.floor(n/LVP.po.vet[0])),poVm=n=>1+LVP.po.vet[1]*poVet(n);
 const chAnoS=e=>(LVP.ch.an[0]+LVP.ch.an[1]*e)*60,chMul=(r,m)=>({m:r.m*m,c:r.c*m,g:r.g*m});

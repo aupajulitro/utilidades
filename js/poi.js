@@ -23,11 +23,11 @@ function poDone(m){const p=S.po.find(x=>x.id===m.to),u=poU(m.to),Ho=S.cs[0],back
 if(m.k==='x'){const n=m.n||1;
 if(!p){mOr(m).fl.e+=n;toast('Un lugar de interés ya no está: los exploradores vuelven',null,'f');return}
 if(Math.random()>=m.pr){const tx=`Exploración fallida en ${u.name}: se pierde ${n>1?n+' exploradores':'el explorador'}`;histAdd('x',m.to,tx,0,'exp');toast(tx,null,'m');return}
-if(Math.random()<LVP.po.pa){p.pir=1;p.t=m.end;const q=poU(m.to),tx=`¡Emboscada! ${PN[p.k]} era una trampa: ahora es un ${q.name.toLowerCase()} (defensa ${rdDef(q)}). Puedes atacarlo con tu flota de saqueo para quedarte con su botín.`;histAdd('x',m.to,tx,0,'pir');evShow('pir',null,tx,0,{t:'Peligro',s:'−',ch:[['raid',`${q.name} · defensa ${rdDef(q)}`,'#ff8a8a']]});return}
-const k=p.k,e=S.tech.s||0;let tx,rw;
-if(k==='ano'){swAdd(m.to,'#b9a2ff');chAdd({k,to:m.to,t:m.end,s:chAnoS(e)});rm();S.cnt[POC[k]]=(S.cnt[POC[k]]||0)+1;toast(`Exploración de ${u.name} completada: la anomalía espera tu decisión.`,null,'m');return}
-{const mn=k==='rui'?LVP.rn[0]+LVP.rn[1]*e:LVP.po.mn[0]+LVP.po.mn[1]*e,w=LVP.po.rw[k],g={};for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(Ho,i)*60*mn*w[i],capN(Ho,c)-R(Ho)[c])));R(Ho)[c]+=g[c]}tx=`Exploración de ${u.name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;rw={t:'Recibes',s:'+',r:g,ch:[['clock',`${mn} min de producción`,'#8fa3c8']]}}
-if(k==='rui'){const a=afDrop();tx+=' '+a;rw.ch.push(...afCh(a))}tx=tx.trim();rm();S.cnt[POC[k]]=(S.cnt[POC[k]]||0)+1;histAdd('x',m.to,tx,0,k);evShow(k,null,tx,0,rw);return}
+if(Math.random()<poPa(mOr(m))){p.pir=1;p.t=m.end;const q=poU(m.to),tx=`¡Emboscada! ${PN[p.k]} era una trampa: ahora es un ${q.name.toLowerCase()} (defensa ${rdDef(q)}). Puedes atacarlo con tu flota de saqueo para quedarte con su botín.`;histAdd('x',m.to,tx,0,'pir');evShow('pir',null,tx,0,{t:'Peligro',s:'−',ch:[['raid',`${q.name} · defensa ${rdDef(q)}`,'#ff8a8a']]});return}
+const k=p.k,e=S.tech.s||0,nv=S.cnt[POC[k]]||0,vm=poVm(nv),nt=fnResult(poEsc(mOr(m)),poVet(nv),p.id);let tx,rw;
+if(k==='ano'){swAdd(m.to,'#b9a2ff');chAdd({k,to:m.to,t:m.end,s:Math.round(chAnoS(e)*vm)});rm();S.cnt[POC[k]]=(S.cnt[POC[k]]||0)+1;toast(`Exploración de ${u.name} completada: la anomalía espera tu decisión.${nt}`,null,'m');return}
+{const mn=+((k==='rui'?LVP.rn[0]+LVP.rn[1]*e:LVP.po.mn[0]+LVP.po.mn[1]*e)*vm).toFixed(1),w=LVP.po.rw[k],g={};for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(Ho,i)*60*mn*w[i],capN(Ho,c)-R(Ho)[c])));R(Ho)[c]+=g[c]}tx=`Exploración de ${u.name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;rw={t:'Recibes',s:'+',r:g,ch:[['clock',`${String(mn).replace('.',',')} min de producción`,'#8fa3c8']]}}
+if(k==='rui'){const a=afDrop();tx+=' '+a;rw.ch.push(...afCh(a))}tx=tx.trim()+nt;rm();S.cnt[POC[k]]=(S.cnt[POC[k]]||0)+1;histAdd('x',m.to,tx,0,k);evShow(k,null,tx,0,rw);return}
 const fl=mFl(m);
 if(m.rs){back(fl);const l=m.rs;if((l.m||0)+(l.c||0)+(l.g||0)>0){for(const c of 'mcg')R(Ho)[c]+=l[c]||0;toast(`Tu flota vuelve a casa con el botín: ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`,null,'r')}return}
 if(!p){back(fl);toast('El puesto pirata ya no está: tu flota vuelve',null,'f');return}
@@ -54,10 +54,14 @@ function poTap(k,id){const[s,w]=poAct(id,k),bm=poM(id),u=poU(id);
 if(s==='ok'){u.pir?openRaid(id):exOpen(id);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}toast(w)}
 function poLn(u){const bm=poM(u.id);return bm?`${{x:'Explorando',r:'Atacando',b:'Volviendo'}[bm.k]||'En misión'} · <span data-end="${bm.end}"></span>`:`Desaparece en <span data-end="${u.t+poCd()}"></span>`}
+/* Línea fija de la ficha: riesgo de emboscada según la escolta y progreso de veteranía (en un puesto pirata no cuentan) */
+function poSt(u){if(u.pir)return'';const bm=poM(u.id),p=bm?mOr(bm):P(SP),pw=aiMy(p.fl),pc=Math.round(poPa(p)*100),n=S.cnt[POC[u.k]]||0,v=poVet(n),[st,bn,mx]=LVP.po.vet;
+return`Emboscada <b style="color:${semC(pc,20,40)}">${pc} %</b> · ${poEsc(p)?'con escolta':`escolta ${String(Math.floor(pw*10)/10).replace('.',',')}/${LVP.po.esc[0]}`}<br>Veteranía +${Math.round(v*bn*100)} % · ${v<mx?`${n}/${(v+1)*st}`:'máxima'}`}
 function poCard(u,mp){const id=u.id,bm=poM(id),kk=u.pir?'pir':u.k,inn=evInn(kk),sq=(k,ic,lb)=>rbSq(ic,poAct(id,k)[0],k,id,lb,'poTap',u.pir),zn=fgGeo().z[u.z],zr=zn?ztR(u.z):null;
 return`<div class=card style="border-color:${PIK[kk][1]}"><div class=pl style="min-height:60px"><span class=qi>${bm&&'xr'.includes(bm.k)?prg(inn,bm.end,mpDur(bm)):inn}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${u.name}</b><div class=st>Distancia ${u.dist}</div></div><div style="flex:none;text-align:right"><div class=st style="white-space:nowrap;font-size:11px">${u.pir?'Defensa':'Dificultad'} <b style="font-size:12px">${u.pir?rdDef(u):exDf(id)+'/5'}</b></div></div></div>
 <div class=st style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zn?zn.name+(zr?ztTk(zr):''):'Zona desconocida'}</div>
-${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${PD[kk]}</div>`}
+${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${u.pir?PD.pir:fnNote(u.k,poEsc(P(SP)),poVet(S.cnt[POC[u.k]]||0),id)}</div>`}
+<div class=st style="margin-top:6px;height:34px;line-height:17px;overflow:hidden;white-space:nowrap;font-size:11px">${poSt(u)}</div>
 <div style="display:flex;gap:8px;margin-top:10px">${sq('r',u.pir?'raid':'scout',u.pir?'Atacar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${poLn(u)}</div></div>`}
 function poView(){const a=(S.po||[]).slice().sort((x,y)=>x.t-y.t);return a.map(p=>poCard(poU(p.id))).join('')}
