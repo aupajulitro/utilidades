@@ -3,7 +3,7 @@
  * NO debe: definir fórmulas (están en rules: bzE, bzP, bzRel, bzR, bzBm, bzCap), tocar colas ni guardado. Acoplamientos: toast, change, closeM, qtyOpen. */
 let BZM=null,SUBK='c',BZS={a:-1,b:-1};
 const bzK=['m','c','g'],bzF=x=>String(Math.round(x*100)/100).replace('.',','),
-bzTx=m=>{const n=(m.f||{}).k||m.n||1,g=Object.keys(m.res||{})[0],r=Object.keys(m.gt||{})[0];return`${n} carguero${n>1?'s':''}`+(g&&r?` · ${fmt(m.res[g])} de ${RN[g]} por ${fmt(m.gt[r])} de ${RN[r]}`:g?` · ${fmt(m.res[g])} de ${RN[g]} que vuelven`:'')},
+bzTx=m=>{const n=(m.f||{}).k||m.n||1,g=Object.keys(m.res||{})[0],r=Object.keys(m.gt||{})[0];return`${n} carguero${n>1?'s':''}`+(m.mc?' · pago al mercader':g&&r?` · ${fmt(m.res[g])} de ${RN[g]} por ${fmt(m.gt[r])} de ${RN[r]}`:g?` · ${fmt(m.res[g])} de ${RN[g]} que vuelven`:'')},
 bzDs=()=>[...S.ru.filter(u=>S.rk.includes(u.id)&&fgVis(u.id)),...S.u.filter(u=>u.id&&!P(u.id)&&((S.sm||{})['p'+u.id]||{}).nt)].filter(u=>need(u,SP)<=S.tech.p).sort((a,b)=>a.dist-b.dist),
 bzBest=(u,a,c)=>{let b=null;for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===j||(a>=0&&i!==a)||(c>=0&&j!==c))continue;const r=bzR(u,i,j),q=r/bzBm(i,j);if(!b||q>b.q)b={i,j,r,q}}return b},
 bzSl=(f,c)=>`<button class="tab ${c<0?'on':''}" onclick="${f}(-1)">Cualquiera</button>`+bzCh(f,c),

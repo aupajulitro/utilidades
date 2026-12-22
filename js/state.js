@@ -4,7 +4,7 @@
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const TABMAP={f:['p','f'],m:['p','c'],r:['p','c'],x:['k'],q:['e','q']},TABLS=localStorage.getItem('je_v'),TABX=TABMAP[TABLS];
 let S=null,SP=0,SUBP=TABX&&TABX[0]==='p'?TABX[1]:'f',SUBE=TABX&&TABX[0]==='e'?TABX[1]:'s',V=['b','i','p','k','e'].includes(TABLS)?TABLS:TABX?TABX[0]:'b',code='',dirty=false,st='',err='';
-const P=id=>S.cs.find(c=>c.id===id),UB=id=>S.u.find(p=>p.id===id)||S.ru.find(p=>p.id===id)||(id>=5000?gxU(id):id>=3000?poU(id):id>=2000?ivU(id):id>=1000?fgZ(id):undefined);
+const P=id=>S.cs.find(c=>c.id===id),UB=id=>S.u.find(p=>p.id===id)||S.ru.find(p=>p.id===id)||(id>=6000?mcU(id):id>=5000?gxU(id):id>=3000?poU(id):id>=2000?ivU(id):id>=1000?fgZ(id):undefined);
 /* U(id): como UB, pero una colonia con nombre propio (p.nm) devuelve una copia con ese nombre; UB da el original */
 const U=id=>{const u=UB(id),p=id<100&&S.cs&&P(id);return p&&p.nm?{...u,name:p.nm}:u};
 const R=p=>p.nj?S.net:p.r,mem=()=>S.cs.filter(p=>p.nj);
