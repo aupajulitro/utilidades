@@ -19,8 +19,6 @@ YA:
 
 
 MEJORAS:
-- Bautizar colonias: ponerles tu propio nombre, que saldría también en la crónica y el mapa. Riesgo bajo, con un campo nuevo (maximo 10 caracteres).
-
 - Mercader errante: aparece unas horas en el mapa y ofrece algo raro, como un artefacto o aceleradores a cambio de muchos recursos. Riesgo medio.
 
 - Cuando hay un evento grande (tregua, señal lunar, anomalía, oleada), una onda de choque visual recorre el mapa desde el origen.
