@@ -2,10 +2,10 @@
  * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), arkDone, bic, stp, stpOk, tB, repT, prg. Escribe: nada de S ni de localStorage. Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima y al cerrarla la ciudad siga ahí). Estado propio (no se guarda): CIL, CIQ. Imágenes: casilla de la tira city (strips.js, una por edificio; si falta, se usa bic: casilla de buildings o SVG de BI).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
-const CI1=['a','s','l','u','d','h'],CI2=['m','c','g','o','k','p','v','w','t','r'];let CIL=0,CIQ='';
-/* Huecos en unidades de un lienzo de 400×400 centrado en 0: Centro de mando en medio, anillo interior de 6 y exterior de 10 (Murallas y Torretas con su tarjeta; el último, el Portal al Arca, solo se ve con el Arca completa). */
-const ciLp=Object.fromEntries(LUK.map((k,i)=>{const t=(i*72-90)*Math.PI/180;return[k,[100*Math.cos(t),100*Math.sin(t)]]}));
-const ciPos=(()=>{const o={z:[0,0]},f=(a,r,b)=>a.forEach((k,i)=>{const t=(i*b-90)*Math.PI/180;o[k]=[r*Math.cos(t),r*Math.sin(t)]});f(CI1,84,60);f(CI2,146,36);return o})();
+const CI1=['a','s','l','u','d','h'],CI2=['m','c','g','f','o','k','p','q','v','w','t','y','r'];let CIL=0,CIQ='';
+/* Huecos en unidades de un lienzo de 400×400 centrado en 0: Centro de mando en medio, anillo interior de 6 y exterior de 13 (Murallas, Torretas y las maravillas Forja, Ateneo y Jardín con su tarjeta; el último, el Portal al Arca, solo se ve con el Arca completa). El exterior va algo girado y con casillas menores para que no se pisen. El Bastión (`x`) va en el centro de la vista Luna. */
+const ciLp=Object.fromEntries(LUK.map((k,i)=>{const t=(i*72-90)*Math.PI/180;return[k,[100*Math.cos(t),100*Math.sin(t)]]}));ciLp.x=[0,0];
+const ciPos=(()=>{const o={z:[0,0]},f=(a,r,b,g=0)=>a.forEach((k,i)=>{const t=(i*b+g-90)*Math.PI/180;o[k]=[r*Math.cos(t),r*Math.sin(t)]});f(CI1,84,60);f(CI2,148,360/CI2.length,7);return o})();
 const ciBic=(k,L,dm)=>stpOk('city',k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}">${stp('city',k)}</div>`:bic(k,L,dm);
 /* Terreno (color según el planeta), anillo de murallas (grosor según nivel) y torretas (una por nivel), solo de adorno */
 function ciSvg(p){const w=p.b.w||0,t=p.b.t||0,wd=p.dm.includes('w'),td=p.dm.includes('t'),h=(p.id*47+20)%360;
@@ -15,8 +15,8 @@ for(let i=0;i<t;i++){const a=(i*360/t-90+180/t)*Math.PI/180;s+=`<g transform="tr
 return s+'</svg>'}
 /* Un edificio en su hueco: mismo tamaño siempre (sin construir, apagado; con obra o reparación en curso, su imagen se aclara como un reloj con su % (`prg`), a color), nivel abajo a la derecha, icono de aviso solo si está dañado y sin reparar (con obra o reparación en curso no lleva icono: lo dice el progreso de la imagen) */
 function ciTile(p,k){const q=ciPos[k]||ciLp[k],L=p.b[k]||0,dm=p.dm.includes(k),z=k==='z',ob=p.q&&!p.q.rep&&p.q.k===k,rp=p.q&&p.q.rep&&p.q.k===k,im=rp?prg(ciBic(k,L,false),p.q.end,repT(p,k)):ob?prg(ciBic(k,Math.max(L,1),false),p.q.end,tB(k,L,p)):ciBic(k,L,dm);
-return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${z?19:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}')">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
-function ciHtml(p){const lu=p.mn&&CIV,lx=lu&&!lxDone(p),ks=lx?[]:lu?LUK:['z',...CI1,...CI2].filter(k=>k!=='r'||(p.id&&arkDone()));
+return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${z?19:CI2.includes(k)?13:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}')">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
+function ciHtml(p){const lu=p.mn&&CIV,lx=lu&&!lxDone(p),ks=lx?[]:lu?[...LUK,'x']:['z',...CI1,...CI2].filter(k=>k!=='r'||(p.id&&arkDone()));
 return`<div id=cit>${lu?moonBg(p):ciSvg(p)}${ks.map(k=>ciTile(p,k)).join('')}${lx?lxCity(p):''}${lu?moonBd(p):''}${lu&&!lx&&p.lp.k?lpBd(p):''}</div><div class=cii><b>${lu?'Luna de ':''}${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button>${moonTabs(p)}`}
 const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!(p.id&&arkDone()),!!STP.city,!!STP.buildings,p.mn,p.mr,MNI,MNB,p.mn&&CIV,p.lx,p.lp]);
 function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;CIQ=ciSg(p);o.innerHTML=ciHtml(p);prgUpd()}

@@ -3,7 +3,7 @@
  * NO debe: mutar S ni contener reglas.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const icon=(p,c)=>`<div class="ic ${c||''}"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
-const bic=(k,L,dm)=>stpOk('buildings',k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}">${stp('buildings',k)}</div>`:icon(BI[k],k in IDX?k:'');
+const bic=(k,L,dm)=>{const c=stpOk('wonders',k)?'wonders':'buildings';return stpOk(c,k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}">${stp(c,k)}</div>`:icon(BI[k],k in IDX?k:'')};
 const BI={f:`<path d="M8 40h32M12 40l4-14h16l4 14"/><path d="M24 4c6 8 8 11 4 16h-8c-4-5-2-8 4-16z"/>`,
 q:`<path d="M6 16L24 6l18 10zM6 42h36M12 20v18M20 20v18M28 20v18M36 20v18"/>`,
 x:`<path d="M24 10l12 6v8c0 8-5 12-12 14-7-2-12-6-12-14v-8z"/><path d="M4 30c4 10 36 10 40 0"/>`,
