@@ -1,26 +1,25 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 17:20
+Apple (cnhprjhmvt@privaterelay.appleid.com): 5:40
 
 
 Julitro: limite agotado hasta 25 a las 6:00
 
 
-Julio: 18:20
+Julio: 5:50
 
 
-OrtilujZGZ: 18:40
+OrtilujZGZ: 6:20
 
 
 PREGUNTAS: 
 
 
 BUGS: 
-bug mapa en imagens del PC
 
 
 MEJORAS:
-- Repensar filtros de partidas porque puede q aparezcan muchos.. finalizadas , en curso, nuevos modificadores, escenarios… hay q pensar en algo más escalable…
+Mapa: Naves en el mapa más realistas (sprites?) en las zonas con rasgo tener cuidado de que no estén cortados en los bordes o si no hace u. Efecto raro como si las zonas fueran un collage 
 
 - Escenarios: partidas con una condición especial, como una sola colonia, sin comercio o la incursión constante. Se apoyan en las semillas que ya tienes.
 
