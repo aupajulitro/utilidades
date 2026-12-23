@@ -1,4 +1,28 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
+
+## PLAN EN CURSO · Cosméticos por logros
+Objetivo (usuario): «Recompensas en logros: desbloquear paletas/marcos o títulos cosméticos en el perfil al completar familias de logros». Se pueden tener varios y se eligen, de entre los que tengas, en la ventana de editar cuenta.
+
+Decisiones tomadas (aprobadas)
+- Familia = cada uno de los 9 temas de Logros (`ACHG`; «Otros» no cuenta). Título con la mitad o más de los logros del tema (redondeo hacia arriba); marco con todos.
+- Claves y títulos: `vic` Victorias «Victorioso» · `com` Combate «Centinela» · `exp` Exploración «Trotamundos» · `eco` Economía «Potentado» · `dom` Dominio «Soberano» · `des` Desarrollo «Artífice» · `lun` Luna y Arca «Visionario» · `ret` Retos «Tenaz» · `cta` Cuenta «Embajador».
+- Cosmético: no cambian logros, puntos, nivel, partidas ni reglas del juego. Sin imágenes.
+- Solo se guarda lo elegido: `cuentas/<id>/cos` = `{t?,m?}` (claves de tema; ausente = ninguno). Lo desbloqueado se calcula al leer. Si un tema gana logros y lo elegido deja de cumplirse, no se muestra, pero la elección no se borra.
+
+Fase única · PENDIENTE
+- `js/cosmetics.js` (nuevo; en `MODS` tras `achievements`): tabla de temas (clave, nombre en `ACHG`, título, color), qué tiene desbloqueado un perfil (con `achOrd(achCalc(vg))`; vale para cuentas ajenas), qué muestra (lo elegido si sigue desbloqueado) y guardar la elección con `acPatch`. Un color de marco distinto por tema (`ACHG` repite colores).
+- `account.js`: `acP` y el perfil vacío de `acLoad` incluyen `cos`, descartando claves desconocidas.
+- Editar cuenta: el lápiz de la tarjeta (`frAsk`/`frName`, `friends.js`) pasa a ser «Editar cuenta» con nombre, título y marco (o ninguno). La primera elección de nombre sigue igual. El botón de contraseña no cambia.
+- Mostrar: título bajo el nombre y marco en el borde de la fila, en `glAc` (`games.js`), la lista de amigos, solicitudes, resultados y ficha (`friends.js`) y la lista, resultados y cabecera del chat (`messages.js`). Estilos en `css/style.css`.
+- `database.rules.json`: añadir `cos` en `cuentas/$id` (`t` y `m`, texto `^[a-z]{3}$`; `$other` falso). Hay que pegarlas en Firebase antes de publicar.
+- `index.html`: `MODS` y `BUILD`.
+- Archivos: los anteriores; `achievements.js` solo se lee.
+- No se toca: `data.js`, `rules.js`, `engine.js`, `storage.js`, `S`.
+- Abierto: nombres de los títulos (aprobados como propuesta) y aspecto de los marcos, a revisar al verlos.
+- Docs: CHANGELOG, INDEX (ponerlo además al día con los logros de `achievements.js` que faltan), STATE, ARCHITECTURE, BACKLOG. Archivar CHANGELOG (falta `CHANGELOG-ARCHIVO.md`). Preguntar por la guía.
+- Probar: cuenta sin ningún desbloqueo; elegir y quitar; verlo desde una cuenta amiga; reglas sin pegar; nombre igual que antes; móvil estrecho; smoke test.
+
+- 2026-12-23 · v545 · [docs] Plan de cosméticos por logros anotado (ver «PLAN EN CURSO»). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-23 · v545 · [visible] La guía explica los escenarios, y en Lugares el contador de colonias muestra el tope real en Colonia única. Toca guide.js, places.js, index.html (BUILD 544→545) y CHANGELOG, INDEX, ARCHITECTURE, BACKLOG. Probar: Guía → Tu cuenta → Escenarios y buscador («escenario»); Lugares en Colonia única y en una partida normal.
 - 2026-12-23 · v544 · [docs] Los prompts de imágenes se guardan también en PROMPTS_IMAGES.md. Toca CONVENTIONS y CHANGELOG.
 - 2026-12-23 · v544 · [visible] [regla] Escenarios (fase 2, fin del plan): Sin comercio (sin Mercado ni mercader) y Colonia única (tope de colonias 1+Colonización → 1; almacén ×1 → ×4), cada uno con su logro; los objetivos imposibles no salen. Toca data.js, rules.js, actions.js, colbar.js, engine.js, merchant.js, objectives.js, ui-core.js, ui-views.js, index.html (BUILD 543→544) y CHANGELOG, INDEX, STATE, ARCHITECTURE, BACKLOG. Probar: partida de cada escenario y una normal; colonizar bloqueado; almacén del Hogar y coste del Arca; puesto de avanzada; objetivos, desafíos y retos; smoke test.
