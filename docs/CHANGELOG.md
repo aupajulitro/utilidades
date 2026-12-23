@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-23 · v548 · [visible] Escenarios: las fichas de la lista vuelven a verse oscuras, con el texto legible y el icono visible (salían en verde). Toca style.css, index.html (BUILD 547→548) y CHANGELOG. Probar: menú de la cuenta → Escenarios.
 - 2026-12-23 · v547 · [visible] La guía explica los títulos y marcos y «Editar cuenta». Toca guide.js, index.html (BUILD 546→547) y CHANGELOG. Probar: Guía → Tu cuenta y buscador («marco»).
 - 2026-12-23 · v546 · [visible] Cosméticos por logros: cada tema de Logros da un título (con la mitad) y un marco (con todos), que se eligen en «Editar cuenta» (el lápiz) y se ven en la cuenta, Amigos y Mensajes. Toca cosmetics.js (nuevo), account.js, friends.js, games.js, messages.js, style.css, database.rules.json (pegar en Firebase antes de publicar), index.html (BUILD 545→546, MODS) y CHANGELOG, INDEX, STATE, ARCHITECTURE, BACKLOG. Probar: cuenta sin desbloqueos; elegir y quitar; verlo desde una cuenta amiga; reglas sin pegar; cambiar solo el nombre; móvil estrecho; smoke test.
 - 2026-12-23 · v545 · [docs] Plan de cosméticos por logros anotado (ver «PLAN EN CURSO»). Toca CHANGELOG. Sin cambios en el juego.
