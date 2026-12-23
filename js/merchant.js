@@ -10,7 +10,7 @@ const mcOf=()=>mcK()==='af'?'un artefacto que te falta':`${LVP.mc.acc} acelerado
 function mcPr(){const af=mcK()==='af',f=af?1+LVP.mc.up*(S.af||[]).length:1,o={};(af?LVP.mc.af:LVP.mc.ac).forEach((v,i)=>o['mcg'[i]]=Math.round(v*f));return o}
 const mcN=()=>Math.ceil(Object.values(mcPr()).reduce((a,v)=>a+v,0)/bzCap(1));
 /* La llama advance. Con `f` (modo dios) aparece ya, sin mirar la hora ni los requisitos; false si no aparece */
-function mcTick(now,f){const m=S.mc,nx=()=>now+(LVP.mc.pn[0]+Math.random()*LVP.mc.pn[1])*1000;if(!m)return false;
+function mcTick(now,f){const m=S.mc,nx=()=>now+(LVP.mc.pn[0]+Math.random()*LVP.mc.pn[1])*1000;if(!m||!scV('com',1))return false;
 if(!f){if(!m.n){m.n=nx();return false}if(now<m.n||!shUn('k')||!S.cs.some(p=>p.b.s>=1))return false}
 const g=fgGeo(),zs=Array.from(fgRv()).filter(i=>g.z[i]);if(!zs.length)return false;
 const i=zs[Math.floor(Math.random()*zs.length)],z=g.z[i],v=z.po[Math.floor(Math.random()*z.po.length)],t=.15+.4*Math.random(),x=z.c[0]+t*(v[0]-z.c[0]),y=z.c[1]+t*(v[1]-z.c[1]);

@@ -11,7 +11,9 @@ const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)*plM(p,'s'
 /* Producción en serie (v258): lotes de naves. `sbN()` = tamaños que se pueden elegir ([1] sin la tecnología `j`), `sbD(n)` = reducción de tiempo del lote, `sbC(c,n)` = coste de un lote y `tSn(t,p,n)` = segundos de un lote de n naves (con n=1, igual que `tS`). */
 const sbN=()=>[1,...LVP.sb.slice(0,S.tech.j||0).map(x=>x[0])],sbD=n=>{const b=LVP.sb.find(x=>x[0]===n);return b?b[1]:0},sbC=(c,n)=>Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v*n])),tSn=(t,p,n)=>n>1?Math.max(5,Math.round(n*tS(t,p)*(1-sbD(n)))):tS(t,p);
 const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L)*sdV('co',1))]));
-const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a));
+const cap=p=>Math.round(1000*Math.pow(1.7,p.dm&&p.dm.includes('a')?Math.floor(p.b.a/2):p.b.a)*scV('cap',1));
+/* Tope de colonias (el Hogar incluido): 1 + Colonización, o el del escenario */
+const colMax=()=>scV('col',1+S.tech.c);
 /* Artefactos (v267, relics.js): afN(f) = piezas conseguidas de la familia f (0 producción, 1 investigación, 2 defensa, 3 botín; ids 3f a 3f+2); cifras en LVP.af = [probabilidad de caída, producción, investigación, defensa, botín] por pieza. */
 const afN=f=>(S.af||[]).filter(i=>Math.floor(i/3)===f).length;
 const prod=(p,i)=>{const L=lv(p,'mcg'[i]);return K[i]*(L*Math.pow(1.15,L)*(1+LVP.ee*S.tech.e+LVP.up*(lv(p,'u')+lv(p,'d')))+.2)*(p.st>Date.now()?LVP.ts[0]:1)*(S.bo>Date.now()?1+LVP.bo:1)*(arkBn(p)?1+LVP.ak[0]:1)*(1+LVP.af[1]*afN(0))*ztB(p.id,i)*ivB(p.id,i)*lmP(p,i)*plM(p,'p')*gvM(p,'p')*(lv(p,'f')?LVP.wd.f:1)*sdV('pd',1)};
