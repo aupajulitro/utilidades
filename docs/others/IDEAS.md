@@ -1,15 +1,15 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 5:40
+Apple (cnhprjhmvt@privaterelay.appleid.com): 16:10
 
 
 Julitro: limite agotado hasta 25 a las 6:00
 
 
-Julio: 5:50
+Julio: 16:30
 
 
-OrtilujZGZ: 6:20
+OrtilujZGZ: 17:00 seguir escenarios
 
 
 PREGUNTAS: 
@@ -19,15 +19,9 @@ BUGS:
 
 
 MEJORAS:
-Mapa: Naves en el mapa más realistas (sprites?) en las zonas con rasgo tener cuidado de que no estén cortados en los bordes o si no hace u. Efecto raro como si las zonas fueran un collage 
-
-- Escenarios: partidas con una condición especial, como una sola colonia, sin comercio o la incursión constante. Se apoyan en las semillas que ya tienes.
-
-- Maravillas: tres o cuatro edificios enormes de los que solo puedes tener uno en todo el imperio, así que hay que elegir dónde. Riesgo medio, cambia reglas.
+Tutorial con varias partidas en diferentes puntos de desarrollo con acciones y mapas limitados y que terminan al completar x cosas para enseñar dinámicas
 
 - Capitanes: unos pocos con nombre que mandan flotas y ganan experiencia con los éxitos (y logro por subirlos).
-
-- Terraformación: un gasto muy caro que sube la riqueza máxima de una mina pobre. Riesgo medio, toca el equilibrio.
 
 
 OTROS:
