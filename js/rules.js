@@ -2,6 +2,8 @@
  * Lee: S (y, solo en ejecución, mpXY y MPR de map.js para la distancia desde una colonia, v241). Escribe: nada. Sin DOM.
  * NO debe: mutar S, llamar a toast/render ni tocar storage.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
+/* Cifra `k` del escenario de la partida (LVP.sc) o `d` si no tiene */
+const scV=(k,d)=>{const q=S&&scOk(S.sc)?LVP.sc[S.sc]:0;return q&&q[k]!=null?q[k]:d};
 const sdV=(k,d)=>{const x=SDK.includes(S&&S.sd)?LVP.sd[S.sd]:0;return x&&x[k]!=null?x[k]:d};
 const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')*sdV('tm',1)));
 const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)*(1-LVP.af[2]*afN(1))*plM(p,'t')*(lv(p,'q')?LVP.wd.q:1)*sdV('tm',1)));
