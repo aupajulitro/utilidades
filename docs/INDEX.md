@@ -22,7 +22,7 @@ Orden de carga = orden de este índice. Helpers pequeños declarados en la misma
 
 ## data.js
 - `RN`
-- `B` · edificios; incluye los lunares n Mina lunar, e Muelle lunar, b Búnker lunar, i Radar lunar y j Laboratorio lunar (`lu:1`, máx. 1, factor de coste 1) · `LUK` = sus claves · `BT` tiempos base de obra de cada edificio (también los lunares)
+- `B` · edificios; incluye los lunares n Mina lunar, e Muelle lunar, b Búnker lunar, i Radar lunar y j Laboratorio lunar (`lu:1`, máx. 1, factor de coste 1) · `LUK` = sus claves · maravillas f Forja Estelar, q Gran Ateneo, x Bastión Orbital (`mo:1`, solo en luna), y Jardín de los Mundos (`wd:1`, máx. 1; textos a aprobar; `WDK` = sus claves; cifras `LVP.wd` = {z:8 Centro de mando, f:1.5 producción, q:.7 tiempo de investigación, x:1.5 defensa, y:[15 rebelión,2 cultura]}) · `BT` tiempos base de obra de cada edificio (también los lunares)
 - `T` · tecnologías; incluye tres de acceso de un solo nivel (`w` Mando militar, `o` Gestión económica, `z` Programa de expansión) y `j` Producción en serie (b {m:300,c:250,g:120}, f 2, máx. 4; en `TDEP` depende de Flotas coordinadas `m`) · `TGR` bloques de tecnología `{k,n,c,t}` (k = tecnología de acceso, n = nombre, c = color de la interfaz: Militar ámbar, Economía azul, Expansión morado, t = tecnologías del bloque: Militar y, b, a, f, h, r, v; Economía l, q, e, x, n, d; Expansión p, c, m, s, i, j); ninguna dependencia cruza de bloque
 - `SH` · naves; `m` Misionero (b {m:200,c:150,g:80}, Astillero 2, sin carga, `cu` = 10 de cultura por nave, aparte de `b`; texto largo en `INLS.m` de info.js, a aprobar) · `ST` tiempos base de las naves (`ST.m` = 90)
 - `LVP` · cifras por nivel que comparten las fórmulas de `rules`, `info` y las descripciones de `B` y `T`; se declara la primera porque esas descripciones la usan al cargarse · tras `SH`, una línea sustituye el `{s}` de las descripciones de las naves con `pw` por «Poder, carga y pérdida base» leídos de sus campos `pw`, `cg`, `ls`
@@ -71,6 +71,8 @@ Fórmulas puras: leen `S` y las tablas de data.js, no escriben nada. Dos funcion
 
 - Puntos de interés: `poEsc(p)` ¿el poder con Armamento de la flota en casa llega a `LVP.po.esc[0]`? · `poPa(p)` probabilidad de emboscada · `poVet(n)` nivel de veteranía con `n` lugares completados del tipo · `poVm(n)` multiplicador del premio
 - Sucesos con decisión: `chAnoS(e)` segundos del bonus seguro de una anomalía de Lugares con Espionaje `e` · `chMul(r,m)` premio {m,c,g} por el multiplicador `m`
+
+- Maravillas: `prod`, `tT`, `dfD`, `rbT` y `cuRate` aplican `LVP.wd` en su colonia; `dfS` no las cuenta; `RQ` exige Centro de mando, luna y expedición (las `mo`) y que no la tenga otra colonia
 
 ## battle.js
 - `btRun(p,a,q,c)` · p.fl,R(p),p.dm,p.dc,p.mn,p.mr · combate de defensa completo (lo llaman `attack` y `cxHit`, una vez por combate) con poder atacante `a` y proporción `q` = A/(A+D) (`c` = causa del daño: `a` rebelde, `c` contraataque): roba `LVP.rr`×`q` de `R(p)` (÷ nº de colonias de la red si `p.nj`; ×(1−`LVP.lu[2]`) con Búnker lunar), daña un edificio con probabilidad `q` (nunca uno lunar), hace perder naves a todos los modelos de `p.fl`, el atacante pierde corsarios virtuales y parte del coste va como escombros a `R(p)` hasta `capN` (fracción `LVP.de[3]` = 45 % si la colonia ya tiene luna al empezar el combate, `LVP.de[0]` = 30 % si no); con probabilidad `LVP.de[1]` y si hay escombros y no hay luna (`p.mn`), forma una luna y sortea `p.mr` con `moonMine`; devuelve `{st,t,q,r}` (robo, texto de daño, bajas y escombros, `q` y el informe `r`, ver STATE.md) · → dfD,mem,capN
@@ -755,6 +757,12 @@ Sucesos con decisión. Estado en `S.ch`; nada más. Textos a aprobar.
 Nombre propio de las colonias. Estado en `p.nm`.
 - `rnOpen()` · P(SP) · modal sobre `#md` con el campo (máx. 10) y Cancelar / Guardar
 - `rnSave()` · p.nm · acción real: limpia y recorta el texto ('' o el nombre del planeta = sin nombre propio), `dirty` y `change()`
+
+## wonders.js
+Maravillas. Sin estado propio.
+- `wdAt(k,p)` · S.cs · otra colonia que ya tiene la maravilla `k` construida, en obra o en cola
+- `wdDrop(c)` · p.b · pone a 0 las maravillas de la colonia y devuelve sus nombres
+- `wdAcc(p,bl)` · grupo «Maravillas» de Colonia (con luna, sin las `mo`) · → cmAcc
 
 ## ui-views.js
 Solo genera HTML; no muta S.

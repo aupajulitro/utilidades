@@ -1,5 +1,7 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-23 · v532 · [visible] [regla] Maravillas (fase 1 del plan): Forja Estelar, Gran Ateneo, Bastión Orbital y Jardín de los Mundos, una de cada en todo el imperio; antes no existían. Toca wonders.js (nuevo), data.js, rules.js, storage.js, battle.js, events.js, engine.js, ai.js, achievements.js, actions.js, ui-views.js, info.js, ui-art.js, index.html (BUILD 531→532, MODS; número a confirmar) y CHANGELOG, INDEX, STATE, ARCHITECTURE. Probar: partida real; segunda copia bloqueada; Bastión sin luna y con luna; desmantelar; perder y conquistar una colonia; meteorito y ataque.
+
 ## PLAN EN CURSO · Maravillas
 
 **Objetivo (palabras del usuario):** «tres o cuatro edificios enormes de los que solo puedes tener uno en todo el imperio, así que hay que elegir dónde». «Que la IA pueda construirlos también (paridad)», «que las imágenes vayan en un strip aparte de las de los edificios normales», «el Bastión Orbital solo se pueda hacer en una luna» y «un logro para cada una de las maravillas».
@@ -15,7 +17,7 @@
 - La IA las construye con las mismas reglas, costes y límites.
 - Un logro por maravilla.
 
-**Fase 1 · [regla] Edificios y efectos (jugador) — PENDIENTE**
+**Fase 1 · [regla] Edificios y efectos (jugador) — HECHA (v532)** (además: `ed` ya excluye `wd`; `wdDrop` va en `ocTake`; sin comprobar levels.js ni demolish.js)
 - Antes → después: no existen → las cuatro, con lo de arriba. Fórmulas: `prod` ×1,5 (`f`), `tT` ×0,7 (`q`), `dfD` ×1,5 (`x`), `rbT` −15 y cultura de `u`,`o`,`k` de esa colonia ×2 en `cuRate` (`y`).
 - Tocar: data.js (`B`, `BT`, `LVP.wd`), rules.js (`prod`, `tT`, `dfD`, `rbT`, `cuRate`, `dfS`, `RQ`, `reqTxt`), js/wonders.js nuevo (dónde está cada una, destruir al cambiar de manos, grupo «Maravillas»), storage.js (`norm`: `p.b.f/q/x/y` = 0), battle.js y events.js (excluir del daño), engine.js (botín de `visitor`), ai.js (`ocTake` y la exclusión de daño al recuperar), ui-views.js (grupo en Colonia; `x` en Luna), info.js (`INLB`, `INEB`), ui-art.js (`BI` de respaldo), index.html (BUILD, `MODS`); docs INDEX, STATE, ARCHITECTURE.
 - Comprobar al abrir: levels.js y demolish.js (se espera que no cambien).
@@ -29,7 +31,7 @@
 
 **Fase 3 · Imágenes, vista de colonia y logros — PENDIENTE**
 - strips.js (`STRIP_ITEMS.wonders` = f,q,x,y), ui-art.js (`bic`), city.js (tres huecos nuevos en la vista Colonia, los 17 actuales están llenos; `x` en la vista Luna).
-- achievements.js: `mwf`, `mwq`, `mwx`, `mwy` (marcadores `wf`, `wq`, `wx`, `wy` = 1 en `achDv`; tema Desarrollo; 30 puntos; nombres a aprobar). «Todos los edificios al máximo» (`ed`) excluye `wd`. No cambia `database.rules.json`.
+- achievements.js: `mwf`, `mwq`, `mwx`, `mwy` (marcadores `wf`, `wq`, `wx`, `wy` = 1 en `achDv`; tema Desarrollo; 30 puntos; nombres a aprobar). No cambia `database.rules.json`.
 - Imágenes: 4 de maravillas y 4 de logros (tabla de prompts al abrir la fase). Regenerar `wonders.webp` y las tiras `achievements<n>` a partir de la primera que cambie.
 - Probar: imágenes y respaldo sin tira; vista Colonia y Luna en móvil estrecho; logro al construir cada una.
 
