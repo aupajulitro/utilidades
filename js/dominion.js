@@ -25,6 +25,13 @@ const dmDp=(p,s,t)=>{const dx=t[0]-s[0],dy=t[1]-s[1],q=Math.max(0,Math.min(1,((p
 function dmBr(i,dom){const g=fgGeo();if(!DMB||DMB.g!==g)DMB={g,e:[]};
 if(!DMB.e[i]){const z=g.z[i],a=dmAdj()[i];DMB.e[i]=z.po.map((p,k)=>{const q=z.po[(k+1)%z.po.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];return{p,q,n:[...a].filter(j=>g.z[j].po.some((s,l)=>dmDp(m,s,g.z[j].po[(l+1)%g.z[j].po.length])<.5))}})}
 let d='',x=null;DMB.e[i].forEach(o=>{if(o.n.some(j=>dom.has(j)))return;d+=(x===o.p?'L':'M'+o.p[0].toFixed(1)+' '+o.p[1].toFixed(1)+'L')+o.q[0].toFixed(1)+' '+o.q[1].toFixed(1);x=o.q});return d}
+/* Frontera de las zonas de `set` con las esquinas redondeadas (también donde se juntan dos zonas): {zona: trazo}. Cada tramo lleva media curva en cada extremo, así conserva su color */
+function dmRound(set){const g=fgGeo(),v=[],sg=[],out={},at=p=>v.find(o=>Math.hypot(o.p[0]-p[0],o.p[1]-p[1])<3)||v[v.push({p,s:[]})-1];
+set.forEach(i=>{if(!g.z[i])return;dmBr(i,set);DMB.e[i].forEach(o=>{if(o.n.some(j=>set.has(j)))return;const a=at(o.p),b=at(o.q);if(a===b)return;const e={i,a,b};sg.push(e);a.s.push(e);b.s.push(e)})});
+const f=p=>p[0].toFixed(1)+' '+p[1].toFixed(1),mix=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],
+cut=(a,b)=>mix(a.p,b.p,Math.min(10/Math.hypot(b.p[0]-a.p[0],b.p[1]-a.p[1]),.45)),
+end=(e,a,b)=>{if(a.s.length!==2)return{m:a.p,c:null,t:a.p};const o=a.s[a.s[0]===e?1:0],t=cut(a,b),u=cut(a,o.a===a?o.b:o.a),c=mix(a.p,t,.5);return{m:mix(c,mix(a.p,u,.5),.5),c,t}};
+sg.forEach(e=>{const x=end(e,e.a,e.b),y=end(e,e.b,e.a);out[e.i]=(out[e.i]||'')+'M'+f(x.m)+(x.c?'Q'+f(x.c)+' '+f(x.t):'')+'L'+f(y.t)+(y.c?'Q'+f(y.c)+' '+f(y.m):'')});return out}
 function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada'}
 const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i!==dmC()&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i)&&!dmOth(i);
 /* v283: cultura. Saldo en `S.cu`; N = zonas dominadas sin la central; el saldo no pasa de `cuCap` (las devoluciones tampoco, y nunca se resta saldo por el tope). Se paga al enviar (`m.cu`) y vuelve si la misión falla o se cancela */
