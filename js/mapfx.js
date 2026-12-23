@@ -22,7 +22,7 @@ if(!s)return'';const gr=Object.entries({g:'#7ee36b',t:'#2fd0b0',v:'#9a63ff',p:'#
 return`<g pointer-events="none"><defs>${gr}</defs>${s}</g>`}
 /* Luna en órbita: dos copias, una detrás del planeta y otra delante, visibles media vuelta cada una */
 function fxMoon(id,front){const st=fxStill();if(st&&!front)return'';const d=9,b=fxAt(d,id*1.7),an=st?'':`<animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" path="M20 0A20 7 0 1 1 -20 0A20 7 0 1 1 20 0"/><animate attributeName="opacity" values="${front?'1;0':'0;1'}" keyTimes="0;0.5" calcMode="discrete" dur="${d}s" begin="${b}s" repeatCount="indefinite"/>`;
-return`<g transform="rotate(-20)" pointer-events="none"><g${st?' transform="translate(14 5)"':''}>${an}<circle r="3.8" fill="#c9d1e0" stroke="#0d1523" stroke-width="1"/><circle cx="-1" cy="-1" r="1" fill="#8d97ab"/></g></g>`}
+return`<g transform="rotate(-20)" pointer-events="none"><g${st?' transform="translate(14 5)"':''}>${an}<radialGradient id="fxlu" cx=".32" cy=".3" r=".75"><stop offset="0" stop-color="#b4afa6"/><stop offset=".55" stop-color="#7c7872"/><stop offset="1" stop-color="#2e2d31"/></radialGradient><circle r="3.8" fill="url(#fxlu)"/><g fill="#4f4c49" fill-opacity=".75"><circle cx="-1.3" cy="-.7" r=".95"/><circle cx="1.2" cy=".9" r=".7"/><circle cx=".7" cy="-1.9" r=".45"/><circle cx="-.9" cy="1.9" r=".5"/></g></g></g>`}
 /* Estela del motor: la nave mira a la derecha, así que sale hacia la izquierda */
 const fxTrail=c=>`<g class=fxe pointer-events="none"><path d="M-6 -3.5L-27 0L-6 3.5Z" fill="${c}" fill-opacity=".45"/><path d="M-6 -1.6L-17 0L-6 1.6Z" fill="#fff" fill-opacity=".75"/></g>`;
 /* Durante un gesto se paran las animaciones para que el arrastre vaya fluido */
