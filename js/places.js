@@ -8,7 +8,7 @@ return`<div class=card onclick="pgTog('${k}')" style="display:flex;align-items:c
 function pgTog(k){PGA[k]=!PGA[k];const b=$('#pgb'+k),c=$('#pgc'+k);if(b)b.style.display=PGA[k]?'block':'none';if(c)c.textContent=PGA[k]?'▴':'▾'}
 /* Contenido de Puerto → Lugares: los cinco grupos; la derecha de cada cabecera lleva «Alcance actual: N» y «Misiones: x/y» y, en colonizados y sin colonizar, también «Colonias: x/y» */
 function pgView(){const m=tabVis('m'),r=tabVis('r'),
-a=[`Alcance actual: ${2+2*S.tech.p+lmB(SP)}`,`Misiones: ${S.mis.length}/${1+S.tech.m}`],a3=a.concat(`Colonias: ${ocN()}/${1+S.tech.c}`),
+a=[`Alcance actual: ${2+2*S.tech.p+lmB(SP)}`,`Misiones: ${S.mis.length}/${1+S.tech.m}`],a3=a.concat(`Colonias: ${ocN()}/${colMax()}`),
 pl=m?S.u.filter(u=>(!u.id||fgVis(u.id))).sort((x,y)=>x.dist-y.dist):[],
 ow=pl.filter(u=>P(u.id)&&!P(u.id).oc),oo=pl.filter(u=>P(u.id)&&P(u.id).oc),kn=pl.filter(u=>!P(u.id)&&S.known.includes(u.id)&&!dmSm(u.id)&&!aiPl(u.id)&&!dmOv(u.id)),ia=pl.filter(u=>u.id&&(aiPl(u.id)||S.known.includes(u.id)&&dmOv(u.id))),nv=pl.filter(u=>u.id&&dmSm(u.id)),un=pl.filter(u=>!P(u.id)&&!S.known.includes(u.id)&&!aiPl(u.id)),
 ru=r?S.ru.filter(u=>fgVis(u.id)&&!dmSm(u.id)&&!(S.rk.includes(u.id)&&dmOv(u.id))).sort((x,y)=>x.dist-y.dist):[],sm=r?S.ru.filter(u=>fgVis(u.id)&&dmSm(u.id)).sort((x,y)=>x.dist-y.dist):[],ap=r?S.ru.filter(u=>fgVis(u.id)&&S.rk.includes(u.id)&&dmOv(u.id)).sort((x,y)=>x.dist-y.dist):[],np=m?(S.po||[]).length:0,ls=lpAll(),ni=np+ls.length,
