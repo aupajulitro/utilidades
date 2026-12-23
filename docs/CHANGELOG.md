@@ -1,5 +1,44 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Escenarios
+
+**Objetivo (usuario):** «Escenarios: partidas con una condición especial, como una sola colonia, sin comercio o la incursión constante. Se apoyan en las semillas que ya tienes. En menú de cuenta es un botón nuevo al lado de crear partida (en los otros botones se quita la palabra partida para ganar espacio) y serán escenarios predefinidos. Tendrá logro cada uno.»
+
+**Decisiones**
+- Botones del menú: «Reanudar · Crear · Escenarios».
+- Tres escenarios predefinidos, con semilla fija y sin rival IA, así que se ganan con el Arca: Incursión constante (Frontera hostil, `h`), Sin comercio (Estándar, `''`) y Colonia única (Universo rico, `r`).
+- Un logro por escenario, de 30 puntos, al ganarlo. Nombres de logros y textos: se proponen en la entrega.
+- El logro se guarda como marcador de `cuentas/<id>/pg/<idPartida>` (2-3 letras minúsculas, ver STATE.md): `ei`, `es`, `eu` = 1. No se tocan Firebase, `database.rules.json` ni `account.js`; `vg` no cambia.
+- Estado: `S.sc` = `''`, `'inv'`, `'com'` o `'uni'` (`''` por defecto en `prep`, que descarta otro valor). El índice de la cuenta guarda también `sc` en la entrada de la partida (ausente = sin escenario), porque `load` crea la partida desde el índice; `glIdx` debe conservarlo. Las partidas actuales no cambian.
+- El Libro de crónicas quedará incompleto en Colonia única y Sin comercio (aceptado; no se cambia `crTot`).
+- No se tocan: combate, mapa, árbol, maravillas, amigos, mensajes, acceso ni rival IA.
+- Reglas: las de cada fase solo valen en su escenario. Confirmar con el usuario antes de programar.
+
+### Fase 1 · Base e Incursión constante · PENDIENTE
+- **Alcance:** `js/scenarios.js` nuevo (tabla de escenarios y modal de elegir y crear; en `MODS`), `S.sc`, los tres botones, etiqueta del escenario en la fila de la partida, logro de Incursión constante. Solo se ofrece este escenario.
+- **[regla]** Incursión constante: tiempo entre comprobaciones 6 h → 1 h (`LVP.iv[0]`) y probabilidad 8 % → 100 % (en lugar de `sdV('iv',LVP.iv[1])`). Sigue exigiendo 2 zonas descubiertas, que no haya otra incursión y `dt` ≤ 120. El factor `sdV('et',1)` de la semilla se sigue aplicando al tiempo (comprobar su valor al abrir).
+- El tiempo nuevo vale en todos los sitios que programan `S.iv.ne`: `ivRun`, `ivDone`, `ivArr`, `prep` y modo dios (`gmEv`, `gmHide`).
+- **Funciones:** `newGame(sd,ia,sc)`, `prep`, `load`, `glIdx`, `glMake`, `glView`, `glList`, `ivRun`, `ivDone`, `ivArr`, `achList`, `achSn`, `achOrd`/`ACHG`, `glFin`.
+- **Logro:** `achSn` pone `ei` = 1 con `S.sc==='inv'` y `S.fw` (victoria); `glFin(1)` debe llamar a `achPg(1)` para no depender de la espera de 5 min.
+- **Archivos a pedir:** js: achievements.js, data.js, engine.js, games.js, godmode.js, invasion.js, rules.js, storage.js; css/style.css; index.html (`MODS`, `BUILD`).
+- **Docs:** CHANGELOG, INDEX, STATE, ARCHITECTURE y BACKLOG (ilustración del logro).
+- **Pruebas:** partida actual sin cambios; crear el escenario y recargar (`sc` en `S` y en el índice); incursión con 2 zonas y modo dios; destruirla y ver la siguiente; victoria con modo dios y logro; botones en móvil estrecho; smoke test.
+
+### Fase 2 · Sin comercio y Colonia única · PENDIENTE
+- **[regla]** Sin comercio: sin Mercado (ni Contrabando ni Intercambios) ni mercader errante. Las tecnologías no cambian; las visitas y los tributos siguen.
+- **[regla]** Colonia única: tope de colonias según Colonización → solo el Hogar; capacidad de almacén ×1 → ×4. Motivo: el Almacén llega a unos 582.000 y el último nivel del Arca pide 1.920.000 de metal.
+- No ofrecer objetivos ni desafíos imposibles: repasar `OB`, `DC` y `WC` (en Sin comercio, los de intercambios; en Colonia única, los de colonias).
+- **Por comprobar al abrir:** que con una sola colonia se forme la red (`sync`), porque `arkWhy` exige el Hogar en la red; si no se forma, proponer la regla antes de programar. Que los requisitos de `arkReq` se puedan cumplir. Que civilizar y asimilar respeten el tope.
+- **Logros:** `es` y `eu`, como en la fase 1.
+- **Funciones:** `tabVis`, `go`, `mcTick`, `cap`/`capN`, `send`, `done`, `cbAct`, `obOk`, `dcGen`, `wcGen`, `achList`, `achSn`.
+- **Archivos a pedir:** js: achievements.js, actions.js, barter.js, colbar.js, data.js, engine.js, merchant.js, objectives.js, rules.js, scenarios.js, trade.js, ui-core.js, ui-views.js; y chronicle.js solo para comprobar los hitos afectados; index.html.
+- **Pruebas:** Mercado ausente y mercader que no aparece (tampoco con modo dios); segunda colonia bloqueada en todas las vías; almacén ×4 y Arca completa; desafíos y objetivos posibles; partida normal sin cambios.
+
+### Decisiones abiertas
+- ¿Las victorias de escenario cuentan también para «Ganar N partidas» y el logro de su semilla? Propuesta: sí, como hoy (no hay que tocar `vg`).
+- Ilustraciones de los tres logros: mientras tanto salen con icono; al añadirlas hay que regenerar las tiras `achievements` afectadas.
+- Guía: se ve al terminar la fase 2.
+
 - 2026-12-23 · v542 · [visible] La guía explica la terraformación. Toca guide.js, index.html (BUILD 541→542) y CHANGELOG. Probar: Guía → tema de construir y buscador («terraformar»).
 - 2026-12-23 · v541 · [visible] [regla] Terraformación: con una mina de riqueza menor que 8 al máximo, se puede pagar 10 veces el nivel siguiente para subir su máximo en 1 (hasta 8); antes el máximo era siempre la riqueza del planeta. La IA no la usa. Toca terraform.js (nuevo), data.js, rules.js, storage.js, ui-views.js, colbar.js, readonly.js, index.html (BUILD 540→541, MODS) y CHANGELOG, INDEX, STATE, ARCHITECTURE, BACKLOG. Probar: partida real; mina pobre al máximo y sin máximo; sin recursos (rojo); construir el nivel nuevo; mina de riqueza 8 o más sin botón; recargar; colonia abandonada; partida finalizada; smoke test.
 - 2026-12-23 · v540 · [visible] El icono de la luna es la misma luna del mapa, y las fronteras de tus zonas y del Dominio Vorn se pintan con las esquinas redondeadas. Toca icons.js, dominion.js, map.js, index.html (BUILD 539→540) y CHANGELOG, INDEX, ARCHITECTURE, CONVENTIONS. Probar: cabecera, Producciones y vista de colonia con luna; fronteras donde se juntan dos zonas, en el borde del mapa y con una zona tocada.
