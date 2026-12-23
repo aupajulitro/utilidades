@@ -298,3 +298,10 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 /* Onda de choque del mapa (shockwave.js) */
 .swv{animation:swv 2.6s cubic-bezier(.2,.6,.4,1) both}@keyframes swv{0%{transform:scale(0);opacity:.8}70%{opacity:.45}100%{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.swv{animation-name:swf}@keyframes swf{from{transform:scale(.05);opacity:1}to{transform:scale(.05);opacity:0}}}
+/* Adornos animados del mapa (mapfx.js) */
+.fxr{animation:fxr linear infinite}@keyframes fxr{to{transform:rotate(360deg)}}
+.fxb{animation:fxb ease-in-out infinite}@keyframes fxb{50%{transform:scale(1.18);opacity:.65}}
+.fxs{animation:fxs ease-in-out infinite}@keyframes fxs{50%{opacity:.15}}
+.fxe{animation:fxe .5s ease-in-out infinite}@keyframes fxe{50%{transform:scaleX(.82);opacity:.75}}
+.fxh *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.fxr,.fxb,.fxs,.fxe{animation:none}}
