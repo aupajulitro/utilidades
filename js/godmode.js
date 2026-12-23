@@ -15,7 +15,11 @@ const gmBody=h=>{const b=$('#gmb');if(b)b.innerHTML=h;const c=$('#gmc');if(c)c.s
 const gmMsg=t=>{const e=$('#gme');if(e)e.textContent=t},gmNote=t=>{const e=$('#gmn');if(e)e.textContent=t};
 const gmBt=(a,b)=>`<div class=btr><button style="${GMG}" onclick="closeM()">Cancelar</button><button class=go style="background:#e8a86a" onclick="${a}">${b}</button></div>`;
 /* Ventana: tarjeta #gmc con #gmb dentro (se repinta solo #gmb, para no borrar la ✕ común) */
-function gmOpen(){if(!S)return;const m=$('#md');if(m.style.display==='flex')return;m.style.display='flex';m.innerHTML='<div class=card id=gmc style="width:100%;max-width:420px;max-height:calc(100vh - 24px - var(--sab));max-height:calc(100dvh - 24px - var(--sab));overflow:hidden"><div id=gmb style="height:100%"></div></div>';GMA={};GMU?gmDraw():gmAuth()}
+function gmOpen(){if(!S||$('#md').style.display==='flex')return;GMA={};gmShow()}
+function gmShow(){const m=$('#md');m.style.display='flex';m.innerHTML='<div class=card id=gmc style="width:100%;max-width:420px;max-height:calc(100vh - 24px - var(--sab));max-height:calc(100dvh - 24px - var(--sab));overflow:hidden"><div id=gmb style="height:100%"></div></div>';GMU?gmDraw():gmAuth()}
+/* Confirmaciones del panel: al aceptar, cancelar o cerrar con la ✕ se vuelve al panel con los mismos acordeones y scroll */
+function gmBack(y,f){closeM();if(f)f();if(!S)return;gmShow();const l=$('#gml');if(l)l.scrollTop=y}
+function gmCf(o){const y=($('#gml')||{}).scrollTop||0,f=o.f;cfOpen({...o,f:()=>gmBack(y,f),x:`gmBack(${y})`});setTimeout(()=>{const b=$('#md .mx');if(b)b.onclick=()=>gmBack(y)})}
 async function gmAuth(){gmBody('<b>Modo dios</b><p class=st>Comprobando…</p>');
 try{if(!(window.crypto&&crypto.subtle))throw 'c';const r=await authFetch(`${DB}/juego_espacial_modo.json`);if(!r.ok)throw r.status;const j=await r.json();if(j==null)return gmNew();
 const d=san(j),ok=/^[A-Za-z0-9+\/]{20,100}={0,2}$/;
@@ -38,7 +42,7 @@ const sec=GMC.filter(c=>c[0]!=='ai'||S.ia).map(([id,t,it])=>gmSec(id,t,it.length
 const rec=gmSec('rec','Recursos',4,(net?`<p class=st style="margin:0 0 6px">Sumar a la red (metal, cristal y gas, cada uno)</p><div class=btr style="margin:0">${[[1e5,'+100 k'],[1e6,'+1 M'],[1e7,'+10 M']].map(([n,t])=>`<button style="${GMG};padding:8px" onclick="gmNet(${n})">${t}</button>`).join('')}</div>`:'<p class=st style="margin:0">Esta partida no tiene colonias en red.</p>')+`<button style="${GMG};width:100%;padding:8px;margin:6px 0 0" onclick="gmEv('vr')">Vaciar recursos</button>`);
 const map=gmSec('map','Mapa',1,`<button style="${GMG};width:100%;padding:8px;margin:0" onclick="gmHideAsk()">Ocultar zonas sin colonia</button>`);
 gmBody(`<div style="display:flex;flex-direction:column;height:100%;gap:8px"><div><b>Modo dios</b><p class=st style="margin:2px 0 6px">Solo pruebas: lo que hagas se guarda en la partida. Los interruptores se apagan al recargar. Los sucesos salen al cerrar esta ventana.</p>
-<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px">${S.cs.map(c=>`<button class="tab${c.id===SP?' on':''}" onclick="gmSel(${c.id})">${U(c.id).name}</button>`).join('')}</div>
+<select aria-label="Colonia" onchange="gmSel(+this.value)" style="width:100%;margin:0 0 6px;padding:8px;min-height:40px;font-size:16px;border:0;border-radius:10px;color-scheme:dark;${GMG}">${S.cs.map(c=>`<option value=${c.id}${c.id===SP?' selected':''}>${U(c.id).name}</option>`).join('')}</select>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${GMO.map(([k,n])=>`<button class="tab${GMS[k]?' on':''}" style="justify-content:center;text-align:center;font-size:12px;line-height:1.2;min-height:48px;border-radius:12px;padding:6px;margin:0;${GMS[k]?'background:#1d4d41':''}" onclick="gmTog('${k}')">${n}</button>`).join('')}</div>
 <button style="${GMG};width:100%;padding:6px;margin:6px 0 0;font-size:13px" onclick="gmOff()">Apagar todo</button></div>
 <div id=gml style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">${rec}${sec.join('')}${map}</div>
@@ -80,7 +84,7 @@ if(k==='vr'&&GMS.inf)return gmNote('Apaga antes los materiales infinitos');
 const[t,i,g,f]={ob:['Construir todos los edificios',`<b>${n}</b> pasa a tener sus edificios al máximo, sin maravillas; se reparan los daños y se quitan sus obras en cola${p.mn?' y se completa la expedición lunar':''}.`,'Construir',()=>gmAll(p.id)],
 it:['Investigar todas las tecnologías','Todas pasan al máximo salvo Blindaje de campaña, Rutas de saqueo e Ingeniería naval; se quitan de las colas.','Investigar',gmTech],
 vr:['Vaciar recursos',`El metal, el cristal y el gas de <b>${red}</b> quedan a cero.`,'Vaciar',()=>gmEmpty(p.id)]}[k];
-cfOpen({t,i:i+' <b>No se puede deshacer.</b>',g,f,c:'#ff8a8a'})}
+gmCf({t,i:i+' <b>No se puede deshacer.</b>',g,f,c:'#ff8a8a'})}
 function gmAll(id){const p=P(id);if(!GMU||!S||!p||p.oc)return;
 const ks=Object.keys(B).filter(k=>!B[k].wd&&(!B[k].lu||p.mn)&&(k!=='r'||(p.id&&arkDone())));
 ks.forEach(k=>{p.b[k]=Math.max(p.b[k]||0,maxL(p,k))});p.dm=(p.dm||[]).filter(k=>!ks.includes(k));
@@ -96,7 +100,7 @@ function gmEmpty(id){const p=P(id);if(!GMU||!S||!p||GMS.inf)return;const r=R(p);
 function gmZ(){const g=fgGeo(),col=new Set(S.cs.map(c=>g.of[c.id])),h=[],b=[];fgRv().forEach(i=>{if(i<1||col.has(i)||!g.z[i])return;
 (S.mis.some(m=>m.to===1000+i||m.to===2000+i||g.of[m.to]===i||(S.po||[]).some(p=>p.id===m.to&&p.z===i))?b:h).push(i)});return{g,h,b}}
 function gmHideAsk(){if(!GMU||!S)return;const{h,b}=gmZ();if(!h.length)return gmNote(b.length?'Nada que ocultar: las zonas sin colonia tienen misiones en camino':'No hay zonas descubiertas sin colonia');
-cfOpen({t:'Ocultar zonas sin colonia',i:`Vuelven a la niebla <b>${h.length}</b> zona${h.length>1?'s':''} sin colonia, con sus planetas y puestos rivales explorados, sus lugares de interés y sus puntos de incursión.${b.length?` Se saltan ${b.length} con misiones en camino.`:''} <b>No se puede deshacer.</b>`,g:'Ocultar',f:gmHide,c:'#ff8a8a'})}
+gmCf({t:'Ocultar zonas sin colonia',i:`Vuelven a la niebla <b>${h.length}</b> zona${h.length>1?'s':''} sin colonia, con sus planetas y puestos rivales explorados, sus lugares de interés y sus puntos de incursión.${b.length?` Se saltan ${b.length} con misiones en camino.`:''} <b>No se puede deshacer.</b>`,g:'Ocultar',f:gmHide,c:'#ff8a8a'})}
 function gmHide(){if(!GMU||!S)return;const{g,h,b}=gmZ();if(!h.length)return;const hs=new Set(h),inZ=id=>hs.has(g.of[id]);
 S.fg=(S.fg||[]).filter(id=>!hs.has(id-1000));S.known=S.known.filter(id=>!inZ(id));S.rk=S.rk.filter(id=>!inZ(id));
 S.po=(S.po||[]).filter(p=>!hs.has(p.z));poClean();
