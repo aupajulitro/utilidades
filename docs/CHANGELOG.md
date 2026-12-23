@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-23 · v529 · [visible] La guía explica el mapa animado y ya no llama verde a la línea de alcance. Toca guide.js, index.html (BUILD 528→529) y CHANGELOG. Probar: Guía → Explorar y colonizar → El mapa y buscador («luna»).
 - 2026-12-23 · v528 · [visible] Mapa animado: rocas, gas y nebulosas en las zonas con rasgo, luna en órbita en tus colonias con luna, estela en las naves y fondo algo más tenue. Toca mapfx.js (nuevo), map.js, style.css, index.html (BUILD 527→528, MODS) y CHANGELOG, INDEX, ARCHITECTURE. Probar: los tres rasgos, pastilla Rasgos, colonia con luna, naves en vuelo, arrastre y zoom en el móvil, reducir movimiento.
 - 2026-12-23 · v527 · [visible] Mapa: el alcance se pinta con línea discontinua blanco azulado, para no confundirlo con las fronteras verdes. Toca map.js, index.html (BUILD 526→527) y CHANGELOG, INDEX, ARCHITECTURE. Probar: alcance junto a zonas controladas, con y sin nebulosa.
 - 2026-12-23 · v526 · [visible] Mapa: el alcance con nebulosas es un solo contorno cerrado y el tinte de fuera es más suave. Toca map.js, index.html (BUILD 525→526) y CHANGELOG, INDEX, ARCHITECTURE. Probar: nebulosa cortada por el borde del alcance, dos nebulosas vecinas, zoom y móvil.
