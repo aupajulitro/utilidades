@@ -43,7 +43,7 @@ function cbDs(id){return CBD.map((a,k)=>a[cbH(id,k)%a.length]).join(' ')}
 /* Punto verde de colonia (abajo a la derecha) e insignias sobre el planeta, como en el mapa: red (cian, arriba a la derecha) y Arca (ámbar, arriba a la izquierda) */
 function cbBd(p){const b=(k,c,x)=>`<span style="position:absolute;top:0;${x}:0;width:22px;height:22px;border-radius:50%;background:#0d1523d9;border:1px solid #2a3b5e;display:flex;align-items:center;justify-content:center">${gly(k,13,c)}</span>`;return`<svg viewBox="-13 -13 26 26" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">${mkSh('col')}</svg>`+(p.nj?b('net','#76d6f2','right'):'')+(arkBn(p)&&!(gxOn()&&!gxFly())?b('ark','#e8a86a','left'):'')}
 function cbCard(u,mp){const id=u.id,own=!!P(id),kn=S.known.includes(id),bm=own?null:rbM(id),sh=kn||own,im=planet(id,60,!sh),nt=dmNt(id),ai=aiSn(id),ov=kn&&dmOv(id),
-dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb,ai||ov),
+dt=i=>`<div class=st style="white-space:nowrap;font-size:11px">Máx. ${RN['mcg'[i]].toLowerCase()} <b class=${'mcg'[i]} style="font-size:12px">${own?maxL(P(id),'mcg'[i]):sh?u.rich[i]:'—'}</b></div>`,sq=(k,ic,lb)=>cbSq(ic,cbAct(id,k)[0],k,id,lb,ai||ov),
 zt=ztTg(id).replace(/(^|>)(\s|&nbsp;)*·(\s|&nbsp;)*/,'$1'),
 tl=nt?dmLv(u,S.sm['p'+id].t,Date.now()):0,
 dn=(l,v)=>`<div class=st style="white-space:nowrap;font-size:11px">${l} <b style="font-size:12px">${v}</b></div>`,
