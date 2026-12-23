@@ -726,7 +726,7 @@ Mercader errante. Estado en `S.mc`; cifras en `LVP.mc` (`pn` segundos mínimos y
 - `mcOn()` ¿presente? · `mcXY()` posición · `mcU(id)` destino para `U` · `mcSg()` firma para `mpSg` · `mcK()` oferta vigente (con 12 artefactos, aceleradores) · `mcOf()` su texto · `mcPr()` precio · `mcN()` Cargueros necesarios
 - `mcTick(now,f)` · S.mc · aparición (la llama `advance`; `f` = modo dios)
 - `mcBd(sel)` insignia del mapa · `mcPn()` panel del mapa · `mcCs(p,c)` costes con `lack` · `mcOpen()`, `mcDraw()` modal (repinta cada segundo, `MCT`) · `mcWhy()` motivo · `mcSend()`
-- `mcGo()` · S.mis,p.fl,R(origen),S.mc · acción real · `mcDone(m)` · p.fl,S.acc,S.af,S.hist · la llama `done` al volver
+- `mcGo()` · S.mis,p.fl,R(origen),S.mc · acción real · `mcDone(m)` · p.fl,S.acc,S.af,S.hist,S.mc · la llama `done` al volver; entrega y, si sigue la misma visita, el mercader se marcha (`S.mc.e` = ahora)
 
 ## choices.js
 Sucesos con decisión. Estado en `S.ch`; nada más. Textos a aprobar.
