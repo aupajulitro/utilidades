@@ -5,7 +5,7 @@
 Copia el bloque correspondiente a la categoría y **añade al final el texto de la columna `Motivo`**.
 
 > **Estilo A — Iconos Estándar (1:1 · 256×256 px · `.webp`)**
-> *Uso: Naves, Tecnologías, Edificios, Arca, Zonas, Eventos, Luna, Artefactos, Crónicas, Dominio, Mercado y Galaxia.*
+> *Uso: Naves, Tecnologías, Edificios, Arca, Zonas, Eventos, Luna, Artefactos, Crónicas, Dominio, Mercado, Galaxia y Maravillas.*
 >
 > ```
 > Flat vector game icon, single centered object, bold simple shapes, soft rim light from top-left, subtle glow, limited palette of deep navy, steel blue and warm amber (#e8a86a) with small cyan accents, solid dark navy background (#111c31), no text, no border, no extra objects, readable at 34 px, square 1:1, 
@@ -25,6 +25,14 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 >
 > ```
 > Flat vector illustration, one centered subject, soft light from the top left, navy blue / steel blue / amber #e8a86a palette with cyan accents, solid background #111c31, no text, no border, square 1:1, 
+> 
+> ```
+
+> **Estilo D — Naves del Mapa (1:1 · 256×256 px · `.webp` · Fondo transparente)**
+> *Uso: Iconos cenitales de naves en el mapa.*
+>
+> ```
+> Flat vector spaceship seen strictly from directly above, nose pointing right, single centered object filling most of the canvas, symmetrical top and bottom, soft even light, palette navy / steel blue / amber #e8a86a with cyan accents, fully transparent background, no text, no border, no shadow, no engine flame, readable at 32 px, square 1:1. 
 > 
 > ```
 
@@ -95,6 +103,17 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `h` | Hangar de transporte | `wide hangar with open doors and a transport ship docked inside` | 
 | `r` | Portal al Arca | `large circular gateway ring with a glowing violet portal and a spaceship silhouette inside` | 
 
+### Maravillas
+
+* **Ruta:** `img-src/wonders/` (tira `img/strips/wonders.webp`) | **Estilo:** A | **Formato:** `256×256 .webp`
+
+| ID | Maravilla | Motivo (Prompt) |
+| ----- | ----- | ----- |
+| `f` | Forja Estelar | `colossal foundry harnessing a small captive star` |
+| `q` | Gran Ateneo | `monumental domed library with floating holographic orbits` |
+| `x` | Bastión Orbital | `massive armored orbital fortress with shield arc over a moon` |
+| `y` | Jardín de los Mundos | `huge glass biodome with a great tree and tiny planets` |
+
 ### El Arca (Módulos del Proyecto Final)
 
 * **Ruta:** `img/ark/` | **Estilo:** A | **Formato:** `256×256 .webp`
@@ -146,8 +165,8 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `aba` | Puesto abandonado | `a dark abandoned outpost station with unlit windows` | 
 | `er` | Encargo de un vasallo | `a small envoy figure holding a sealed amber scroll in front of a tiny outpost banner` | 
 | `aia` | | `a hostile alien warfleet of angular red ships approaching a small colony under siege` | 
-| `aiw` | El Dominio Vorn ha caído | `a torn red alien banner falling over a dark horizon, fading red alien fleet silhouettes dispersing into space, a hint of amber dawn light` |
-| `ail` | Tu último mundo ha caído | `a lone planet under a huge red alien emblem looming over it, red glow on the surface, ruined amber city lights going dark` |
+| `aiw` | El Dominio Vorn ha caído | `a torn red alien banner falling over a dark horizon, fading red alien fleet silhouettes dispersing into space, a hint of amber dawn light` | 
+| `ail` | Tu último mundo ha caído | `a lone planet under a huge red alien emblem looming over it, red glow on the surface, ruined amber city lights going dark` | 
 | `spy` | Sondeo | `a small scout probe drone emitting a scanning beam, with a radar arc behind it` | 
 
 ### Luna
@@ -242,7 +261,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `ark0` | Se pone la primera piedra | `the first steel rib of a giant ship rising from the ground` | 
 | `ark5` | El Arca a medio camino | `a half-built giant ark with its framework still exposed` | 
 | `ark` | El Arca | `a complete majestic ark ship with glowing engines` | 
-| `aiv` | La caída del Dominio Vorn | `a broken red alien emblem lying on the map surface, an amber star rising behind it` |
+| `aiv` | La caída del Dominio Vorn | `a broken red alien emblem lying on the map surface, an amber star rising behind it` | 
 | `por` | Un Arca en cada mundo | `a great starship ark seen from the front, with several small glowing portal rings connected to it by thin cyan beams` | 
 
 ### Logros
@@ -250,6 +269,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 * **Ruta:** `img/achievements/` | **Estilo:** A | **Formato:** `256×256 .webp`
 
 | ID | Logro | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
 | `g1` | Primera victoria | `A single small golden laurel wreath around a tiny planet` | 
 | `g5` | 5 victorias | `A bronze trophy cup with a small star on it` | 
 | `g10` | 10 victorias | `A silver trophy cup with two small stars` | 
@@ -294,6 +314,21 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `su15` | Señor de vasallos (nueva) | `a green puppet on strings held by a metallic hand, small crown` | 
 | `su40` | Soberano de puestos (nueva) | `a golden crown over several green puppet strings, laurel ring` | 
 | `cr` | Cronista (nueva) | `an amber stone chronicle tablet with a quill and a golden seal` | 
+| `mwf` | Forjador de estrellas (nueva) | `hammer striking a glowing star on an anvil` | 
+| `mwq` | Sede del saber (nueva) | `open book with a ringed planet rising from it` | 
+| `mwx` | Bastión en órbita (nueva) | `shield with a fortress tower circled by an orbit` | 
+| `mwy` | Jardinero de mundos (nueva) | `hand holding a sprout growing from a small planet` | 
+
+### Naves del Mapa
+
+* **Ruta:** `img-src/mapships/` | **Estilo:** D | **Formato:** `256×256 .webp` (fondo transparente)
+
+| ID | Nombre | Motivo (Prompt) | 
+| ----- | ----- | ----- | 
+| `c` | Colonial | `A bulky colony ship with a rounded nose and side habitat modules.` | 
+| `r` | Combate | `A sleek pointed fighter with swept wings and wingtip cannons.` | 
+| `t` | Carga | `A cargo freighter with four rectangular containers and a small cockpit.` | 
+| `x` | Exploradora | `A light scout ship with a slim hull, small wings and long antennae.` |
 
 ### Otros Módulos y Sistema
 
@@ -306,6 +341,3 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `arrival` | Llegada del Arca | `img/galaxy/` | A | 256×256 | `a vast ark spaceship approaching a small glowing blue-green planet, warm amber engine glow` | 
 | `icon` | Icono de la App | `img/app/` | B | 256×256 | `a ringed planet in steel blue with an amber ring, a tiny cyan-lit colony dome on its surface and a small ship orbiting along the ring, centered with generous margin` | 
 | `hero` | Portada de acceso | `img/login/` | C | 512×512 | `a small human colony on an alien planet with a glowing ring, seen from orbit, a tiny ship approaching, stars in the background` | 
-
-
-
