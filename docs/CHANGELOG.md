@@ -1,42 +1,8 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-23 · v534 · [visible] Maravillas (fase 3, fin del plan): huecos en la vista de colonia (Bastión en la vista Luna), tira propia `wonders` y cuatro logros nuevos. Toca achievements.js, city.js, strips.js, ui-art.js, index.html (BUILD 533→534) y CHANGELOG, INDEX, STATE, ARCHITECTURE, CONVENTIONS, BACKLOG. Probar: vista Colonia y Luna en móvil estrecho; imágenes y respaldo sin tira; logro al construir cada maravilla; regenerar `achievements2` y `achievements3`.
 - 2026-12-23 · v533 · [visible] [regla] Maravillas (fase 2 del plan): la IA las construye antes que sus obras normales, ahorra por una (una colonia a la vez, espera máxima 24 h; mientras, sin obras, investigaciones, flota ni módulos en ella) y hace la expedición lunar para el Bastión; antes las ignoraba. Toca ai.js, moon.js, index.html (BUILD 532→533) y CHANGELOG, INDEX, ARCHITECTURE. Probar: turnos de la IA con modo dios; sin avisos ni decisiones ajenas; expedición lunar tuya igual que antes.
 - 2026-12-23 · v532 · [visible] [regla] Maravillas (fase 1 del plan): Forja Estelar, Gran Ateneo, Bastión Orbital y Jardín de los Mundos, una de cada en todo el imperio; antes no existían. Toca wonders.js (nuevo), data.js, rules.js, storage.js, battle.js, events.js, engine.js, ai.js, achievements.js, actions.js, ui-views.js, info.js, ui-art.js, index.html (BUILD 531→532, MODS) y CHANGELOG, INDEX, STATE, ARCHITECTURE. Probar: partida real; segunda copia bloqueada; Bastión sin luna y con luna; desmantelar; perder y conquistar una colonia; meteorito y ataque.
-
-## PLAN EN CURSO · Maravillas
-
-**Objetivo (palabras del usuario):** «tres o cuatro edificios enormes de los que solo puedes tener uno en todo el imperio, así que hay que elegir dónde». «Que la IA pueda construirlos también (paridad)», «que las imágenes vayan en un strip aparte de las de los edificios normales», «el Bastión Orbital solo se pueda hacer en una luna» y «un logro para cada una de las maravillas».
-
-**Decisiones tomadas**
-- Cuatro maravillas de nivel único; el efecto vale solo en su colonia. Claves de `B` (con `wd:1`, nombres a aprobar): `f` Forja Estelar (+50 % producción), `q` Gran Ateneo (−30 % tiempo de investigación), `x` Bastión Orbital (+50 % defensa), `y` Jardín de los Mundos (−15 rebelión, cultura ×2). Cifras en `LVP.wd`.
-- Una de cada por jugador, contando obra y cola (`S.cs`; `aiCtx` ya lo separa para la IA). Caben varias distintas en una colonia.
-- Requisitos: Centro de mando 8. El Bastión, además, luna y expedición lunar completa; no lleva `lu` (así `LUK` y el logro de los cinco edificios lunares no cambian).
-- Coste 150.000 / 110.000 / 70.000 (sin red exige Almacén 10). Tiempo base `BT` 14.400 s (4 h), reducido como cualquier obra.
-- No las dañan ataques ni meteoritos, no cuentan en `dfS` ni en el botín de visitantes. Desmantelar devuelve el 50 %.
-- Si la colonia cambia de manos, la maravilla se destruye (en los dos sentidos).
-- Imágenes en tira propia `img/strips/wonders.webp` (fuente `img-src/wonders/<clave>.webp`), también en la vista de colonia.
-- La IA las construye con las mismas reglas, costes y límites.
-- Un logro por maravilla.
-
-**Fase 1 · [regla] Edificios y efectos (jugador) — HECHA (v532)** (además: `ed` ya excluye `wd`; `wdDrop` va en `ocTake`; sin comprobar levels.js ni demolish.js)
-- Antes → después: no existen → las cuatro, con lo de arriba. Fórmulas: `prod` ×1,5 (`f`), `tT` ×0,7 (`q`), `dfD` ×1,5 (`x`), `rbT` −15 y cultura de `u`,`o`,`k` de esa colonia ×2 en `cuRate` (`y`).
-- Tocar: data.js (`B`, `BT`, `LVP.wd`), rules.js (`prod`, `tT`, `dfD`, `rbT`, `cuRate`, `dfS`, `RQ`, `reqTxt`), js/wonders.js nuevo (dónde está cada una, destruir al cambiar de manos, grupo «Maravillas»), storage.js (`norm`: `p.b.f/q/x/y` = 0), battle.js y events.js (excluir del daño), engine.js (botín de `visitor`), ai.js (`ocTake` y la exclusión de daño al recuperar), ui-views.js (grupo en Colonia; `x` en Luna), info.js (`INLB`, `INEB`), ui-art.js (`BI` de respaldo), index.html (BUILD, `MODS`); docs INDEX, STATE, ARCHITECTURE.
-- Comprobar al abrir: levels.js y demolish.js (se espera que no cambien).
-- Probar: partida real; segunda copia bloqueada (construida, en obra y en cola); Bastión sin luna; desmantelar y rehacer en otra colonia; perder y conquistar una colonia; meteorito y ataque.
-
-**Fase 2 · [regla] IA (paridad) — HECHA (v533)**
-- ai.js: orden f, q, y, x (`AIW`); ahorra una sola colonia (en red, todas las conectadas), con hueco de cola, almacén suficiente y espera ≤ 24 h (`AIWT`); allí no inicia obras, investigaciones, flota ni módulos (con Almacén 10 la flota gastaba todo lo que pasaba del 50 % y nunca juntaba el coste).
-- moon.js: `lxPay` y `lxStep` sin pantalla ni señales. La IA solo consigue luna por contraataques o al conquistar una colonia que la tenga: su Bastión es raro (aceptado).
-
-**Fase 3 · Imágenes, vista de colonia y logros — PENDIENTE**
-- strips.js (`STRIP_ITEMS.wonders` = f,q,x,y), ui-art.js (`bic`), city.js (tres huecos nuevos en la vista Colonia, los 17 actuales están llenos; `x` en la vista Luna).
-- achievements.js: `mwf`, `mwq`, `mwx`, `mwy` (marcadores `wf`, `wq`, `wx`, `wy` = 1 en `achDv`; tema Desarrollo; 30 puntos; nombres a aprobar). No cambia `database.rules.json`.
-- Imágenes: 4 de maravillas y 4 de logros (tabla de prompts al abrir la fase). Regenerar `wonders.webp` y las tiras `achievements<n>` a partir de la primera que cambie.
-- Probar: imágenes y respaldo sin tira; vista Colonia y Luna en móvil estrecho; logro al construir cada una.
-
-**No se toca:** mapa, misiones, naves, tecnologías, Arca, cuentas, amigos y mensajes, reglas de Firebase.
-
-**Decisiones abiertas:** nombres y textos; coste y tiempo definitivos; ¿añadir algo al modo dios?; al cerrar la fase 3, ¿actualizar la guía?
 
 - 2026-12-23 · v530 · [visible] La luna en órbita del mapa es gris, con sombra y cráteres. Toca mapfx.js, index.html (BUILD 529→530) y CHANGELOG. Probar: colonia con luna en el mapa, de cerca y de lejos.
 - 2026-12-23 · v529 · [visible] La guía explica el mapa animado y ya no llama verde a la línea de alcance. Toca guide.js, index.html (BUILD 528→529) y CHANGELOG. Probar: Guía → Explorar y colonizar → El mapa y buscador («luna»).
