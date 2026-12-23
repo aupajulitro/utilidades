@@ -6,7 +6,7 @@ function moonMine(r){const m={};let s=0;for(const k of'mcg'){m[k]=Math.floor(r()
 function btTx(s){return s.m+s.c+s.g>0?`roban ${s.m} de metal, ${s.c} de cristal y ${s.g} de gas.`:'no logran robar nada.'}
 function btRun(p,a,q,c){const D=dfD(p),v={m:0,c:0,g:0},ls=[],st={},pool=R(p),nn=p.nj?mem().length:1;let t='',dm='',mn=0;const lo={};
 for(const k of['m','c','g']){st[k]=Math.floor(pool[k]/nn*LVP.rr*q*(1-(lv(p,'b')?LVP.lu[2]:0)));pool[k]-=st[k]}
-const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k)&&!B[k].lu);if(ok.length&&Math.random()<q){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);dm=k;(p.dc=p.dc||{})[k]=c;t+=` ${B[k].n} dañado.`}
+const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k)&&!B[k].lu&&!B[k].wd);if(ok.length&&Math.random()<q){const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);dm=k;(p.dc=p.dc||{})[k]=c;t+=` ${B[k].n} dañado.`}
 Object.keys(p.fl).forEach(y=>{const n=p.fl[y]||0,s=SH[y];if(!n||!s)return;const x=n*(s.ls==null?LVP.de[2]:s.ls)/100*Math.max(0,1-LVP.bf*(S.tech.f||0))*q;const l=Math.min(n,Math.floor(x)+(Math.random()<x%1?1:0));if(l>0){p.fl[y]-=l;lo[y]=l;ls.push(`${l} ${(l>1&&s.pl?s.pl:s.n).toLowerCase()}`);for(const k in s.b)v[k]+=s.b[k]*l}});
 const n={...v};
 const la=a*D/(a+D)*SH.r.ls/100;for(const k in SH.r.b)v[k]+=SH.r.b[k]*la;

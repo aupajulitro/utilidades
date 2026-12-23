@@ -14,6 +14,8 @@ const LVP={mc:{pn:[43200,43200],d:14400,p:.5,acc:3,af:[20000,15000,10000],ac:[10
 /* LVT: formatos de texto para las cifras de LVP en las descripciones (p = porcentaje entero, n = decimal con coma, k = miles con punto, r = % de reducción de tiempo de un factor de velocidad x en el nivel L, 1-1/(1+x·L), como `infS` de info.js). */
 const LVT={p:x=>Math.round(100*x),n:x=>String(+x.toFixed(2)).replace('.',','),k:n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),r:(x,L)=>Math.round(100*(1-1/(1+x*L)))};
 const RN={m:'Metal',c:'Cristal',g:'Gas'},IDX={m:0,c:1,g:2},K=[.5,.3,.15];
+/* Maravillas (wonders.js; textos a aprobar): z = Centro de mando que exigen; f factor de producción, q factor de tiempo de investigación, x factor de defensa, y = [rebelión que quita, factor de cultura]. En `B` llevan `wd:1` (claves `WDK`) y `mo:1` las que solo caben en una luna */
+LVP.wd={z:8,f:1.5,q:.7,x:1.5,y:[15,2]};
 const B={z:{n:'Centro de mando',d:'Coordina la colonia.',b:{m:150,c:100},f:1.7,max:10},m:{n:'Mina de metal',d:'Produce metal.',b:{m:60,c:15},f:1.6},c:{n:'Mina de cristal',d:'Produce cristal.',b:{m:48,c:24},f:1.6},g:{n:'Extractor de gas',d:'Produce gas.',b:{m:75,c:30},f:1.6},
 a:{n:'Almacén',d:'Aumenta la capacidad de recursos.',b:{m:100,c:50},f:1.8,max:12},
 s:{n:'Astillero',d:'Nivel 1 construye exploradores; nivel 2, colonizadores.',b:{m:200,c:100},f:1.7,max:8},
@@ -32,8 +34,12 @@ n:{n:'Mina lunar',lu:1,d:`Explota la luna: suma ${LVP.lu[0]} puntos al bonus de 
 e:{n:'Muelle lunar',lu:1,d:`Las misiones que salen de esta colonia recorren ${LVP.lu[1]} anillo menos de distancia (se suma al de la luna)..`,b:{m:350,c:250,g:120},f:1,max:1},
 b:{n:'Búnker lunar',lu:1,d:`Pone a salvo el ${LVT.p(LVP.lu[2])}% de los recursos que roban en ataques rebeldes y contraataques..`,b:{m:500,c:300,g:80},f:1,max:1},
 i:{n:'Radar lunar',lu:1,d:`Suma ${LVT.p(LVP.lu[3])} puntos al preaviso de tormentas solares y meteoritos de esta colonia..`,b:{m:250,c:250,g:80},f:1,max:1},
-j:{n:'Laboratorio lunar',lu:1,d:`Añade ${LVP.lu[4]} hueco a la cola de investigación de esta colonia..`,b:{m:400,c:500,g:150},f:1,max:1}};
-const LUK=Object.keys(B).filter(k=>B[k].lu);
+j:{n:'Laboratorio lunar',lu:1,d:`Añade ${LVP.lu[4]} hueco a la cola de investigación de esta colonia..`,b:{m:400,c:500,g:150},f:1,max:1},
+f:{n:'Forja Estelar',wd:1,d:`+${LVT.p(LVP.wd.f-1)}% de producción en esta colonia.`,b:{m:150000,c:110000,g:70000},f:1,max:1},
+q:{n:'Gran Ateneo',wd:1,d:`Las investigaciones de esta colonia tardan un ${LVT.p(1-LVP.wd.q)}% menos.`,b:{m:150000,c:110000,g:70000},f:1,max:1},
+x:{n:'Bastión Orbital',wd:1,mo:1,d:`+${LVT.p(LVP.wd.x-1)}% de defensa en esta colonia.`,b:{m:150000,c:110000,g:70000},f:1,max:1},
+y:{n:'Jardín de los Mundos',wd:1,d:`Quita ${LVP.wd.y[0]} a la rebelión hacia la que tiende esta colonia y multiplica por ${LVP.wd.y[1]} su cultura.`,b:{m:150000,c:110000,g:70000},f:1,max:1}};
+const LUK=Object.keys(B).filter(k=>B[k].lu),WDK=Object.keys(B).filter(k=>B[k].wd);
 /* Expedición lunar (v331): pasos que hay que completar antes de construir en la luna (`LVP.lx` = [segundos, metal, cristal, gas] de cada paso; textos a aprobar) */
 const LX=[{n:'Reconocimiento orbital',d:'Un explorador sobrevuela la luna y cartografía su superficie.'},{n:'Aterrizaje de prueba',d:'El explorador se posa en un llano firme y comprueba que el suelo aguanta peso.'},{n:'Prospección del subsuelo',d:'Sondeos para localizar mineral y bolsas de gas bajo la superficie.'},{n:'Campamento base',d:'Se levanta un campamento de apoyo: desde él podrán construirse la mina y el resto de la base lunar.'}];
 /* Señales lunares (v333): puntos de interés de la luna de cada colonia con la expedición completa (`LVP.lp` = {pn:[segundos mínimos y aleatorios entre apariciones], cd:horas que duran, ex:segundos de exploración, mn:[minutos de producción base y por nivel de Espionaje], rw:reparto m/c/g por tipo}; textos a aprobar) */
@@ -71,7 +77,7 @@ k:{n:'Carguero',d:'Casi no combate, pero lleva mucho botín. {s} Puede conseguir
 a:{n:'Acorazado',d:'La nave de saqueo más poderosa. {s}',b:{m:1400,c:950,g:500},s:4,pw:4,cg:600,ls:20}};
 /* Las naves de saqueo (con `pw`) escriben su poder, carga y pérdida base en la descripción desde sus propios campos: el `{s}` de `d` se sustituye aquí. */
 Object.values(SH).forEach(s=>{if(s.pw!==undefined)s.d=s.d.replace('{s}',`Poder ${LVT.n(s.pw)}, carga ${LVT.k(s.cg)}, pérdida base al fallar ${s.ls}%.`)});
-const BT={m:15,c:15,g:15,a:40,s:60,l:60,u:50,d:50,h:60,o:40,k:30,w:40,t:50,p:50,z:40,v:50,r:1800,n:90,e:90,b:100,i:70,j:120},ST={e:30,c:90,m:90,r:60,f:90,k:75,a:150,s:75},ef=p=>1+LVP.ee*S.tech.e+LVP.ut*(lv(p,'u')+lv(p,'d'));
+const BT={m:15,c:15,g:15,a:40,s:60,l:60,u:50,d:50,h:60,o:40,k:30,w:40,t:50,p:50,z:40,v:50,r:1800,n:90,e:90,b:100,i:70,j:120,f:14400,q:14400,x:14400,y:14400},ST={e:30,c:90,m:90,r:60,f:90,k:75,a:150,s:75},ef=p=>1+LVP.ee*S.tech.e+LVP.ut*(lv(p,'u')+lv(p,'d'));
 /* Políticas de colonia (v320): nombre, icono de `GLY` y frase de ambientación (textos a aprobar); las cifras salen de `LVP.pl` (`plTx` de policy.js) */
 const PL={i:{n:'Industrial',g:'build',d:'Fábricas a pleno rendimiento: lo importante es producir.'},c:{n:'Científica',g:'research',d:'Laboratorios y archivos primero: la colonia vive para investigar.'},m:{n:'Militar',g:'shield',d:'Cuarteles y vigilancia constante: una colonia lista para defenderse.'},o:{n:'Ocio',g:'culture',d:'Plazas, música y descanso: una colonia contenta y con cultura propia.'}};
 /* Gobernadores (v325): nombre, icono de `GLY` y frase de ambientación de cada tarea (textos a aprobar); las cifras salen de `LVP.gv` (`gvTx` de staff.js): `c` Centro de mando que da cada cupo (5 → 1, 10 → 2), `cd` enfriamiento en segundos y `f` factor por tarea (p producción, b tiempo de obras, d defensa) */

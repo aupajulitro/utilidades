@@ -6,7 +6,7 @@ function evento(now,dt,fk){const k=sdV('et',1),sm=x=>String(Math.round(x*k/6)/10
 const p=fk?P(SP):S.cs[Math.floor(Math.random()*S.cs.length)],n=U(p.id).name,w=Math.random()<warnP(p),r=fk?{storm:0,met:LVP.ea[0],find:LVP.ea[1],tech:1}[fk]:Math.random();let t=null,kd,rw;
 if(r>=LVP.ea[2]){const c=Object.keys(T).filter(k=>T[k].max>1&&S.tech[k]<T[k].max&&(!tgOf(k)||tgOn(tgOf(k)))&&!S.cs.some(q=>q.rq&&q.rq.k===k));if(c.length)t=c[Math.floor(Math.random()*c.length)]}
 if(r<LVP.ea[0]){kd='storm';rw={t:'Efecto',s:'−',ch:[['storm',`Minas al ${LVT.p(LVP.ts[0])} % · ${sm(w?LVP.ts[2]:LVP.ts[1])} min`,'#f2c94c']]};p.st=Math.max(p.st||0,now+(w?LVP.ts[2]:LVP.ts[1])*1000*k);S.ev=w?`Tormenta solar en ${n}: la estación de vigilancia la anticipó y las minas van al ${LVT.p(LVP.ts[0])}% solo ${sm(LVP.ts[2])} min.`:`Tormenta solar en ${n}: las minas van al ${LVT.p(LVP.ts[0])}% durante ${sm(LVP.ts[1])} min.`}
-else if(r<LVP.ea[1]){kd='met';const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k)&&!B[k].lu);
+else if(r<LVP.ea[1]){kd='met';const ok=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k)&&!B[k].lu&&!B[k].wd);
 rw={t:'Resultado',s:'+',ch:[['shield','Sin daños','#6fcf97']]};if(w||!ok.length)S.ev=`Cae un meteorito cerca de ${n}${w?': la estación de vigilancia lo detectó a tiempo y no causa daños':' sin causar daños'}.`;
 else{const k=ok[Math.floor(Math.random()*ok.length)];p.dm.push(k);rw={t:'Pierdes',s:'−',ch:[['warn',B[k].n+' dañado','#ff8a8a']]};(p.dc=p.dc||{})[k]='m';S.ev=`Un meteorito impacta en ${n}: ${B[k].n} dañado.`}}
 else if(t){kd='tech';S.tech[t]++;rw={t:'Recibes',s:'+',ch:[['research',T[t].n+' nivel '+S.tech[t],'#76d6f2']]};S.ev=`Hallazgo en ${n}: unos restos antiguos te dan ${T[t].n} nivel ${S.tech[t]} gratis.`}

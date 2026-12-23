@@ -4,7 +4,11 @@
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const icon=(p,c)=>`<div class="ic ${c||''}"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
 const bic=(k,L,dm)=>stpOk('buildings',k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}">${stp('buildings',k)}</div>`:icon(BI[k],k in IDX?k:'');
-const BI={z:`<path d="M24 6l16 8v10c0 10-8 16-16 18C16 40 8 34 8 24V14z"/><path d="M18 24l4 4 8-9"/>`,
+const BI={f:`<path d="M8 40h32M12 40l4-14h16l4 14"/><path d="M24 4c6 8 8 11 4 16h-8c-4-5-2-8 4-16z"/>`,
+q:`<path d="M6 16L24 6l18 10zM6 42h36M12 20v18M20 20v18M28 20v18M36 20v18"/>`,
+x:`<path d="M24 10l12 6v8c0 8-5 12-12 14-7-2-12-6-12-14v-8z"/><path d="M4 30c4 10 36 10 40 0"/>`,
+y:`<path d="M6 40h36M10 40a14 18 0 0128 0"/><path d="M24 40V18M24 28l-8-6M24 24l8-6"/>`,
+z:`<path d="M24 6l16 8v10c0 10-8 16-16 18C16 40 8 34 8 24V14z"/><path d="M18 24l4 4 8-9"/>`,
 m:`<path d="M6 40L18 18l8 12 6-8 10 18z"/><path d="M14 8l20 8M24 6l-6 12"/>`,
 c:`<path d="M24 6l10 10-10 26L14 16z"/><path d="M14 16h20M24 6v36"/>`,
 g:`<path d="M14 36a8 8 0 010-16 10 10 0 0119-2 8 8 0 011 18z"/><path d="M18 42h4M26 42h6"/>`,
