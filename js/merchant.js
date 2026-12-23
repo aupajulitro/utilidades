@@ -1,4 +1,4 @@
-/* merchant.js — Mercader errante: cada cierto tiempo aparece unas horas en una zona desvelada (id 6000, `mcU` lo presenta como destino para `U`) y vende un artefacto o aceleradores. Se paga enviando Cargueros (misión `k:'q'` con `mc:1`). Cifras en LVP.mc. Textos a aprobar.
+/* merchant.js — Mercader errante: cada cierto tiempo aparece unas horas (o hasta que cobras tu compra) en una zona desvelada (id 6000, `mcU` lo presenta como destino para `U`) y vende un artefacto o aceleradores. Se paga enviando Cargueros (misión `k:'q'` con `mc:1`). Cifras en LVP.mc. Textos a aprobar.
  * Lee/Escribe: S.mc, S.mis, p.fl.k y R(origen) al enviar; al volver, p.fl.k, S.acc, S.af (vía afDrop) y S.hist.
  * NO debe: tocar colas ni guardado, ni contar como intercambio (S.cnt.trd, S.cnt.itc). */
 const MCID=6000;
@@ -31,7 +31,8 @@ function mcSend(){const w=mcWhy();if(w)return toast(w);closeM();mcGo()}
 function mcGo(){if(mcWhy())return;const p=P(SP),res=mcPr(),n=mcN(),T=travT(MCID,SP);for(const k in res)R(p)[k]-=res[k];selFl().k-=n;
 S.mis.push({k:'q',to:MCID,end:Date.now()+2*T*1000,n,f:{k:n},o:SP,res,mc:1,mk:mcK(),mv:S.mc.e});S.mc.u=1;
 toast(`Cargueros en camino al mercader (vuelven en ${fmtT(2*T)})`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y;if($('#mpo'))mpRef()}
-/* Llegada de la vuelta (la llama done de engine); con los 12 artefactos ya reunidos entrega aceleradores */
+/* Llegada de la vuelta (la llama done de engine); con los 12 artefactos ya reunidos entrega aceleradores. Al entregar, el mercader se marcha (solo si sigue la misma visita; `e` no va a 0 para que `mcXY` aún sitúe otra vuelta en camino) */
 function mcDone(m){const o=mOr(m);o.fl.k=(o.fl.k||0)+m.n;const a=m.mk==='af'&&(S.af||[]).length<12?afDrop(1,'El mercader te entrega un artefacto'):'';
 if(!a)S.acc+=LVP.mc.acc;const tx=a||`El mercader te entrega ${LVP.mc.acc} aceleradores.`;
+if(S.mc.e===m.mv)S.mc.e=Math.min(S.mc.e,Date.now());
 histAdd('v',o.id,tx,0,'vis');evShow('vis',o.id,tx,0,{t:'Recibes',s:'+',ch:a?[...afCh(a)]:[['accel',`${LVP.mc.acc} aceleradores`,'#f2c94c']]});toast(tx,null,'f')}
