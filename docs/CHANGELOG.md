@@ -1,6 +1,7 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
-- 2026-12-23 · v532 · [visible] [regla] Maravillas (fase 1 del plan): Forja Estelar, Gran Ateneo, Bastión Orbital y Jardín de los Mundos, una de cada en todo el imperio; antes no existían. Toca wonders.js (nuevo), data.js, rules.js, storage.js, battle.js, events.js, engine.js, ai.js, achievements.js, actions.js, ui-views.js, info.js, ui-art.js, index.html (BUILD 531→532, MODS; número a confirmar) y CHANGELOG, INDEX, STATE, ARCHITECTURE. Probar: partida real; segunda copia bloqueada; Bastión sin luna y con luna; desmantelar; perder y conquistar una colonia; meteorito y ataque.
+- 2026-12-23 · v533 · [visible] [regla] Maravillas (fase 2 del plan): la IA las construye antes que sus obras normales, ahorra por una (una colonia a la vez, espera máxima 24 h; mientras, sin obras, investigaciones, flota ni módulos en ella) y hace la expedición lunar para el Bastión; antes las ignoraba. Toca ai.js, moon.js, index.html (BUILD 532→533) y CHANGELOG, INDEX, ARCHITECTURE. Probar: turnos de la IA con modo dios; sin avisos ni decisiones ajenas; expedición lunar tuya igual que antes.
+- 2026-12-23 · v532 · [visible] [regla] Maravillas (fase 1 del plan): Forja Estelar, Gran Ateneo, Bastión Orbital y Jardín de los Mundos, una de cada en todo el imperio; antes no existían. Toca wonders.js (nuevo), data.js, rules.js, storage.js, battle.js, events.js, engine.js, ai.js, achievements.js, actions.js, ui-views.js, info.js, ui-art.js, index.html (BUILD 531→532, MODS) y CHANGELOG, INDEX, STATE, ARCHITECTURE. Probar: partida real; segunda copia bloqueada; Bastión sin luna y con luna; desmantelar; perder y conquistar una colonia; meteorito y ataque.
 
 ## PLAN EN CURSO · Maravillas
 
@@ -23,11 +24,9 @@
 - Comprobar al abrir: levels.js y demolish.js (se espera que no cambien).
 - Probar: partida real; segunda copia bloqueada (construida, en obra y en cola); Bastión sin luna; desmantelar y rehacer en otra colonia; perder y conquistar una colonia; meteorito y ataque.
 
-**Fase 2 · IA (paridad) — PENDIENTE**
-- ai.js (`aiBot`): intenta las maravillas antes que las obras normales. Si en una colonia solo le faltan recursos, ahorra: ese turno no inicia allí obras ni investigaciones.
-- Bastión: la IA debe hacer la expedición lunar. moon.js: separar la acción de `lxGo` (hoy toca pantalla) y que `lxRun` pueda avanzar sin `lpRun`; las señales lunares llaman a `chAdd` y `S.ch` no lo intercambia `aiCtx`, así que la IA crearía decisiones al jugador. ai.js (`aiTurn`) llama a la versión sin señales.
-- Archivos que pedir: ai.js, moon.js actualizados. No cambian costes ni cifras.
-- Probar: con modo dios, turnos de la IA; que no salgan señales ni avisos ajenos; una sola de cada en la IA.
+**Fase 2 · [regla] IA (paridad) — HECHA (v533)**
+- ai.js: orden f, q, y, x (`AIW`); ahorra una sola colonia (en red, todas las conectadas), con hueco de cola, almacén suficiente y espera ≤ 24 h (`AIWT`); allí no inicia obras, investigaciones, flota ni módulos (con Almacén 10 la flota gastaba todo lo que pasaba del 50 % y nunca juntaba el coste).
+- moon.js: `lxPay` y `lxStep` sin pantalla ni señales. La IA solo consigue luna por contraataques o al conquistar una colonia que la tenga: su Bastión es raro (aceptado).
 
 **Fase 3 · Imágenes, vista de colonia y logros — PENDIENTE**
 - strips.js (`STRIP_ITEMS.wonders` = f,q,x,y), ui-art.js (`bic`), city.js (tres huecos nuevos en la vista Colonia, los 17 actuales están llenos; `x` en la vista Luna).
@@ -37,7 +36,7 @@
 
 **No se toca:** mapa, misiones, naves, tecnologías, Arca, cuentas, amigos y mensajes, reglas de Firebase.
 
-**Decisiones abiertas:** nombres y textos; coste y tiempo definitivos; la IA casi nunca tiene luna (solo nace en combates), así que su Bastión será raro (se propone aceptarlo); ¿añadir algo al modo dios?; al cerrar la fase 3, ¿actualizar la guía?
+**Decisiones abiertas:** nombres y textos; coste y tiempo definitivos; ¿añadir algo al modo dios?; al cerrar la fase 3, ¿actualizar la guía?
 
 - 2026-12-23 · v530 · [visible] La luna en órbita del mapa es gris, con sombra y cráteres. Toca mapfx.js, index.html (BUILD 529→530) y CHANGELOG. Probar: colonia con luna en el mapa, de cerca y de lejos.
 - 2026-12-23 · v529 · [visible] La guía explica el mapa animado y ya no llama verde a la línea de alcance. Toca guide.js, index.html (BUILD 528→529) y CHANGELOG. Probar: Guía → Explorar y colonizar → El mapa y buscador («luna»).
