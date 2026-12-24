@@ -25,7 +25,7 @@ function tuSet(k){if(!tuOk(k))return;S.tu=k;Object.assign(S.cs[0].r,LVP.tu.r);V=
 function tuBar(){const x=S.tu&&TUT[S.tu];if(!x||!x.o)return'';return`<div class=card><b>${gly(x.g,16,'#76d6f2')} Tutorial · ${x.n}</b>${x.o.map(([t,f,n])=>{const v=Math.min(n,S.fin?n:f());return`<div class=row><span class=st>${v>=n?'✓ ':''}${t}</span><span class=st style="flex:none;color:${v>=n?'#6fcf97':'var(--tx)'}">${v}/${n}</span></div>`}).join('')}</div>`}
 /* La llama tick: al cumplir los objetivos, finaliza la partida y anota la lección en la cuenta */
 function tuChk(){const x=S&&S.tu&&TUT[S.tu];if(!x||!x.o||S.fin||$('#md').style.display==='flex'||!x.o.every(([,f,n])=>f()>=n))return;
-glFin().then(()=>achPg(1));render();tuMd(`<b>${gly('reward',18,'#e8a86a')} Lección completada</b><p class=st>Has terminado «${x.n}».</p><div style="display:flex;gap:8px;margin-top:12px">${tuB('Ver la colonia','closeM()',1)}${tuB('Ir al tutorial','tuBack()')}</div>`)}
+glFin().then(()=>achPg(1));render();tuMd(`<b>${gly('reward',18,'#e8a86a')} Lección completada</b><p class=st>Has terminado «${x.n}».</p><div style="display:flex;gap:8px;margin-top:12px">${tuB('Ir al tutorial','tuBack()')}</div>`)}
 async function tuBack(){closeM();await toMenu();if(!S)tuOpen()}
 /* Límites de la lección: cada edificio hasta su tope (contando obras en cola), solo sus tecnologías, sin desmantelar ni renombrar */
 const TUNO='No hace falta en esta lección',tuL=()=>S&&S.tu?TUT[S.tu]:0,
