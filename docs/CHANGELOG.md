@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-24 · v557 · [visible] Arreglo: no se podían guardar título y marco (las reglas de Firebase no admitían `cos`). Toca database.rules.json (hay que publicarlo en la consola), ARCHITECTURE, INDEX, STATE y CHANGELOG. Probar: elegir título y marco, recargar y quitarlos.
 - 2026-12-24 · v557 · [visible] Guía: «Sin marcha atrás» en la página de escenarios. Toca guide.js, index.html (BUILD 556→557) y CHANGELOG. Probar: abrir esa página de la guía.
 - 2026-12-24 · v556 · [visible] [regla] Escenario «Sin marcha atrás» (no se cancela, desmantela ni abandona; doctrina y gobernador no se cambian ni se quitan) con su logro «Paso firme»; convenciones nuevas sobre logros e imágenes. Toca data.js, readonly.js, index.html (BUILD 555→556), PROMPTS_IMAGES.md y CHANGELOG, ARCHITECTURE, INDEX, STATE, BACKLOG, CONVENTIONS. Probar: crear el escenario, intentar cancelar y desmantelar, primera doctrina y gobernador, colonizar, y una partida normal y otra finalizada.
 - 2026-12-24 · v555 · [docs] Textos del tutorial aprobados. Toca tutorial.js (solo el comentario de cabecera), BACKLOG y CHANGELOG. Sin cambios en el juego.
