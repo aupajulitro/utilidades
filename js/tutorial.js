@@ -1,9 +1,9 @@
 /* tutorial.js — Tutorial: lecciones (TUT), lista del menú de la cuenta (tuOpen), partida de una lección (tuStart, tuSet), objetivos (tuBar, tuChk) y límites de la lección (envuelve lvWhy y build).
  * Lee: S, GIDX, ACC. Escribe: S.tu, S.fin (con glFin) y, al crear, los recursos iniciales; la entrada `tu` del índice.
  * NO debe: tocar partidas normales ni definir cifras de reglas (van en LVP.tu). Textos a aprobar. */
-/* n nombre, g icono, d texto, m marcador de `pg`, ok edificios permitidos, o objetivos [texto, valor, meta]. Sin `o` = aún no disponible */
-const TUT={a:{n:'Primeros pasos',g:'build',d:'Haz crecer tu primera colonia: minas, requisitos, laboratorio e investigación. La mina de metal de nivel 3 pide antes otros edificios: míralo en su ficha.',m:'tua',ok:'zamcgl',
-o:[['Mina de metal al nivel 3',()=>S.cs[0].b.m,3],['Mina de cristal al nivel 2',()=>S.cs[0].b.c,2],['Construye el Laboratorio',()=>S.cs[0].b.l,1],['Investiga una tecnología',()=>Object.values(S.tech).reduce((a,x)=>a+x,0),1]]},
+/* n nombre, g icono, d texto, m marcador de `pg`, max nivel tope de cada edificio permitido, t tecnologías permitidas, o objetivos [texto, valor, meta]. Sin `o` = aún no disponible */
+const TUT={a:{n:'Primeros pasos',g:'build',d:'Haz crecer tu primera colonia: minas, requisitos, laboratorio e investigación. La mina de metal de nivel 3 pide antes otros edificios: míralo en su ficha.',m:'tua',max:{z:1,a:2,m:3,c:2,l:1},t:['o'],
+o:[['Mina de metal al nivel 3',()=>S.cs[0].b.m,3],['Mina de cristal al nivel 2',()=>S.cs[0].b.c,2],['Construye el Laboratorio',()=>S.cs[0].b.l,1],['Investiga Gestión económica',()=>S.tech.o||0,1]]},
 b:{n:'Expansión',g:'scout',d:'Explorar y colonizar.'},c:{n:'Combate',g:'raid',d:'Naves, defensas y saqueos.'},d:{n:'Imperio',g:'outpost',d:'Red, comercio y vasallos.'}};
 const tuOk=k=>!!(TUT[k]&&TUT[k].o),
 tuG=k=>Object.entries(GIDX.g).find(([,x])=>x.tu===k),
@@ -27,6 +27,11 @@ function tuBar(){const x=S.tu&&TUT[S.tu];if(!x||!x.o)return'';return`<div class=
 function tuChk(){const x=S&&S.tu&&TUT[S.tu];if(!x||!x.o||S.fin||$('#md').style.display==='flex'||!x.o.every(([,f,n])=>f()>=n))return;
 glFin().then(()=>achPg(1));render();tuMd(`<b>${gly('reward',18,'#e8a86a')} Lección completada</b><p class=st>Has terminado «${x.n}».</p><div style="display:flex;gap:8px;margin-top:12px">${tuB('Ver la colonia','closeM()',1)}${tuB('Ir al tutorial','tuBack()')}</div>`)}
 async function tuBack(){closeM();await toMenu();if(!S)tuOpen()}
-/* Límites de la lección: solo los edificios de `ok` */
-const tuNo=k=>{const x=S&&S.tu&&TUT[S.tu];return!!(x&&x.ok&&!x.ok.includes(k))};
-{const w=window.lvWhy,b=window.build;if(w)window.lvWhy=(p,k)=>tuNo(k)?'No hace falta en esta lección':w(p,k);window.build=function(k){if(tuNo(k)){toast('No hace falta en esta lección');return}return b.apply(this,arguments)}}
+/* Límites de la lección: cada edificio hasta su tope (contando obras en cola), solo sus tecnologías, sin desmantelar ni renombrar */
+const TUNO='No hace falta en esta lección',tuL=()=>S&&S.tu?TUT[S.tu]:0,
+tuNoB=(p,k)=>{const x=tuL();return!!x&&(vb(p)[k]||0)>=(x.max[k]||0)},
+tuNoT=k=>{const x=tuL();return!!x&&!x.t.includes(k)};
+{const tuW=(n,no,msg)=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){return no.apply(this,arguments)?msg():f.apply(this,arguments)}},warn=()=>{toast(TUNO)};
+tuW('lvWhy',tuNoB,()=>TUNO);tuW('rsWhy',(p,k)=>tuNoT(k),()=>TUNO);
+tuW('build',k=>tuNoB(P(SP),k),warn);tuW('research',tuNoT,warn);
+['demolish','rnSave'].forEach(n=>tuW(n,()=>!!tuL(),warn))}
