@@ -141,6 +141,17 @@
         "pc": {
           ".validate": "newData.isNumber() && newData.val() > 0"
         },
+        "cos": {
+          "t": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z]{3}$/)"
+          },
+          "m": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z]{3}$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
         "vis": {
           "$k": {
             ".validate": "$k.matches(/^[a-z0-9_]{1,12}$/) && newData.val() === 1"
