@@ -8,7 +8,7 @@ const sdV=(k,d)=>{const x=SDK.includes(S&&S.sd)?LVP.sd[S.sd]:0;return x&&x[k]!=n
 const tuF=()=>S&&S.tu?LVP.tu.f:1;
 const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')*sdV('tm',1)*tuF()));
 const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)*(1-LVP.af[2]*afN(1))*plM(p,'t')*(lv(p,'q')?LVP.wd.q:1)*sdV('tm',1)*tuF()));
-const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)*plM(p,'s')*sdV('tm',1)));
+const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)*plM(p,'s')*sdV('tm',1)*tuF()));
 /* Producción en serie (v258): lotes de naves. `sbN()` = tamaños que se pueden elegir ([1] sin la tecnología `j`), `sbD(n)` = reducción de tiempo del lote, `sbC(c,n)` = coste de un lote y `tSn(t,p,n)` = segundos de un lote de n naves (con n=1, igual que `tS`). */
 const sbN=()=>[1,...LVP.sb.slice(0,S.tech.j||0).map(x=>x[0])],sbD=n=>{const b=LVP.sb.find(x=>x[0]===n);return b?b[1]:0},sbC=(c,n)=>Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v*n])),tSn=(t,p,n)=>n>1?Math.max(5,Math.round(n*tS(t,p)*(1-sbD(n)))):tS(t,p);
 const cost=(b,f,L)=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Math.round(v*Math.pow(f,L)*sdV('co',1))]));
@@ -68,7 +68,7 @@ const slots=()=>1+(S.tech.q||0),used=p=>(p.q?1:0)+(p.bq||[]).length,sUsed=p=>(p.
 const RQN=3,rqN=p=>RQN+(lv(p,'j')?LVP.lu[4]:0),rqUsed=p=>(p.rq?1:0)+(p.rqq||[]).length,rqL=(p,k)=>(S.tech[k]||0)+(p.rq&&p.rq.k===k?1:0)+(p.rqq||[]).filter(i=>i.k===k).length,rqLab=(k,L)=>k==='h'?Math.max(3,L+1):L+1,rqOt=(p,k)=>S.cs.some(c=>c!==p&&(c.rq&&c.rq.k===k||(c.rqq||[]).some(i=>i.k===k)));
 const vb=p=>{const b={...p.b};if(p.q&&!p.q.rep)b[p.q.k]++;(p.bq||[]).forEach(it=>{if(!it.rep)b[it.k]++});return b};
 /* v241: distancia de viaje desde el origen `o` (id de colonia; sin o o el Hogar = la de siempre). Colonia→Hogar: dist de la colonia; si no, anillos del mapa (mín. 1); en zonas e incursiones se resta la ventaja de borde (anillos al centro − dist de la zona). */
-const dst0=(to,o)=>{const u=U(to),h=S.hm;if(!h||to>=5000){if(!o)return u.dist;if(!to)return U(o).dist}const a=mpXY(o||0),b=mpXY(to);if(!a||!b)return u.dist;const g=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/MPR-.001),e=to>=1000&&to<3000?Math.max(0,Math.ceil(Math.hypot(b[0]-(h?h.x:0),b[1]-(h?h.y:0))/MPR-.001)-u.dist):0;return Math.max(1,g-e)},dst=(to,o)=>{const d=dst0(to,o),b=lmB(o);return b?Math.max(1,d-b):d},travT=(to,o)=>Math.ceil(dst(to,o)*20/(1+LVP.pv*S.tech.p)*sdV('vt',1));
+const dst0=(to,o)=>{const u=U(to),h=S.hm;if(!h||to>=5000){if(!o)return u.dist;if(!to)return U(o).dist}const a=mpXY(o||0),b=mpXY(to);if(!a||!b)return u.dist;const g=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/MPR-.001),e=to>=1000&&to<3000?Math.max(0,Math.ceil(Math.hypot(b[0]-(h?h.x:0),b[1]-(h?h.y:0))/MPR-.001)-u.dist):0;return Math.max(1,g-e)},dst=(to,o)=>{const d=dst0(to,o),b=lmB(o);return b?Math.max(1,d-b):d},travT=(to,o)=>Math.ceil(dst(to,o)*20/(1+LVP.pv*S.tech.p)*sdV('vt',1)*tuF());
 const gxT=()=>(mpPos(),LVP.gx[0]*Math.ceil((MPM+1)*20/(1+LVP.pv*S.tech.p)*sdV('vt',1)));
 /* Distancia que muestran las fichas: desde el Hogar (con `S.hm`, geométrica; sin él, `dist`); las zonas, incursiones y puntos de interés ya traen su `dist` desde el Hogar */
 const dsH=u=>S.hm&&u.id>0&&u.id<1000?dst0(u.id,0):u.dist;
@@ -107,8 +107,8 @@ const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' na
 const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:t==='m'?(S.tech.c||0)>=2:true;
 const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':t==='m'?`Se desbloquea con Colonización 2 (tienes ${S.tech.c||0})`:'';
 const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
-const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{const p=Math.max(.1,Math.min(.9,(k==='x'?LVP.xb+LVP.xs*(S.tech.s||0):LVP.cb+LVP.xs*(S.tech.c||0))-LVP.xd*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
-const exEvP=()=>LVP.ev[0]+LVP.ev[1]*(S.tech.s||0);
+const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{if(S.tu)return 1;const p=Math.max(.1,Math.min(.9,(k==='x'?LVP.xb+LVP.xs*(S.tech.s||0):LVP.cb+LVP.xs*(S.tech.c||0))-LVP.xd*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
+const exEvP=()=>S.tu?0:LVP.ev[0]+LVP.ev[1]*(S.tech.s||0);
 /* Dificultad máxima de los planetas y puestos que quedan ya explorados al desvelar una zona: Espionaje − 1 (0 = ninguno); exAv(L) con un nivel dado (la usa info.js), exAu() con el actual. */
 const exAv=L=>Math.max(0,L-1),exAu=()=>exAv(S.tech.s||0);
 const avT=(p,c)=>{let t=0;for(const k in c){const m=c[k]-R(p)[k];if(m<=0)continue;if(c[k]>capN(p,k))return -1;const q=prodN(p,IDX[k]);if(q<=0)return -2;t=Math.max(t,m/q)}return t};
