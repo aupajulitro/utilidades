@@ -1,6 +1,6 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 16:20
+Apple (cnhprjhmvt@privaterelay.appleid.com): 21:20
 
 
 Julitro: limite agotado hasta 25 a las 6:00
@@ -53,38 +53,42 @@ ARQUITECTURA:
 - Responsive Versión tablet y PC
 
 
+MODIFICADORES (con logro como dice la convención o si no lo dice que lo diga…):
+1.- Todo tiene un precio: en el mercado negro se puede comprar y vender cultura (no es barata)
 
-
-
+2.- la cultura del capital: la cultura no existe, lo que suele costar cultura ahora se compra con materiales
 
 Los entiendo como dos escenarios nuevos, que se sumarían a los que ya hay. El logro ya lo exige la convención («Escenarios con logro»), así que cada uno llevará el suyo y el prompt de su imagen.
 
 Súbeme estos 18 (en orden alfabético):
 
-achievements.js: los dos logros
-actions.js: pago del Misionero
-ai.js: cómo gasta cultura el rival
-chronicle.js: la página de cultura del libro
-data.js: escenarios y cifras
-dominion.js: saldo, costes y pagos de cultura
-index.html: BUILD
-info.js: textos que prometen cultura
-levels.js: botones en verde o gris
-policy.js: el bonus de cultura de la política Ocio
-PROMPTS_IMAGES.md
-recall.js: devoluciones al cancelar
-render.js: icono de cultura de la cabecera
-rules.js: fórmulas de cultura
-shipq.js: el Misionero en el Astillero
-stats.js: tarjeta y gráfica de cultura
-storage.js: guardado y compatibilidad
-trade.js: cultura en el Contrabando
+1. achievements.js: los dos logros
+2. actions.js: pago del Misionero
+3. ai.js: cómo gasta cultura el rival
+4. chronicle.js: la página de cultura del libro
+5. data.js: escenarios y cifras
+6. dominion.js: saldo, costes y pagos de cultura
+7. index.html: BUILD
+8. info.js: textos que prometen cultura
+9. levels.js: botones en verde o gris
+10. policy.js: el bonus de cultura de la política Ocio
+11. PROMPTS_IMAGES.md
+12. recall.js: devoluciones al cancelar
+13. render.js: icono de cultura de la cabecera
+14. rules.js: fórmulas de cultura
+15. shipq.js: el Misionero en el Astillero
+16. stats.js: tarjeta y gráfica de cultura
+17. storage.js: guardado y compatibilidad
+18. trade.js: cultura en el Contrabando
 
 No se toca: las reglas de las partidas normales, engine.js, map.js, games.js, scenarios.js, los Intercambios (barter.js) ni database.rules.json. No hacen falta dependencias. Si al ver el código necesito algún archivo más, te lo diré.
 
 Dos efectos que ya veo:
 
-Sin cultura, su página del Libro de crónicas no se podría escribir nunca y bloquearía el logro del libro completo. Habrá que descontarla en ese escenario.
-Dos logros más en «Retos» suben lo necesario para su título y su marco, así que quien ya los tenga podría perderlos hasta conseguir los nuevos.
+• Sin cultura, su página del Libro de crónicas no se podría escribir nunca y bloquearía el logro del libro completo. Habrá que descontarla en ese escenario.
+• Dos logros más en «Retos» suben lo necesario para su título y su marco, así que quien ya los tenga podría perderlos hasta conseguir los nuevos.
 
 Con los archivos delante te propondré en el plan el precio de compra y venta de la cultura, su equivalencia en materiales y si cada escenario lleva rival IA o semilla.
+
+
+
