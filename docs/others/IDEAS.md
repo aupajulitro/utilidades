@@ -18,6 +18,9 @@ PREGUNTAS:
 BUGS: 
 Las naves me hacen un efecto de halo extraño cuando van por el mapa es normal?
 
+no de deja explorar dice q “no hace falta en esta lección” pero estoy en una
+partida normal no en tutoriales y soda en todas
+
 
 MEJORAS:
 
