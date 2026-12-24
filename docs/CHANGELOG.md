@@ -1,5 +1,29 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Tutorial
+
+**Objetivo (usuario):** «Tutorial: con varias partidas en diferentes puntos de desarrollo con acciones y mapas limitados y que terminan al completar x cosas para enseñar dinámicas y logro por completarlo.» Y: «un botón nuevo donde está reanudar, crear y escenario, que fuera tutorial y llevara a una sección con la lista de tutoriales y pudiera seleccionar uno y ver si lo ha hecho ya o no».
+
+**Decisiones:**
+- Cuarto botón «Tutorial» en el menú de la cuenta → lista de lecciones («Hecha» / «Pendiente») → detalle con objetivos y «Empezar», «Continuar» o «Repetir» (repetir sustituye la partida de esa lección).
+- Cuatro lecciones, una partida preparada cada una, con mapa y acciones limitados, sin ataques ni sucesos al azar. Al cumplir los objetivos queda finalizada (`S.fin`).
+- Las partidas de tutorial no salen en «Tus partidas», no cuentan para «Reanudar» ni para partidas creadas (`pc`), y no dan otros logros ni victorias (`vg`).
+- Estado: `S.tu` = clave de la lección (`''` = partida normal; por defecto en `prep`) y marca `tu` en el índice (`glIdx` debe conservarla). Lección hecha = marcador `tua`…`tud` = 1 en `cuentas/<id>/pg` (cumple la forma que ya validan las reglas: no hay que pegar `database.rules.json`).
+- Módulo nuevo `js/tutorial.js` (tabla de lecciones, lista, objetivos), en `MODS` tras `scenarios`.
+- [regla] Solo en tutorial: tiempo de obras e investigaciones 100 % → 5 %; sin ataques rebeldes, sucesos, visitas, incursión ni lugares de interés, salvo lo que una lección necesite enseñar. Las partidas normales no cambian.
+- Logro único «Cadete graduado», 10 puntos, al completar las cuatro.
+- Textos y cifras, a aprobar.
+
+**Fases:**
+1. PENDIENTE (falta el OK del usuario) · Base y lección 1 «Primeros pasos»: mina de metal 3, mina de cristal 2, Laboratorio 1 y 1 tecnología; resto de secciones ocultas; objetivos a la vista dentro de la partida. Archivos: tutorial.js (nuevo), achievements.js, data.js, engine.js, games.js, index.html, readonly.js, render.js, rules.js, scenarios.js, storage.js, style.css, ui-core.js y CHANGELOG-ARCHIVO.md (pedirlo); fog.js solo si hace falta. No se toca: IA, combate, mapa, `database.rules.json`. Probar: partida real sin cambios; empezar, recargar, continuar, completar y repetir; que no dé otros logros; botones en móvil estrecho; smoke test.
+2. PENDIENTE · Lección 2 «Expansión»: explorar una zona y un planeta, y colonizar. Mapa reducido. Archivos previsibles: tutorial.js, engine.js, fog.js, map.js.
+3. PENDIENTE · Lección 3 «Combate»: naves, defensas y saquear un puesto. Archivos previsibles: tutorial.js, engine.js, raids.js.
+4. PENDIENTE · Lección 4 «Imperio»: red, comercio y vasallos; logro «Cadete graduado» (achievements.js, y su imagen en la tira de logros). Archivos previsibles: tutorial.js, achievements.js, barter.js, dominion.js. Al cerrar: preguntar por la guía y borrar este bloque.
+
+**Abierto:** objetivos exactos de las lecciones 2-4 (se fijan al abrir cada fase).
+
+
+- 2026-12-24 · v548 · [docs] Plan del tutorial anotado (ver «PLAN EN CURSO»). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-23 · v548 · [visible] Escenarios: las fichas de la lista vuelven a verse oscuras, con el texto legible y el icono visible (salían en verde). Toca style.css, index.html (BUILD 547→548) y CHANGELOG. Probar: menú de la cuenta → Escenarios.
 - 2026-12-23 · v547 · [visible] La guía explica los títulos y marcos y «Editar cuenta». Toca guide.js, index.html (BUILD 546→547) y CHANGELOG. Probar: Guía → Tu cuenta y buscador («marco»).
 - 2026-12-23 · v546 · [visible] Cosméticos por logros: cada tema de Logros da un título (con la mitad) y un marco (con todos), que se eligen en «Editar cuenta» (el lápiz) y se ven en la cuenta, Amigos y Mensajes. Toca cosmetics.js (nuevo), account.js, friends.js, games.js, messages.js, style.css, database.rules.json (pegar en Firebase antes de publicar), index.html (BUILD 545→546, MODS) y CHANGELOG, INDEX, STATE, ARCHITECTURE, BACKLOG. Probar: cuenta sin desbloqueos; elegir y quitar; verlo desde una cuenta amiga; reglas sin pegar; cambiar solo el nombre; móvil estrecho; smoke test.
