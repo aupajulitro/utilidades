@@ -1,6 +1,6 @@
 /* tutorial.js — Tutorial: lecciones (TUT), lista del menú de la cuenta (tuOpen), partida de una lección (tuStart, tuSet), objetivos (tuBar, tuChk) y límites de la lección (envuelve las órdenes; `tuTab` pestañas, `tuZn` zonas).
  * Lee: S, GIDX, ACC. Escribe: S.tu, S.fin (con glFin) y, al crear, los recursos iniciales; la entrada `tu` del índice.
- * NO debe: tocar partidas normales ni definir cifras de reglas (van en LVP.tu). Textos a aprobar. */
+ * NO debe: tocar partidas normales ni definir cifras de reglas (van en LVP.tu). */
 /* n nombre, g icono, d texto, m marcador de `pg`, max nivel tope de cada edificio permitido, t tecnologías permitidas, v pestañas visibles (sin `v`, Colonia y Laboratorio), s tope de naves (en casa y en cola), o objetivos [texto, valor, meta], f frase de la ventana «Lección completada». Sin `o` = aún no disponible */
 const TUT={a:{n:'Primeros pasos',g:'build',d:'Haz crecer tu primera colonia: minas, requisitos, laboratorio e investigación. La mina de metal de nivel 3 pide antes un Almacén mayor, y este exige Logística (rama Economía): míralo en su ficha.',m:'tua',f:'Toda gran colonia empezó con una sola mina.',max:{z:1,a:2,m:3,c:2,l:1},t:['o','l'],
 o:[['Mina de metal al nivel 3',()=>S.cs[0].b.m,3],['Mina de cristal al nivel 2',()=>S.cs[0].b.c,2],['Construye el Laboratorio',()=>S.cs[0].b.l,1],['Investiga Gestión económica',()=>S.tech.o||0,1],['Investiga Logística',()=>S.tech.l||0,1]]},
