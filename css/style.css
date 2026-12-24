@@ -307,6 +307,10 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 @media (prefers-reduced-motion:reduce){.fxr,.fxb,.fxs,.fxe{animation:none}}
 .scl,.card button.scl{display:flex;align-items:flex-start;gap:10px;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--ln);background:#26344f;color:var(--tx);text-align:left;font-weight:400}
 .scl .st{display:block;margin:2px 0 0}
+.tuwin{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.tuwin i{display:flex;align-items:center;justify-content:center;width:88px;height:88px;border-radius:50%;border:2px solid #e8a86a;background:#2a2116;box-shadow:0 0 24px #e8a86a66}
+.tuwin b{font-size:22px;color:#e8a86a}
+.tuwin p{margin:4px 0 0;font-style:italic}
 /* Cosméticos por logros (cosmetics.js): título bajo el nombre, marco de la fila (--fm) y opciones de «Editar cuenta» */
 .cst{display:block;font-size:12px;font-weight:700;line-height:1.3}
 .card.fm{border-color:var(--fm);box-shadow:inset 0 0 0 1px var(--fm)}.card.glr.msrr.fm{box-shadow:none}
