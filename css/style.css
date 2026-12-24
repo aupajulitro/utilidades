@@ -322,3 +322,15 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 /* Menú de partidas con cuatro botones y partida de tutorial (secciones ocultas) */
 .gmb{flex-wrap:wrap}.gmb button{flex:1 1 40%}
 html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label="Encargo de un vasallo"],html.tu [aria-label="Archivo de artefactos"],html.tu [aria-label="Libro de crónicas"],html.tu [aria-label="Cultura"],html.tu [aria-label="Políticas y gobernadores"],html.tu #eri,html.tu [onclick^="arkOpen"],html.tu [onclick^="rnOpen"],html.tu [onclick^="dbOpen"]{display:none!important}
+/* Ventana «Lección completada» del tutorial */
+.tuw{text-align:center}.tuw h3{margin:10px 0 0;font-size:20px}
+.tue{width:88px;height:88px;margin:4px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #e8a86a;box-shadow:0 0 0 6px #e8a86a22,0 0 26px #e8a86a55;animation:tue .6s ease-out}
+.tue .gi,.tup .gi{margin:0}
+@keyframes tue{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tue{animation:none}}
+.tuf{font-family:'IM Fell English',serif;font-style:italic;font-size:19px;line-height:1.35;margin:14px 4px}
+.tup{display:flex;gap:6px;margin:0 0 10px}
+.tup div{flex:1;min-width:0;padding:8px 2px;border:1px solid #2c3a58;border-radius:8px;color:#7d8fb5}
+.tup div.on{border-color:#6fcf97;color:#6fcf97;background:#0f2a1f}
+.tup span{display:block;font-size:10px;margin-top:4px}
+.tug{border:1px solid #e8a86a;border-radius:8px;padding:10px;background:#e8a86a14}

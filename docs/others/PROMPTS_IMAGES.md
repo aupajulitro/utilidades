@@ -318,6 +318,10 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `mwq` | Sede del saber (nueva) | `open book with a ringed planet rising from it` | 
 | `mwx` | Bastión en órbita (nueva) | `shield with a fortress tower circled by an orbit` | 
 | `mwy` | Jardinero de mundos (nueva) | `hand holding a sprout growing from a small planet` | 
+| `zx1` | Frontera indomable (nueva) | `a fortified space outpost holding firm against a swarm of alien ships` | 
+| `zx2` | Autosuficiencia (nueva) | `a self-sustaining mining rig with a closed cargo hatch` | 
+| `zx3` | Un solo mundo (nueva) | `a single planet with one large glowing colony dome` | 
+| `zy1` | Cadete graduado (nueva) | `a cadet graduation cap with an amber tassel resting on a small ringed planet` | 
 
 ### Naves del Mapa
 

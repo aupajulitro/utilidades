@@ -1,32 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
-## PLAN EN CURSO · Tutorial
-
-**Objetivo (usuario):** «Tutorial: con varias partidas en diferentes puntos de desarrollo con acciones y mapas limitados y que terminan al completar x cosas para enseñar dinámicas y logro por completarlo.» Y: «un botón nuevo donde está reanudar, crear y escenario, que fuera tutorial y llevara a una sección con la lista de tutoriales y pudiera seleccionar uno y ver si lo ha hecho ya o no».
-
-**Decisiones:**
-- Cuarto botón «Tutorial» en el menú de la cuenta → lista de lecciones («Hecha» / «Pendiente») → detalle con objetivos y «Empezar», «Continuar» o «Repetir» (repetir sustituye la partida de esa lección).
-- Al fijar los topes de una lección, recorrer la cadena de requisitos (`RQ`, `TDEP`) de cada objetivo y permitir todo lo que exige.
-- Al completar una lección, la ventana solo ofrece «Ir al tutorial» (sin «Ver la colonia»).
-- Cuatro lecciones, una partida preparada cada una, con mapa y acciones limitados, sin ataques ni sucesos al azar. Al cumplir los objetivos queda finalizada (`S.fin`).
-- Las partidas de tutorial no salen en «Tus partidas», no cuentan para «Reanudar» ni para partidas creadas (`pc`), y no dan otros logros ni victorias (`vg`).
-- Estado: `S.tu` = clave de la lección (`''` = partida normal; por defecto en `prep`) y marca `tu` en el índice (`glIdx` debe conservarla). Lección hecha = marcador `tua`…`tud` = 1 en `cuentas/<id>/pg` (cumple la forma que ya validan las reglas: no hay que pegar `database.rules.json`).
-- Módulo nuevo `js/tutorial.js` (tabla de lecciones, lista, objetivos), en `MODS` tras `ui-views` (envuelve las órdenes). Una lección nueva = su `max` (tope por edificio), `t` (tecnologías permitidas) y `o` (objetivos) en `TUT`, más lo que prepare `tuSet`.
-- [regla] Solo en tutorial: tiempo de obras e investigaciones 100 % → 5 %; sin ataques rebeldes, sucesos, visitas, incursión ni lugares de interés, salvo lo que una lección necesite enseñar. Las partidas normales no cambian.
-- Logro único «Cadete graduado», 10 puntos, al completar las cuatro.
-- Textos y cifras, a aprobar.
-
-**Fases:**
-1. HECHA (v552, probada por el usuario) · Base y lección 1 «Primeros pasos»: mina de metal 3, mina de cristal 2, Laboratorio 1 y 1 tecnología; resto de secciones ocultas; objetivos a la vista dentro de la partida. Archivos: tutorial.js (nuevo), achievements.js, data.js, engine.js, games.js, index.html, readonly.js, render.js, rules.js, scenarios.js, storage.js, style.css, ui-core.js y CHANGELOG-ARCHIVO.md (pedirlo); fog.js solo si hace falta. No se toca: IA, combate, mapa, `database.rules.json`. Probar: partida real sin cambios; empezar, recargar, continuar, completar y repetir; que no dé otros logros; botones en móvil estrecho; smoke test.
-2. HECHA (v553, pendiente de probar) · Lección 2 «Expansión»: Astillero 2, Programa de expansión, Propulsión 1, Colonización 1, explorar una zona y un planeta, y colonizarlo. Sin puestos rivales, un planeta en una zona contigua; las demás no se exploran. [regla] en el tutorial, naves y viajes 100 % → 5 % del tiempo, y explorar y colonizar siempre salen bien.
-3. HECHA (v554, pendiente de probar) · Lección 3 «Combate»: empieza con Astillero 2, Propulsión, Gestión económica y Logística y 2 exploradores; Mando militar, Tácticas de combate, Ingeniería defensiva, Murallas 1, 3 corsarios, explorar la zona de al lado y su puesto rival y saquearlo. [regla] en el tutorial el saqueo siempre sale bien, sin contraataques ni desbloqueo del Carguero; sin diplomacia, tributo ni sumisión.
-4. PENDIENTE · Lección 4 «Imperio»: red, comercio y vasallos; logro «Cadete graduado» (achievements.js, y su imagen en la tira de logros). Archivos previsibles: tutorial.js, achievements.js, barter.js, dominion.js. Al cerrar (pedido por el usuario): actualizar la guía con el tutorial (guide.js) y rehacer la ventana «Lección completada» para que sea más bonita, con una frase (textos a aprobar; tutorial.js y, si hace falta, style.css); después, borrar este bloque.
-
-**Aprendido (fase 1):** `tabVis` deja solo Colonia y Laboratorio y `html.tu` (style.css) oculta iconos de cabecera y el Arca: la lección abre sus pestañas con `v` y el mapa con el botón de la ficha de objetivos (los iconos de cabecera siguen ocultos). `engine.js` salta sucesos con `S.tu`. `levels.js` no se subió: comprobar que las casillas no permitidas salen grises.
-
-**Abierto:** objetivos exactos de la lección 4 (se fijan al abrir la fase).
-
-
+- 2026-12-24 · v555 · [visible] [regla] Tutorial (fase 4, fin del plan): lección «Imperio» (red, sumisión y comercio con el títere; antes «Próximamente»; en ella se puede someter el puesto, que en las otras lecciones sigue bloqueado) y ventana «Lección completada» nueva; prompts de `zx1`-`zx3` y `zy1` en PROMPTS_IMAGES.md. Toca data.js, raidbar.js, tutorial.js, style.css, index.html (BUILD 554→555), PROMPTS_IMAGES.md y CHANGELOG, INDEX, STATE, BACKLOG. Probar: completar la lección 4 desde cero, recargar a medias, repetir, la ventana en las cuatro en móvil estrecho, el logro y un puesto rival en una partida normal.
 - 2026-12-24 · v554 · [visible] [regla] Tutorial (fase 3 del plan): lección «Combate»; en el tutorial el saqueo siempre sale bien (antes, según probabilidad), sin contraataques ni desbloqueo del Carguero. Toca data.js, engine.js, raidbar.js, rules.js, tutorial.js, index.html (BUILD 553→554) y CHANGELOG, INDEX, STATE. Probar: completar la lección desde cero en el móvil, recargar a medias, repetir, lecciones 1 y 2 y un saqueo en una partida normal.
 - 2026-12-24 · v553 · [visible] [regla] Tutorial (fase 2 del plan): lección «Expansión»; en el tutorial, naves y viajes 100 % → 5 % del tiempo, y explorar y colonizar siempre salen bien y sin hallazgos. Toca data.js, engine.js, fog.js, index.html (BUILD 552→553), render.js, rules.js, storage.js, tutorial.js, ui-core.js y CHANGELOG, INDEX, STATE, ARCHITECTURE. Probar: completar la lección desde cero en el móvil, recargar a medias, repetir, lección 1 y una partida normal.
 - 2026-12-24 · v552 · [visible] Tutorial: la ventana de «Lección completada» ya no tiene el botón «Ver la colonia». Toca tutorial.js, index.html (BUILD 551→552) y CHANGELOG. Probar: completar la lección.
