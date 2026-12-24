@@ -801,6 +801,11 @@ Terraformación. Estado en `p.tf`; cifras en `LVP.tf`. Textos a aprobar.
 - `tfCs(p,c)` coste por recurso con `lack` y tiempo que falta · `tfOpen(k)` · P(SP) · confirmación con `cfOpen`, coste repintado cada segundo (`TFT`)
 - `terraform(k)` · p.tf,R(p) · acción real: comprueba, paga `tfC`, suma 1 a `p.tf[k]`, `dirty` y `change()` conservando el scroll
 
+## idle.js
+Panel «¿Qué está parado?». Sin estado.
+- `idleList(p)` · p.q,p.rq,p.sq,p.dm · lo parado de la colonia `p` como `[pestaña,icono,texto]`: obra (si hay un edificio dañado o alguno que subir), investigación (con Laboratorio y algo investigable) y nave (con Astillero y algún modelo encargable); no mira recursos · → lvWhy,rsWhy,sqWhy,tabAct
+- `idleView()` · S.cs · título y una ficha por colonia no ocupada con algo parado, con un botón por cada cosa (`goTo`) · → idleList,U,gly
+
 ## ui-views.js
 Solo genera HTML; no muta S.
 - `DW(s)` reborde de edificio dañado · `aR(a,r)` antepone la acción al motivo de un botón deshabilitado
@@ -809,7 +814,7 @@ Solo genera HTML; no muta S.
 - `tradeView(p)` (en un escenario sin comercio, solo un aviso) `bzTabs()` más `bzView(p)` o `tcView(p)` según `SUBK`
 - `shipView(p)` cola de naves y una ficha por modelo de `SH` (salta `s`) con «Disponibles» de `p.fl`, coste y tiempo del lote (`sqN`, `sbC`, `tSn`), `sqBar`, `dsEx` y `cuCh`
 - `portView(p,ev)` avisos y sub-pestañas f Astillero (`shipView`), c Lugares (`pgView`), m Misiones en curso
-- `empireView(p)` sub-pestañas s Producciones, f Flota, h Eventos (`histView`) y q Colas (`queueView`, con `tabVis('q')`); s y f con `statsView`
+- `empireView(p)` sub-pestañas s Producciones, f Flota, h Eventos (`histView`) y q Colas (`queueView`, con `tabVis('q')`); s y f con `statsView`; q lleva `idleView` (idle.js) sobre `queueView`
 - `view(p)` · pestañas b, i, p, k, e; vacía `LBA`, `CMA`, `PGA`, `HVA` al salir · Colonia: «Ver colonia» + lápiz cuadrado (`rnOpen`) + El Arca o «Abandonar colonia», `ztLn`, cola de obras, aviso de tormenta y edificios (con luna, acordeones Planeta y Luna: `lxCard` con la expedición incompleta; completa, `lpCard` y los edificios lunares) · un edificio dañado lleva `lvBar` y, abajo, Reparar, Cancelar o Cancelar + `rpAcc` (sin `dbEx`) · Laboratorio: cola y `lbAcc` por bloque
 
 ## guide.js
