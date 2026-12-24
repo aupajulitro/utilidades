@@ -1,6 +1,6 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 11:20
+Apple (cnhprjhmvt@privaterelay.appleid.com): 16:20
 
 
 Julitro: limite agotado hasta 25 a las 6:00
