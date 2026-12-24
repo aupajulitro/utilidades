@@ -16,7 +16,7 @@ if(e.p){if(!dmSm(e.p)){erNext(now);return false}if(e.x<=now){const tx='Un encarg
 if(dt>120||e.n>now)return false;
 if(!erNew(now)){erNext(now);return false}return true}
 /* Lanza un encargo ya en un vasallo con relación por debajo de buena (false si no hay ninguno); lo usan erRun y el modo dios */
-function erNew(now){const c=dmPu().filter(u=>dmRl(u.id)<1);if(!c.length)return false;
+function erNew(now){const c=S.tu?[]:dmPu().filter(u=>dmRl(u.id)<1);if(!c.length)return false;
 const u=c[Math.floor(Math.random()*c.length)],rc=erC(),fl=Math.random()<LVP.er[6]||!Object.keys(rc).length;
 S.er={n:now,p:u.id,k:fl?'f':'r',c:fl?{}:rc,f:fl?erN(u.id):0,x:now+LVP.er[2]*1000};dirty=true;return true}
 /* Texto de la modal: qué pide, relación y control ahora → después, y cuánto falta */

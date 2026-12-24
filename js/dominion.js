@@ -120,10 +120,12 @@ const i=g.z.map((z,i)=>i).filter(i=>dmCand(i)&&!dmCan(i)).sort((a,b)=>g.z[a].dis
 function dmAdv(h){let n=0;for(const k in S.sm||{}){S.sm[k].t-=h*36e5;n++}return n}
 /* v288: `ctRun`/`ctRev` (control de zona y rebelión, `S.ct`; las llama `dmPay`) y el modal «Invertir» muestra la relación. v285: la inversión admite también niveles de Universidad, Centro de ocio y Parque (`S.sm[..].b`, `dmBl`, `dmBc`, `dmCuB` de rules; dan cultura, `cuRateP`); `dmIvMb`, `dmIvCo(id,q,b)` y `dmIvGo(id,q,b)` los llevan. v280: inversión del jugador: paga niveles de mina de un títere desde el Hogar (o la red); se suman a los que suben por tiempo (`S.sm[..].n`, `dmLv` de rules) con tope `u.rich`. Coste: el de subir tu propia mina ese nivel × `LVP.dm[3]` (`dmIc`). Modal sobre `qtyOpen`, como `dpOpen` de diplomacy.js */
 let DIM=null,DIT=0;
-const dmIvL=id=>dmLv(U(id),S.sm['p'+id].t,Date.now()),dmIvMx=i=>Math.max(0,U(DIM.id).rich[i]-dmIvL(DIM.id)[i]);
-function dmIvWhy(id){if(!dmSm(id))return'No es un títere';const u=U(id),L=dmIvL(id),b=dmBl(id);return u.rich.every((r,i)=>L[i]>=r)&&'uok'.split('').every(x=>b[x]>=B[x].max)?'Todo al máximo':''}
+const dmIvL=id=>dmLv(U(id),S.sm['p'+id].t,Date.now()),dmIvMx=i=>S.tu?0:Math.max(0,U(DIM.id).rich[i]-dmIvL(DIM.id)[i]);
+/* Tutorial: en el títere solo se puede levantar el Parque que pida para dejar de tener mala relación */
+const dmTuK=id=>Math.max(0,dmRq(id)-dmRh(id));
+function dmIvWhy(id){if(!dmSm(id))return'No es un títere';if(S.tu)return dmTuK(id)?'':TUNO;const u=U(id),L=dmIvL(id),b=dmBl(id);return u.rich.every((r,i)=>L[i]>=r)&&'uok'.split('').every(x=>b[x]>=B[x].max)?'Todo al máximo':''}
 /* v285: `b` = niveles de Universidad, Centro de ocio y Parque que se compran ({u,o,k}); `dmIvMb(x)` los que aún caben en el edificio `x` */
-const dmIvMb=x=>Math.max(0,B[x].max-dmBl(DIM.id)[x]);
+const dmIvMb=x=>S.tu?(x==='k'?dmTuK(DIM.id):0):Math.max(0,B[x].max-dmBl(DIM.id)[x]);
 function dmIvCo(id,q,b){const L=dmIvL(id),c={m:0,c:0,g:0},B0=dmBl(id);b=b||{};q.forEach((n,i)=>{for(let j=0;j<n;j++){const x=dmIc(i,L[i]+j);for(const k in x)c[k]+=x[k]}});'uok'.split('').forEach(y=>{for(let j=0;j<(b[y]||0);j++){const x=dmBc(y,B0[y]+j);for(const k in x)c[k]+=x[k]}});return c}
 function dmIvUpd(){if(!DIM||!$('#dmic')){clearInterval(DIT);DIT=0;return}
 const id=DIM.id,u=U(id),t=S.sm['p'+id].t,L=dmIvL(id),q=DIM.q.map((x,i)=>Math.min(x,dmIvMx(i))),bb={u:Math.min(DIM.b.u,dmIvMb('u')),o:Math.min(DIM.b.o,dmIvMb('o')),k:Math.min(DIM.b.k,dmIvMb('k'))},c=dmIvCo(id,q,bb),a=dmTr(u,t,Date.now()),b=dmTrL(L.map((l,i)=>l+q[i])).map(x=>x*ctM(id)),nm=['m','c','g'],B0=dmBl(id),c0=dmCuB(B0),c1=dmCuB({u:B0.u+bb.u,o:B0.o+bb.o,k:B0.k+bb.k});DIM.q=q;DIM.b=bb;
@@ -134,7 +136,7 @@ $('#dmie').textContent=c1>c0?`+${fmt(c0)} → +${fmt(c1)}`:`+${fmt(c0)} (sin cam
 $('#dmia').textContent=nm.map((k,i)=>RN[k]+' '+L[i]+(q[i]?' → '+(L[i]+q[i]):'')).join(' · ');
 $('#dmib').textContent=nm.map((k,i)=>q[i]?`${fmt(Math.round(a[i]*3600))} → ${fmt(Math.round(b[i]*3600))} ${RN[k].toLowerCase()}`:'').filter(Boolean).join(' · ')||'sin cambio';
 $('#dmic').innerHTML=Object.keys(c).filter(k=>c[k]>0).map(k=>dpLack(k,c[k],S.cs[0])).join(' · ')||'sin coste'}
-function dmIvOpen(id){const w=dmIvWhy(id);if(w){toast(w);return}const u=U(id),L=dmIvL(id),ks=[0,1,2].filter(i=>u.rich[i]>L[i]),bs='uok'.split('').filter(x=>B[x].max>dmBl(id)[x]);DIM={id,q:[0,0,0],b:{u:0,o:0,k:0}};if(ks.length)DIM.q[ks[0]]=1;else DIM.b[bs[0]]=1;
+function dmIvOpen(id){const w=dmIvWhy(id);if(w){toast(w);return}const u=U(id),L=dmIvL(id),ks=[0,1,2].filter(i=>!S.tu&&u.rich[i]>L[i]),bs='uok'.split('').filter(x=>S.tu?x==='k':B[x].max>dmBl(id)[x]);DIM={id,q:[0,0,0],b:{u:0,o:0,k:0}};if(ks.length)DIM.q[ks[0]]=1;else DIM.b[bs[0]]=1;
 qtyOpen({t:`Invertir en ${u.name}`,i:`Pagas niveles de mina del títere: se suman a los que sube solo (uno cada ${fmtT(LVP.dm[1])}), hasta el máximo de su planeta, y aumentan su producción y el tributo que te da. También puedes levantar Universidad, Centro de ocio y Parque: dan cultura como en tus colonias, y Ocio y Parque mejoran la relación del títere (si es mala, el control de su zona baja). Se paga desde ${S.cs[0].nj?'la red':'el Hogar'}. El pago es definitivo.`,
 rows:ks.map(i=>({mn:0,mt:1,h:B['mcg'[i]].n,mx:()=>dmIvMx(i),get:()=>DIM.q[i],set:v=>{DIM.q[i]=Math.max(0,Math.min(dmIvMx(i),Math.floor(+v||0)))},fm:n=>String(n)})).concat(bs.map(x=>({mn:0,mt:1,h:B[x].n,mx:()=>dmIvMb(x),get:()=>DIM.b[x],set:v=>{DIM.b[x]=Math.max(0,Math.min(dmIvMb(x),Math.floor(+v||0)))},fm:n=>String(n)}))),
 post:`<div class=st style="margin-top:8px">Niveles de mina: <b id=dmia></b></div><div class=st>Tributo por hora: <b id=dmib></b></div><div class=st>Edificios: <b id=dmid></b></div><div class=st>Relación: <b id=dmif></b></div><div class=st>Cultura por hora de este títere: <b id=dmie></b></div><div class=st style="margin-top:8px">Coste: <span id=dmic></span></div>`,gt:'Invertir',go:'dmIvSend()',u:dmIvUpd});
