@@ -5,8 +5,9 @@
 /* Cifra `k` del escenario de la partida (LVP.sc) o `d` si no tiene */
 const scV=(k,d)=>{const q=S&&scOk(S.sc)?LVP.sc[S.sc]:0;return q&&q[k]!=null?q[k]:d};
 const sdV=(k,d)=>{const x=SDK.includes(S&&S.sd)?LVP.sd[S.sd]:0;return x&&x[k]!=null?x[k]:d};
-const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')*sdV('tm',1)));
-const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)*(1-LVP.af[2]*afN(1))*plM(p,'t')*(lv(p,'q')?LVP.wd.q:1)*sdV('tm',1)));
+const tuF=()=>S&&S.tu?LVP.tu.f:1;
+const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')*sdV('tm',1)*tuF()));
+const tT=(k,L,p)=>Math.max(5,Math.round(90*Math.pow(1.8,L)/(1+LVP.lb*lv(p,'l'))/ef(p)*(1-LVP.af[2]*afN(1))*plM(p,'t')*(lv(p,'q')?LVP.wd.q:1)*sdV('tm',1)*tuF()));
 const tS=(t,p)=>Math.max(5,Math.round(ST[t]/(1+LVP.lb*lv(p,'s'))/ef(p)*plM(p,'s')*sdV('tm',1)));
 /* Producción en serie (v258): lotes de naves. `sbN()` = tamaños que se pueden elegir ([1] sin la tecnología `j`), `sbD(n)` = reducción de tiempo del lote, `sbC(c,n)` = coste de un lote y `tSn(t,p,n)` = segundos de un lote de n naves (con n=1, igual que `tS`). */
 const sbN=()=>[1,...LVP.sb.slice(0,S.tech.j||0).map(x=>x[0])],sbD=n=>{const b=LVP.sb.find(x=>x[0]===n);return b?b[1]:0},sbC=(c,n)=>Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v*n])),tSn=(t,p,n)=>n>1?Math.max(5,Math.round(n*tS(t,p)*(1-sbD(n)))):tS(t,p);

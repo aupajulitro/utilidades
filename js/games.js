@@ -6,7 +6,7 @@ const glOk=k=>/^g[a-z0-9]{6,20}$/.test(k),glUrl=c=>`${DB}/colonias/${key(c)}/i.j
 glId=()=>'g'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 /* Índice de la cuenta: se lee siempre antes de cambiarlo (otro dispositivo pudo tocarlo) */
 async function glIdx(){try{const r=await authFetch(glUrl());if(!r.ok)return false;let d=san(await r.json());d=d&&typeof d==='object'?d:{};const g={};
-if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1;if(g[k]&&x.a===1)g[k].a=1;if(g[k]&&scOk(x.e))g[k].e=x.e;if(g[k]&&+x.w>0)g[k].w=Math.floor(+x.w);if(g[k]&&(x.v==='i'||x.v==='a'))g[k].v=x.v}
+if(d.g&&typeof d.g==='object')for(const k in d.g){const x=d.g[k];if(glOk(k)&&x&&typeof x.n==='string'&&x.n.trim())g[k]={n:x.n.slice(0,30),t:Math.max(0,+x.t||0)};if(SDK.includes(x.s))g[k].s=x.s;if(g[k]&&x.f===1)g[k].f=1;if(g[k]&&x.a===1)g[k].a=1;if(g[k]&&scOk(x.e))g[k].e=x.e;if(g[k]&&tuOk(x.tu))g[k].tu=x.tu;if(g[k]&&+x.w>0)g[k].w=Math.floor(+x.w);if(g[k]&&(x.v==='i'||x.v==='a'))g[k].v=x.v}
 GIDX={u:typeof d.u==='string'&&g[d.u]?d.u:'',g};return true}catch(e){return false}}
 async function glSave(){try{return(await authFetch(glUrl(),{method:'PUT',body:JSON.stringify({u:GIDX.u||'',g:GIDX.g})})).ok}catch(e){return false}}
 /* Acceso: dos caminos explícitos, Entrar y Crear cuenta (pestañas bajo el título, con huecos de altura fija); la cuenta debe existir para entrar y no existir para crearla */
@@ -35,7 +35,9 @@ if(ok)auAfter(c);else render()}
 const GSS=[['p','Partidas','planet','#8fa3c8'],['a','Amigos','friends'],['m','Mensajes','msg'],['l','Logros','trophy']],
 GST={p:'Tus partidas',a:'Tus amigos',l:'Tus logros',m:'Tus mensajes'};
 function glSec(k){if(GSS.some(s=>s[0]===k)){GSC=k;if(k!=='a')FRC={};render();if(k==='a'||k==='m'||k==='l')frInit()}}
-function glList(){const all=Object.values(GIDX.g),es=glEs(),l=Object.entries(GIDX.g).filter(([,x])=>glSt(x,es)&&glFl(x)).sort((a,b)=>b[1].t-a[1].t),b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`;
+/* Partidas del menú: las del tutorial no salen (se entra desde tutorial.js) */
+const glG=()=>Object.entries(GIDX.g).filter(([,x])=>!x.tu),glV=()=>glG().map(e=>e[1]);
+function glList(){const all=glV(),es=glEs(),l=glG().filter(([,x])=>glSt(x,es)&&glFl(x)).sort((a,b)=>b[1].t-a[1].t),b=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`;
 return l.length?l.map(([id,x])=>{const q=scOk(x.e)?SCN[x.e]:SDK.includes(x.s)?LVP.sd[x.s]:0;return`<div class="card glr"><div class=row><div class=gln><div class=gnl><b>${escH(x.n)}</b><span class="glf ${x.f?'fi':'en'}">${x.f?'Finalizada':'En curso'}</span>${x.a?`<span class=glf style="color:#ff8a8a">${gly('alien',12)} Rival IA</span>`:''}</div><span class="st glt">${x.t?`<span>${new Date(x.t).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})}</span>`:''}${q?`<span style="color:${q.c}">${gly(q.g,12)} ${q.n}</span>`:''}</span></div><div class=gla>${b('ok','enter','Entrar',`glGo('${id}')`)}${b('','backup','Copias de seguridad',`openBk('${id}')`)}${b('rd','trash','Borrar',`glDelAsk('${id}')`)}</div></div></div>`}).join(''):`<p class=st>${!all.length?'Aún no tienes partidas. Crea la primera.':GFQ.trim()||glNf()?'Ninguna partida coincide con la búsqueda o los filtros.':es==='fi'?'Aún no tienes partidas finalizadas.':'No tienes partidas en curso.'}</p>`}
 /* Buscador, estado y filtros de Partidas (solo de sesión): GFQ texto; GFE pestaña de estado ('en', 'fi', 'all'; '' = automática: En curso si hay alguna y, si no, Todas); GFT opciones marcadas {grupo:{opción:true}}. Dentro de un grupo vale cualquiera (o) y entre grupos hace falta cumplir todos (y). Un filtro nuevo es una entrada más en GFL: k grupo, n nombre, g icono, v valor de una partida, o() opciones [valor,nombre,icono,color]. Todo se actualiza en sitio, sin render, para no perder el foco */
 let GFQ='',GFE='',GFT={};
@@ -46,12 +48,12 @@ glNf=()=>GFL.reduce((n,f)=>n+glOn(f.k).length,0),
 /* ¿Pasa la búsqueda y los filtros? `sin` = grupo que no se mira (para contar sus opciones) */
 glFl=(x,sin)=>{const q=GFQ.trim().toLowerCase();return(!q||x.n.toLowerCase().includes(q))&&GFL.every(f=>{const s=f.k===sin?[]:glOn(f.k);return!s.length||s.includes(f.v(x))})},
 glSt=(x,e)=>e==='all'||(e==='fi')===!!x.f,
-glEd=()=>Object.values(GIDX.g).some(x=>!x.f)?'en':'all',
+glEd=()=>glV().some(x=>!x.f)?'en':'all',
 glEs=()=>GFE||glEd(),
 /* ¿Hay algo distinto de como se entra? (filtros, texto o pestaña de estado) */
 glCh=()=>!!(glNf()||GFQ||glEs()!==glEd());
 /* Pestañas de estado, con las partidas que pasan la búsqueda y los filtros */
-function glTabs(){const l=Object.values(GIDX.g).filter(x=>glFl(x)),es=glEs();return[['en','En curso'],['fi','Finalizadas'],['all','Todas']].map(([k,n])=>`<button type=button class="${k===es?'on':''}" aria-pressed=${k===es} onclick="glEst('${k}')">${n} <span>${l.filter(x=>glSt(x,k)).length}</span></button>`).join('')}
+function glTabs(){const l=glV().filter(x=>glFl(x)),es=glEs();return[['en','En curso'],['fi','Finalizadas'],['all','Todas']].map(([k,n])=>`<button type=button class="${k===es?'on':''}" aria-pressed=${k===es} onclick="glEst('${k}')">${n} <span>${l.filter(x=>glSt(x,k)).length}</span></button>`).join('')}
 function glBt(){const n=glNf();return`${gly('filter',20)}${n?`<i class=gfn>${n}</i>`:''}`}
 function glChips(){return GFL.map(f=>f.o().filter(o=>glOn(f.k).includes(o[0])).map(o=>`<button type=button class="gfc on" style="--sc:${o[3]}" title="Quitar filtro" onclick="glFt('${f.k}','${o[0]}')">${gly(o[2],14,o[3])}${o[1]}${gly('close',12)}</button>`).join('')).join('')}
 function glFb(){return`<div class=gfb><div class=gfe id=gfe>${glTabs()}</div><div class=gfs>${glIn('glq','Buscar por nombre',GFQ,'glFil','maxlength=30')}<button type=button id=gfbt class="gfbt${glNf()?' on':''}" aria-label="Filtrar" title="Filtrar" onclick="glFmOpen()">${glBt()}</button><button type=button id=gfbx class="gfbt rd" aria-label="Quitar todos los filtros" title="Quitar todos los filtros"${glCh()?'':' disabled'} onclick="glRst()">${gly('filteroff',20)}</button></div><div class=gfr id=gfa>${glChips()}</div></div>`}
@@ -63,7 +65,7 @@ function glFclr(){GFT={};glFr()}
 /* Botón rojo de fuera de la modal: filtros, texto y pestaña de estado como al entrar */
 function glRst(){const q=$('#glq'),l=$('#gll');GFQ='';GFE='';if(q)q.value='';glFclr();if(l)l.scrollTop=0}
 /* Modal de filtros: solo las opciones que tiene alguna partida (o ya marcadas), cada una con cuántas habría en la pestaña actual */
-function glFmH(){const all=Object.values(GIDX.g),es=glEs(),n=all.filter(x=>glSt(x,es)&&glFl(x)).length;
+function glFmH(){const all=glV(),es=glEs(),n=all.filter(x=>glSt(x,es)&&glFl(x)).length;
 return`<b>${gly('filter',18)} Filtrar partidas</b>${GFL.map(f=>{const s=glOn(f.k),op=f.o().filter(o=>s.includes(o[0])||all.some(x=>f.v(x)===o[0]));return op.length?`<p class=st style="margin:12px 0 6px">${gly(f.g,14)} ${f.n}</p><div class=gfo>${op.map(o=>`<button type=button class="gfc${s.includes(o[0])?' on':''}" style="--sc:${o[3]}" aria-pressed=${s.includes(o[0])} onclick="glFt('${f.k}','${o[0]}')">${gly(o[2],14,o[3])}${o[1]} <span>${all.filter(x=>glSt(x,es)&&glFl(x,f.k)&&f.v(x)===o[0]).length}</span></button>`).join('')}</div>`:''}).join('')}<div style="display:flex;gap:8px;margin-top:14px"><button class=go style="flex:1;background:#26344f;color:var(--tx)" onclick="glFclr()">${gly('filteroff',18)}Quitar filtros</button><button class=go style="flex:1" onclick="closeM()">${gly('eye',18)}Ver ${n} ${n===1?'partida':'partidas'}</button></div>`}
 function glFmOpen(){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><div id=gfm>${glFmH()}</div></div>`}
 /* Tarjeta de la cuenta: con nombre público, este va grande y salen el título y el marco elegidos (cosmetics.js) y el lápiz para editar la cuenta (`frEdit`, friends.js); sin nombre, solo «Cuenta» (ni el correo ni el uid se muestran) (Salir está en la cabecera, `glMh`) */
@@ -72,8 +74,8 @@ function glView(){const h=glMh();
 if(GAME&&!err)return glCg();
 const ld=ACC&&ACD===key(),nm=ld?ACC.n:'';
 if(!nm&&!FRE){if(!ld)frInit();return`<div class=gmw>${h}${glAc('')}<div class=gml>${ld?`<div class=gwp>${gly('friends',44)}<b>Elige tu nombre público</b><p class=st>Es el nombre con el que te encontrarán tus amigos. No es tu correo, que no se muestra a nadie. Necesitas uno para entrar en el menú y podrás cambiarlo cuando quieras.</p><button class=go style="width:auto;padding:10px 18px" onclick="frAsk()">Elegir nombre</button></div>`:'<p class=st style="text-align:center">Cargando…</p>'}</div></div>`}
-const p=GSC==='p',rs=p?Object.entries(GIDX.g).sort((a,b)=>b[1].t-a[1].t)[0]:0;
-return`<div class=gmw>${h}${glAc(nm)}<div class=gsn>${GSS.map(s=>`<button type=button${s[0]==='l'?' id=gsl':''} class="${s[0]===GSC?'on':''}" onclick="glSec('${s[0]}')">${gly(s[2],20,s[3])}${s[1]}${(s[0]==='a'?frDotA():s[0]==='m'?msN():s[0]==='l'?achNew().length:0)?'<i class=fdt></i>':''}</button>`).join('')}</div><p class="st gtt" style="margin:0">${GST[GSC]}${GSC==='l'?achCt():''}</p>${p&&Object.keys(GIDX.g).length?glFb():''}<div class=gml${p?' id=gll':''}>${p?glList():GSC==='a'?frView():GSC==='m'?msView():achView()}</div>${glEr()}${p?`<div class=gmb>${rs?`<button class=go onclick="glGo('${rs[0]}')">${gly('enter',18)}Reanudar</button>`:''}<button class=go${rs?' style="background:#26344f;color:var(--tx)"':''} onclick="glNew()">${gly('plus',18)}Crear</button><button class=go style="background:#26344f;color:var(--tx)" onclick="scOpen()">${gly('map',18,'#e8a86a')}Escenarios</button></div>`:''}</div>`}
+const p=GSC==='p',rs=p?glG().sort((a,b)=>b[1].t-a[1].t)[0]:0;
+return`<div class=gmw>${h}${glAc(nm)}<div class=gsn>${GSS.map(s=>`<button type=button${s[0]==='l'?' id=gsl':''} class="${s[0]===GSC?'on':''}" onclick="glSec('${s[0]}')">${gly(s[2],20,s[3])}${s[1]}${(s[0]==='a'?frDotA():s[0]==='m'?msN():s[0]==='l'?achNew().length:0)?'<i class=fdt></i>':''}</button>`).join('')}</div><p class="st gtt" style="margin:0">${GST[GSC]}${GSC==='l'?achCt():''}</p>${p&&glG().length?glFb():''}<div class=gml${p?' id=gll':''}>${p?glList():GSC==='a'?frView():GSC==='m'?msView():achView()}</div>${glEr()}${p?`<div class=gmb>${rs?`<button class=go onclick="glGo('${rs[0]}')">${gly('enter',18)}Reanudar</button>`:''}<button class=go${rs?' style="background:#26344f;color:var(--tx)"':''} onclick="glNew()">${gly('plus',18)}Crear</button><button class=go style="background:#26344f;color:var(--tx)" onclick="scOpen()">${gly('map',18,'#e8a86a')}Escenarios</button><button class=go style="background:#26344f;color:var(--tx)" onclick="tuOpen()">${gly('guide',18,'#76d6f2')}Tutorial</button></div>`:''}</div>`}
 /* Entrar en la cuenta con el uid de Firebase Auth (tras iniciar sesión y verificar el correo; `main.js` llama a `auBoot`, que pasa `auto` = 1 al recargar): muestra el menú de la cuenta y, con `auto` (recarga de la página) y última partida, la abre directamente; al iniciar sesión te quedas en la cuenta (ahí está «Reanudar partida») */
 async function glEnter(c,auto,nm){c=(c||'').trim();if(!c||GLB)return;GLB=1;let go='';
 try{code=c;GAME='';GSC='p';GFQ='';GFE='';GFT={};GIDX=null;S=null;ET=null;dirty=false;err='';st='Cargando…';render();
@@ -102,7 +104,7 @@ async function glMake(sc){const e=scOk(sc)?sc:'';const n=($('#gnn').value||'').r
 if(GLB)return;GLB=1;
 try{if(!await glIdx()){toast('No se pudo conectar con Firebase');return}
 if(Object.values(GIDX.g).some(x=>x.n.toLowerCase()===n.toLowerCase())){toast('Ya tienes una partida con ese nombre');return}
-const pc=Math.max(ACC&&ACD===key()&&ACC.pc||0,Object.keys(GIDX.g).length)+1,id=glId();GIDX.g[id]={n,t:Date.now()};const sd=e?SCN[e].sd:GSD,ia=e?SCN[e].ia:GIA;if(sd)GIDX.g[id].s=sd;if(ia)GIDX.g[id].a=1;if(e)GIDX.g[id].e=e;GIDX.u=id;
+const pc=Math.max(ACC&&ACD===key()&&ACC.pc||0,glG().length)+1,id=glId();GIDX.g[id]={n,t:Date.now()};const sd=e?SCN[e].sd:GSD,ia=e?SCN[e].ia:GIA;if(sd)GIDX.g[id].s=sd;if(ia)GIDX.g[id].a=1;if(e)GIDX.g[id].e=e;GIDX.u=id;
 if(!await glSave()){delete GIDX.g[id];toast('No se pudo crear la partida');return}
 closeM();GAME=id;err='';achPc(pc);load(code)}finally{GLB=0}}
 /* Borrar partida: el botón abre la confirmación y glDel hace el borrado */
