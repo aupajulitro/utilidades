@@ -317,4 +317,4 @@ textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);ba
 .card button.csb.mk{border:2px solid var(--fm)}.card button.csb.on{box-shadow:0 0 0 2px var(--ok)}.card button.csb:disabled{opacity:.55}
 /* Menú de partidas con cuatro botones y partida de tutorial (secciones ocultas) */
 .gmb{flex-wrap:wrap}.gmb button{flex:1 1 40%}
-html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label="Encargo de un vasallo"],html.tu [aria-label="Archivo de artefactos"],html.tu [aria-label="Libro de crónicas"],html.tu [aria-label="Cultura"],html.tu [aria-label="Políticas y gobernadores"],html.tu #eri,html.tu [onclick^="arkOpen"]{display:none!important}
+html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label="Encargo de un vasallo"],html.tu [aria-label="Archivo de artefactos"],html.tu [aria-label="Libro de crónicas"],html.tu [aria-label="Cultura"],html.tu [aria-label="Políticas y gobernadores"],html.tu #eri,html.tu [onclick^="arkOpen"],html.tu [onclick^="rnOpen"],html.tu [onclick^="dbOpen"]{display:none!important}
