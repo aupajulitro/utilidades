@@ -322,6 +322,8 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `zx2` | Autosuficiencia (nueva) | `a self-sustaining mining rig with a closed cargo hatch` | 
 | `zx3` | Un solo mundo (nueva) | `a single planet with one large glowing colony dome` | 
 | `zx4` | Paso firme (nueva) | `a single bold forward arrow breaking through, with a locked padlock behind it` | 
+| `zx5` | A golpe de talonario (nueva) | `a fat coin pouch trading for a small glowing temple column` | 
+| `zx6` | Imperio S.A. (nueva) | `a corporate tower of stacked metal ingots and crystals crowned with a golden coin` | 
 | `zy1` | Cadete graduado (nueva) | `a cadet graduation cap with an amber tassel resting on a small ringed planet` | 
 
 ### Naves del Mapa
