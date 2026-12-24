@@ -34,7 +34,7 @@ if(x.col){S.cs.push({id:1,b:{m:0,c:0,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0
 function tuMap(k){const r=k!=='b',h=S.u[0],col=k==='d'?[{id:1,name:'Vexla-4',dist:2,rich:[7,6,5]}]:[];S.ark={};S.gx={t:0,e:0,a:0};S.fg=[];for(let d=3;d<=4;d++)for(let id=r?100:1,n=id+99;id<n;id++){const o={id,name:r?'Skarnor-R1':'Vexla-4',dist:d,rich:r?[6,5,4]:[7,6,5]};S.u=r?[h,...col]:[h,o];S.ru=r?[o]:[];MPC=FGG=FGV=null;const i=fgGeo().of[id];if(i&&dmAdj()[0].has(i)&&!ztD(id))return}}
 /* Pestañas visibles y motivo para no explorar otra zona (los usan tabVis y fgAdjWhy) */
 const tuTab=k=>(((TUT[S.tu]||{}).v)||['b','i']).includes(k),
-tuZn=id=>{const u=S&&(S.tu==='b'?S.u[1]:'cd'.includes(S.tu)?S.ru[0]:0);return u&&id>=1000&&id<2000&&id-1000!==fgGeo().of[u.id]&&!fgIs(id)?TUNO:''};
+tuZn=id=>{const u=S&&S.tu&&(S.tu==='b'?S.u[1]:'cd'.includes(S.tu)?S.ru[0]:0);return u&&id>=1000&&id<2000&&id-1000!==fgGeo().of[u.id]&&!fgIs(id)?TUNO:''};
 function tuBar(){const x=S.tu&&TUT[S.tu];if(!x||!x.o)return'';const mp=x.v&&tabAct('p',P(SP))?`<button class=go style="margin-top:8px" onclick="mpOpen()">Abrir el mapa</button>`:'';return`<div class=card><b>${gly(x.g,16,'#76d6f2')} Tutorial · ${x.n}</b>${x.o.map(([t,f,n])=>{const v=Math.min(n,S.fin?n:f());return`<div class=row><span class=st>${v>=n?'✓ ':''}${t}</span><span class=st style="flex:none;color:${v>=n?'#6fcf97':'var(--tx)'}">${v}/${n}</span></div>`}).join('')}${mp}</div>`}
 /* La llama tick: al cumplir los objetivos, finaliza la partida y anota la lección en la cuenta */
 function tuChk(){const x=S&&S.tu&&TUT[S.tu];if(!x||!x.o||S.fin||$('#md').style.display==='flex'||!x.o.every(([,f,n])=>f()>=n))return;
