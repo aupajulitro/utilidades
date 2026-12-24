@@ -36,9 +36,9 @@ c:c=>fxP('M-13 -5.5H-9V-1H-13ZM-13 1H-9V5.5H-13Z','#56627d')+fxP('M-9 -6.5H5C11 
 r:c=>fxP('M0 -2.5L-8 -11.5L-11.5 -11L-8 -3ZM0 2.5L-8 11.5L-11.5 11L-8 3Z')+fxP('M-3.5 -6.4L-8 -11.5L-11.5 -11L-9.6 -6.4ZM-3.5 6.4L-8 11.5L-11.5 11L-9.6 6.4Z',c)+fxL('M-11 -11.3H-2M-11 11.3H-2','#d5ddee',1.3)+fxP('M-13 -3.4H-9V-.6H-13ZM-13 .6H-9V3.4H-13Z','#56627d')+fxP('M-10 -4L-4 -5L2 -2.8L15 0L2 2.8L-4 5L-10 4L-8 0Z')+fxL('M-7 -2.5L5 -1M-7 2.5L5 1M-4 -4.6V4.6')+fxG(3,0,3.6,1.5),
 t:c=>fxP('M-13 -4H-10V-1H-13ZM-13 1H-10V4H-13Z','#56627d')+fxP('M-10 -2.5H7V2.5H-10Z')+fxP('M-9.5 -8.5H-4V-1.5H-9.5ZM-3 -8.5H2.5V-1.5H-3ZM-9.5 1.5H-4V8.5H-9.5ZM-3 1.5H2.5V8.5H-3Z',c)+fxL('M-7.7 -8.5V-1.5M-5.8 -8.5V-1.5M-1.2 -8.5V-1.5M.7 -8.5V-1.5M-7.7 1.5V8.5M-5.8 1.5V8.5M-1.2 1.5V8.5M.7 1.5V8.5','#0d1523')+fxP('M4 -5H9L14 -2.2V2.2L9 5H4Z')+fxG(10.5,0,1.7,2.4)};
 const FXK={x:'x',c:'c',nt:'c',av:'c',r:'r',sm:'r',t:'t',q:'t'};
-/* Con la tira `mapships`, la casilla se recorta con un <svg> anidado y un halo conserva el color de la misión */
+/* Con la tira `mapships`, la casilla se recorta con un <svg> anidado */
 function fxShip(k,c){const n=FXK[k]||'r';if(!stpOk('mapships',n))return`<g stroke="#0d1523" stroke-width=".8" stroke-linejoin="round"><defs>${FXD}</defs>${FXS[n](c)}</g>`;
-const l=STRIP_ITEMS.mapships;return`<ellipse rx="15" ry="11" fill="${c}" fill-opacity=".2"/><svg x="-16" y="-16" width="32" height="32" viewBox="${l.indexOf(n)*100} 0 100 100"><image href="img/strips/mapships.webp?v=${BUILD}" width="${l.length*100}" height="100" preserveAspectRatio="none"/></svg>`}
+const l=STRIP_ITEMS.mapships;return`<svg x="-16" y="-16" width="32" height="32" viewBox="${l.indexOf(n)*100} 0 100 100"><image href="img/strips/mapships.webp?v=${BUILD}" width="${l.length*100}" height="100" preserveAspectRatio="none"/></svg>`}
 /* Ruta de una misión: con nave, la línea se abre tras ella para que se vea el fuego */
 function fxRoute(e){const l=document.getElementById('l'+e.id);if(!l)return;const[ax,ay,bx,by]=l.dataset.r.split(' ').map(Number),dx=bx-ax,dy=by-ay,n=dx*dx+dy*dy;if(!n)return;
 const x=+e.dataset.x,y=+e.dataset.y,a=e.dataset.a*Math.PI/180,go=Math.cos(a)*dx+Math.sin(a)*dy>0,t=((x-ax)*dx+(y-ay)*dy)/n,u=MPGS/Math.sqrt(n),lo=t-(go?34:12)*u,hi=t+(go?12:34)*u,pt=f=>(ax+dx*f).toFixed(1)+' '+(ay+dy*f).toFixed(1);
