@@ -3,7 +3,7 @@
  * NO debe: mutar S, llamar a toast/render ni tocar storage.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 /* Cifra `k` del escenario de la partida (LVP.sc) o `d` si no tiene */
-const scV=(k,d)=>{const q=S&&scOk(S.sc)?LVP.sc[S.sc]:0;return q&&q[k]!=null?q[k]:d};
+const scV=(k,d)=>{const q=S&&scOk(S.sc)?LVP.sc[S.sc]:0;return q&&q[k]!=null?q[k]:k==='cbm'&&S&&S.cb===1?LVP.sc.price.cbm:d};
 const sdV=(k,d)=>{const x=SDK.includes(S&&S.sd)?LVP.sd[S.sd]:0;return x&&x[k]!=null?x[k]:d};
 const tuF=()=>S&&S.tu?LVP.tu.f:1;
 const tB=(k,L,p)=>Math.max(5,Math.round(BT[k]*Math.pow(1.5,L)/ef(p)*gvM(p,'b')*sdV('tm',1)*tuF()));

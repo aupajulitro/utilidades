@@ -7,13 +7,13 @@ function sync(){S.cs.forEach(p=>{if(!p.nj&&!p.oc&&S.tech.n>=1&&p.b.h>=1){for(con
 const HMR=9,HMS=8,uvOk=(u,o,h,ps)=>{const d=h?u.filter(x=>x.id>0&&x.id!==o).map(x=>Math.hypot(ps[x.id][0]-h[0],ps[x.id][1]-h[1])/MPR):u.filter(x=>x.id!==o).map(x=>x.dist);return d.filter(x=>x<=2).length>=1&&d.filter(x=>x<=4).length>=3&&Math.max(...u.filter(x=>x.id>0).map(x=>x.dist))>=14};
 /* Posición al azar del Hogar del jugador en una partida con rival (hasta 60 intentos): a ≤ `HMR` anillos del centro, a ≥ 1 anillo de cualquier planeta o puesto, con arranque viable (`uvOk`) y con al menos un planeta que pueda ser el Hogar de la IA (a ≤ `HMR` del centro, a ≥ `HMS` de este Hogar y viable); null si no sale */
 const hmPick=(u,ru,ps,r)=>{for(let t=0;t<60;t++){const a=r()*6.2832,d=Math.sqrt(r())*HMR*MPR,h=[Math.round(d*Math.cos(a)*100)/100,Math.round(d*Math.sin(a)*100)/100];if([...u,...ru].some(x=>x.id>0&&Math.hypot(ps[x.id][0]-h[0],ps[x.id][1]-h[1])<MPR))continue;if(uvOk(u,0,h,ps)&&u.some(x=>x.id>0&&x.dist<=HMR&&Math.hypot(ps[x.id][0]-h[0],ps[x.id][1]-h[1])>=HMS*MPR&&uvOk(u,x.id,ps[x.id],ps)))return{x:h[0],y:h[1]}}return null};
-function newGame(sd,ia){sd=SDK.includes(sd)?sd:'';const q=sd?LVP.sd[sd]:{},rc=q.rc||0,rm=q.rm||12,r=rng(Date.now()),sy=['Kor','Vex','Ael','Zan','Tir','Oru','Nex','Lum','Yra','Dax','Pel','Mor'];
+function newGame(sd,ia,cb){sd=SDK.includes(sd)?sd:'';const q=sd?LVP.sd[sd]:{},rc=q.rc||0,rm=q.rm||12,r=rng(Date.now()),sy=['Kor','Vex','Ael','Zan','Tir','Oru','Nex','Lum','Yra','Dax','Pel','Mor'];
 const u=[{id:0,name:'Hogar',dist:0,rich:[8,6,4].map(x=>Math.min(rm,x+rc))}],ru=ia===1?genRU(1):null;let hm=null;
 for(let t=0,nm;t<50;t++){u.length=1;nm=new Set();
 for(let i=1;i<=30;i++){let n;do n=sy[Math.floor(r()*12)]+sy[Math.floor(r()*12)].toLowerCase()+'-'+(1+Math.floor(r()*9));while(nm.has(n));nm.add(n);
 u.push({id:i,name:n,dist:Math.max(1,Math.ceil(Math.sqrt(r())*15)),rich:[0,1,2].map(()=>Math.max(2,Math.min(rm,Math.round(2+r()*10)+rc)))})}
 if(ru){hm=hmPick(u,ru,mpLay([...u,...ru]),r);if(hm)break}else if(uvOk(u,0))break}
-return{sd,ia:ia===1?1:0,t:Date.now(),t0:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
+return{sd,ia:ia===1?1:0,cb:cb===1?1:0,t:Date.now(),t0:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
 cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}],...(ia===1?{ru,...(hm?{hm}:{})}:{})}}
 
 function done(m){if(m.k==='b')return rcDone(m);S.cnt.mis=(S.cnt.mis||0)+1;if(m.mc)return mcDone(m);const u=U(m.to);if(m.to>=3000)return poDone(m);if(m.cq)return aiDone(m);if(m.sb||m.av||m.nt)return dmDone(m);
