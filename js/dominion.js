@@ -36,7 +36,13 @@ function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(co
 const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i!==dmC()&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i)&&!dmOth(i);
 /* v283: cultura. Saldo en `S.cu`; N = zonas dominadas sin la central; el saldo no pasa de `cuCap` (las devoluciones tampoco, y nunca se resta saldo por el tope). Se paga al enviar (`m.cu`) y vuelve si la misión falla o se cancela */
 const cuN=()=>[...dmZ().dom].filter(i=>i!==dmC()).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>LVP.cu[5]*cuCo();
-function cuAdd(x){const v=S.cu||0;S.cu=Math.max(v,Math.min(cuCap(),v+x))}
+/* Escenario «La cultura del capital» (`mat` de LVP.sc): no hay saldo de cultura; `v` puntos de cultura se pagan y se devuelven en materiales (`cuMat`) de la colonia `p` (por defecto la seleccionada) */
+const cuM=()=>scV('mat',0),cuMat=v=>({m:v*cuM()[0],c:v*cuM()[1],g:v*cuM()[2]}),
+cuPlus=(c,v)=>{const x=cuMat(v),o={...c};for(const k in x)o[k]=(o[k]||0)+x[k];return o},
+cuHas=(v,p)=>!v||(cuM()?afford(R(p||P(SP)),cuMat(v)):(S.cu||0)>=v),
+cuTake=(v,p)=>{if(!cuM()){S.cu-=v;return}const r=R(p||P(SP)),x=cuMat(v);for(const k in x)r[k]-=x[k]},
+cuCs=(c,p)=>Object.keys(c).filter(k=>c[k]>0).map(k=>dpLack(k,c[k],p)).join(' · ');
+function cuAdd(x,p){if(cuM()){const r=R(p||S.cs[0]),c=cuMat(x);for(const k in c)r[k]+=c[k];return}const v=S.cu||0;S.cu=Math.max(v,Math.min(cuCap(),v+x))}
 const cuPay=dt=>cuAdd(cuRate()*dt/3600);
 /* Modal de cultura (icono de la cabecera): solo lectura, se repinta cada segundo */
 let CUT=0;
@@ -45,42 +51,43 @@ return l('Saldo / máximo',fmt(Math.floor(v))+' / '+fmt(m))+l('Producción por h
 function cuOpen(){const m=$('#md');m.style.display='flex';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Cultura</b><div id=cub>${cuBody()}</div><button class=go style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;
 clearInterval(CUT);CUT=setInterval(()=>{const e=$('#cub');if(!e||m.style.display==='none'){clearInterval(CUT);return}e.innerHTML=cuBody()},1000)}
-function cuBack(m){if(!m.cu)return'';cuAdd(m.cu);delete m.cu;return' Recuperas la cultura (sin pasar del tope).'}
+function cuBack(m){if(!m.cu)return'';cuAdd(m.cu,mOr(m));delete m.cu;return cuM()?' Recuperas lo pagado en lugar de cultura.':' Recuperas la cultura (sin pasar del tope).'}
 /* v309: solo una misión de cultura a la vez. Cuenta una sumisión hasta que llega (`rs`) y un puesto de avanzada hasta que se resuelve; las canceladas (vueltas `k:'b'`) ya no llevan la marca */
 const cuFly=()=>S.mis.some(m=>m.av||m.sb&&!m.rs||m.cq&&m.cu);
-const cuWhy=()=>cuFly()?'Otra misión de cultura en camino':(S.cu||0)<cuCo()?`Cultura insuficiente (llevas ${fmt(Math.floor(S.cu||0))}/${fmt(cuCo())})`:'';
-function cuLn(){const c=cuCo(),v=S.cu||0,r=cuRate(),ok=v>=c;return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(c)} de cultura (tienes ${fmt(Math.floor(v))})${ok?'':r>0?' en '+fmtT(Math.ceil((c-v)/r*3600)):' · sin producción'}</span>`}
+const cuWhy=()=>cuFly()?'Otra misión de cultura en camino':cuM()?(cuHas(cuCo())?'':'Cultura insuficiente: faltan materiales'):(S.cu||0)<cuCo()?`Cultura insuficiente (llevas ${fmt(Math.floor(S.cu||0))}/${fmt(cuCo())})`:'';
+function cuLn(){if(cuM())return cuCs(cuMat(cuCo()),P(SP));const c=cuCo(),v=S.cu||0,r=cuRate(),ok=v>=c;return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(c)} de cultura (tienes ${fmt(Math.floor(v))})${ok?'':r>0?' en '+fmtT(Math.ceil((c-v)/r*3600)):' · sin producción'}</span>`}
 /* v302: chip del coste en cultura de una nave (ficha del Astillero e ⓘ): en rojo si no alcanza, con el tiempo que falta; lo repinta el intervalo de abajo (`data-cuch`) */
-function cuChT(v){const h=S.cu||0,r=cuRate(),ok=h>=v;return`${gly('culture',12,ok?undefined:'currentColor')} ${fmt(v)} Cultura${ok?'':v>cuCap()?' · supera el tope':r>0?' en '+fmtT(Math.ceil((v-h)/r*3600)):' · sin producción'}`}
-const cuCh=v=>`<i class="ch${(S.cu||0)<v?' lack':''}" data-cuch=${v}${(S.cu||0)<v?' style="color:#ff8a8a"':''}>${cuChT(v)}</i>`;
+function cuChT(v){if(cuM())return'Total: '+cuCs(cuPlus(sbC(SH.m.b,v/SH.m.cu),v),P(SP));
+const h=S.cu||0,r=cuRate(),ok=h>=v;return`${gly('culture',12,ok?undefined:'currentColor')} ${fmt(v)} Cultura${ok?'':v>cuCap()?' · supera el tope':r>0?' en '+fmtT(Math.ceil((v-h)/r*3600)):' · sin producción'}`}
+const cuNo=v=>!cuM()&&(S.cu||0)<v,cuCh=v=>`<i class="ch${cuNo(v)?' lack':''}" data-cuch=${v}${cuNo(v)?' style="color:#ff8a8a"':''}>${cuChT(v)}</i>`;
 /* Repinta cada segundo los costes de cultura a la vista (`.dmcu`) y las casillas del panel de zona del mapa (`zpUpd` de map.js) */
-setInterval(()=>{if(!S)return;document.querySelectorAll('[data-cuch]').forEach(e=>{const v=+e.dataset.cuch,no=(S.cu||0)<v,h=cuChT(v);e.classList.toggle('lack',no);e.style.color=no?'#ff8a8a':'';if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}});
+setInterval(()=>{if(!S)return;document.querySelectorAll('[data-cuch]').forEach(e=>{const v=+e.dataset.cuch,no=cuNo(v),h=cuChT(v);e.classList.toggle('lack',no);e.style.color=no?'#ff8a8a':'';if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}});
 document.querySelectorAll('.dmcu').forEach(e=>{const h=cuLn();if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}});
 zpUpd()},1000);
 /* Motivo por el que no se puede someter el puesto `id` desde la colonia seleccionada ('' si se puede) */
 function dmSbWhy(id){const u=U(id);if(!S.rk.includes(id))return'Explora el puesto primero';if(dmSm(id))return'Ya es un títere';if(dmOv(id))return'Ya es vasallo de otro jugador';if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(u,SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;const z=fgGeo().of[id];if(z!=null){const w=dmCan(z);if(w)return w}return rdN(selFl())<1?'Necesitas corsarios':cuWhy()}
 /* Acción real de someter (la llama sendRaid con la flota elegida en el modal de saqueo): misión `k:'r'` con `sb:1`, ida y vuelta como un saqueo */
 function dmGo(to,f){const n=rdN(f),w=dmSbWhy(to);if(w){toast(w);return}if(n<1||rdTy().some(t=>(f[t]||0)<0||(selFl()[t]||0)<(f[t]||0))||S.mis.some(m=>m.to===to))return;
-const fl={};rdTy().forEach(t=>{if(f[t]>0){fl[t]=f[t];selFl()[t]-=f[t]}});const cu=cuCo();S.cu-=cu;S.mis.push({k:'r',to,n,f:fl,end:Date.now()+2*travT(to,SP)*1000,o:SP,sb:1,cu});change()}
+const fl={};rdTy().forEach(t=>{if(f[t]>0){fl[t]=f[t];selFl()[t]-=f[t]}});const cu=cuCo();cuTake(cu);S.mis.push({k:'r',to,n,f:fl,end:Date.now()+2*travT(to,SP)*1000,o:SP,sb:1,cu});change()}
 /* Puesto de avanzada: coste de la zona `i` (metal, cristal, gas × anillos de distancia) y motivo por el que no se puede construir */
 const dmCo=i=>{const d=S.hm&&AIX?fgRg(i,mpXY(S.ai.h)||[0,0]):fgGeo().z[i].dist,b=LVP.dm[0];return{m:b[0]*d,c:b[1]*d,g:b[2]*d}};
 function dmAvWhy(i){const to=1000+i;if(!dmCand(i))return'No se puede construir aquí';if(S.mis.some(m=>m.to===to))return'Misión en curso hacia la zona';const w=dmCan(i);if(w)return w;if(S.mis.length>=1+S.tech.m)return'Sin misiones libres (Flotas coordinadas)';const n=need(U(to),SP);if(S.tech.p<n)return`Fuera de alcance: Propulsión ${n}`;return selFl().c<1?'Necesitas un colonizador':cuWhy()}
 /* Coste con `lack` en rojo recurso a recurso (CONVENTIONS); lo repinta cada segundo el intervalo DMT mientras el modal está abierto */
-function dmCs(i){const c=dmCo(i),p=P(SP),r=R(p);return[['m','metal'],['c','cristal'],['g','gas']].map(([k,n])=>{const v=c[k],ok=r[k]>=v,s=ok?0:avT(p,{[k]:v}),w=ok?'':s>0?' en '+fmtT(s):s===-1?' · mejora el almacén':' · sin producción';return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(v)} ${n}${w}</span>`}).join(' · ')}
+function dmCs(i){const c=cuM()?cuPlus(dmCo(i),cuCo()):dmCo(i),p=P(SP),r=R(p);return[['m','metal'],['c','cristal'],['g','gas']].map(([k,n])=>{const v=c[k],ok=r[k]>=v,s=ok?0:avT(p,{[k]:v}),w=ok?'':s>0?' en '+fmtT(s):s===-1?' · mejora el almacén':' · sin producción';return`<span${ok?'':' class=lack style="color:#ff8a8a"'}>${fmt(v)} ${n}${w}</span>`}).join(' · ')}
 /* v328: uno o varios colonizadores (suben el éxito, como colonizar y civilizar); el coste en recursos y cultura se paga una sola vez y los colonizadores se gastan todos al llegar. Modal sobre `qtyOpen`; estado de sesión `DAM` */
 let DAM=null;
 function dmAvPc(){const pc=Math.round(100*exPc('c',1000+DAM.i,DAM.n));return`Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b> · dificultad ${exDf(1000+DAM.i)}/5`}
 function dmAvUpd(){const e=$('#dap');if(DAM&&e)e.innerHTML=dmAvPc()}
 function dmAvOpen(i){const w=dmAvWhy(i);if(w){toast(w);return}const Z=fgGeo().z[i],to=1000+i;DAM={i,n:1};
 qtyOpen({t:'Construir puesto de avanzada',i:`Envías colonizadores a <b>${Z.name}</b> para levantar un puesto de avanzada: la zona pasa a estar dominada y podrás expandirte a las contiguas. Viaje ${fmtT(travT(to,SP))}. Cuantos más envíes, más probable es el éxito. Se gastan todos al llegar, salga bien o mal; el coste solo se gasta si sale bien (si falla, vuelve a ${U(SP).name}).`,
-pre:`<div class=st id=dap>${dmAvPc()}</div><div class=st>Coste (una sola vez): <span id=dmc>${dmCs(i)}</span><br>Cultura: <span class=dmcu>${cuLn()}</span> (vuelve si falla)</div>`,
+pre:`<div class=st id=dap>${dmAvPc()}</div><div class=st>Coste (una sola vez): <span id=dmc>${dmCs(i)}</span>${cuM()?'':`<br>Cultura: <span class=dmcu>${cuLn()}</span> (vuelve si falla)`}</div>`,
 rows:[{mn:1,mt:1,h:'Colonizadores',mx:()=>selFl().c,get:()=>DAM.n,set:v=>{DAM.n=Math.max(1,Math.min(selFl().c,Math.floor(+v||1)))},fm:n=>String(n)}],
 gt:'Construir',go:'dmAvSend()',u:dmAvUpd});
 clearInterval(DMT);DMT=setInterval(()=>{const e=$('#dmc');if(!e){clearInterval(DMT);DMT=0;return}e.innerHTML=dmCs(i)},1000)}
 function dmAvSend(){const d=DAM;if(!d)return;DAM=null;closeM();dmAvGo(d.i,d.n)}
 /* Acción real: paga el coste de R(colonia seleccionada), gasta el colonizador y lanza la misión `k:'c'` con `av:1` a la zona */
-function dmAvGo(i,n){const to=1000+i,w=dmAvWhy(i);if(w){toast(w);return}const p=P(SP),c=dmCo(i);n=Math.max(1,Math.min(selFl().c,Math.floor(+n||1)));if(!afford(R(p),c)){toast('Faltan recursos para el puesto de avanzada');dmAvOpen(i);return}
-const r=R(p),cu=cuCo();for(const k in c)r[k]-=c[k];S.cu-=cu;selFl().c-=n;S.mis.push({k:'c',to,n,pr:exPc('c',to,n),end:Date.now()+travT(to,SP)*1000,res:{...c},o:SP,av:1,cu});toast((n>1?n+' colonizadores':'Colonizador')+' en camino a '+fgGeo().z[i].name+' ('+fmtT(travT(to,SP))+')');change()}
+function dmAvGo(i,n){const to=1000+i,w=dmAvWhy(i);if(w){toast(w);return}const p=P(SP),c=dmCo(i);n=Math.max(1,Math.min(selFl().c,Math.floor(+n||1)));const cu=cuCo();if(!afford(R(p),cuM()?cuPlus(c,cu):c)){toast('Faltan recursos para el puesto de avanzada');dmAvOpen(i);return}
+const r=R(p);for(const k in c)r[k]-=c[k];cuTake(cu,p);selFl().c-=n;S.mis.push({k:'c',to,n,pr:exPc('c',to,n),end:Date.now()+travT(to,SP)*1000,res:{...c},o:SP,av:1,cu});toast((n>1?n+' colonizadores':'Colonizador')+' en camino a '+fgGeo().z[i].name+' ('+fmtT(travT(to,SP))+')');change()}
 /* v275: la sumisión se resuelve al llegar la flota al puesto (la llama `advance`); `m.rs` la marca resuelta y la vuelta solo trae las naves */
 function dmArr(m){const u=U(m.to),fl=mFl(m);let tx;m.rs=1;
 if(!S.ru.some(r=>r.id===m.to)||dmSm(m.to)||dmOv(m.to))tx=`${u.name}: ya no se puede someter; la flota vuelve.`+cuBack(m);
@@ -94,7 +101,7 @@ let DCM=null;
 function dmCivPc(){const pc=Math.round(100*exPc('c',DCM.id,DCM.n));return`Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b> · dificultad ${exDf(DCM.id)}/5`}
 function dmCivUpd(){const e=$('#dcp');if(DCM&&e)e.innerHTML=dmCivPc()}
 function dmCivOpen(id){const w=dmCivWhy(id);if(w){toast(w);return}const u=U(id);DCM={id,n:1};
-qtyOpen({t:'Civilizar a los nativos',i:`Envías misioneros a <b>${u.name}</b> para civilizar a sus nativos: el planeta pasa a ser un pueblo civilizado que, como un puesto títere, produce, te paga tributo y da cultura, con sus minas creciendo solas y la posibilidad de invertir en él. Más adelante podrás asimilarlo y convertirlo en colonia desde cero, perdiendo lo invertido. Viaje ${fmtT(travT(id,SP))}. Cuantos más envíes, más probable es el éxito. Se gastan todos al llegar, salga bien o mal.`,
+qtyOpen({t:'Civilizar a los nativos',i:`Envías misioneros a <b>${u.name}</b> para civilizar a sus nativos: el planeta pasa a ser un pueblo civilizado que, como un puesto títere, produce, te paga tributo${cuM()?'':' y da cultura'}, con sus minas creciendo solas y la posibilidad de invertir en él. Más adelante podrás asimilarlo y convertirlo en colonia desde cero, perdiendo lo invertido. Viaje ${fmtT(travT(id,SP))}. Cuantos más envíes, más probable es el éxito. Se gastan todos al llegar, salga bien o mal.`,
 pre:`<div class=st id=dcp>${dmCivPc()}</div>`,
 rows:[{mn:1,mt:1,h:'Misioneros',mx:()=>selFl().m,get:()=>DCM.n,set:v=>{DCM.n=Math.max(1,Math.min(selFl().m,Math.floor(+v||1)))},fm:n=>String(n)}],
 gt:'Civilizar',go:'dmCivSend()',u:dmCivUpd})}
@@ -137,9 +144,9 @@ $('#dmia').textContent=nm.map((k,i)=>RN[k]+' '+L[i]+(q[i]?' → '+(L[i]+q[i]):''
 $('#dmib').textContent=nm.map((k,i)=>q[i]?`${fmt(Math.round(a[i]*3600))} → ${fmt(Math.round(b[i]*3600))} ${RN[k].toLowerCase()}`:'').filter(Boolean).join(' · ')||'sin cambio';
 $('#dmic').innerHTML=Object.keys(c).filter(k=>c[k]>0).map(k=>dpLack(k,c[k],S.cs[0])).join(' · ')||'sin coste'}
 function dmIvOpen(id){const w=dmIvWhy(id);if(w){toast(w);return}const u=U(id),L=dmIvL(id),ks=[0,1,2].filter(i=>!S.tu&&u.rich[i]>L[i]),bs='uok'.split('').filter(x=>S.tu?x==='k':B[x].max>dmBl(id)[x]);DIM={id,q:[0,0,0],b:{u:0,o:0,k:0}};if(ks.length)DIM.q[ks[0]]=1;else DIM.b[bs[0]]=1;
-qtyOpen({t:`Invertir en ${u.name}`,i:`Pagas niveles de mina del títere: se suman a los que sube solo (uno cada ${fmtT(LVP.dm[1])}), hasta el máximo de su planeta, y aumentan su producción y el tributo que te da. También puedes levantar Universidad, Centro de ocio y Parque: dan cultura como en tus colonias, y Ocio y Parque mejoran la relación del títere (si es mala, el control de su zona baja). Se paga desde ${S.cs[0].nj?'la red':'el Hogar'}. El pago es definitivo.`,
+qtyOpen({t:`Invertir en ${u.name}`,i:`Pagas niveles de mina del títere: se suman a los que sube solo (uno cada ${fmtT(LVP.dm[1])}), hasta el máximo de su planeta, y aumentan su producción y el tributo que te da. También puedes levantar Universidad, Centro de ocio y Parque: ${cuM()?'':'dan cultura como en tus colonias, y '}Ocio y Parque mejoran la relación del títere (si es mala, el control de su zona baja). Se paga desde ${S.cs[0].nj?'la red':'el Hogar'}. El pago es definitivo.`,
 rows:ks.map(i=>({mn:0,mt:1,h:B['mcg'[i]].n,mx:()=>dmIvMx(i),get:()=>DIM.q[i],set:v=>{DIM.q[i]=Math.max(0,Math.min(dmIvMx(i),Math.floor(+v||0)))},fm:n=>String(n)})).concat(bs.map(x=>({mn:0,mt:1,h:B[x].n,mx:()=>dmIvMb(x),get:()=>DIM.b[x],set:v=>{DIM.b[x]=Math.max(0,Math.min(dmIvMb(x),Math.floor(+v||0)))},fm:n=>String(n)}))),
-post:`<div class=st style="margin-top:8px">Niveles de mina: <b id=dmia></b></div><div class=st>Tributo por hora: <b id=dmib></b></div><div class=st>Edificios: <b id=dmid></b></div><div class=st>Relación: <b id=dmif></b></div><div class=st>Cultura por hora de este títere: <b id=dmie></b></div><div class=st style="margin-top:8px">Coste: <span id=dmic></span></div>`,gt:'Invertir',go:'dmIvSend()',u:dmIvUpd});
+post:`<div class=st style="margin-top:8px">Niveles de mina: <b id=dmia></b></div><div class=st>Tributo por hora: <b id=dmib></b></div><div class=st>Edificios: <b id=dmid></b></div><div class=st>Relación: <b id=dmif></b></div><div class=st style="display:${cuM()?'none':'block'}">Cultura por hora de este títere: <b id=dmie></b></div><div class=st style="margin-top:8px">Coste: <span id=dmic></span></div>`,gt:'Invertir',go:'dmIvSend()',u:dmIvUpd});
 clearInterval(DIT);DIT=setInterval(dmIvUpd,1000)}
 function dmIvSend(){if(!DIM)return;const id=DIM.id,q=DIM.q.map((x,i)=>Math.min(x,dmIvMx(i))),b={u:Math.min(DIM.b.u,dmIvMb('u')),o:Math.min(DIM.b.o,dmIvMb('o')),k:Math.min(DIM.b.k,dmIvMb('k'))};if(!q.some(x=>x)&&!'uok'.split('').some(x=>b[x])){toast('Elige al menos un nivel');return}if(!afford(R(S.cs[0]),dmIvCo(id,q,b))){toast('Te faltan recursos para esta inversión');return}DIM=null;closeM();dmIvGo(id,q,b)}
 function dmIvGo(id,q,b){if(dmIvWhy(id))return;const u=U(id),s=S.sm['p'+id],L=dmIvL(id),B0=dmBl(id),r=R(S.cs[0]);q=q.map((x,i)=>Math.max(0,Math.min(Math.floor(+x||0),u.rich[i]-L[i])));b=Object.fromEntries('uok'.split('').map(x=>[x,Math.max(0,Math.min(Math.floor(+(b||{})[x]||0),B[x].max-B0[x]))]));const c=dmIvCo(id,q,b),km=q.reduce((a,x)=>a+x,0),kb=b.u+b.o+b.k,k=km+kb;if(k<1||!afford(r,c))return;

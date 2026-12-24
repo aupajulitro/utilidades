@@ -3,7 +3,7 @@
  * NO debe: mutar S, tocar colas por su cuenta, guardado ni fórmulas. Sin estado propio.
  */
 /* v306: atributos de una casilla o botón «verde» que depende de los materiales: coste en `data-rc` (y cultura en `data-rcu`), estilo verde en `data-rg` y gris en `data-rn`; sale verde solo si se paga con `R(p)` (y hay cultura) y `tick` (render.js) lo cambia cada segundo sin repintar la vista */
-function rcSt(p,c,g,n,cu){const ok=afford(R(p),c)&&(!cu||(S.cu||0)>=cu);return` data-rc='${JSON.stringify(c)}'${cu?` data-rcu=${cu}`:''} data-rg='${g}' data-rn='${n}' style="${ok?g:n}"`}
+function rcSt(p,c,g,n,cu){if(cu&&cuM()){c=cuPlus(c,cu);cu=0}const ok=afford(R(p),c)&&(!cu||(S.cu||0)>=cu);return` data-rc='${JSON.stringify(c)}'${cu?` data-rcu=${cu}`:''} data-rg='${g}' data-rn='${n}' style="${ok?g:n}"`}
 /* Por qué no se puede subir el siguiente nivel de k ('' si se puede): mismas condiciones que `build`, menos los recursos */
 function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';if(p.oc)return'Colonia ocupada';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
 /* v312: ¿se cumple todo (nivel, requisitos) y solo falta hueco en la cola? (las casillas lo pintan en verde con borde discontinuo; mismas condiciones y orden que `lvWhy`) */

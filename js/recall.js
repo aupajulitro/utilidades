@@ -22,5 +22,5 @@ else if(m.w==='t'||m.w==='q'){const f=mOr(m).fl;for(const x in m.f||{})f[x]=(f[x
 else if(m.w==='x'){mOr(m).fl.e+=m.n||1;t=m.n>1?`Los ${m.n} exploradores han vuelto de ${nm}`:`El explorador ha vuelto de ${nm}`}
 else{mOr(m).fl[m.nt?'m':'c']+=m.n||1;t=m.nt?(m.n>1?`Los ${m.n} misioneros han vuelto de ${nm}`:`El misionero ha vuelto de ${nm}`):m.n>1?`Los ${m.n} colonizadores han vuelto de ${nm}`:`El colonizador ha vuelto de ${nm}`;if(m.res){const o=P(m.o)||S.cs[0];for(const k in m.res)R(o)[k]+=m.res[k];t+=`; los recursos vuelven a ${U(o.id).name}`}}
 
-if(m.cu){cuAdd(m.cu);t+='; recuperas la cultura (sin pasar del tope)'}
+if(m.cu){cuAdd(m.cu,mOr(m));t+=cuM()?'; recuperas lo pagado en lugar de cultura':'; recuperas la cultura (sin pasar del tope)'}
 toast(t,null,'f')}

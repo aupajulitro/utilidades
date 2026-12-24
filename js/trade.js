@@ -26,14 +26,28 @@ return`<div class=card><div class=row><b>Contrabando en ${U(p.id).name}</b><span
 <div style="margin-top:12px;font-size:20px;font-weight:700">1 ${RN[TF]} → ${String(Math.round(tq()*100)/100).replace('.',',')} ${RN[TT]}</div>
 ${tRow('tcd','d',`<b>Das</b> <span class="${TF}">${RN[TF]}</span>`,TA,m.g,'<button class=tab type=button onclick="tmax()">Todo</button>')}
 ${tRow('tcr','r',`<b>Recibes</b> <span class="${TT}">${RN[TT]}</span>`,tR(TA),m.t)}
-<div id=tcw style="margin-top:10px">${tWarn(m)}</div><button id=tcb class=go style="margin-top:10px;opacity:${TA<1||tR(TA)<1?.5:1}" onclick="trade()">Cambiar</button></div>`}
+<div id=tcw style="margin-top:10px">${tWarn(m)}</div><button id=tcb class=go style="margin-top:10px;opacity:${TA<1||tR(TA)<1?.5:1}" onclick="trade()">Cambiar</button></div>${scV('cbm',0)?tcuCard():''}`}
 /* ⓘ del Contrabando: imagen (img/market/blackmarket.webp), ambientación y datos con las cifras de LVP/W (nada escrito a mano) */
 function bmInfo(){const c=Math.round(comm()*100),f=x=>String(x).replace('.',','),im=BMI?`<img src="img/market/blackmarket.webp" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:gly('cargo',48,'#e8a86a');
 infoOpen(`<div style="width:96px;height:96px;display:flex;align-items:center;justify-content:center">${im}</div>`,'Contrabando',`Los bajos fondos de ${U(SP).name}`,
 'Donde acaban los muelles y los focos dejan de apuntar, hay almacenes sin nombre y puertas que se abren con una palabra. Allí los contrabandistas no preguntan de dónde viene la carga ni a dónde va: pesan, regatean y cierran el trato antes de que se enfríe el café. Nadie firma nada, nadie recuerda nada, y a la mañana siguiente la mercancía ya ha cambiado de manos.','',
 infoBx('Cómo funciona',['Es instantáneo y no necesita Cargueros: se hace en los bajos fondos del planeta.','Eliges qué das y qué recibes, y mueves cualquiera de las dos cantidades: la otra se recalcula sola.','No puedes recibir más de lo que cabe en el almacén.'])
 +infoBx('Tasas',[`Valor relativo de cada recurso: ${RS.map(k=>`${f(W[k])} ${RN[k]}`).join(', ')}.`,`Comisión de los mercaderes: ${c}%.`,`Cada nivel de Tácticas comerciales la baja ${f(+(LVP.cm[1]*100).toFixed(2))} puntos.`,'Con un Carguero y alguien con quien comerciar, Intercambios suele pagar más.']))}
-function trade(){const p=P(SP),g=rate();if(TA<1){toast('Indica una cantidad');return}
+/* Escenario «Todo tiene un precio» (`cbm` de LVP.sc = [precio de compra, precio de venta] de 1 de cultura en valor de metal, pasado a cada recurso con W). TCB 1 comprar / 0 vender, TCK recurso, TCQ cultura. No cuenta como intercambio (S.cnt). Se cambia con trade(1), así readonly.js la cubre */
+let TCB=1,TCK='m',TCQ=1;
+const tcuR=()=>scV('cbm',0)[TCB?0:1]/W[TCK],tcuV=q=>TCB?Math.ceil(q*tcuR()-1e-9):Math.floor(q*tcuR()+1e-9),
+tcuMx=()=>{const p=P(SP),r=tcuR(),h=S.cu||0;return Math.max(0,Math.floor(TCB?Math.min(Math.floor(R(p)[TCK])/r,cuCap()-h):Math.min(h,(capN(p,TCK)-R(p)[TCK])/r)))},
+tcuTx=()=>`${TCB?'Pagas':'Recibes'} <b><span class="${TCK}">${fmt(tcuV(TCQ))} ${RN[TCK]}</span></b>`;
+function tcuSet(b,k){TCB=b;TCK=k;TCQ=1;const y=$('#app').scrollTop;render();$('#app').scrollTop=y}
+function tcuSl(v){TCQ=Math.max(0,Math.min(tcuMx(),Math.floor(+v||0)));const n=$('#tcun'),s=$('#tcus'),t=$('#tcut');if(n)n.textContent=fmt(TCQ);if(s){s.max=tcuMx();s.value=TCQ}if(t)t.innerHTML=tcuTx()}
+function tcuCard(){const mx=tcuMx();TCQ=Math.min(TCQ,mx);const b=(on,f,t)=>`<button class="tab ${on?'on':''}" onclick="${f}">${t}</button>`;
+return`<div class=card><b>Cultura en el mercado negro</b><div class=st style="margin-top:4px">Tienes ${fmt(Math.floor(S.cu||0))} de ${fmt(Math.floor(cuCap()))}</div><div class=tabs>${b(TCB,`tcuSet(1,'${TCK}')`,'Comprar')}${b(!TCB,`tcuSet(0,'${TCK}')`,'Vender')}</div><div class=st>${TCB?'Pagar con':'Cobrar en'}</div><div class=tabs>${RS.map(k=>b(k===TCK,`tcuSet(${TCB},'${k}')`,`<span class="${k}">${RN[k]}</span>`)).join('')}</div>
+<div style="margin-top:12px;font-size:20px;font-weight:700">1 cultura = ${String(Math.round(tcuR()*10)/10).replace('.',',')} ${RN[TCK]}</div>
+<div class=row style="margin-top:10px"><span><b>Cultura</b></span><b id=tcun style="font-size:22px">${fmt(TCQ)}</b></div><div style="display:flex;gap:8px;align-items:center"><button class=tab type=button onclick="tcuSl(TCQ-1)">−</button><input id=tcus type=range min=0 max=${mx} step=1 value=${TCQ} style="flex:1" oninput="tcuSl(this.value)"><button class=tab type=button onclick="tcuSl(TCQ+1)">+</button></div>
+<div class=st id=tcut style="margin-top:8px">${tcuTx()}</div><button class=go style="margin-top:10px" onclick="trade(1)">${TCB?'Comprar':'Vender'}</button></div>`}
+function tcuGo(){const p=P(SP),q=Math.min(TCQ,tcuMx()),v=tcuV(q);if(q<1){toast(TCB?((S.cu||0)+1>cuCap()?'La cultura está al máximo':`No tienes suficiente ${RN[TCK]}`):(S.cu||0)<1?'No tienes cultura que vender':`El almacén de ${RN[TCK]} no tiene sitio`);return}
+R(p)[TCK]+=TCB?-v:v;S.cu=(S.cu||0)+(TCB?q:-q);toast(`${TCB?'Compras':'Vendes'} ${fmt(q)} de cultura por ${fmt(v)} de ${RN[TCK]}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
+function trade(cu){if(cu){tcuGo();return}const p=P(SP),g=rate();if(TA<1){toast('Indica una cantidad');return}
 if(R(p)[TF]<TA){toast(`No tienes suficiente ${RN[TF]} (tienes ${fmt(Math.floor(R(p)[TF]))})`);return}
 if(g<1){toast(`Con esa cantidad no recibes ni 1 de ${RN[TT]}`);return}
 if(TA>tMx().g){toast(`El almacén de ${RN[TT]} no tiene sitio para tanto`);return}

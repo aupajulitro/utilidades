@@ -6,7 +6,7 @@ if(f.p!=null)a(f.p>1,`producción ${f.p>1?'+':'−'}${g(f.p)}%`);
 if(f.t!=null)a(f.t<1,f.t<1?`investigación −${g(f.t)}% de tiempo`:`investigación ${g(f.t)}% más lenta`);
 if(f.s!=null)a(f.s<1,f.s<1?`naves −${g(f.s)}% de tiempo`:`naves ${g(f.s)}% más lentas`);
 if(f.d!=null)a(f.d>1,`defensa ${f.d>1?'+':'−'}${g(f.d)}%`);
-if(f.u!=null)a(f.u>1,`cultura de la colonia ${f.u>1?'+':'−'}${g(f.u)}%`);
+if(f.u!=null&&!scV('mat',0))a(f.u>1,`cultura de la colonia ${f.u>1?'+':'−'}${g(f.u)}%`);
 if(f.r!=null)a(f.r<0,`rebelión ${f.r>0?'+':'−'}${Math.abs(f.r)}`);
 return{b,m}},
 plLn=k=>{const t=plTx(k);return`<b>Bonus:</b> ${t.b.join(', ')||'ninguno'}. <b>Malus:</b> ${t.m.join(', ')||'ninguno'}.`},
