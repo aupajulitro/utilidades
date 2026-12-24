@@ -15,3 +15,4 @@
 - Naves del mapa, pendiente: imágenes `img-src/mapships/{x,c,r,t}.webp` (256×256, vistas desde arriba, morro a la derecha, fondo transparente) y tira `img/strips/mapships.webp`; mientras, sale el dibujo SVG — mapfx, strips — riesgo: bajo (imágenes).
 - Escenarios, pendiente: ilustración `img-src/achievements/zx1.webp`, `zx2.webp` y `zx3.webp` y regenerar `achievements3` — data, achievements — riesgo: bajo (imágenes).
 - Escenarios, para el final: botones de modo dios (por decidir) — godmode — riesgo: bajo.
+- Tutorial, pendiente: ilustración `img-src/achievements/zy1.webp` y regenerar las tiras `achievements`; aprobar descripción, objetivos y frases de las lecciones — tutorial, achievements — riesgo: bajo (imagen y textos).
