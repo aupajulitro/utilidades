@@ -247,9 +247,9 @@ Escenarios del menú de la cuenta. Sin estado.
 
 ## tutorial.js
 - `TUT` lecciones `{n,g,d,m,max,t,o}` (sin `o` = no disponible) · `tuOk(k)` · `tuG(k)` entrada del índice · `tuDone(k)`
-- `tuOpen()` lista · `tuPick(k)` detalle · `tuStart(k)` crea o sustituye la partida · `tuSet(k)` · S.tu,S.cs,V · la llama `load`
-- `tuBar()` objetivos (lo pinta `render`) · `tuChk()` · S.fin · la llama `tick` · `tuBack()` · `tuNoB(p,k)` edificio en su tope, `tuNoT(k)` tecnología no permitida (envuelven `lvWhy`, `rsWhy`, `build`, `research`, `demolish` y `rnSave`)
-- En games.js, `glG()` / `glV()` = partidas sin las de tutorial · en rules.js, `tuF()` factor de tiempo de obras e investigaciones
+- `tuOpen()` lista · `tuPick(k)` detalle · `tuStart(k)` crea o sustituye la partida · `tuSet(k)` · S.tu,S.cs,S.fleet,V · la llama `load` · `tuMap()` · S.u,S.ru,S.fg,S.ark,S.gx · mapa de la lección 2 (un planeta en zona contigua, sin nebulosa ni puestos) · `tuTab(k)` pestañas de la lección · `tuZn(id)` motivo para no explorar otra zona
+- `tuBar()` objetivos (lo pinta `render`) · `tuChk()` · S.fin · la llama `tick` · `tuBack()` · `tuNoB(p,k)` edificio en su tope, `tuNoT(k)` tecnología no permitida, `tuNoS(p,t)` nave en su tope (envuelven `lvWhy`, `rsWhy`, `sqWhy`, `build`, `research` y `ship`) · bloquea además `demolish`, `rnSave`, `dsOpen`, `abOpen`, `abandon`, `dmAvOpen`, `dmAvGo` y `xfOpen`
+- En games.js, `glG()` / `glV()` = partidas sin las de tutorial · en rules.js, `tuF()` factor de tiempo de obras, investigaciones, naves y viajes; en el tutorial `exPc` da 1 y `exEvP` 0
 
 ## account.js
 Entidad «cuenta» (ver STATE.md, nodos `colonias/<key>/cu`, `cuentas` y `nombres`). Estado solo en variables de módulo: `ACC` `{id,n,t,am,sr,se,ns,ch,vg,pg,pc,vis}` (`vis` logros vistos `{clave:1,_:1}`; id vacío = aún sin identidad; `vg` victorias `{idPartida:{t,s?,a?}}` y `pg` fotos de partida `{idPartida:{t,sa?,tr?,sn?,ex?,an?,ru?,re?,ab?,ci?,su?,ar?,gx?,af?,cr?}}`, públicas; `am` amigos `{id:ms}`, `sr` solicitudes recibidas `{id:{x,t,v?}}` (`v` = 1 si ya la abriste), `se` enviadas `{id:ms}`, `ns` amigos nuevos sin ver `{id:ms}`, `ch` chats `{id:{t,l?}}`: ms del último mensaje y 1 si hay sin leer), `ACD` (clave de la cuenta que la cargó), `ACB` (escritura en curso) y `ACPG` (WeakMap con el `pg` de cada perfil ligado a su objeto `vg`, para que `achCalc(vg)` y `achOf(vg)` lo vean sin cambiar a friends.js ni messages.js); nada en `S` ni localStorage.

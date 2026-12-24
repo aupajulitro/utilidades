@@ -18,15 +18,16 @@
 
 **Fases:**
 1. HECHA (v552, probada por el usuario) · Base y lección 1 «Primeros pasos»: mina de metal 3, mina de cristal 2, Laboratorio 1 y 1 tecnología; resto de secciones ocultas; objetivos a la vista dentro de la partida. Archivos: tutorial.js (nuevo), achievements.js, data.js, engine.js, games.js, index.html, readonly.js, render.js, rules.js, scenarios.js, storage.js, style.css, ui-core.js y CHANGELOG-ARCHIVO.md (pedirlo); fog.js solo si hace falta. No se toca: IA, combate, mapa, `database.rules.json`. Probar: partida real sin cambios; empezar, recargar, continuar, completar y repetir; que no dé otros logros; botones en móvil estrecho; smoke test.
-2. PENDIENTE · Lección 2 «Expansión»: explorar una zona y un planeta, y colonizar. Mapa reducido. Archivos previsibles: tutorial.js, engine.js, fog.js, map.js.
+2. HECHA (v553, pendiente de probar) · Lección 2 «Expansión»: Astillero 2, Programa de expansión, Propulsión 1, Colonización 1, explorar una zona y un planeta, y colonizarlo. Sin puestos rivales, un planeta en una zona contigua; las demás no se exploran. [regla] en el tutorial, naves y viajes 100 % → 5 % del tiempo, y explorar y colonizar siempre salen bien.
 3. PENDIENTE · Lección 3 «Combate»: naves, defensas y saquear un puesto. Archivos previsibles: tutorial.js, engine.js, raids.js.
 4. PENDIENTE · Lección 4 «Imperio»: red, comercio y vasallos; logro «Cadete graduado» (achievements.js, y su imagen en la tira de logros). Archivos previsibles: tutorial.js, achievements.js, barter.js, dominion.js. Al cerrar: preguntar por la guía y borrar este bloque.
 
-**Aprendido (fase 1):** `tabVis` deja solo Colonia y Laboratorio y `html.tu` (style.css) oculta iconos de cabecera y el Arca: las lecciones 2-4 tienen que abrirlos según la lección. `engine.js` salta sucesos con `S.tu`. `levels.js` no se subió: comprobar que las casillas no permitidas salen grises.
+**Aprendido (fase 1):** `tabVis` deja solo Colonia y Laboratorio y `html.tu` (style.css) oculta iconos de cabecera y el Arca: la lección abre sus pestañas con `v` y el mapa con el botón de la ficha de objetivos (los iconos de cabecera siguen ocultos). `engine.js` salta sucesos con `S.tu`. `levels.js` no se subió: comprobar que las casillas no permitidas salen grises.
 
-**Abierto:** objetivos exactos de las lecciones 2-4 (se fijan al abrir cada fase).
+**Abierto:** objetivos exactos de las lecciones 3 y 4 (se fijan al abrir cada fase).
 
 
+- 2026-12-24 · v553 · [visible] [regla] Tutorial (fase 2 del plan): lección «Expansión»; en el tutorial, naves y viajes 100 % → 5 % del tiempo, y explorar y colonizar siempre salen bien y sin hallazgos. Toca data.js, engine.js, fog.js, index.html (BUILD 552→553), render.js, rules.js, storage.js, tutorial.js, ui-core.js y CHANGELOG, INDEX, STATE, ARCHITECTURE. Probar: completar la lección desde cero en el móvil, recargar a medias, repetir, lección 1 y una partida normal.
 - 2026-12-24 · v552 · [visible] Tutorial: la ventana de «Lección completada» ya no tiene el botón «Ver la colonia». Toca tutorial.js, index.html (BUILD 551→552) y CHANGELOG. Probar: completar la lección.
 - 2026-12-24 · v551 · [visible] Tutorial: se puede investigar Logística, que exige el Almacén, y es un objetivo más (la lección no se podía completar). Toca tutorial.js, index.html (BUILD 550→551) y CHANGELOG. Probar: completar la lección desde cero.
 - 2026-12-24 · v550 · [visible] Tutorial: la lección solo deja subir los edificios hasta lo que piden sus objetivos e investigar Gestión económica; sin desmantelar ni renombrar. Toca tutorial.js, style.css, index.html (BUILD 549→550) y CHANGELOG, INDEX, ARCHITECTURE. Probar: topes, árbol y Laboratorio, completar la lección y una partida normal.
