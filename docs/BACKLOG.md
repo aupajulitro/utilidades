@@ -13,6 +13,6 @@
 - Logros de amigos y nivel de cuenta: guardar el máximo de amigos que has tenido (clave nueva en `cuentas/<id>`) para que eliminar amigos no quite los logros de amigos ni baje el nivel; hoy se calculan de los amigos actuales — achievements, account, friends — riesgo: regla (clave nueva, hay que pegar `database.rules.json`).
 - Maravillas, pendiente: imágenes `img-src/wonders/{f,q,x,y}.webp` (tira `img/strips/wonders.webp`) y aprobar nombres, textos, coste y tiempo; también los nombres de sus logros — wonders, data, achievements — riesgo: bajo (imágenes y textos; coste y tiempo son regla).
 - Naves del mapa, pendiente: imágenes `img-src/mapships/{x,c,r,t}.webp` (256×256, vistas desde arriba, morro a la derecha, fondo transparente) y tira `img/strips/mapships.webp`; mientras, sale el dibujo SVG — mapfx, strips — riesgo: bajo (imágenes).
-- Escenarios, pendiente: ilustración `img-src/achievements/zx1.webp`, `zx2.webp` y `zx3.webp` y regenerar `achievements3` — data, achievements — riesgo: bajo (imágenes).
+- Escenarios, pendiente: ilustración `img-src/achievements/zx1.webp`, `zx2.webp`, `zx3.webp` y `zx4.webp` y regenerar las tiras desde `achievements3` — data, achievements — riesgo: bajo (imágenes).
 - Escenarios, para el final: botones de modo dios (por decidir) — godmode — riesgo: bajo.
 - Tutorial, pendiente: ilustración `img-src/achievements/zy1.webp` y regenerar las tiras `achievements` — tutorial, achievements — riesgo: bajo (imagen y textos).
