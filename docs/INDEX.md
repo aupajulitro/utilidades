@@ -616,7 +616,7 @@ Imágenes en tiras (ver ARCHITECTURE). Solo de sesión; nada se guarda.
 ## mapfx.js
 Adornos animados del mapa. Sin estado; solo devuelve SVG.
 - `fxZones(g,rv)` rocas (`ast`), nubes de gas (`gas`) o nebulosa con destellos (`neb`) en cada zona desvelada con rasgo, con posiciones fijas por zona y cada pieza entera dentro del polígono, sin recorte (`FXZ`, `fxPts`, `fxIn`, `fxEd`, `fxTo`, `fxBlob`); '' con la pastilla «Rasgos» apagada · → ztR,rng
-- `fxMoon(id,front)` mitad trasera o delantera de la luna en órbita de una colonia · `fxTrail(c)` estela del motor en el color de la misión · `fxShip(k,c)` nave vista desde arriba según la clave de pastilla (`FXK`: x exploradora, c colonial, r de combate, t de carga): casilla de la tira `mapships` con halo del color de la misión o, si falta, dibujo SVG (`FXS`, `FXD`, `fxP`, `fxL`, `fxG`) · → stpOk · `fxLine(id,a,b,c,op,dash)` línea de ruta (id `l` + el de la nave) · `fxRoute(e)` la abre tras la nave; la llama `mpSh`
+- `fxMoon(id,front)` mitad trasera o delantera de la luna en órbita de una colonia · `fxTrail(c)` estela del motor en el color de la misión · `fxShip(k,c)` nave vista desde arriba según la clave de pastilla (`FXK`: x exploradora, c colonial, r de combate, t de carga): casilla de la tira `mapships` sin halo o, si falta, dibujo SVG (`FXS`, `FXD`, `fxP`, `fxL`, `fxG`) · → stpOk · `fxLine(id,a,b,c,op,dash)` línea de ruta (id `l` + el de la nave) · `fxRoute(e)` la abre tras la nave; la llama `mpSh`
 - `fxHold(e,on)` pausa las animaciones del SVG del mapa durante un gesto · `fxStill()` ¿reducir movimiento? · `fxAt(d,o)`, `fxAn(d,o)` retardo según el reloj, para que un repintado no las reinicie
 
 ## map.js
