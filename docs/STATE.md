@@ -120,6 +120,8 @@ Criterio: lo que un jugador gana, gasta o ve es suyo; solo el universo es común
 - **Del mundo (compartidos)**: `u`, `ru`, `t`, `sd` (semilla), `ia`, `iv` (incursión alienígena) y `fin`. Un nativo o puesto civilizado o sometido por un jugador no lo es por el otro (`S.sm` por jugador).
 - **Hogar**: el de cada jugador (`S.cs[0]`, id 0, el humano; `S.ai.h`, la IA) solo se puede conquistar si es lo único que le queda (colonias propias, sin `oc`); se aplica a los dos: si la IA gana el ataque a tu último Hogar no pasa a ella, se acaba la partida.
 
+Desde v561: `cb` = 0/1 partida con mercado de cultura; la fija `newGame(sd,ia,cb)` desde la marca `cb` del índice de la cuenta (`i.json`, solo si vale 1) y no cambia después; `0` por defecto en `prep`, que descarta cualquier otro valor; la lee `scV('cbm')`. Una partida con él ya ganada pone en su foto `pg` el marcador `cbm` = 1.
+
 ## Reglas de compatibilidad (obligatorias)
 1. Nunca renombrar ni borrar campos de `S` o de `p`.
 2. Campo nuevo ⇒ valor por defecto en `prep()` (global) o `norm()` (por colonia) en `storage.js`.
