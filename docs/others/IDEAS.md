@@ -6,25 +6,26 @@ Apple (cnhprjhmvt@privaterelay.appleid.com): 16:20
 Julitro: limite agotado hasta 25 a las 6:00
 
 
-Julio: 13:00 termine aquí tutoriales y no escribió la conclusión explicando
+Julio: 18:00
 
 
-OrtilujZGZ: 12:20
+OrtilujZGZ: 17:20
 
 
 PREGUNTAS: 
 
 
 BUGS: 
-Puede ser q sin más desapareciera la IA en mitad de partida?
+Las naves me hacen un efecto de halo extraño cuando van por el mapa es normal?
+
+
+MEJORAS:
 
 
 MATERIALES:
 1.- Modificador de vetas de minerales agotables (tal vez esto debería ser siempre así?)
 
 2.- Asteroides minables con una nueva nave.
-
-3.- Revisar producciones no tiene sentido que termine produciendo 1.5 millones de hierro a la hora… o tal vez sean los eventos lo q dan demasiado? No se sé.. solo sé q los saqueos son inútiles porque sale más a cuenta tomar los vasallos con minas subidas dan como si les saqueas 10 veces por horas y tomarlos es muy sencillo…
 
 ESCENARIOS:
 
