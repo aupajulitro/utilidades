@@ -48,3 +48,40 @@ OTROS:
 
 ARQUITECTURA:
 - Responsive Versión tablet y PC
+
+
+
+
+
+
+Los entiendo como dos escenarios nuevos, que se sumarían a los que ya hay. El logro ya lo exige la convención («Escenarios con logro»), así que cada uno llevará el suyo y el prompt de su imagen.
+
+Súbeme estos 18 (en orden alfabético):
+
+achievements.js: los dos logros
+actions.js: pago del Misionero
+ai.js: cómo gasta cultura el rival
+chronicle.js: la página de cultura del libro
+data.js: escenarios y cifras
+dominion.js: saldo, costes y pagos de cultura
+index.html: BUILD
+info.js: textos que prometen cultura
+levels.js: botones en verde o gris
+policy.js: el bonus de cultura de la política Ocio
+PROMPTS_IMAGES.md
+recall.js: devoluciones al cancelar
+render.js: icono de cultura de la cabecera
+rules.js: fórmulas de cultura
+shipq.js: el Misionero en el Astillero
+stats.js: tarjeta y gráfica de cultura
+storage.js: guardado y compatibilidad
+trade.js: cultura en el Contrabando
+
+No se toca: las reglas de las partidas normales, engine.js, map.js, games.js, scenarios.js, los Intercambios (barter.js) ni database.rules.json. No hacen falta dependencias. Si al ver el código necesito algún archivo más, te lo diré.
+
+Dos efectos que ya veo:
+
+Sin cultura, su página del Libro de crónicas no se podría escribir nunca y bloquearía el logro del libro completo. Habrá que descontarla en ese escenario.
+Dos logros más en «Retos» suben lo necesario para su título y su marco, así que quien ya los tenga podría perderlos hasta conseguir los nuevos.
+
+Con los archivos delante te propondré en el plan el precio de compra y venta de la cultura, su equivalencia en materiales y si cada escenario lleva rival IA o semilla.
