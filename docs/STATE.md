@@ -110,7 +110,7 @@ Desde v333: `p.lp` = {k,t,e,n} señal lunar de la colonia (`k` = tipo de `LP`: v
 
 Desde v322: cada muestra de `S.ph` puede llevar `cu` = cultura por hora del imperio (`cuRate()` en ese instante, redondeada a 2 decimales; número ≥ 0); `prep` la quita si no es un número ≥ 0 y no la rellena en las muestras antiguas (sin valor por defecto: la gráfica de Producciones dibuja la cultura solo cuando hay 2 muestras con `cu`).
 
-Desde v549: `tu` = clave de la lección de `TUT` (tutorial.js) en una partida de tutorial (`''` = partida normal; por defecto en `prep`); la pone `tuSet` al crearla y la entrada del índice lleva la misma `tu`. En la lección `b`, `S.u` tiene solo el Hogar y un planeta, y `S.ru` está vacío (`prep` no lo regenera con `tu`). Lección hecha: marcador `tua` = 1 en `cuentas/<id>/pg`, único marcador que escribe una partida de tutorial (o la entrada del índice con `f`).
+Desde v549: `tu` = clave de la lección de `TUT` (tutorial.js) en una partida de tutorial (`''` = partida normal; por defecto en `prep`); la pone `tuSet` al crearla y la entrada del índice lleva la misma `tu`. En la lección `b`, `S.u` tiene solo el Hogar y un planeta, y `S.ru` está vacío (`prep` no lo regenera con `tu`); en la `c`, `S.u` tiene solo el Hogar y `S.ru` un único puesto. Lección hecha: marcador `tua` = 1 en `cuentas/<id>/pg`, único marcador que escribe una partida de tutorial (o la entrada del índice con `f`).
 
 ## Inventario por jugador (plan «Rival IA»)
 Criterio: lo que un jugador gana, gasta o ve es suyo; solo el universo es común. Cada jugador tiene un contenedor con esta forma (`S` el humano, `S.ai` la IA; un segundo humano usará otro igual) y `aiCtx` intercambia los campos por jugador.
