@@ -321,6 +321,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `zx1` | Frontera indomable (nueva) | `a fortified space outpost holding firm against a swarm of alien ships` | 
 | `zx2` | Autosuficiencia (nueva) | `a self-sustaining mining rig with a closed cargo hatch` | 
 | `zx3` | Un solo mundo (nueva) | `a single planet with one large glowing colony dome` | 
+| `zx4` | Paso firme (nueva) | `a single bold forward arrow breaking through, with a locked padlock behind it` | 
 | `zy1` | Cadete graduado (nueva) | `a cadet graduation cap with an amber tassel resting on a small ringed planet` | 
 
 ### Naves del Mapa
