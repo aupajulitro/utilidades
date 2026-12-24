@@ -21,7 +21,7 @@ if(m.k==='x'&&m.ia)aiSnd(m);else if(m.k==='x'){const ok=m.n==null||Math.random()
 else if(m.k==='r'&&m.to>=2000)ivDone(m);
 else if(m.k==='r'){const fl=mFl(m),ch=rdPct(fl,u),key='p'+m.to,cnt=S.rd[key]||0;
 if(Math.random()<ch){const l=rdLoot(fl,u).real;S.cnt.loot=(S.cnt.loot||0)+Math.floor((l.m||0)+(l.c||0)+(l.g||0));S.rd[key]=cnt+1;S.wr[key]={w:wrW(m.to,m.end)+1,t:m.end};cxPlan(m.to,cnt+1);S.cnt.sac++;if(!S.cnt.sacT.includes(m.to))S.cnt.sacT.push(m.to);const t=S.cs[0];for(const k in l)R(t)[k]+=l[k];rdTy().forEach(x=>{const f=mOr(m).fl;f[x]=(f[x]||0)+(fl[x]||0)});
-S.ev=`Saqueo en ${u.name}: botín de ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`;if(!S.un.k&&Math.random()<.12){S.un.k=1;S.ev+=' ¡Recompensa del saqueo: has desbloqueado el Carguero!'}histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r')}
+S.ev=`Saqueo en ${u.name}: botín de ${l.m} de metal, ${l.c} de cristal y ${l.g} de gas.`;if(!S.un.k&&!S.tu&&Math.random()<.12){S.un.k=1;S.ev+=' ¡Recompensa del saqueo: has desbloqueado el Carguero!'}histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r')}
 else{const lo={};rdTy().forEach(x=>{const n=fl[x]||0,e=rdLost(n,x),i=Math.floor(e);lo[x]=Math.min(n,x==='r'?Math.ceil(e):i+(Math.random()<e-i?1:0));{const f=mOr(m).fl;f[x]=(f[x]||0)+n-lo[x]}});const lt=rdTy().filter(x=>lo[x]>0).map(x=>`${lo[x]} ${SH[x].n.toLowerCase()}${lo[x]>1?'s':''}`);S.ev=`Saqueo fallido en ${u.name}: `+(m.f?(lt.length?`pierdes ${lt.join(', ')}.`:'no pierdes ninguna nave.'):`pierdes ${lo.r} corsario(s).`);histAdd('r',m.to,S.ev,0,'rai');toast(S.ev,null,'r')}}
 else if(m.k==='t')xfDone(m);
 else if(m.k==='q')bzDone(m);

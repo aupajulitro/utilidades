@@ -77,7 +77,7 @@ const need=(u,o)=>Math.max(0,Math.ceil(((o!=null?dst(u.id,o):S.hm?dst0(u.id,0):u
 /* Crecimiento de los puestos rivales: +1 de poder por cada RGR[0] ms (24 h) desde S.rv['p'+id] (o desde el último saqueo, S.wr[..].t, si es más reciente), con tope RGR[1]; se calcula al leer, no se guarda. */
 const RGR=[864e5,3],rdGr=(id,now=Date.now())=>Math.max(0,Math.min(RGR[1],Math.floor((now-Math.max((S.rv||{})['p'+id]||now,((S.wr||{})['p'+id]||{}).t||0))/RGR[0])));
 const rdDef=u=>(u.df>0?u.df:Math.ceil(u.dist*u.dist/2))+(u.iv?LVP.iv[5]:2+rdGr(u.id)+(u.dp||0));
-const rdPct=(fl,u)=>Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+LVP.ar*(S.tech.a||0))-rdDef(u)))),rdLost=(n,t)=>n*SH[t].ls*(100-Math.round(100*LVP.bf)*(S.tech.f||0))/10000;
+const rdPct=(fl,u)=>S.tu?1:Math.max(.15,Math.min(.95,.5+.15*(rdPw(fl)*(1+LVP.ar*(S.tech.a||0))-rdDef(u)))),rdLost=(n,t)=>n*SH[t].ls*(100-Math.round(100*LVP.bf)*(S.tech.f||0))/10000;
 const RDN=10,wrW=(id,now=Date.now())=>{const e=S.wr&&S.wr['p'+id];return e?e.w*Math.max(0,Math.min(1,1-(now-e.t)/864e5)):0},wrP=id=>Math.round(100*(1-Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(id))));
 const rdLoot=(fl,u)=>{const g=(1+LVP.af[4]*afN(3))*sdV('lt',1),f=Math.pow(LVP.rt[0]+LVP.rt[1]*(S.tech.r||0),wrW(u.id))*g,mx={},real={};let t=0;[0,1,2].forEach(i=>{const v=Math.round(RDN*(40+25*u.dist)*u.rich[i]/6*f*(i===2?.5:1));mx['mcg'[i]]=v;t+=v});const cp=Math.round(rdCg(fl)*(1+LVP.bc*(S.tech.b||0))*g),q=Math.min(1,cp/Math.max(1,t));for(const k in mx)real[k]=Math.round(mx[k]*q);return{mx,real,t,cap:cp}};
 const mtL=()=>Math.max(...S.cs.map(p=>'zaslu'.concat('hokwtpdv').split('').reduce((a,k)=>a+(p.b[k]||0),0)));
@@ -112,7 +112,7 @@ const exEvP=()=>S.tu?0:LVP.ev[0]+LVP.ev[1]*(S.tech.s||0);
 /* Dificultad máxima de los planetas y puestos que quedan ya explorados al desvelar una zona: Espionaje − 1 (0 = ninguno); exAv(L) con un nivel dado (la usa info.js), exAu() con el actual. */
 const exAv=L=>Math.max(0,L-1),exAu=()=>exAv(S.tech.s||0);
 const avT=(p,c)=>{let t=0;for(const k in c){const m=c[k]-R(p)[k];if(m<=0)continue;if(c[k]>capN(p,k))return -1;const q=prodN(p,IDX[k]);if(q<=0)return -2;t=Math.max(t,m/q)}return t};
-const cxE=(n,id)=>Math.max(0,n+Math.floor(tbN(id)/2)-((S.tr||{})['p'+id]||0)),cxN=id=>cxE((S.rd||{})['p'+id]||0,id),cxPct=n=>n<3?0:Math.min(.6,.15+.1*(n-3));
+const cxE=(n,id)=>Math.max(0,n+Math.floor(tbN(id)/2)-((S.tr||{})['p'+id]||0)),cxN=id=>cxE((S.rd||{})['p'+id]||0,id),cxPct=n=>S.tu||n<3?0:Math.min(.6,.15+.1*(n-3));
 const dpC=u=>Object.fromEntries(['m','c','g'].map((k,i)=>[k,Math.round(.5*RDN*(40+25*u.dist)*u.rich[i]/6*(i===2?.5:1))])),dpCost=(u,n)=>Object.fromEntries(Object.entries(dpC(u)).map(([k,v])=>[k,v*n]));
 /* Tributo que el jugador exige a un puesto rival (diplomacy.js): TBK = [fracción del botín máximo sin desgaste, enfriamiento en ms]; S.tb['p'+id]={t último intento, n cobrados}; cada 2 cobros cuentan como 1 saqueo en cxE (riesgo de contraataque); el éxito es el rdPct de la flota de saqueo que hay en casa (no se gasta nada); tbRk = riesgo de contraataque [ahora, tras un cobro]. */
 const TBK=[.25,216e5],tbN=id=>((S.tb||{})['p'+id]||{}).n||0,tbW=(id,now=Date.now())=>Math.max(0,(((S.tb||{})['p'+id]||{}).t||0)+TBK[1]-now),tbG=u=>Object.fromEntries(Object.entries(dpC(u)).map(([k,v])=>[k,Math.round(v*TBK[0]/.5)])),tbFl=()=>Object.fromEntries(rdTy().map(t=>[t,selFl()[t]||0])),tbPct=id=>rdPct(tbFl(),U(id)),tbRk=id=>{const n=cxN(id),m=Math.floor((tbN(id)+1)/2)-Math.floor(tbN(id)/2);return[cxPct(n+1),cxPct(n+m+1)]};
