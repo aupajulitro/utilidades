@@ -325,6 +325,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `zx5` | A golpe de talonario (nueva) | `a fat coin pouch trading for a small glowing temple column` | 
 | `zx6` | Imperio S.A. (nueva) | `a corporate tower of stacked metal ingots and crystals crowned with a golden coin` | 
 | `zy1` | Cadete graduado (nueva) | `a cadet graduation cap with an amber tassel resting on a small ringed planet` | 
+| `zz1` | Cultura en venta (nueva) | `a small glowing purple temple on a market stall next to a few golden coins` | 
 
 ### Naves del Mapa
 
