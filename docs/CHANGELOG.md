@@ -9,7 +9,7 @@
 - Cuatro lecciones, una partida preparada cada una, con mapa y acciones limitados, sin ataques ni sucesos al azar. Al cumplir los objetivos queda finalizada (`S.fin`).
 - Las partidas de tutorial no salen en «Tus partidas», no cuentan para «Reanudar» ni para partidas creadas (`pc`), y no dan otros logros ni victorias (`vg`).
 - Estado: `S.tu` = clave de la lección (`''` = partida normal; por defecto en `prep`) y marca `tu` en el índice (`glIdx` debe conservarla). Lección hecha = marcador `tua`…`tud` = 1 en `cuentas/<id>/pg` (cumple la forma que ya validan las reglas: no hay que pegar `database.rules.json`).
-- Módulo nuevo `js/tutorial.js` (tabla de lecciones, lista, objetivos), en `MODS` tras `ui-views` (envuelve `build` y `lvWhy`). Una lección nueva = su `ok` (edificios permitidos) y `o` (objetivos) en `TUT`, más lo que prepare `tuSet`.
+- Módulo nuevo `js/tutorial.js` (tabla de lecciones, lista, objetivos), en `MODS` tras `ui-views` (envuelve las órdenes). Una lección nueva = su `max` (tope por edificio), `t` (tecnologías permitidas) y `o` (objetivos) en `TUT`, más lo que prepare `tuSet`.
 - [regla] Solo en tutorial: tiempo de obras e investigaciones 100 % → 5 %; sin ataques rebeldes, sucesos, visitas, incursión ni lugares de interés, salvo lo que una lección necesite enseñar. Las partidas normales no cambian.
 - Logro único «Cadete graduado», 10 puntos, al completar las cuatro.
 - Textos y cifras, a aprobar.
@@ -25,6 +25,7 @@
 **Abierto:** objetivos exactos de las lecciones 2-4 (se fijan al abrir cada fase).
 
 
+- 2026-12-24 · v550 · [visible] Tutorial: la lección solo deja subir los edificios hasta lo que piden sus objetivos e investigar Gestión económica; sin desmantelar ni renombrar. Toca tutorial.js, style.css, index.html (BUILD 549→550) y CHANGELOG, INDEX, ARCHITECTURE. Probar: topes, árbol y Laboratorio, completar la lección y una partida normal.
 - 2026-12-24 · v549 · [visible] [regla] Tutorial (fase 1 del plan): botón «Tutorial» en el menú de la cuenta y lección «Primeros pasos»; solo en el tutorial, obras e investigaciones 100 % → 5 % del tiempo y sin ataques ni sucesos. Toca tutorial.js (nuevo), achievements.js, data.js, engine.js, games.js, index.html, render.js, rules.js, storage.js, style.css, ui-core.js y CHANGELOG, INDEX, STATE, ARCHITECTURE. Probar: partida real sin cambios; empezar, recargar, continuar, completar y repetir; botones en móvil estrecho; smoke test.
 - 2026-12-24 · v548 · [docs] Plan del tutorial anotado (ver «PLAN EN CURSO»). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-23 · v548 · [visible] Escenarios: las fichas de la lista vuelven a verse oscuras, con el texto legible y el icono visible (salían en verde). Toca style.css, index.html (BUILD 547→548) y CHANGELOG. Probar: menú de la cuenta → Escenarios.

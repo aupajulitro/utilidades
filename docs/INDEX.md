@@ -245,6 +245,12 @@ Escenarios del menú de la cuenta. Sin estado.
 - `scDone(k)` · ACC · ¿conseguido el logro del escenario `k`?
 - `scOpen()` modal sobre `#md` con los escenarios de `SCN` (etiqueta «Superado») · `scPick(k)` descripción, logro y nombre de la partida; «Crear» llama a `glMake(k)` → gly,achCalc,glMake
 
+## tutorial.js
+- `TUT` lecciones `{n,g,d,m,max,t,o}` (sin `o` = no disponible) · `tuOk(k)` · `tuG(k)` entrada del índice · `tuDone(k)`
+- `tuOpen()` lista · `tuPick(k)` detalle · `tuStart(k)` crea o sustituye la partida · `tuSet(k)` · S.tu,S.cs,V · la llama `load`
+- `tuBar()` objetivos (lo pinta `render`) · `tuChk()` · S.fin · la llama `tick` · `tuBack()` · `tuNoB(p,k)` edificio en su tope, `tuNoT(k)` tecnología no permitida (envuelven `lvWhy`, `rsWhy`, `build`, `research`, `demolish` y `rnSave`)
+- En games.js, `glG()` / `glV()` = partidas sin las de tutorial · en rules.js, `tuF()` factor de tiempo de obras e investigaciones
+
 ## account.js
 Entidad «cuenta» (ver STATE.md, nodos `colonias/<key>/cu`, `cuentas` y `nombres`). Estado solo en variables de módulo: `ACC` `{id,n,t,am,sr,se,ns,ch,vg,pg,pc,vis}` (`vis` logros vistos `{clave:1,_:1}`; id vacío = aún sin identidad; `vg` victorias `{idPartida:{t,s?,a?}}` y `pg` fotos de partida `{idPartida:{t,sa?,tr?,sn?,ex?,an?,ru?,re?,ab?,ci?,su?,ar?,gx?,af?,cr?}}`, públicas; `am` amigos `{id:ms}`, `sr` solicitudes recibidas `{id:{x,t,v?}}` (`v` = 1 si ya la abriste), `se` enviadas `{id:ms}`, `ns` amigos nuevos sin ver `{id:ms}`, `ch` chats `{id:{t,l?}}`: ms del último mensaje y 1 si hay sin leer), `ACD` (clave de la cuenta que la cargó), `ACB` (escritura en curso) y `ACPG` (WeakMap con el `pg` de cada perfil ligado a su objeto `vg`, para que `achCalc(vg)` y `achOf(vg)` lo vean sin cambiar a friends.js ni messages.js); nada en `S` ni localStorage.
 - `acOk(n)` ¿nombre válido? (3-20 caracteres: letras, números, `_`, `-`) · `acI(i)` ¿id válido? (`c` + 9 letras o números) · `acK(n)` clave de `nombres` (minúsculas) · `acU(i)`, `acL()`, `acNU(n)` rutas · `acNew()` id nuevo (`crypto.getRandomValues`)
