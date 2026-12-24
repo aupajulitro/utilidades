@@ -16,3 +16,5 @@
 - Escenarios, pendiente: ilustración `img-src/achievements/zx1.webp`, `zx2.webp`, `zx3.webp` y `zx4.webp` y regenerar las tiras desde `achievements3` — data, achievements — riesgo: bajo (imágenes).
 - Escenarios, para el final: botones de modo dios (por decidir) — godmode — riesgo: bajo.
 - Tutorial, pendiente: ilustración `img-src/achievements/zy1.webp` y regenerar las tiras `achievements` — tutorial, achievements — riesgo: bajo (imagen y textos).
+- Rival IA, que crezca más: en una partida de casi 6 h solo tenía Colonización 1 (máx. 2 colonias), sin puestos de avanzada ni defensores, y cayó al conquistar sus dos colonias con 80 s de diferencia (ha pasado más de una vez) — ai, data — riesgo: regla (ritmo y equilibrado; proponer antes los valores antes → después).
+- Rival IA, aviso antes del golpe final: al lanzar la conquista de lo último que le queda, decir que con ella cae y la partida termina — ai, raids — riesgo: bajo (texto; revela que no le queda nada más).
