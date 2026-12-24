@@ -1,21 +1,22 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 3:50
+Apple (cnhprjhmvt@privaterelay.appleid.com): 11:20
 
 
 Julitro: limite agotado hasta 25 a las 6:00
 
 
-Julio: 4:10
+Julio: 13:00 termine aquí tutoriales y no escribió la conclusión explicando
 
 
-OrtilujZGZ: 3:30
+OrtilujZGZ: 12:20
 
 
 PREGUNTAS: 
 
 
 BUGS: 
+Puede ser q sin más desapareciera la IA en mitad de partida?
 
 
 MATERIALES:
@@ -26,7 +27,7 @@ MATERIALES:
 3.- Revisar producciones no tiene sentido que termine produciendo 1.5 millones de hierro a la hora… o tal vez sean los eventos lo q dan demasiado? No se sé.. solo sé q los saqueos son inútiles porque sale más a cuenta tomar los vasallos con minas subidas dan como si les saqueas 10 veces por horas y tomarlos es muy sencillo…
 
 ESCENARIOS:
-2.- Tutorial: con varias partidas en diferentes puntos de desarrollo con acciones y mapas limitados y que terminan al completar x cosas para enseñar dinámicas y logro por completarlo.
+
 
 OTROS:
 1.- Capitanes: unos pocos con nombre que mandan flotas y ganan experiencia con los éxitos (y logro por subirlos).
