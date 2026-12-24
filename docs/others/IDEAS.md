@@ -30,6 +30,14 @@ MATERIALES:
 ESCENARIOS:
 
 
+MODIFICADOR:
+1.- Todo tiene un precio: en el mercado negro se puede comprar y vender cultura (no es barata) con logro (como dice la convención o si no lo dice que lo diga…
+
+2.- la cultura del capital: la cultura no existe, lo que suele costar cultura ahora se compra con materiales
+
+3.-
+
+
 OTROS:
 1.- Capitanes: unos pocos con nombre que mandan flotas y ganan experiencia con los éxitos (y logro por subirlos).
 
