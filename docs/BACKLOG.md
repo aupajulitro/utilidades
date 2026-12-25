@@ -2,7 +2,6 @@
 
 - Formato: `idea — módulos probables — riesgo`.
 - Cambiar el código de cuenta sin pasar por archivo (copiar el nodo `colonias/<viejo>` al código nuevo) — storage, games — riesgo: guardado.
-- Mover los iconos de bloque `tgw`, `tgo`, `tgz` de techgroups.js y los de rasgo de zona `ztast`, `ztgas`, `ztneb` de zones.js (se añaden a `GLY` al cargar) a icons.js, como manda CONVENTIONS — icons, techgroups, zones — riesgo: bajo (hace falta icons.js).
 - Revisar si Ingeniería defensiva (`d`) encaja mejor en Militar que en Economía (habría que cortar su dependencia de Logística) y confirmar los costes de las tres tecnologías de acceso (`w`, `o`, `z`) — data, rules — riesgo: regla (cambia dependencias y equilibrado).
 - Edificio propio de cultura (además de Universidad, Ocio y Parque): imagen, icono, texto de info y requisitos — data, rules, info, ui-art, city, storage — riesgo: regla y guardado (clave nueva en `p.b`).
 - Segunda galaxia, pendiente de contenido: imagen `img/galaxy/arrival.webp` (256×256; mientras, sale el icono del Arca), textos y nombre «Nuevo Horizonte» a aprobar, — galaxy — riesgo: bajo (imagen y textos).
