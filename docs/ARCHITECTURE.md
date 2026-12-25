@@ -221,7 +221,7 @@ Informe de combate: `battle` devuelve los datos, `engine` y `counter` los pasan 
 
 `idle`→`lvWhy`, `rsWhy` (levels.js), `sqWhy` (shipq.js), `tabAct`, `goTo`, `U`, `gly` y `ui-views`→`idleView` (solo en ejecución).
 
-`poi`→`cnOn`, `cnSpawn`, `cnDone`, `CNN`, `CND`; `choices`→`CNN`; `chains`→`fgGeo`, `fgRv`, `poPut`, `poClean`, `chAdd`, `prod`, `capN`, `R`, `afDrop`, `afCh`, `histAdd`, `evShow`, `toast` (todo solo en ejecución).
+`poi`→`cnOn`, `cnSpawn`, `cnDone`, `CNN`, `CND`; `choices`→`CNN`; `godmode`→`cnOn`, `cnSpawn`; `chains`→`fgGeo`, `fgRv`, `poPut`, `poClean`, `chAdd`, `prod`, `capN`, `R`, `afDrop`, `afCh`, `histAdd`, `evShow`, `toast` (todo solo en ejecución).
 
 ## Convenciones técnicas que no se pueden romper
 - Cientos de `onclick="fn(...)"` inline → toda función llamada desde HTML debe ser **global** (declaración top-level). Nada de ES modules ni `type="module"`.
