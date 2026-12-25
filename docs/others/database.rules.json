@@ -65,8 +65,17 @@
       "$id": {
         ".read": "auth != null && auth.token.email_verified === true",
         ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$id+'/u').val() === auth.uid",
+        ".validate": "(!data.child('n').exists() || newData.child('n').exists()) && (!data.child('tn').exists() || newData.child('tn').exists())",
         "n": {
-          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{3,20}$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{3,20}$/) && (!data.exists() || data.val().toLowerCase() === newData.val().toLowerCase() || (newData.parent().child('tn').val() === now && (!root.child('cuentas/'+$id+'/tn').exists() || now - root.child('cuentas/'+$id+'/tn').val() >= 86400000)))"
+        },
+        "tn": {
+          ".validate": "newData.val() === now"
+        },
+        "ma": {
+          "$q": {
+            ".validate": "$q.matches(/^a[0-9]{1,2}$/) && newData.isNumber() && newData.val() > 0"
+          }
         },
         "t": {
           ".validate": "newData.isNumber()"
@@ -91,7 +100,7 @@
         },
         "sr": {
           "$o": {
-            ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$o+'/u').val() === auth.uid && (!newData.exists() || !root.child('cuentas/'+$id+'/am/'+$o).exists())",
+            ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$o+'/u').val() === auth.uid && (!newData.exists() || !root.child('cuentas/'+$id+'/am/'+$o).exists() && !root.child('bloqueos/'+$id+'/'+$o).exists())",
             ".validate": "$o.matches(/^c[a-z0-9]{9}$/) && newData.hasChild('t')",
             "x": {
               ".validate": "newData.isString() && newData.val().length <= 140"
@@ -174,6 +183,15 @@
         },
         "$other": {
           ".validate": false
+        }
+      }
+    },
+    "bloqueos": {
+      "$id": {
+        ".read": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$id+'/u').val() === auth.uid",
+        ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$id+'/u').val() === auth.uid",
+        "$o": {
+          ".validate": "$o.matches(/^c[a-z0-9]{9}$/) && newData.isNumber()"
         }
       }
     },
