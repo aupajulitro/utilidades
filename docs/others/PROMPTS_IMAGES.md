@@ -267,7 +267,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 
 ### Logros
 
-* **Ruta:** `img-src/achievements/` (tiras `img/strips/achievements1.webp` a `achievements3.webp`) | **Estilo:** A | **Formato:** `256×256 .webp`
+* **Ruta:** `img-src/achievements/` (tiras `img/strips/achievements1.webp` a `achievements4.webp`) | **Estilo:** A | **Formato:** `256×256 .webp`
 
 | ID | Logro | Motivo (Prompt) | 
 | ----- | ----- | ----- | 
@@ -440,6 +440,30 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `va1` | Hacia otra galaxia (nueva) | `an ark ship passing through a glowing cyan arrival ring` |
 | `va3` | Viajero del Arca (nueva) | `three ark ships flying in line toward a distant galaxy` |
 | `va10` | Gran migración (nueva) | `a great fleet of ark ships migrating across a golden spiral galaxy` |
+| `mx_z` | Centro de mando al máximo (nueva) | `central command tower with an antenna crown on an armored base, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_m` | Mina de metal al máximo (nueva) | `open-pit metal mine with a drill rig and amber ore carts, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_c` | Mina de cristal al máximo (nueva) | `cave mine with large glowing cyan crystal clusters and a mining rig, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_g` | Extractor de gas al máximo (nueva) | `gas extractor with a tall tank and pipes releasing violet vapor, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_a` | Almacén al máximo (nueva) | `large storage warehouse with stacked crates and wide doors, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_s` | Astillero al máximo (nueva) | `shipyard dock with a rocket on a scaffold gantry, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_l` | Laboratorio al máximo (nueva) | `research lab dome with glowing flasks and a rotating antenna, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_u` | Universidad al máximo (nueva) | `domed academy building with a telescope and a holographic book, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_mu` | Museo al máximo (nueva) | `a small museum with classical columns and a glowing amber artifact under a glass dome, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_o` | Centro de ocio al máximo (nueva) | `domed recreation center with a glowing star emblem, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_k` | Parque al máximo (nueva) | `garden dome with trees and a bench under a glass roof, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_w` | Murallas al máximo (nueva) | `defensive stone wall with watch towers, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_t` | Torretas láser al máximo (nueva) | `laser turret on a base firing a thin cyan beam upward, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_d` | Fábrica de drones al máximo (nueva) | `factory with a robotic arm assembling a small flying drone, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_v` | Estación de vigilancia al máximo (nueva) | `observation tower with a radar dish and a warning light, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_p` | Puerto comercial al máximo (nueva) | `landing pad with a cargo ship, stacked crates and a small crane, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_h` | Hangar de transporte al máximo (nueva) | `wide hangar with open doors and a transport ship docked inside, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_r` | Portal al Arca al máximo (nueva) | `large circular gateway ring with a glowing violet portal and a spaceship silhouette inside, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_n` | Mina lunar al máximo (nueva) | `lunar mining rig with a drill tower on grey regolith, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_e` | Muelle lunar al máximo (nueva) | `launch rail pier with a small ship ready to lift off, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_b` | Búnker lunar al máximo (nueva) | `half-buried armored dome bunker with a heavy door, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_i` | Radar lunar al máximo (nueva) | `radar dish pointing at the sky on a small base, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mx_j` | Laboratorio lunar al máximo (nueva) | `compact dome laboratory with a flask-shaped antenna, upgraded to its grandest form, framed by a golden laurel wreath` |
+| `mxall` | Obra completa (nueva) | `a perfect miniature city with many different buildings on a round platform, a golden crown above it` |
 
 ### Naves del Mapa
 
