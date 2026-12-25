@@ -1,5 +1,30 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Mensajes: chats de ex amigos y avisos con el juego cerrado
+
+**Objetivo (usuario):** «Mensajes: borrar chats con ex amigos y avisar de mensajes con el juego cerrado». «Con Github actions, que sea gratis».
+
+**Decidido:** los avisos salen de una tarea programada de GitHub Actions, sin librerías ni alojamiento nuevo (repositorio público, a confirmar; con repositorio público no se cobra). Se acepta que el aviso no es inmediato: se programa cada 5 minutos, pero GitHub puede retrasarlo (a veces media hora o más) y desactiva la tarea tras 60 días sin actividad en el repositorio.
+
+### Fase 1 · Borrar chats con ex amigos — PENDIENTE
+- Alcance: eliminar y bloquear (`frDel`, `frBlk`) borran en el mismo PATCH los mensajes `chats/<par>/m/*` (leyendo antes las claves) y `ch` en las dos cuentas; al cargar Mensajes, con la cuenta recién leída, se limpian las conversaciones con cuentas que ya no son amigas. Las confirmaciones avisan de que la conversación se pierde para los dos.
+- Reglas de Firebase: hoy borrar un mensaje exige seguir siendo amigos, así que la limpieza de chats antiguos se rechazaría. Antes: borra quien es del par y sigue siendo amigo. Después: borra quien es del par. Hay que publicar `database.rules.json` en la consola antes de probar.
+- Archivos: friends.js, messages.js, database.rules.json, index.html (BUILD 567→568; se da por hecho que la 567 se instala antes o a la vez), STATE, ARCHITECTURE, INDEX y CHANGELOG. Ya subidos: friends.js, messages.js y database.rules.json.
+- No se toca: partidas, reglas del juego, account.js ni guardado. Al acabar, preguntar por la guía.
+- Probar con dos cuentas: eliminar y bloquear con chat, volver a ser amigos (chat vacío) y abrir Mensajes con un chat antiguo oculto.
+
+### Fase 2 · Avisos con el juego cerrado — PENDIENTE
+- Cliente: `sw.js` en la raíz (muestra un aviso genérico, sin el texto ni el autor, y abre el juego al tocarlo); módulo nuevo js/push.js (en `MODS`) para activar y desactivar los avisos en cada dispositivo, con un botón en la cuenta (games.js); al cerrar sesión se borra la suscripción. La CSP de index.html necesita `worker-src 'self'`.
+- Datos (propuesta): `avisos/<idCuenta>/<clave>` = `{e,t}` (dirección de envío y ms del último aviso), solo para su dueño en las reglas.
+- Envío: `.github/workflows/avisos.yml` (cron fuera de las horas en punto y lanzamiento a mano) y `tools/avisos.mjs`, solo con módulos de Node: lee las cuentas con `ch` sin leer (`l`) posterior al último aviso, envía un push vacío firmado (VAPID) y borra las suscripciones caducadas.
+- Secretos en GitHub: cuenta de servicio de Firebase (acceso total a la base) y clave privada VAPID; la pública va en el cliente. Los registros de la tarea son públicos: no escriben ids, nombres ni direcciones.
+- Límite: en iPhone solo funciona con el juego añadido a la pantalla de inicio.
+- Archivos a pedir: games.js, auth.js, manifest.webmanifest, .github/workflows/pages.yml (comprobar que publica `sw.js`), index.html y database.rules.json.
+- No se toca: partidas, reglas del juego ni el guardado.
+- Por decidir: texto del aviso y sitio del botón.
+- Probar: activar en dos dispositivos, enviar un mensaje con el juego cerrado, lanzar la tarea a mano, desactivar y cerrar sesión; revisar el registro de la tarea.
+
+- 2026-12-25 · v567 · [docs] Plan en dos fases para Mensajes (ver «PLAN EN CURSO») y se retira del backlog. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
 - 2026-12-25 · v567 · [regla] [visible] Ingeniería defensiva pasa de Economía a Militar y deja de exigir Logística; quien ya la tuviera recibe Mando militar. Modo dios: botón «Completar el Arca». Toca data.js, rules.js, tree.js, godmode.js, guide.js, index.html (BUILD 566→567), ARCHITECTURE, INDEX, STATE y BACKLOG. Probar: cargar una partida que la tenga, árbol y acordeones, lección de Combate y ganar un escenario con el botón.
 - 2026-12-25 · v566 · [regla] [visible] Amigos: eliminar uno ya no quita logros ni nivel, se pueden bloquear cuentas, la ficha muestra hitos y el nombre se cambia como mucho una vez cada 24 h (antes, sin límite). Toca account.js, achievements.js, friends.js, database.rules.json (publicarlo en la consola), guide.js, index.html (BUILD 565→566), ARCHITECTURE, INDEX, STATE y BACKLOG. Probar con dos cuentas: eliminar, bloquear, desbloquear y cambiar el nombre dos veces.
 - 2026-12-25 · v565 · [docs] Backlog: descartados cambiar el código de cuenta sin archivo, el aviso antes del golpe final a la IA y más logros de partida con victorias en la etiqueta. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
