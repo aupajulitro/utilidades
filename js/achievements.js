@@ -3,7 +3,7 @@
  * NO debe: escribir en S (solo la lee para la foto de partida; las funciones de otros módulos que usa `achDv` solo se llaman en ejecución), definir reglas de juego ni escribir fuera de cuentas/<id>/vg, /pg, /pc y /vis. Logros nuevos: desbloqueados que no están en `cuentas/<id>/vis` ({<clave>:1, _:1}; `_` = la cuenta ya se marcó una primera vez). */
 let ACHS='g1';
 const /* Qué es ganar (lo dice la ficha de Primera victoria) */
-ACHW='Ganar es derrotar al Dominio Vorn o llegar con el Arca a la nueva galaxia y confirmar «Un nuevo comienzo».',
+ACHW='Ganar es derrotar al Dominio Vorn (si la partida lo cuenta como victoria) o llegar con el Arca a la nueva galaxia y confirmar «Un nuevo comienzo».',
 /* Logros de partida [clave, nombre, icono, color, contador de la foto `pg`, lo que exige, puntos, cómo se logra]: sa saqueos, ic intercambios (el Contrabando no cuenta), sn espionajes (sondeos a la IA y exploraciones de puestos rivales), ex exploraciones, an/ru/re/ab anomalías, ruinas, restos y puestos abandonados completados, ci civilizar nativos y su someter puestos con éxito (suman entre todas las partidas); ar Arca completa, gx llegada a la nueva galaxia, af los 12 artefactos y cr Libro de crónicas completo (1 en una sola partida) */
 ACHP=[['sa10','Saqueador','raid','#ff8a8a','sa',75,5,'Saquea con éxito 75 veces, sumando todas tus partidas.'],
 ['sa50','Azote de puestos','raid','#ff8a8a','sa',300,10,'Saquea con éxito 300 veces, sumando todas tus partidas.'],
@@ -146,6 +146,7 @@ achList=()=>[...[1,5,10,25].map((q,i)=>({k:'g'+q,n:q>1?q+' victorias':'Primera v
 ...SDK.map(k=>{const s=LVP.sd[k];return{k:'sd_'+k,n:'Victoria: '+s.n,g:s.g,col:s.c,q:1,f:w=>w.s===k,p:{h:20,x:20}[k]||10,d:`Gana una partida con la semilla ${s.n}.`}}),
 {k:'rival',n:'Victoria sobre el rival',g:'alien',col:'#ff8a8a',q:1,p:20,f:w=>w.a===1,d:'Gana una partida con rival IA.'},
 {k:'zz1',n:'Cultura en venta',g:'culture',col:'#b9a2ff',s:'cbm',q:1,p:20,d:'Gana una partida con el mercado de cultura.'},
+{k:'zz2',n:'Más allá de la guerra',g:'ark',col:'#e8a86a',s:'nw',q:1,p:30,d:'Con rival IA y sin que derrotarla dé la victoria, gana con el Arca.'},
 ...ACHP.map(([k,n,g,col,s,q,p,d])=>({k,n,g,col,s,q,p,d})),
 ...ACHM.map(([k,n,g,col,s,q,p,d])=>({k,n,g,col,s,q,p,d,m:1})),
 ...ACHC.map(([k,n,g,col,s,q,p,d])=>({k,n,g,col,s,q,p,d})),
@@ -210,7 +211,7 @@ st('po',new Set(cs.map(p=>p.pl&&p.pl.k).filter(Boolean)).size);st('gv',new Set(c
 if(cs.some(p=>p.mn&&lxDone(p)))o.lx=1;const lk=Array.from(LUK);if(cs.some(p=>p.mn&&lk.every(k=>(p.b[k]||0)>=1)))o.lb=1;
 const am=S.am||{},gr=S.gr||{};if(Object.keys(S.av||{}).some(z=>{const m=am[z]||{};return(m.t||0)>=LVP.am.t.x&&(m.e||0)>=LVP.am.e.x&&Object.values(gr[z]||{}).some(n=>n>0)}))o.pu=1;
 [['hm',0],['hc',1],['hg',2]].forEach(([k,i])=>st(k,cs.reduce((a,p)=>a+prod(p,i),0)*3600/sdV('pd',1)));st('tb',Object.values(S.tb||{}).reduce((a,x)=>a+(+x.n||0),0))}catch(e){}return o};
-const achSn=()=>{if(S.tu)return S.fin===1&&tuOk(S.tu)?{[TUT[S.tu].m]:1}:{};const c=S.cnt||{},o=achDv();[['sa','sac'],['ic','itc'],['sn','snd'],['ex','exp'],['an','pan'],['ru','pru'],['re','pre'],['ab','pab'],['ci','civ'],['su','sub'],['rf','ref'],['bl','bld'],['iv','inv'],['sh','shp'],['mi','mis'],['lo','loot'],['er','erc'],['bu','bmu'],['dc','dcc'],['wc','wcc'],['ob','obc'],['pp','pir'],['ls','lun'],['ip','ipt'],['iw','iaz'],['cq','cnq'],['pa','avb']].forEach(([k,n])=>{const v=Math.min(1e6,Math.floor(+c[n]||0));if(v>0)o[k]=v});if(S.ark&&arkDone())o.ar=1;if(S.gx&&S.gx.a>=1)o.gx=1;if(S.af&&S.af.length>=12)o.af=1;if(typeof crOrd==='function'&&crOrd().length>=crTot())o.cr=1;if(S.fin===1&&S.fw&&scOk(S.sc))o[SCN[S.sc].am]=1;if(S.fin===1&&S.fw&&S.cb===1)o.cbm=1;return o},APT={};
+const achSn=()=>{if(S.tu)return S.fin===1&&tuOk(S.tu)?{[TUT[S.tu].m]:1}:{};const c=S.cnt||{},o=achDv();[['sa','sac'],['ic','itc'],['sn','snd'],['ex','exp'],['an','pan'],['ru','pru'],['re','pre'],['ab','pab'],['ci','civ'],['su','sub'],['rf','ref'],['bl','bld'],['iv','inv'],['sh','shp'],['mi','mis'],['lo','loot'],['er','erc'],['bu','bmu'],['dc','dcc'],['wc','wcc'],['ob','obc'],['pp','pir'],['ls','lun'],['ip','ipt'],['iw','iaz'],['cq','cnq'],['pa','avb']].forEach(([k,n])=>{const v=Math.min(1e6,Math.floor(+c[n]||0));if(v>0)o[k]=v});if(S.ark&&arkDone())o.ar=1;if(S.gx&&S.gx.a>=1)o.gx=1;if(S.af&&S.af.length>=12)o.af=1;if(typeof crOrd==='function'&&crOrd().length>=crTot())o.cr=1;if(S.fin===1&&S.fw&&scOk(S.sc))o[SCN[S.sc].am]=1;if(S.fin===1&&S.fw&&S.cb===1)o.cbm=1;if(S.fin===1&&S.fw&&S.fw.x==='a'&&S.nw===1)o.nw=1;return o},APT={};
 /* Escribe la foto de la partida abierta en `cuentas/<id>/pg/<idPartida>`: la llama `save` (como mucho cada 5 min por partida) y `toMenu` (con `f`, sin espera); solo si algo cambió y sin bajar ningún valor (una copia restaurada no quita logros); avisa de los logros nuevos */
 async function achPg(f){try{const g=GAME;if(!S||!g||!ACC||ACD!==key()||!ACC.id)return;const now=Date.now();if(!f&&now-(APT[g]||0)<3e5)return;
 if(!ACC.pg){ACC.pg={};ACPG.set(ACC.vg,ACC.pg)}const o=ACC.pg[g]||{},n=achSn();for(const k in o)if(k!=='t')n[k]=Math.max(n[k]||0,o[k]);const ks=Object.keys(n);if(!ks.length||ks.every(k=>n[k]===o[k]))return;
