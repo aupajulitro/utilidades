@@ -48,7 +48,7 @@ El proyecto está construido siguiendo una arquitectura modular estricta sobre e
   * **Motor de simulación (`engine.js`):** Calcula el avance temporal (`advance`) tanto en tiempo real como al volver tras horas desconectado, generando un resumen detallado de producción, eventos y misiones completadas (*"Mientras no estabas"*).
   * **Renderizado y progreso en vivo sin repintar (`prgUpd` / `tick`):** Los contadores regresivos, costes dinámicos en rojo cuando faltan recursos y los relojes radiales de progreso sobre las imágenes (`conic-gradient`) se actualizan cada segundo directamente sobre el DOM sin reconstruir las vistas.
 * **Sistema gráfico híbrido (`WebP` + `SVG`):**
-  * Los edificios utilizan tiras horizontales en `WebP` (128×128 px por fotograma) cuya variante visual evoluciona automáticamente según el nivel construido (niveles 1–4, 5–7 y 8+).
+  * Las imágenes se sirven en tiras horizontales `WebP` por carpeta (`img/strips/`), con una casilla de 256×256 px por imagen.
   * Todas las imágenes de edificios, investigaciones, naves y zonas cuentan con respaldo vectorial `SVG` integrado en código (`BI`, `TI`, `SI`, `GLY`), garantizando que la interfaz sea 100% funcional incluso sin conexión o si falta un recurso gráfico.
 * **Persistencia en la nube sin SDK (`storage.js`):**
   * Comunicación directa con **Firebase Realtime Database** mediante peticiones REST (`fetch`).
@@ -86,9 +86,11 @@ El proyecto está construido siguiendo una arquitectura modular estricta sobre e
 │   └── smoke.html      # Suite de pruebas automáticas de interfaz, vistas y auditoría de código
 └── tools/              # Herramientas internas de desarrollo y balanceo
     ├── sim.html        # Simulador acelerado de partidas con bot voraz para medir ritmo y economía
-    ├── strips.html     # Ensamblador de tiras horizontales de variantes para edificios
-    ├── strips2.html    # Generador de variantes de nivel mediante filtros de canvas
-    └── convert.html    # Conversor por lotes de recursos gráficos a WebP 128×128
+    ├── strips.html     # Monta las tiras de imágenes de cada carpeta
+    ├── convert-strip.html # Convierte imágenes y las monta en tiras
+    ├── convert.html    # Conversor por lotes a WebP 128×128
+    ├── vapid.html      # Genera la clave privada de los avisos
+    └── avisos.mjs      # Envía los avisos de mensajes (lo lanza Actions)
 ```
 
 ---
@@ -100,7 +102,7 @@ Al ser una aplicación web estática sin paso de compilación, el flujo de desar
 1. **Entorno local:** Clona el repositorio y sírvelo con cualquier servidor HTTP local (`npx serve`, `python -m http.server` o *Live Server*) para permitir la carga de imágenes y peticiones `fetch` sin restricciones de `file://`.
 2. **Pruebas de humo (`test/smoke.html`):** Ejecuta el juego en un entorno aislado (sin escribir en Firebase), navega automáticamente por todas las pestañas, sub-vistas y colonias verificando la ausencia de errores de ejecución o valores `NaN`/`undefined`, y audita el código fuente en busca de diálogos nativos (`alert`/`confirm`) o emojis no permitidos.
 3. **Simulador de economía (`tools/sim.html`):** Ejecuta partidas completas a velocidad acelerada controladas por un bot voraz para analizar tiempos de desbloqueo, cuellos de botella de recursos y curvas de progresión.
-4. **Pipeline gráfico (`tools/`):** Incluye utilidades web propias para convertir imágenes en lote a `WebP` 128×128 y generar las tiras de evolución visual de los edificios.
+4. **Imágenes (`tools/`):** Utilidades web propias para convertir imágenes a `WebP` y montar las tiras.
 
 ---
 
@@ -116,35 +118,68 @@ Cada archivo `.js` comienza con una cabecera estandarizada que define su contrat
 
 ---
 
-## GITHUB
- 
-https://github.com/aupajulitro/utilidades (login: aupajulitro@gmail)
+## Configurar todo desde cero
+
+Valores actuales: repositorio `aupajulitro/utilidades` (rama `master`), web `https://aupajulitro.github.io/utilidades/` y proyecto Firebase `dominion-aebe6`. Los nombres de menú de GitHub y Firebase pueden cambiar; los marcados «a comprobar» no salen del código.
+
+### 1. Repositorio de GitHub
+
+1. Crea un repositorio **público** con rama principal `master` y sube todo el proyecto, incluida la carpeta `.github/workflows`.
+2. *Settings → Pages → Build and deployment → Source*: **GitHub Actions**.
+3. *Settings → Actions → General*: Actions permitido.
+
+No subas nunca claves privadas ni el JSON de la cuenta de servicio. Los registros de Actions son públicos.
+
+### 2. Proyecto de Firebase
+
+1. En https://console.firebase.google.com crea un proyecto (Google Analytics no hace falta).
+2. *Realtime Database → Crear base de datos*: región `europe-west1`, en modo bloqueado. Copia su URL.
+3. Pestaña *Reglas*: pega entero `database.rules.json` y pulsa **Publicar**. Hay que repetirlo cada vez que cambie el archivo: el workflow no lo publica.
+4. *Authentication → Comenzar → Método de acceso*: activa **Correo electrónico/contraseña** (sin el enlace por correo).
+5. *Authentication → Plantillas*: revisa «Verificación de dirección de correo» y «Restablecimiento de contraseña». El juego las pide en español.
+6. *Authentication → Configuración → Dominios autorizados*: añade `aupajulitro.github.io` (a comprobar: el juego no envía enlaces de vuelta propios).
+7. *Configuración del proyecto → General*: registra una app web y copia la **clave de API web** (`apiKey`). Es pública por diseño; lo que protege los datos son las reglas.
+8. Opcional (a comprobar): en Google Cloud Console puedes restringir esa clave. Si lo haces, deben seguir permitidos la web del juego, *Identity Toolkit API* y *Token Service API*.
+
+### 3. Conectar el código con Firebase y con la web
+
+Solo hace falta si cambias de proyecto Firebase o de cuenta de GitHub.
+
+| Archivo | Qué cambiar |
+|---|---|
+| `js/storage.js` | `DB`: URL de la base de datos |
+| `js/auth.js` | `AUTH_KEY`: clave de API web |
+| `index.html` | La URL de la base en `connect-src` de la CSP |
+| `tools/avisos.mjs` | `DB` (URL de la base) y `SUB` (URL de la web) |
+
+Si cambias archivos `.js`, sube también el número `BUILD` en `index.html`.
+
+### 4. Secretos de los avisos
+
+Se guardan en *Settings → Secrets and variables → Actions → New repository secret*.
+
+1. `VAPID_PRIVADA`: abre `tools/vapid.html` en el navegador, pulsa «Generar clave», cópiala y pégala como secreto. Se genera una sola vez: si la cambias, hay que volver a activar los avisos en cada dispositivo.
+2. `FIREBASE_CUENTA`: en Firebase, *Configuración del proyecto → Cuentas de servicio → Generar nueva clave privada*. Pega el contenido completo del JSON y borra el archivo descargado. Esa clave da acceso total a la base.
+
+La clave pública (`avisos_pub`) no se toca: la escribe la tarea sola.
+
+### 5. Primera publicación
+
+1. *Actions → Publicar en Pages → Run workflow* (después se lanza solo con cada cambio en `master`). Une y minifica los `.js`; si falla, sigue publicada la versión anterior.
+2. *Actions → Avisos de mensajes → Run workflow*. Debe terminar sin errores y crear `avisos_pub` en la base.
+3. A partir de ahí los avisos se envían cada 5 minutos aproximadamente. GitHub puede retrasarlos y desactiva la tarea tras 60 días sin actividad en el repositorio.
+
+### 6. Comprobación
+
+1. Abre la web, crea una cuenta, verifica el correo (mira en spam) y elige nombre.
+2. Crea una partida, recarga la página y comprueba que se ha guardado.
+3. **Modo dios:** mantén pulsada 1,5 s la pastilla del Hogar; la primera vez crea la contraseña global. Para cambiarla, borra `juego_espacial_modo` en la base y créala de nuevo.
+4. **Avisos:** actívalos con la campana de la cuenta y prueba con una segunda cuenta amiga, con el juego cerrado. En iPhone hay que añadir antes el juego a la pantalla de inicio.
+5. Abre `test/smoke.html` desde un servidor local o desde la web.
 
 ---
 
-## FIREBASE
+## Enlaces
 
-https://console.firebase.google.com/u/1/  (login: julio.gregorio.zgz@gmail.com)
-
-Key: 50918b9b21c889c4d0610e5adc9b81f979cd6aee6d4dfd0b923031d5eb45c972
-	
-### firebase ddbb (dominion-aebe6   Número del proyecto 462700497434): 
-
-	const firebaseConfig = {
-		apiKey: "AIzaSyAimTsBnUKZuX8oy6kNjZYDk-UKKSCy60w",
-		authDomain: "dominion-aebe6.firebaseapp.com",
-		databaseURL: "https://dominion-aebe6-default-rtdb.europe-west1.firebasedatabase.app",
-		projectId: "dominion-aebe6",
-		storageBucket: "dominion-aebe6.firebasestorage.app",
-		messagingSenderId: "462700497434",
-		appId: "1:462700497434:web:53022c138facf257fd1fa3",
-		measurementId: "G-L4EHY86YET"
-	};
-	
----
-
-## CUENTAS
-
-1. **Apple** (cnhprjhmvt@privaterelay.appleid.com) 
-2. **Julio** (julio.gregorio.zgz@gmail.com)  
-3. **Julitro** (aupajulitro@gmail)
+* Repositorio: https://github.com/aupajulitro/utilidades
+* Consola de Firebase (proyecto `dominion-aebe6`): https://console.firebase.google.com
