@@ -2,7 +2,7 @@
  * Lee/escribe: Firebase cuentas/<id>/cos = {t?,m?} (claves de tema elegidas; ausente = ninguno), lo escribe `csSave`. Lo desbloqueado se calcula al leer con `achCalc` y `achOrd`; si un tema gana logros y lo elegido deja de cumplirse, no se muestra pero la elección no se borra. Sin estado propio.
  * NO debe: tocar S, la partida ni localStorage, cambiar logros, puntos, nivel ni reglas de juego. */
 /* [clave, tema (nombre en ACHG), título, color del título y del marco] */
-const CSM=[['vic','Victorias','Victorioso','#f5c542'],['com','Combate','Centinela','#ff6b6b'],['exp','Exploración','Trotamundos','#5be3b0'],['eco','Economía','Potentado','#76d6f2'],['dom','Dominio','Soberano','#b57bff'],['des','Desarrollo','Artífice','#ff9f43'],['lun','Luna y Arca','Visionario','#c9d1dc'],['ret','Retos','Tenaz','#f78fc1'],['cta','Cuenta','Embajador','#5b8cff']];
+const CSM=[['vic','Victorias','Victorioso','#f5c542'],['com','Combate','Centinela','#ff6b6b'],['exp','Exploración','Trotamundos','#5be3b0'],['eco','Economía','Potentado','#76d6f2'],['dom','Dominio','Soberano','#b57bff'],['des','Desarrollo','Artífice','#ff9f43'],['edi','Edificios','Urbanista','#a3e635'],['lun','Luna y Arca','Visionario','#c9d1dc'],['ret','Retos','Tenaz','#f78fc1'],['cta','Cuenta','Embajador','#5b8cff']];
 /* Elección leída de Firebase → solo claves conocidas */
 const csCl=d=>{const o={};for(const k of['t','m'])if(d&&CSM.some(c=>c[0]===d[k]))o[k]=d[k];return o};
 /* Estado de cada tema con las victorias `vg` de un perfil (propio o ajeno): h logros hechos, qt y qm los que piden título y marco, t y m si están desbloqueados */
