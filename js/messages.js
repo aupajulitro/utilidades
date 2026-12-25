@@ -25,7 +25,7 @@ function msNm(ids){const m=ids.filter(i=>!FRC[i]);if(!m.length)return;m.forEach(
 Promise.all(m.map(async i=>{const p=await acGet(i);FRC[i]={n:p?p.n||'(sin nombre)':'?',l:p?achOf(p.vg):0,c:csSh(p)}})).then(msRp)}
 function msRp(){const a=$('#msr'),b=$('#msv');if(a)a.innerHTML=msRes();if(b)b.innerHTML=msLst();msHd()}
 /* Cabecera del chat abierto: estrella, nombre, título y marco */
-function msHd(){const h=$('#msn');if(!h||!MSO)return;const c=frCs(MSO),v=$('#msb'),t=$('#msti'),b=$('#msh');h.textContent=frNmOf(MSO);if(v)v.innerHTML=achSt((FRC[MSO]||{}).l,30);if(t)t.innerHTML=csTt(c);if(b){b.classList.toggle('fm',!!c.m);b.style.setProperty('--fm',c.m?c.m.c:'')}}
+function msHd(){const h=$('#msn');if(!h||!MSO)return;const c=frCs(MSO),v=$('#msb'),t=$('#msti'),b=$('#msh');h.textContent=frNmOf(MSO);if(v)v.innerHTML=achSt((FRC[MSO]||{}).l,30);if(t)t.innerHTML=csTt(c);if(b){b.className='msh'+csFc(c);b.style.setProperty('--fm',c.m?c.m.c:'')}}
 /* Buscador: solo entre tus amigos, con un único botón (enviar mensaje); los resultados llevan cabecera «Resultados», borde discontinuo y si ya hay conversación */
 function msRes(){if(!MSQ)return'';const l=Object.keys(ACC.am);msNm(l);const q=MSQ.toLowerCase(),r=l.map(i=>[i,frNmOf(i)]).filter(e=>e[1].toLowerCase().includes(q)).sort((a,b)=>a[1].localeCompare(b[1])).slice(0,8);
 if(!r.length)return'<p class=st>Ningún amigo coincide.</p>';
