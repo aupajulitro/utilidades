@@ -70,6 +70,6 @@ try{let r;try{r=await authFetch(`${gaU()}/s.json`,{headers:{'X-Firebase-ETag':'t
 if(!r.ok)throw 0;ET=r.headers.get('ETag');const d=await r.json();if(d&&!okS(d)){err='La partida guardada no tiene un formato válido; no se ha cargado ni modificado.';render();return}if(fresh)await seClaim();
 S=d||newGame((GIDX&&GIDX.g[GAME]||{}).s,(GIDX&&GIDX.g[GAME]||{}).a,(GIDX&&GIDX.g[GAME]||{}).cb);if(!d){const e=(GIDX&&GIDX.g[GAME]||{}).e;if(scOk(e))S.sc=e;tuSet((GIDX&&GIDX.g[GAME]||{}).tu)}prep();glSync();const away=d?Date.now()-S.t:0,t0=tot();const h0=new Set(S.hist);LOG=[];advance(Date.now());const evl=LOG;LOG=null;dirty=!d;if(away>9e5&&!S.fin)showAway(away,t0,evl,S.hist.filter(e=>!h0.has(e)));st=d?'Partida cargada':'Partida nueva';if(!d)save()}
 catch(e){S=null;err='No se pudo conectar con Firebase. Comprueba las reglas de la base de datos.'}render()}
-function logout(){code='';GAME='';GIDX=null;LGM='';LGC='';S=null;auOut();render()}
+function logout(){psOff();code='';GAME='';GIDX=null;LGM='';LGC='';S=null;auOut();render()}
 
 /* Vistas */
