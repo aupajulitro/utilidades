@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-25 · v572 · [docs] README: guía para configurar GitHub y Firebase desde cero, sin claves ni correos; URL corregida en ARCHITECTURE. Toca README, ARCHITECTURE y CHANGELOG. Sin cambios en el juego.
 - 2026-12-25 · v572 · [visible] Guía: el Museo en la página de cultura y en «La cultura del capital». Toca guide.js e index.html (BUILD 571→572). Probar: abrir esas dos páginas.
 - 2026-12-25 · v571 · [regla] [visible] Edificio nuevo Museo: +3 de cultura por nivel y hora (máximo por colonia 40 → 70), y cada colonia con él sube un 10 % el máximo de cultura; bloqueado en «La cultura del capital». Toca data, rules, dominion, storage, ai, achievements, info, ui-art, strips, city, index.html (BUILD 570→571), PROMPTS_IMAGES y docs. Probar: construirlo con Universidad 3, ver cultura y máximo, partida antigua y el escenario.
 - 2026-12-25 · v570 · [docs] Backlog: se retira el punto de las ilustraciones de logros. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
