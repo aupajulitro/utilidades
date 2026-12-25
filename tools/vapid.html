@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clave de los avisos</title>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:480px;margin:0 auto;padding:16px}button,textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin-top:8px}</style></head><body>
+<h1>Clave de los avisos</h1>
+<p>Genérala una sola vez y pégala en GitHub como secreto <b>VAPID_PRIVADA</b>. No la guardes en el repositorio ni la compartas. Si la cambias, habrá que volver a activar los avisos en cada dispositivo.</p>
+<button id="g">Generar clave</button>
+<textarea id="k" rows="2" readonly></textarea>
+<button id="c">Copiar</button>
+<script>
+const k=document.getElementById('k');
+document.getElementById('g').onclick=async()=>{const p=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);k.value=(await crypto.subtle.exportKey('jwk',p.privateKey)).d};
+document.getElementById('c').onclick=()=>{k.select();navigator.clipboard.writeText(k.value)};
+</script></body></html>
