@@ -99,6 +99,8 @@ Desde v515: `t0` = ms de creación de la partida (lo pone `newGame`; 0 por defec
 
 Desde v516: `mc` = {n,e,z,k,u,x,y,d} mercader errante (`n` = próxima aparición en ms, 0 = sin programar; `e` = hora en que se marcha, está presente si `e` > ahora; `z` nº de zona; `k` = `af` artefacto o `acc` aceleradores; `u` = 1 trato ya cerrado en esta visita; `x`,`y` posición en el mapa; `d` distancia); `prep` lo sanea (ceros, `k` `af`, `d` 1). Una misión `k:'q'` con `mc:1` es un envío al mercader (`to` = 6000, `n`/`f` Cargueros, `res` = pago, `mk` = lo comprado, `mv` = `e` de la visita; sin `gt`); `recall` copia `mc` y `mv` a la vuelta `k:'b'` y, si sigue la misma visita, pone `u` = 0. Los campos de la misión solo existen dentro de `S.mis`.
 
+Desde v581: `nw` = 0/1 (solo con `ia`): 1 = derrotar a la IA no da la victoria; la fija `newGame(sd,ia,cb,nw)` desde la marca `nw` del índice (`i.json`) y no cambia; `0` por defecto en `prep`. `aiWin` no llama entonces a `glFin`. Una partida así ganada con el Arca pone en `pg` el marcador `nw` = 1.
+
 ## Forma de una colonia `p` (`S.cs[i]`)
 Desde v532: `p.b.f`, `p.b.q`, `p.b.x`, `p.b.y` = maravillas (`WDK`; 0 o 1; 0 por defecto en `norm`). Como mucho una de cada por jugador, contando obra y cola: lo comprueba `RQ`, no se guarda nada más. `ocTake` las pone a 0 cuando la colonia cambia de manos.
 Desde v541: `p.tf` = {m,c,g} terraformaciones de cada mina de la colonia (enteros 0..`LVP.tf[1]`; ceros por defecto en `norm`, que descarta lo mal formado). Suman al nivel máximo de la mina (`maxL`); `S.u` no cambia. Va en el objeto de la colonia: se conserva si cambia de manos y se pierde al abandonarla.
