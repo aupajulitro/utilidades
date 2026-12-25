@@ -6,12 +6,9 @@
 
 **Decidido:** los avisos salen de una tarea programada de GitHub Actions, sin librerías ni alojamiento nuevo (repositorio público, a confirmar; con repositorio público no se cobra). Se acepta que el aviso no es inmediato: se programa cada 5 minutos, pero GitHub puede retrasarlo (a veces media hora o más) y desactiva la tarea tras 60 días sin actividad en el repositorio.
 
-### Fase 1 · Borrar chats con ex amigos — PENDIENTE
-- Alcance: eliminar y bloquear (`frDel`, `frBlk`) borran en el mismo PATCH los mensajes `chats/<par>/m/*` (leyendo antes las claves) y `ch` en las dos cuentas; al cargar Mensajes, con la cuenta recién leída, se limpian las conversaciones con cuentas que ya no son amigas. Las confirmaciones avisan de que la conversación se pierde para los dos.
-- Reglas de Firebase: hoy borrar un mensaje exige seguir siendo amigos, así que la limpieza de chats antiguos se rechazaría. Antes: borra quien es del par y sigue siendo amigo. Después: borra quien es del par. Hay que publicar `database.rules.json` en la consola antes de probar.
-- Archivos: friends.js, messages.js, database.rules.json, index.html (BUILD 568→569; se da por hecho que la 568 se instala antes o a la vez), STATE, ARCHITECTURE, INDEX y CHANGELOG. Ya subidos: friends.js, messages.js y database.rules.json.
-- No se toca: partidas, reglas del juego, account.js ni guardado. Al acabar, preguntar por la guía.
-- Probar con dos cuentas: eliminar y bloquear con chat, volver a ser amigos (chat vacío) y abrir Mensajes con un chat antiguo oculto.
+### Fase 1 · Borrar chats con ex amigos — HECHA (v569)
+- Eliminar y bloquear borran la conversación para los dos y al entrar en Mensajes se limpian los chats antiguos (`msWipe`, `msPurge`). Las reglas dejan borrar mensajes a cualquiera de las dos cuentas del chat: hay que publicarlas en la consola.
+- Pendiente de probar por el usuario y de decidir si se actualiza la guía.
 
 ### Fase 2 · Avisos con el juego cerrado — PENDIENTE
 - Cliente: `sw.js` en la raíz (muestra un aviso genérico, sin el texto ni el autor, y abre el juego al tocarlo); módulo nuevo js/push.js (en `MODS`) para activar y desactivar los avisos en cada dispositivo, con un botón en la cuenta (games.js); al cerrar sesión se borra la suscripción. La CSP de index.html necesita `worker-src 'self'`.
@@ -24,6 +21,7 @@
 - Por decidir: texto del aviso y sitio del botón.
 - Probar: activar en dos dispositivos, enviar un mensaje con el juego cerrado, lanzar la tarea a mano, desactivar y cerrar sesión; revisar el registro de la tarea.
 
+- 2026-12-25 · v569 · [visible] Mensajes, fase 1 del plan: eliminar o bloquear a un amigo borra la conversación para los dos (antes quedaba oculta) y al entrar en Mensajes se limpian los chats antiguos. Toca database.rules.json (publicarlo en la consola antes), friends.js, messages.js, index.html (BUILD 568→569), ARCHITECTURE, INDEX y STATE. Probar con dos cuentas: eliminar y bloquear con chat, volver a ser amigos (chat vacío) y abrir Mensajes con un chat antiguo oculto.
 - 2026-12-25 · v568 · Prompts de las 108 ilustraciones de logros que faltaban y BUILD para estrenar las tiras. Toca PROMPTS_IMAGES, index.html (BUILD 567→568), INDEX, STATE, BACKLOG y CHANGELOG. Probar: tras subir las tres tiras, abrir Logros.
 - 2026-12-25 · v567 · [docs] Plan en dos fases para Mensajes (ver «PLAN EN CURSO») y se retira del backlog. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
 - 2026-12-25 · v567 · [regla] [visible] Ingeniería defensiva pasa de Economía a Militar y deja de exigir Logística; quien ya la tuviera recibe Mando militar. Modo dios: botón «Completar el Arca». Toca data.js, rules.js, tree.js, godmode.js, guide.js, index.html (BUILD 566→567), ARCHITECTURE, INDEX, STATE y BACKLOG. Probar: cargar una partida que la tenga, árbol y acordeones, lección de Combate y ganar un escenario con el botón.
