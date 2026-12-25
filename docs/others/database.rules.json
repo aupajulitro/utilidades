@@ -195,6 +195,27 @@
         }
       }
     },
+    "avisos": {
+      "$id": {
+        ".read": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$id+'/u').val() === auth.uid",
+        ".write": "auth != null && auth.token.email_verified === true && root.child('propietarios/'+$id+'/u').val() === auth.uid",
+        "$k": {
+          ".validate": "$k.matches(/^[a-f0-9]{32}$/) && newData.hasChildren(['e','t'])",
+          "e": {
+            ".validate": "newData.isString() && newData.val().beginsWith('https://') && newData.val().length <= 1000"
+          },
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "avisos_pub": {
+      ".read": "auth != null && auth.token.email_verified === true"
+    },
     "chats": {
       "$par": {
         ".read": "auth != null && auth.token.email_verified === true && ($par.beginsWith(root.child('colonias/'+auth.uid+'/cu/id').val()+'_') || $par.endsWith('_'+root.child('colonias/'+auth.uid+'/cu/id').val()))",
