@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-25 · v574 · [visible] Logros: grupo nuevo «Edificios» (uno por edificio al máximo, sin maravillas, y «Obra completa» por tenerlos todos), con título «Urbanista» y marco. Toca achievements.js, cosmetics.js, index.html (BUILD 573→574), PROMPTS_IMAGES, STATE, INDEX, ARCHITECTURE y CHANGELOG. Probar: abrir una partida con algún edificio al máximo, ver el grupo en Logros y elegir título y marco.
 - 2026-12-25 · v573 · [visible] Vista de colonia: las maravillas y el Portal al Arca solo ocupan sitio construidos o en obra, y el resto se reparte sin huecos; en la Luna, sin Bastión los edificios se juntan. Toca city.js, index.html (BUILD 572→573), ARCHITECTURE, INDEX y CHANGELOG. Probar: colonia sin maravillas y con alguna, y la Luna con y sin Bastión y con señal lunar.
 - 2026-12-25 · v572 · [docs] README: guía para configurar GitHub y Firebase desde cero, sin claves ni correos; URL corregida en ARCHITECTURE. Toca README, ARCHITECTURE y CHANGELOG. Sin cambios en el juego.
 - 2026-12-25 · v572 · [visible] Guía: el Museo en la página de cultura y en «La cultura del capital». Toca guide.js e index.html (BUILD 571→572). Probar: abrir esas dos páginas.
