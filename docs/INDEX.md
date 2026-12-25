@@ -305,7 +305,7 @@ Logros de la cuenta (sección Logros del menú de la cuenta; ver STATE.md, nodos
 Títulos y marcos por logros. Sin estado; nada en `S` ni localStorage.
 - `CSM` temas `[clave, tema de `ACHG`, título, color]`: vic, com, exp, eco, dom, des, edi, lun, ret, cta
 - `csCl(d)` deja de la elección leída `{t?,m?}` solo claves conocidas (la usa `acP`)
-- `csUn(vg)` por tema: logros hechos, los que piden título y marco y si están desbloqueados · → achCalc,achOrd
+- `csUn(vg)` por tema: logros hechos, los que piden título (la mitad) y marco (tres cuartas partes), si están desbloqueados y el título que toca (el superior con todos) · → achCalc,achOrd
 - `CSA` adornos SVG del marco por tema (esquina y remate, con el color de `CSM`) · (arranque) añade un `<style>` con una regla `.fm-<tema>::after` por tema; la colocación está en style.css (`.fm::after`)
 - `csSh(p)` título y marco elegidos del perfil `p` `{vg,cos}`, si siguen desbloqueados
 - `csTt(s)` HTML del título · `csFc(s)`, `csFs(s)` clases (`fm fm-<tema>`) y color del marco

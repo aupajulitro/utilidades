@@ -1,8 +1,8 @@
-/* cosmetics.js — Cosméticos por logros: un título y un marco por cada tema de Logros (`ACHG`; «Otros» no cuenta). Título con la mitad o más de los logros del tema (redondeo hacia arriba); marco con todos. Solo adornan el perfil.
+/* cosmetics.js — Cosméticos por logros: un título y un marco por cada tema de Logros (`ACHG`; «Otros» no cuenta). Título con la mitad o más de los logros del tema, marco con tres cuartas partes o más (redondeo hacia arriba en los dos) y, con todos, el título pasa solo a su versión superior. Solo adornan el perfil.
  * Lee/escribe: Firebase cuentas/<id>/cos = {t?,m?} (claves de tema elegidas; ausente = ninguno), lo escribe `csSave`. Lo desbloqueado se calcula al leer con `achCalc` y `achOrd`; si un tema gana logros y lo elegido deja de cumplirse, no se muestra pero la elección no se borra. Sin estado propio.
  * NO debe: tocar S, la partida ni localStorage, cambiar logros, puntos, nivel ni reglas de juego. */
-/* [clave, tema (nombre en ACHG), título, color del título y del marco] */
-const CSM=[['vic','Victorias','Victorioso','#f5c542'],['com','Combate','Centinela','#ff6b6b'],['exp','Exploración','Trotamundos','#5be3b0'],['eco','Economía','Potentado','#76d6f2'],['dom','Dominio','Soberano','#b57bff'],['des','Desarrollo','Artífice','#ff9f43'],['edi','Edificios','Urbanista','#a3e635'],['lun','Luna y Arca','Visionario','#c9d1dc'],['ret','Retos','Tenaz','#f78fc1'],['cta','Cuenta','Embajador','#5b8cff']];
+/* [clave, tema (nombre en ACHG), título, color del título y del marco, título superior] */
+const CSM=[['vic','Victorias','Victorioso','#f5c542','Leyenda invicta'],['com','Combate','Centinela','#ff6b6b','Gran Centinela'],['exp','Exploración','Trotamundos','#5be3b0','Señor de los confines'],['eco','Economía','Potentado','#76d6f2','Magnate supremo'],['dom','Dominio','Soberano','#b57bff','Soberano absoluto'],['des','Desarrollo','Artífice','#ff9f43','Gran Artífice'],['edi','Edificios','Urbanista','#a3e635','Arquitecto de mundos'],['lun','Luna y Arca','Visionario','#c9d1dc','Profeta de las estrellas'],['ret','Retos','Tenaz','#f78fc1','Indomable absoluto'],['cta','Cuenta','Embajador','#5b8cff','Embajador galáctico']];
 /* Adornos del marco por tema: [esquina superior izquierda (22×22, las otras tres son su reflejo), remate centrado arriba (44×10)], en SVG de un color. La esquina se ciñe a los bordes y el remate no pasa de 9 px de alto para no tapar el texto */
 const CSA={
 vic:['<path d="M2 21C2 10 10 2 21 2" fill="none"/><path d="M3 15q6-1 6-6q-6 0-6 6zM6 9q6 1 8-4q-6-2-8 4zM3 21q5-1 5-5q-5 0-5 5zM13 5q5 2 8-2q-5-3-8 2z"/>','<path d="M22 0l1.6 3h3.4l-2.6 2.2 1 3.4-3.4-2-3.4 2 1-3.4L17 3h3.4z"/><path d="M15 3q-6-3-10 0q5 3 10 0zM29 3q6-3 10 0q-5 3-10 0z"/>'],
@@ -21,8 +21,8 @@ s.textContent=CSM.map(([k,,,c])=>{const[a,m]=CSA[k];return`.fm-${k}::after{backg
 document.head.appendChild(s)})();
 /* Elección leída de Firebase → solo claves conocidas */
 const csCl=d=>{const o={};for(const k of['t','m'])if(d&&CSM.some(c=>c[0]===d[k]))o[k]=d[k];return o};
-/* Estado de cada tema con las victorias `vg` de un perfil (propio o ajeno): h logros hechos, qt y qm los que piden título y marco, t y m si están desbloqueados */
-function csUn(vg){const o=achOrd(achCalc(vg));return CSM.map(([k,n,ti,c])=>{const l=(o.find(x=>x.g[0]===n)||{l:[]}).l,h=l.filter(e=>e.t).length,qm=l.length,qt=Math.ceil(qm/2);return{k,n,ti,c,h,qt,qm,t:qm>0&&h>=qt,m:qm>0&&h===qm}})}
+/* Estado de cada tema con las victorias `vg` de un perfil (propio o ajeno): h logros hechos, qt y qm los que piden título y marco, t y m si están desbloqueados, ti el título que toca (el superior con todos) */
+function csUn(vg){const o=achOrd(achCalc(vg));return CSM.map(([k,n,ti,c,gr])=>{const l=(o.find(x=>x.g[0]===n)||{l:[]}).l,h=l.filter(e=>e.t).length,N=l.length,qt=Math.ceil(N/2),qm=Math.ceil(N*3/4);return{k,n,ti:N>0&&h===N?gr:ti,c,h,qt,qm,t:N>0&&h>=qt,m:N>0&&h>=qm}})}
 /* Lo que muestra un perfil `p` {vg,cos}: lo elegido si sigue desbloqueado */
 function csSh(p){const e=p&&p.cos;if(!e||!(e.t||e.m))return{};const u=csUn(p.vg);return{t:u.find(x=>x.k===e.t&&x.t),m:u.find(x=>x.k===e.m&&x.m)}}
 /* Para pintar: título bajo el nombre, y clases (con la forma del tema) y color del marco */

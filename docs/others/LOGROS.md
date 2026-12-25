@@ -1,23 +1,23 @@
 # Logros, títulos y marcos
 
-Sacado del código. 10 grupos, 189 logros y 3450 puntos. El **título** pide la mitad de los logros del grupo (redondeando hacia arriba) y el **marco**, todos.
+Sacado del código. 10 grupos, 189 logros y 3450 puntos. El **título** pide la mitad de los logros del grupo y el **marco**, tres cuartas partes (redondeando hacia arriba en los dos). Con **todos**, el título pasa solo a su versión superior. El marco tiene forma propia en cada grupo, con el color del título.
 
-| Grupo | Título | Color del marco | Logros | Para el título | Puntos |
-|---|---|---|---:|---:|---:|
-| Victorias | Victorioso | #f5c542 | 18 | 9 | 500 |
-| Combate | Centinela | #ff6b6b | 19 | 10 | 360 |
-| Exploración | Trotamundos | #5be3b0 | 24 | 12 | 335 |
-| Economía | Potentado | #76d6f2 | 18 | 9 | 265 |
-| Dominio | Soberano | #b57bff | 28 | 14 | 455 |
-| Desarrollo | Artífice | #ff9f43 | 23 | 12 | 455 |
-| Edificios | Urbanista | #a3e635 | 24 | 12 | 325 |
-| Luna y Arca | Visionario | #c9d1dc | 8 | 4 | 225 |
-| Retos | Tenaz | #f78fc1 | 16 | 8 | 370 |
-| Cuenta | Embajador | #5b8cff | 11 | 6 | 160 |
+| Grupo | Título | Título superior | Marco | Color | Logros | Para el título | Para el marco | Puntos |
+|---|---|---|---|---|---:|---:|---:|---:|
+| Victorias | Victorioso | Leyenda invicta | Laureles y estrella | #f5c542 | 18 | 9 | 14 | 500 |
+| Combate | Centinela | Gran Centinela | Placas con remaches y hojas cruzadas | #ff6b6b | 19 | 10 | 15 | 360 |
+| Exploración | Trotamundos | Señor de los confines | Rosa de los vientos | #5be3b0 | 24 | 12 | 18 | 335 |
+| Economía | Potentado | Magnate supremo | Hexágonos, monedas y cristal | #76d6f2 | 18 | 9 | 14 | 265 |
+| Dominio | Soberano | Soberano absoluto | Estandartes y corona | #b57bff | 28 | 14 | 21 | 455 |
+| Desarrollo | Artífice | Gran Artífice | Engranajes y circuitos | #ff9f43 | 23 | 12 | 18 | 455 |
+| Edificios | Urbanista | Arquitecto de mundos | Sillares y almenas | #a3e635 | 24 | 12 | 18 | 325 |
+| Luna y Arca | Visionario | Profeta de las estrellas | Media luna, órbita y nave | #c9d1dc | 8 | 4 | 6 | 225 |
+| Retos | Tenaz | Indomable absoluto | Cadenas y rayo | #f78fc1 | 16 | 8 | 12 | 370 |
+| Cuenta | Embajador | Embajador galáctico | Estrellas enlazadas | #5b8cff | 11 | 6 | 9 | 160 |
 
 ## Victorias
 
-Título **Victorioso** con 9 de 18. Marco `#f5c542` con los 18.
+Título **Victorioso** con 9 de 18. Marco `#f5c542` (laureles y estrella) con 14. Título superior **Leyenda invicta** con los 18.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -42,7 +42,7 @@ Título **Victorioso** con 9 de 18. Marco `#f5c542` con los 18.
 
 ## Combate
 
-Título **Centinela** con 10 de 19. Marco `#ff6b6b` con los 19.
+Título **Centinela** con 10 de 19. Marco `#ff6b6b` (placas con remaches y hojas cruzadas) con 15. Título superior **Gran Centinela** con los 19.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -68,7 +68,7 @@ Título **Centinela** con 10 de 19. Marco `#ff6b6b` con los 19.
 
 ## Exploración
 
-Título **Trotamundos** con 12 de 24. Marco `#5be3b0` con los 24.
+Título **Trotamundos** con 12 de 24. Marco `#5be3b0` (rosa de los vientos) con 18. Título superior **Señor de los confines** con los 24.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -99,7 +99,7 @@ Título **Trotamundos** con 12 de 24. Marco `#5be3b0` con los 24.
 
 ## Economía
 
-Título **Potentado** con 9 de 18. Marco `#76d6f2` con los 18.
+Título **Potentado** con 9 de 18. Marco `#76d6f2` (hexágonos, monedas y cristal) con 14. Título superior **Magnate supremo** con los 18.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -124,7 +124,7 @@ Título **Potentado** con 9 de 18. Marco `#76d6f2` con los 18.
 
 ## Dominio
 
-Título **Soberano** con 14 de 28. Marco `#b57bff` con los 28.
+Título **Soberano** con 14 de 28. Marco `#b57bff` (estandartes y corona) con 21. Título superior **Soberano absoluto** con los 28.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -159,7 +159,7 @@ Título **Soberano** con 14 de 28. Marco `#b57bff` con los 28.
 
 ## Desarrollo
 
-Título **Artífice** con 12 de 23. Marco `#ff9f43` con los 23.
+Título **Artífice** con 12 de 23. Marco `#ff9f43` (engranajes y circuitos) con 18. Título superior **Gran Artífice** con los 23.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -189,7 +189,7 @@ Título **Artífice** con 12 de 23. Marco `#ff9f43` con los 23.
 
 ## Edificios
 
-Título **Urbanista** con 12 de 24. Marco `#a3e635` con los 24.
+Título **Urbanista** con 12 de 24. Marco `#a3e635` (sillares y almenas) con 18. Título superior **Arquitecto de mundos** con los 24.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -220,7 +220,7 @@ Título **Urbanista** con 12 de 24. Marco `#a3e635` con los 24.
 
 ## Luna y Arca
 
-Título **Visionario** con 4 de 8. Marco `#c9d1dc` con los 8.
+Título **Visionario** con 4 de 8. Marco `#c9d1dc` (media luna, órbita y nave) con 6. Título superior **Profeta de las estrellas** con los 8.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -235,7 +235,7 @@ Título **Visionario** con 4 de 8. Marco `#c9d1dc` con los 8.
 
 ## Retos
 
-Título **Tenaz** con 8 de 16. Marco `#f78fc1` con los 16.
+Título **Tenaz** con 8 de 16. Marco `#f78fc1` (cadenas y rayo) con 12. Título superior **Indomable absoluto** con los 16.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -258,7 +258,7 @@ Título **Tenaz** con 8 de 16. Marco `#f78fc1` con los 16.
 
 ## Cuenta
 
-Título **Embajador** con 6 de 11. Marco `#5b8cff` con los 11.
+Título **Embajador** con 6 de 11. Marco `#5b8cff` (estrellas enlazadas) con 9. Título superior **Embajador galáctico** con los 11.
 
 | Logro | Cómo se consigue | Puntos |
 |---|---|---:|
@@ -282,8 +282,6 @@ Son propuestas; no he cambiado nada.
 
 - **Tamaños muy desiguales.** Luna y Arca tiene 8 logros y Dominio 28, así que un título pide 4 y otro 14. Luna y Arca podría crecer (edificios lunares, expedición, artefactos) y Dominio podría partirse en «Imperio» (colonias, zonas, políticas) y «Pueblos» (vasallos, civilizar, refugiados, encargos).
 - **Edificios es plano.** 23 de sus 24 logros son «este edificio al máximo» y casi todos dan 10 puntos. Agruparlos por familias (minas, defensa, cultura, luna) daría menos casillas y con más sentido.
-- **Marcos muy lejanos.** El de Victorias pide 25 victorias y el de Cuenta, 25 amigos, que no depende solo del jugador. Se podría pedir el 90 % o dejar los de 25 fuera del marco.
-- **Un escalón intermedio.** Un marco plateado al 75 % daría una meta entre el título y el marco.
 
 ### Títulos
 
@@ -292,6 +290,8 @@ Son propuestas; no he cambiado nada.
 | Centinela | Corsario o Azote | El grupo premia sobre todo atacar, no vigilar. |
 | Visionario | Selenauta | Habla de la luna y del viaje. |
 | Soberano | Monarca | Se parece al logro «Soberano de puestos» del mismo grupo. |
+
+Si cambia un título, conviene revisar también su versión superior.
 
 ### Nombres de logros
 
