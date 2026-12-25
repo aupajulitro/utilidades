@@ -334,3 +334,19 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 .tup div.on{border-color:#6fcf97;color:#6fcf97;background:#0f2a1f}
 .tup span{display:block;font-size:10px;margin-top:4px}
 .tug{border:1px solid #e8a86a;border-radius:8px;padding:10px;background:#e8a86a14}
+/* Ambiente de la vista de colonia (ciFx de city.js): tormenta solar, escudo y Arca; solo adorno */
+#cio .cfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cio .cfsun{opacity:.08;animation:cfpulse 1.8s ease-in-out infinite alternate}
+#cio .cfray{opacity:0;animation:cffall 2.6s linear infinite}
+#cio .cfsh{opacity:.7;animation:cfbreath 3s ease-in-out infinite alternate}
+#cio .cfspin{opacity:.8;animation:cfturn 7s linear infinite}
+#cio .cfark{opacity:.14;animation:cfbreath2 4s ease-in-out infinite alternate}
+#cio .cforb{animation:cfturn 24s linear infinite}
+#cio .cffly{animation:cfcross 9s linear infinite}
+@keyframes cfpulse{to{opacity:.2}}
+@keyframes cffall{0%{opacity:0;transform:translate(14px,-26px)}30%{opacity:.9}100%{opacity:0;transform:translate(-30px,54px)}}
+@keyframes cfbreath{to{opacity:.35}}
+@keyframes cfbreath2{to{opacity:.34}}
+@keyframes cfturn{to{transform:rotate(360deg)}}
+@keyframes cfcross{0%{opacity:0;transform:translate(-190px,-95px)}15%,55%{opacity:1}70%,100%{opacity:0;transform:translate(190px,-180px)}}
+@media (prefers-reduced-motion:reduce){#cio .cfx *{animation:none}#cio .cfray,#cio .cffly{display:none}}
