@@ -1,9 +1,6 @@
 /* zones.js — Rasgos de zona (v171): algunas zonas del mapa tienen un rasgo propio (cinturón de asteroides, nube de gas, nebulosa) que se ve al desvelar la zona y que afecta a los planetas que hay dentro. Insignia en el mapa, línea en Colonia y tarjeta con imagen.
- * Lee: fgGeo, fgRv, FGON (fog.js), rng (util), LVP y LVT (data), GLY y gly (icons), infoOpen e infoBx (info), U. Escribe: nada de S ni de localStorage; solo GLY (sus iconos) y su caché ZTC.
+ * Lee: fgGeo, fgRv, FGON (fog.js), rng (util), LVP y LVT (data), GLY y gly (icons), infoOpen e infoBx (info), U. Escribe: nada de S ni de localStorage; solo su caché ZTC.
  * NO debe: mutar S, guardar nada ni tocar colas. El rasgo de cada zona sale de su número con una semilla fija (`rng(9100+i)`): no hay estado. Cambiar `LVP.zt`/`LVP.zr` o el reparto de `ztR` = cambio de regla. */
-GLY.ztast='<path d="M4 9l3-4 4 1 1 4-3 3-4-1z"/><path d="M14 4l4 1 2 4-3 2-3-2z"/><path d="M12 15l4-1 3 3-2 3-4-1z"/><circle cx="5" cy="18" r="1.5"/>';
-GLY.ztgas='<path d="M7 19a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 9.5 4.8 4.8 0 0 1 17.5 19z"/><path d="M9 15h6"/>';
-GLY.ztneb='<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r="1"/>';
 /* Rasgos: n nombre, c color, e efecto (texto con las cifras de LVP), l texto de ambientación (a aprobar). */
 const ZT={ast:{n:'Cinturón de asteroides',c:'#e8a86a',e:()=>`+${LVT.p(LVP.zt[0])}% de producción de metal en las colonias de esta zona.`,l:'Un anillo de roca y hierro que nunca llegó a ser planeta. Las minas trabajan aquí sobre vetas a cielo abierto, y el metal llega casi sin esfuerzo.'},
 gas:{n:'Nube de gas',c:'#5be3b0',e:()=>`+${LVT.p(LVP.zt[1])}% de producción de gas en las colonias de esta zona.`,l:'Nubes tibias de gas ionizado, ricas en elementos ligeros. Los extractores apenas tienen que buscar: el gas viene a ellos.'},
