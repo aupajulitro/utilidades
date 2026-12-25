@@ -282,7 +282,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `sd_x` | Victoria: Ritmo extremo | `A planet wrapped in blazing cyan speed streaks and a cracked hourglass` | 
 | `rival` | Victoria sobre el rival | `A fallen alien warship breaking apart in space, with an amber flag above it` | 
 | `sa10` | Saqueador | `A small corsair spaceship carrying a single glowing cargo crate, amber crate` | 
-| `sa50` | Azote de puestos | `Two corsair spaceships flying together, each with an amber cargo crate, a small cyan spark between them` | 
+| `sa50` | Asaltante veterano | `Two corsair spaceships flying together, each with an amber cargo crate, a small cyan spark between them` | 
 | `sa200` | Terror de la galaxia | `A fleet of three corsair spaceships in a V formation behind a large glowing amber crate, with a small star burst` | 
 | `tr10` | Mercader | `A single cargo freighter spaceship with one cyan crate on top, a small amber coin beside it` | 
 | `tr50` | Magnate del comercio | `A large cargo freighter spaceship with a stack of three crates and a pile of amber coins, a small cyan star above` | 
@@ -296,15 +296,15 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `sn200` | Maestro espía (nueva) | `a glowing eye inside a ring of orbiting scanner beams, purple accent` | 
 | `ex200` | Cartógrafo legendario (nueva) | `an ornate golden star chart compass over a fully drawn map, green accent` | 
 | `tr200` | Rey del mercado (nueva) | `a golden crown resting on a stack of cargo crates, cyan accent` | 
-| `an5` | Curioso de anomalías (nueva) | `a small swirling purple energy anomaly, faint glow` | 
-| `an20` | Cazador de anomalías (nueva) | `a purple anomaly caught in a targeting reticle` | 
+| `an5` | Observador de anomalías (nueva) | `a small swirling purple energy anomaly, faint glow` | 
+| `an20` | Analista de anomalías (nueva) | `a purple anomaly caught in a targeting reticle` | 
 | `an50` | Maestro de anomalías (nueva) | `a large radiant purple vortex with a gold laurel ring` | 
-| `ru5` | Explorador de ruinas (nueva) | `a few broken amber stone columns` | 
+| `ru5` | Excavador (nueva) | `a few broken amber stone columns` | 
 | `ru20` | Arqueólogo (nueva) | `an ancient amber ruined temple with a brush and magnifier` | 
 | `ru50` | Gran arqueólogo (nueva) | `a grand ancient amber city ruin with a golden laurel ring` | 
 | `re5` | Rescatador (nueva) | `a few scattered steel blue hull fragments` | 
 | `re20` | Recuperador de restos (nueva) | `a wrecked steel blue spaceship towed by a small grapple` | 
-| `re50` | Señor de los restos (nueva) | `a huge steel blue wreck crowned with a gold laurel ring` | 
+| `re50` | Chatarrero legendario (nueva) | `a huge steel blue wreck crowned with a gold laurel ring` | 
 | `ab5` | Buscador de puestos (nueva) | `a small abandoned cyan outpost module` | 
 | `ab20` | Rastreador de puestos (nueva) | `a cyan abandoned outpost with a tracking signal pulse` | 
 | `ab50` | Dueño de lo abandonado (nueva) | `a cyan outpost with a gold flag planted on top and a laurel ring` | 
@@ -312,7 +312,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `ci20` | Civilizador (nueva) | `a purple tipi village with a glowing lantern` | 
 | `ci50` | Madre de pueblos (nueva) | `a large purple settlement beneath a golden sun, laurel ring` | 
 | `su5` | Mano de hierro (nueva) | `a green armored gauntlet gripping a small puppet outpost` | 
-| `su15` | Señor de vasallos (nueva) | `a green puppet on strings held by a metallic hand, small crown` | 
+| `su15` | Puño imperial (nueva) | `a green puppet on strings held by a metallic hand, small crown` | 
 | `su40` | Soberano de puestos (nueva) | `a golden crown over several green puppet strings, laurel ring` | 
 | `cr` | Cronista (nueva) | `an amber stone chronicle tablet with a quill and a golden seal` | 
 | `mwf` | Forjador de estrellas (nueva) | `hammer striking a glowing star on an anvil` | 
@@ -343,11 +343,11 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `zv12` | Cartógrafo de zonas (nueva) | `a drafting compass drawing borders on a half revealed star map` |
 | `zv20` | Dueño del mapa (nueva) | `a fully revealed golden star map held by two hands` |
 | `zm1` | Dominio en marcha (nueva) | `three adjacent hexagon tiles glowing green with a small flag` |
-| `zm4` | Señor de zonas (nueva) | `a cluster of seven glowing green hexagons with a commander banner` |
+| `zm4` | Gobernador del sector (nueva) | `a cluster of seven glowing green hexagons with a commander banner` |
 | `zm8` | Hegemón (nueva) | `a golden crowned globe covered by a large honeycomb of green territories` |
 | `vs1` | Vasallaje (nueva) | `a small green outpost bowing before an amber flag` |
 | `vs4` | Corte de vasallos (nueva) | `a golden chair surrounded by four small green outpost banners` |
-| `vs8` | Señor de señores (nueva) | `a tall golden crown above a wide circle of many small green banners` |
+| `vs8` | Corte imperial (nueva) | `a tall golden crown above a wide circle of many small green banners` |
 | `tc5` | Estudioso (nueva) | `an open book with a small cyan gear floating above it` |
 | `tc15` | Sabio (nueva) | `a wise robed mentor hood with glowing knowledge orbs circling it` |
 | `tcall` | Omnisciente (nueva) | `a radiant all seeing crystal brain inside a golden ring of technology icons` |
@@ -385,13 +385,13 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `sh3` | Almirante de astillero (nueva) | `an admiral hat with a golden anchor above a long orbital shipyard` |
 | `mi1` | Mensajero (nueva) | `a small capsule with a letter seal flying along a dotted line` |
 | `mi2` | Capitán de rutas (nueva) | `a ship captain cap above three crossing dotted flight routes` |
-| `mi3` | Señor de las rutas (nueva) | `a golden ship wheel with glowing routes radiating to many small planets` |
+| `mi3` | Leyenda de las rutas (nueva) | `a golden ship wheel with glowing routes radiating to many small planets` |
 | `lo1` | Rapiñador (nueva) | `a small cloth sack of metal ore with an amber grappling hook` |
 | `lo2` | Gran saqueador (nueva) | `an overflowing treasure chest of glowing crystals in a ship claw` |
 | `lo3` | Fortuna robada (nueva) | `a mountain of stolen crates, crystals and gold inside a huge open cargo hold` |
 | `tb1` | Cobrador (nueva) | `a small open coin purse with a few amber coins` |
 | `tb2` | Recaudador (nueva) | `an iron strongbox with a slot, filled with coins and crystals` |
-| `tb3` | Señor del tributo (nueva) | `a golden scepter standing on a pile of tribute coins` |
+| `tb3` | Gran recaudador (nueva) | `a golden scepter standing on a pile of tribute coins` |
 | `er1` | Buen vasallo (nueva) | `an open amber scroll with a green check seal` |
 | `er2` | Hombre de confianza (nueva) | `a firm handshake between a metal glove and a small alien hand` |
 | `er3` | Protector de vasallos (nueva) | `a green shield sheltering a tiny outpost, golden laurel ring` |
@@ -412,7 +412,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `pp3` | Pesadilla de piratas (nueva) | `a burning pirate flag torn apart by a golden lightning bolt` |
 | `ls1` | Oído lunar (nueva) | `a single ear-shaped radio dish on a grey moon receiving one cyan wave` |
 | `ls2` | Escucha de la luna (nueva) | `a tall lunar antenna array capturing several concentric cyan waves` |
-| `ls3` | Señor de las señales (nueva) | `a golden radar dish on a full moon surrounded by signal rings and a laurel` |
+| `ls3` | Voz de la luna (nueva) | `a golden radar dish on a full moon surrounded by signal rings and a laurel` |
 | `ip1` | Defensor del sector (nueva) | `a red spiky alien beacon cracked by a single amber bolt` |
 | `ip2` | Rompedor de incursiones (nueva) | `a red alien beacon shattering into pieces under a heavy hammer` |
 | `ip3` | Azote alienígena (nueva) | `a golden spear piercing a broken red alien skull emblem` |
@@ -420,14 +420,14 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `iw2` | Muro del sector (nueva) | `a solid wall of three interlocked glowing shields` |
 | `iw3` | Guardián de la galaxia (nueva) | `a winged golden shield guarding a small spiral galaxy` |
 | `cq1` | Conquistador (nueva) | `an amber flag being planted over a fallen red alien banner on a small planet` |
-| `cq2` | Señor de la guerra (nueva) | `an amber armored commander helmet above two captured red planets` |
+| `cq2` | Caudillo (nueva) | `an amber armored commander helmet above two captured red planets` |
 | `cq3` | Emperador de colonias (nueva) | `a golden imperial throne with several conquered small planets orbiting it` |
 | `pa1` | Avanzadilla (nueva) | `a small single flag marker on a floating rock with a tiny antenna` |
 | `pa2` | Cadena de puestos (nueva) | `three small outpost towers linked by green signal lines` |
 | `pa3` | Red de avanzada (nueva) | `a wide web of green linked outposts spanning a star map with a golden center` |
 | `pc1` | Primeros pasos (nueva) | `a tiny rocket lifting off from a small launch pad` |
 | `pc2` | Fundador de mundos (nueva) | `a glowing hand shaping a new small planet` |
-| `pc3` | Señor de universos (nueva) | `a golden orrery holding several miniature planets and stars` |
+| `pc3` | Creador de universos (nueva) | `a golden orrery holding several miniature planets and stars` |
 | `am1` | Primer amigo (nueva) | `two small spaceships side by side linked by a thin cyan beam` |
 | `am5` | Buena compañía (nueva) | `five small spaceships gathered in a ring around a warm amber beacon` |
 | `am10` | Círculo estelar (nueva) | `a circular space station with ten docked small ships around it` |

@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-26 · v585 · [regla] [visible] Logros: 13 nombres nuevos para quitar los «Señor de…» y las parejas que se confundían; claves, puntos y grupos no cambian. Toca achievements.js, index.html (BUILD 584→585), LOGROS, PROMPTS_IMAGES y CHANGELOG. Probar: abrir Logros (Combate, Exploración, Economía, Dominio, Desarrollo, Luna y Arca y Cuenta).
 - 2026-12-26 · v584 · [regla] [visible] Títulos: Centinela → Corsario (superior Rey corsario), Visionario → Selenauta, Soberano → Monarca (superior Monarca absoluto) y Señor de los confines → Amo de los confines. Toca cosmetics.js, index.html (BUILD 583→584), LOGROS y CHANGELOG. Probar: «Editar cuenta».
 - 2026-12-26 · v583 · [docs] LOGROS.md al día: marco con tres cuartas partes, títulos superiores y forma de cada marco. Toca LOGROS y CHANGELOG. Sin cambios en el juego.
 - 2026-12-26 · v583 · [regla] [visible] Cosméticos: el marco de cada tema pasa de pedir todos sus logros a tres cuartas partes, y con todos el título cambia solo a una versión superior. Toca cosmetics.js, friends.js, guide.js, index.html (BUILD 582→583), INDEX, ARCHITECTURE y CHANGELOG. Probar: «Editar cuenta» y Guía → Títulos y marcos.

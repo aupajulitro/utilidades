@@ -52,12 +52,12 @@ Título **Corsario** con 10 de 19. Marco `#ff6b6b` (placas con remaches y hojas 
 | Defensor del sector | Destruye 3 puntos de incursión alienígena, sumando todas tus partidas. | 10 |
 | Incursión aplastada | Aplasta una incursión alienígena (destruye su último punto), sumando todas tus partidas. | 15 |
 | Conquistador | Conquista 2 colonias al Dominio Vorn, sumando todas tus partidas (recuperar una tuya no cuenta). | 15 |
-| Azote de puestos | Saquea con éxito 300 veces, sumando todas tus partidas. | 10 |
+| Asaltante veterano | Saquea con éxito 300 veces, sumando todas tus partidas. | 10 |
 | Perseguidor de piratas | Derrota 20 puestos piratas, sumando todas tus partidas. | 15 |
 | Gran saqueador | Saquea 500.000 de recursos a puestos rivales, sumando todas tus partidas. | 10 |
 | Rompedor de incursiones | Destruye 10 puntos de incursión alienígena, sumando todas tus partidas. | 20 |
 | Muro del sector | Aplasta 3 incursiones alienígenas, sumando todas tus partidas. | 25 |
-| Señor de la guerra | Conquista 8 colonias al Dominio Vorn, sumando todas tus partidas. | 25 |
+| Caudillo | Conquista 8 colonias al Dominio Vorn, sumando todas tus partidas. | 25 |
 | Terror de la galaxia | Saquea con éxito 1.000 veces, sumando todas tus partidas. | 20 |
 | Pesadilla de piratas | Derrota 50 puestos piratas, sumando todas tus partidas. | 25 |
 | Fortuna robada | Saquea 2.000.000 de recursos a puestos rivales, sumando todas tus partidas. | 20 |
@@ -76,15 +76,15 @@ Título **Trotamundos** con 12 de 24. Marco `#5be3b0` (rosa de los vientos) con 
 | Curioso | Explora 20 planetas en una partida. | 5 |
 | Zonas descubiertas | Desvela 10 zonas del mapa en una partida. | 5 |
 | Espía | Espía con éxito 30 veces, sumando todas tus partidas: explorar un puesto rival o sondear al Dominio Vorn. | 5 |
-| Curioso de anomalías | Completa 10 anomalías, sumando todas tus partidas. | 5 |
-| Explorador de ruinas | Completa 10 ruinas, sumando todas tus partidas. | 5 |
+| Observador de anomalías | Completa 10 anomalías, sumando todas tus partidas. | 5 |
+| Excavador | Completa 10 ruinas, sumando todas tus partidas. | 5 |
 | Rescatador | Completa 10 restos de batalla, sumando todas tus partidas. | 5 |
 | Buscador de puestos | Completa 10 puestos abandonados, sumando todas tus partidas. | 5 |
 | Cartógrafo estelar | Explora con éxito 200 planetas, zonas o puestos, sumando todas tus partidas. | 10 |
 | Conocedor de mundos | Explora 25 planetas en una partida. | 10 |
 | Cartógrafo de zonas | Desvela 16 zonas del mapa en una partida. | 10 |
 | Ojo avizor | Espía con éxito 100 veces, sumando todas tus partidas: explorar un puesto rival o sondear al Dominio Vorn. | 15 |
-| Cazador de anomalías | Completa 40 anomalías, sumando todas tus partidas. | 15 |
+| Analista de anomalías | Completa 40 anomalías, sumando todas tus partidas. | 15 |
 | Arqueólogo | Completa 40 ruinas, sumando todas tus partidas. | 15 |
 | Recuperador de restos | Completa 40 restos de batalla, sumando todas tus partidas. | 15 |
 | Rastreador de puestos | Completa 40 puestos abandonados, sumando todas tus partidas. | 15 |
@@ -94,7 +94,7 @@ Título **Trotamundos** con 12 de 24. Marco `#5be3b0` (rosa de los vientos) con 
 | Maestro espía | Espía con éxito 200 veces, sumando todas tus partidas: explorar un puesto rival o sondear al Dominio Vorn. | 25 |
 | Maestro de anomalías | Completa 100 anomalías, sumando todas tus partidas. | 25 |
 | Gran arqueólogo | Completa 100 ruinas, sumando todas tus partidas. | 25 |
-| Señor de los restos | Completa 100 restos de batalla, sumando todas tus partidas. | 25 |
+| Chatarrero legendario | Completa 100 restos de batalla, sumando todas tus partidas. | 25 |
 | Dueño de lo abandonado | Completa 100 puestos abandonados, sumando todas tus partidas. | 25 |
 
 ## Economía
@@ -117,7 +117,7 @@ Título **Potentado** con 9 de 18. Marco `#76d6f2` (hexágonos, monedas y crista
 | Gran extractor | Alcanza 90.000 de gas por hora entre todas tus colonias, en una partida (en los ritmos rápidos se descuenta su multiplicador). | 15 |
 | Rey del mercado | Completa 750 intercambios en el Mercado (el Contrabando no cuenta), sumando todas tus partidas. | 20 |
 | Barón del Mercado negro | Recibe 4.000.000 unidades de recursos en el Mercado negro, sumando todas tus partidas. | 20 |
-| Señor del tributo | Cobra 200 tributos exigidos a puestos rivales, sumando todas tus partidas. | 25 |
+| Gran recaudador | Cobra 200 tributos exigidos a puestos rivales, sumando todas tus partidas. | 25 |
 | Titán del metal | Alcanza 700.000 de metal por hora entre todas tus colonias, en una partida (en los ritmos rápidos se descuenta su multiplicador). | 30 |
 | Titán del cristal | Alcanza 420.000 de cristal por hora entre todas tus colonias, en una partida (en los ritmos rápidos se descuenta su multiplicador). | 30 |
 | Titán del gas | Alcanza 210.000 de gas por hora entre todas tus colonias, en una partida (en los ritmos rápidos se descuenta su multiplicador). | 30 |
@@ -140,8 +140,8 @@ Título **Monarca** con 14 de 28. Marco `#b57bff` (estandartes y corona) con 21.
 | Red de colonias | Llega a tener 6 colonias a la vez en una partida (las ocupadas no cuentan). | 15 |
 | Cadena de puestos | Construye 12 puestos de avanzada, sumando todas tus partidas. | 15 |
 | Corte de vasallos | Ten 8 vasallos a la vez en una partida. | 20 |
-| Señor de zonas | Domina 7 zonas a la vez en una partida. | 20 |
-| Señor de vasallos | Somete con éxito 30 puestos rivales, sumando todas tus partidas. | 15 |
+| Gobernador del sector | Domina 7 zonas a la vez en una partida. | 20 |
+| Puño imperial | Somete con éxito 30 puestos rivales, sumando todas tus partidas. | 15 |
 | Civilizador | Civiliza con éxito a los nativos de 30 planetas, sumando todas tus partidas. | 15 |
 | Hombre de confianza | Cumple 20 encargos de tus vasallos, sumando todas tus partidas. | 15 |
 | Hogar de refugiados | Acoge refugiados 30 veces, sumando todas tus partidas. | 10 |
@@ -149,7 +149,7 @@ Título **Monarca** con 14 de 28. Marco `#b57bff` (estandartes y corona) con 21.
 | Gabinete completo | Ten gobernadores en las tres tareas (producción, obras y defensa) a la vez, repartidos entre tus colonias. | 15 |
 | Imperio planetario | Llega a tener 7 colonias a la vez en una partida (las ocupadas no cuentan). | 30 |
 | Red de avanzada | Construye 30 puestos de avanzada, sumando todas tus partidas. | 25 |
-| Señor de señores | Ten 14 vasallos a la vez en una partida. | 30 |
+| Corte imperial | Ten 14 vasallos a la vez en una partida. | 30 |
 | Hegemón | Domina 12 zonas a la vez en una partida. | 35 |
 | Soberano de puestos | Somete con éxito 80 puestos rivales, sumando todas tus partidas. | 25 |
 | Madre de pueblos | Civiliza con éxito a los nativos de 75 planetas, sumando todas tus partidas. | 25 |
@@ -179,7 +179,7 @@ Título **Artífice** con 12 de 23. Marco `#ff9f43` (engranajes y circuitos) con
 | Maestro de obras | Termina 3.000 obras de edificios, sumando todas tus partidas. | 20 |
 | Gran sabio | Completa 700 investigaciones, sumando todas tus partidas. | 20 |
 | Almirante de astillero | Construye 10.000 naves, sumando todas tus partidas. | 20 |
-| Señor de las rutas | Completa 3.000 misiones (las que llegan a su destino), sumando todas tus partidas. | 20 |
+| Leyenda de las rutas | Completa 3.000 misiones (las que llegan a su destino), sumando todas tus partidas. | 20 |
 | Omnisciente | Lleva todas las tecnologías a su nivel máximo en una partida. | 50 |
 | Ciudad perfecta | Lleva todos los edificios de una colonia a su nivel máximo (sin contar los lunares ni el Portal al Arca). | 40 |
 | Forjador de estrellas | Construye la Forja Estelar en una partida. | 30 |
@@ -227,7 +227,7 @@ Título **Selenauta** con 4 de 8. Marco `#c9d1dc` (media luna, órbita y nave) c
 | Oído lunar | Explora 5 señales lunares, sumando todas tus partidas. | 10 |
 | Escucha de la luna | Explora 25 señales lunares, sumando todas tus partidas. | 20 |
 | Pionero lunar | Completa la expedición lunar en una colonia. | 15 |
-| Señor de las señales | Explora 75 señales lunares, sumando todas tus partidas. | 30 |
+| Voz de la luna | Explora 75 señales lunares, sumando todas tus partidas. | 30 |
 | Base lunar completa | Construye los cinco edificios lunares en una misma colonia. | 25 |
 | Arca completa | Completa las seis partes del Arca en una partida. | 40 |
 | Hacia el horizonte | Llega con el Arca a la nueva galaxia en una partida. | 50 |
@@ -269,7 +269,7 @@ Título **Embajador** con 6 de 11. Marco `#5b8cff` (estrellas enlazadas) con 9. 
 | Fundador de mundos | Crea 5 partidas en tu cuenta. | 10 |
 | Buena compañía | Ten 5 amigos a la vez. | 10 |
 | Comandante | Llega al nivel 10 de la cuenta con los demás logros. | 20 |
-| Señor de universos | Crea 15 partidas en tu cuenta. | 15 |
+| Creador de universos | Crea 15 partidas en tu cuenta. | 15 |
 | Círculo estelar | Ten 10 amigos a la vez. | 15 |
 | Leyenda de la galaxia | Llega al nivel 20 de la cuenta con los demás logros. | 40 |
 | Flota de amigos | Ten 25 amigos a la vez. | 20 |
@@ -282,10 +282,5 @@ Son propuestas; no he cambiado nada.
 
 - **Tamaños muy desiguales.** Luna y Arca tiene 8 logros y Dominio 28, así que un título pide 4 y otro 14. Luna y Arca podría crecer (edificios lunares, expedición, artefactos) y Dominio podría partirse en «Imperio» (colonias, zonas, políticas) y «Pueblos» (vasallos, civilizar, refugiados, encargos).
 - **Edificios es plano.** 23 de sus 24 logros son «este edificio al máximo» y casi todos dan 10 puntos. Agruparlos por familias (minas, defensa, cultura, luna) daría menos casillas y con más sentido.
-
-### Nombres de logros
-
-- **«Señor de…» se repite 9 veces:** la guerra, zonas, vasallos, señores, el tributo, universos, las rutas, las señales y los restos. Ideas: «Caudillo» (la guerra), «Cacique» (vasallos), «Gran recaudador» (tributo), «Demiurgo» (universos), «Voz de la luna» (señales).
-- **Parejas que se confunden:** «Curioso» y «Curioso de anomalías», «Explorador» y «Explorador de ruinas», «Cazador de imperios» y «Cazador de anomalías», «Azote de puestos» y «Azote alienígena».
 
 Cambiar nombres o títulos es seguro para las cuentas si se mantienen las claves internas. Cambiar puntos o mover logros de grupo puede alterar el nivel o ocultar un título ya puesto.
