@@ -1,18 +1,19 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 8:20
+Apple (cnhprjhmvt@privaterelay.appleid.com): 14:20
 
 
-Julitro: limite agotado hasta 25 a las 6:00
+Julitro: 14:20 (error de IA a medias IMPORTANTE!!!)
 
 
-Julio: 7:40
+Julio: 12:50
 
 
 OrtilujZGZ: 11:30
 
 
 PREGUNTAS: 
+Me puedes meter en README una guía de todo lo q. Se ha tenido q ir configurando en el repo y firebase para tener una guía paso a paso de cómo configurar todo de cero?
 
 
 BUGS: 
