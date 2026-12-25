@@ -1,4 +1,4 @@
-/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (con filtro por nombre; la etiqueta «Nueva» y el bolito se quitan al abrir la solicitud, `sr[..].v`; ver, aceptar, rechazar), cancelar las enviadas (desde los resultados de Añadir), lista de amigos con filtro, editar la cuenta (nombre, título y marco), detalle (cara a cara contigo, sus mejores logros y su cuadrícula de logros) y eliminar amigo (con confirmación; desaparece para los dos); el botón de mensaje abre el chat de messages.js.
+/* friends.js — Amigos (sección del menú de la cuenta): buscar cuentas por nombre, enviar solicitud con texto, solicitudes recibidas (con filtro por nombre; la etiqueta «Nueva» y el bolito se quitan al abrir la solicitud, `sr[..].v`; ver, aceptar, rechazar), cancelar las enviadas (desde los resultados de Añadir), lista de amigos con filtro, editar la cuenta (nombre, título y marco), detalle (cara a cara contigo, sus mejores logros y su cuadrícula de logros) y eliminar amigo (con confirmación; desaparece para los dos, junto con la conversación); el botón de mensaje abre el chat de messages.js.
  * Lee/escribe: Firebase bloqueos/<id>, cuentas/<id>/{am,sr,se,ns} con PATCH multi-ruta atómico (`acPatch` de account.js) y nombres (búsqueda por prefijo con orderBy="$key"). Variables de módulo: FRS (sub-sección: b añadir, s solicitudes, l amigos), FRQ (filtro de la lista), FRX (filtro de solicitudes), FRB (búsqueda), FRR (resultados: null sin resultado, false si falló), FRC (caché de nombres ajenos), FRT/FRG (espera y número de la búsqueda), FRL (cargando), FRE (error de carga), FRP (ficha de amigo abierta {i,p,k}), FRK (título y marco en edición {t,m,t0,m0}); nada en S ni localStorage.
  * NO debe: tocar S, la partida ni localStorage, escribir fuera de cuentas y nombres ni definir reglas de juego. */
 let FRS='b',FRQ='',FRX='',FRB='',FRR=null,FRC={},FRT=0,FRG=0,FRL=0,FRE=0,FRP=null,FRK=null;
@@ -13,7 +13,7 @@ frHd=(p,a)=>{const c=csSh(p);return`<div class="frh${csFc(c)}"${csFs(c)}>${achSt
 /* Carga de la cuenta al entrar en el menú o en Amigos; reinicia lo de sesión si cambió de cuenta */
 async function frInit(){if(FRL)return;FRL=1;FRE=0;
 try{if(ACC&&ACD!==key()){ACC=null;ACD='';FRR=null;FRB='';FRQ='';FRX='';FRS='b'}FRC={};FRE=!await acLoad()}catch(e){FRE=1}finally{FRL=0}
-if(frOn())render()}
+if(!FRE&&GSC==='m')msPurge();if(frOn())render()}
 /* Un amigo recién aceptado (ns) mantiene su etiqueta «Nuevo» y su parte del bolito hasta que abres su ficha o le escribes: se borra de Firebase y de ACC y se repinta */
 function frSeen(i){if(!ACC||!ACC.ns[i])return;delete ACC.ns[i];acPatch({[`cuentas/${ACC.id}/ns/${i}`]:null});if(frOn())render()}
 function frRetry(){FRE=0;render()}
@@ -84,22 +84,24 @@ if(k){const s=$('#achf .ach.sel');if(s)s.scrollIntoView({block:'nearest'})}}
 function frBack(){const m=$('#frm');if(m&&FRP)m.innerHTML=frCard()}
 /* Al cargar las tiras de imágenes, repinta lo que esté abierto de la ficha */
 function frImg(){if($('#achf'))frAch();else if($('#frc'))frBack()}
-/* Eliminar amigo: confirmación con cfOpen y PATCH atómico que lo quita de las dos cuentas (am y ns) */
-function frDelAsk(i){if(!ACC||!ACC.am[i]){toast('Ya no sois amigos');return}const n=escH((FRC[i]||{}).n||'esta cuenta');cfOpen({t:'Eliminar amigo',i:`<b>${n}</b> dejará de ser tu amigo y tú el suyo: desaparecerá de la lista de los dos. Para volver a serlo habrá que enviar una solicitud nueva.`,g:'Eliminar',c:'#ff8a8a',f:()=>frDel(i)})}
+/* Eliminar amigo: confirmación con cfOpen y PATCH atómico que lo quita de las dos cuentas (am y ns) y borra la conversación (msWipe) */
+function frDelAsk(i){if(!ACC||!ACC.am[i]){toast('Ya no sois amigos');return}const n=escH((FRC[i]||{}).n||'esta cuenta');cfOpen({t:'Eliminar amigo',i:`<b>${n}</b> dejará de ser tu amigo y tú el suyo: desaparecerá de la lista de los dos. Para volver a serlo habrá que enviar una solicitud nueva. <b>La conversación se borrará para los dos</b> y no se puede recuperar.`,g:'Eliminar',c:'#ff8a8a',f:()=>frDel(i)})}
 async function frDel(i){if(ACB||!ACC)return;ACB=1;
 try{if(!await acLoad()){toast('No se pudo conectar con Firebase');return}
 if(!ACC.am[i]){toast('Ya no sois amigos');if(frOn())render();return}
-const me=ACC.id;if(!await acPatch({[`cuentas/${me}/am/${i}`]:null,[`cuentas/${i}/am/${me}`]:null,[`cuentas/${me}/ns/${i}`]:null,[`cuentas/${i}/ns/${me}`]:null})){toast('No se pudo eliminar. Inténtalo de nuevo');return}
-delete ACC.am[i];delete ACC.ns[i];toast('Amigo eliminado');if(frOn())render()}
+const me=ACC.id,w=await msWipe(i);if(!w){toast('No se pudo conectar con Firebase');return}
+if(!await acPatch({...w,[`cuentas/${me}/am/${i}`]:null,[`cuentas/${i}/am/${me}`]:null,[`cuentas/${me}/ns/${i}`]:null,[`cuentas/${i}/ns/${me}`]:null})){toast('No se pudo eliminar. Inténtalo de nuevo');return}
+delete ACC.am[i];delete ACC.ns[i];delete ACC.ch[i];toast('Amigo eliminado');if(frOn())render()}
 finally{ACB=0}}
 function frMsg(i){closeM();msOpen(i)}
-/* Bloquear: deja de ser amigo, borra las solicitudes en los dos sentidos y anota el id en bloqueos (privado); las reglas impiden que la otra cuenta te envíe solicitudes */
-function frBlkAsk(i){if(!ACC||!ACC.id){toast('La cuenta no está cargada');return}const n=escH(frNmOf(i));cfOpen({t:'Bloquear cuenta',i:`<b>${n}</b> no podrá enviarte solicitudes${ACC.am[i]?' y <b>dejaréis de ser amigos</b>':''}. Podrás desbloquearla desde «Amigos».`,g:'Bloquear',c:'#ff8a8a',f:()=>frBlk(i)})}
+/* Bloquear: deja de ser amigo, borra las solicitudes en los dos sentidos y la conversación, y anota el id en bloqueos (privado); las reglas impiden que la otra cuenta te envíe solicitudes */
+function frBlkAsk(i){if(!ACC||!ACC.id){toast('La cuenta no está cargada');return}const n=escH(frNmOf(i));cfOpen({t:'Bloquear cuenta',i:`<b>${n}</b> no podrá enviarte solicitudes${ACC.am[i]?' y <b>dejaréis de ser amigos</b>':''}. Podrás desbloquearla desde «Amigos». <b>La conversación, si la hay, se borrará para los dos</b> y no se puede recuperar.`,g:'Bloquear',c:'#ff8a8a',f:()=>frBlk(i)})}
 async function frBlk(i){if(ACB||!ACC)return;ACB=1;
 try{if(!await acLoad()){toast('No se pudo conectar con Firebase');return}
-const me=ACC.id,t=Date.now(),o={[`bloqueos/${me}/${i}`]:t};for(const k of['am','ns','sr','se'])o[`cuentas/${me}/${k}/${i}`]=null;for(const k of['am','ns','sr','se'])o[`cuentas/${i}/${k}/${me}`]=null;
+const me=ACC.id,t=Date.now(),w=await msWipe(i);if(!w){toast('No se pudo conectar con Firebase');return}
+const o={...w,[`bloqueos/${me}/${i}`]:t};for(const k of['am','ns','sr','se'])o[`cuentas/${me}/${k}/${i}`]=null;for(const k of['am','ns','sr','se'])o[`cuentas/${i}/${k}/${me}`]=null;
 if(!await acPatch(o)){toast('No se pudo bloquear. Inténtalo de nuevo');return}
-for(const k of['am','ns','sr','se'])delete ACC[k][i];ACC.bl[i]=t;toast('Cuenta bloqueada');if(frOn())render()}
+for(const k of['am','ns','sr','se'])delete ACC[k][i];delete ACC.ch[i];ACC.bl[i]=t;toast('Cuenta bloqueada');if(frOn())render()}
 finally{ACB=0}}
 async function frUnblk(i){if(ACB||!ACC||!ACC.bl[i])return;ACB=1;
 try{if(!await acPatch({[`bloqueos/${ACC.id}/${i}`]:null})){toast('No se pudo desbloquear. Inténtalo de nuevo');return}

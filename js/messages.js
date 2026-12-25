@@ -1,4 +1,4 @@
-/* messages.js — Mensajes (sección del menú de la cuenta): lista de conversaciones por último mensaje, buscador solo entre tus amigos y chat a pantalla completa (enviar, editar o borrar el último mensaje si es tuyo; máx. MSX mensajes por chat: al pasarse se borra el más viejo).
+/* messages.js — Mensajes (sección del menú de la cuenta): lista de conversaciones por último mensaje, buscador solo entre tus amigos y chat a pantalla completa (enviar, editar o borrar el último mensaje si es tuyo; máx. MSX mensajes por chat: al pasarse se borra el más viejo) y borrado de las conversaciones con cuentas que ya no son amigas.
  * Lee/escribe: Firebase chats/<idA>_<idB>/m/<clave> {a,x,t,e?} (ids ordenados; clave 'm' + ms + 2 letras) y el índice cuentas/<id>/ch/<idAmigo> {t,l?} (ms del último mensaje y 1 si hay sin leer), siempre con PATCH multi-ruta atómico (`acPatch` de account.js). Variables de módulo: MSO (chat abierto), MSM (sus mensajes), MSG (firma de lo pintado), MSE (clave del mensaje que se edita), MSQ (filtro de amigos), MST (intervalo del chat), MSL (leyendo); nada en S ni localStorage.
  * NO debe: tocar S, la partida ni localStorage, escribir fuera de chats y cuentas/<id>/ch ni definir reglas de juego. */
 let MSO='',MSM=[],MSG='',MSE='',MSQ='',MST=0,MSL=0;
@@ -13,6 +13,13 @@ function msP(d,p){d=san(d);const r=[];if(d&&typeof d==='object')for(const k in d
 return r.sort((a,b)=>a.k<b.k?-1:1)}
 /* Mensajes del chat con la cuenta `i`; null si no se pudo leer */
 async function msGet(i){try{const r=await authFetch(`${DB}/chats/${msPr(i)}/m.json`);return r.ok?msP(await r.json(),[ACC.id,i]):null}catch(e){return null}}
+/* Rutas que borran la conversación con `i` (mensajes e índices de las dos cuentas) para sumarlas a un PATCH; null si no se pudieron leer los mensajes */
+async function msWipe(i){const me=ACC.id,p=msPr(i),m=await msGet(i);if(m===null)return null;
+const o={[`cuentas/${me}/ch/${i}`]:null,[`cuentas/${i}/ch/${me}`]:null};m.forEach(y=>o[`chats/${p}/m/${y.k}`]=null);return o}
+/* Borra las conversaciones que queden con cuentas que ya no son amigas; la llama frInit con la cuenta recién leída */
+async function msPurge(){if(ACB||!ACC||!ACC.id)return;const me=ACC.id,l=Object.keys(ACC.ch).filter(i=>!ACC.am[i]);if(!l.length)return;ACB=1;
+try{for(const i of l){if(!ACC||ACC.id!==me)break;if(ACC.am[i])continue;const o=await msWipe(i);if(o&&await acPatch(o))delete ACC.ch[i]}}
+finally{ACB=0}}
 /* Nombres de amigos: se leen una vez (caché FRC de friends.js) y se repinta lo abierto */
 function msNm(ids){const m=ids.filter(i=>!FRC[i]);if(!m.length)return;m.forEach(i=>FRC[i]={n:'…'});
 Promise.all(m.map(async i=>{const p=await acGet(i);FRC[i]={n:p?p.n||'(sin nombre)':'?',l:p?achOf(p.vg):0,c:csSh(p)}})).then(msRp)}
