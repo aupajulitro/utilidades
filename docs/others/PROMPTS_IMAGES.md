@@ -93,6 +93,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `s` | Astillero | `shipyard dock with a rocket on a scaffold gantry` | 
 | `l` | Laboratorio | `research lab dome with glowing flasks and a rotating antenna` | 
 | `u` | Universidad | `domed academy building with a telescope and a holographic book` | 
+| `mu` | Museo (nueva, copia idéntica en `img/city/`) | `a small museum with classical columns and a glowing amber artifact under a glass dome` | 
 | `o` | Centro de ocio | `domed recreation center with a glowing star emblem` | 
 | `k` | Parque | `garden dome with trees and a bench under a glass roof` | 
 | `w` | Murallas | `defensive stone wall with watch towers` | 
