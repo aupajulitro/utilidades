@@ -266,7 +266,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 
 ### Logros
 
-* **Ruta:** `img/achievements/` | **Estilo:** A | **Formato:** `256×256 .webp`
+* **Ruta:** `img-src/achievements/` (tiras `img/strips/achievements1.webp` a `achievements3.webp`) | **Estilo:** A | **Formato:** `256×256 .webp`
 
 | ID | Logro | Motivo (Prompt) | 
 | ----- | ----- | ----- | 
@@ -286,7 +286,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `tr10` | Mercader | `A single cargo freighter spaceship with one cyan crate on top, a small amber coin beside it` | 
 | `tr50` | Magnate del comercio | `A large cargo freighter spaceship with a stack of three crates and a pile of amber coins, a small cyan star above` | 
 | `sn10` | Espía | `A round probe drone with a single big cyan eye lens and a small antenna, amber ring around the lens` | 
-| `sn50` | Ojo del Dominio | `A large cyan eye inside a hexagonal frame with amber rays radiating outward, a tiny alien-red dot in the pupil` | 
+| `sn50` | Ojo avizor | `A large cyan eye inside a hexagonal frame with amber rays radiating outward, a tiny alien-red dot in the pupil` | 
 | `ex25` | Explorador (nueva) | `A small scout ship with a thin amber trail flying toward a small ringed planet` | 
 | `ex100` | Cartógrafo estelar (nueva) | `A rolled star chart with an amber constellation of connected dots and a cyan compass rose` | 
 | `arca` | Arca completa (nueva) | `A sleek ark spaceship seen in profile with six glowing amber segments along its hull, cyan engine glow` | 
@@ -325,7 +325,120 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `zx5` | A golpe de talonario (nueva) | `a fat coin pouch trading for a small glowing temple column` | 
 | `zx6` | Imperio S.A. (nueva) | `a corporate tower of stacked metal ingots and crystals crowned with a golden coin` | 
 | `zy1` | Cadete graduado (nueva) | `a cadet graduation cap with an amber tassel resting on a small ringed planet` | 
-| `zz1` | Cultura en venta (nueva) | `a small glowing purple temple on a market stall next to a few golden coins` | 
+| `zz1` | Cultura en venta (nueva) | `a small glowing purple temple on a market stall next to a few golden coins` |
+
+#### Logros sin prompt hasta ahora (108)
+
+| ID | Logro | Motivo (Prompt) |
+| ----- | ----- | ----- |
+| `co3` | Colono (nueva) | `four small planets linked in a square, each with a tiny lit dome` |
+| `co5` | Red de colonias (nueva) | `a hexagonal network of six small colonized planets joined by cyan lines` |
+| `co8` | Imperio planetario (nueva) | `a golden imperial crown encircled by seven small lit planets` |
+| `pe10` | Curioso (nueva) | `a brass telescope pointed at a single small planet` |
+| `pe20` | Conocedor de mundos (nueva) | `an astronaut helmet visor reflecting several colorful planets` |
+| `pe30` | Todos los mundos (nueva) | `a golden globe surrounded by a complete ring of many tiny planets` |
+| `zv5` | Zonas descubiertas (nueva) | `a partly unfolded star map with a few lit sectors amid fog` |
+| `zv12` | Cartógrafo de zonas (nueva) | `a drafting compass drawing borders on a half revealed star map` |
+| `zv20` | Dueño del mapa (nueva) | `a fully revealed golden star map held by two hands` |
+| `zm1` | Dominio en marcha (nueva) | `three adjacent hexagon tiles glowing green with a small flag` |
+| `zm4` | Señor de zonas (nueva) | `a cluster of seven glowing green hexagons with a commander banner` |
+| `zm8` | Hegemón (nueva) | `a golden crowned globe covered by a large honeycomb of green territories` |
+| `vs1` | Vasallaje (nueva) | `a small green outpost bowing before an amber flag` |
+| `vs4` | Corte de vasallos (nueva) | `a golden chair surrounded by four small green outpost banners` |
+| `vs8` | Señor de señores (nueva) | `a tall golden crown above a wide circle of many small green banners` |
+| `tc5` | Estudioso (nueva) | `an open book with a small cyan gear floating above it` |
+| `tc15` | Sabio (nueva) | `a wise robed mentor hood with glowing knowledge orbs circling it` |
+| `tcall` | Omnisciente (nueva) | `a radiant all seeing crystal brain inside a golden ring of technology icons` |
+| `bw` | Maestría militar (nueva) | `crossed swords behind a thick shield with a golden star` |
+| `bo` | Maestría económica (nueva) | `a golden balance scale holding a crate on one pan and coins on the other, laurel ring` |
+| `bz` | Maestría de expansión (nueva) | `a compass rose with three rocket ships launching outward from its center` |
+| `ed` | Ciudad perfecta (nueva) | `a perfect compact city of gleaming towers under a glass dome with a golden star` |
+| `po2` | Dos doctrinas (nueva) | `two banners of different colors side by side` |
+| `po3` | Tres doctrinas (nueva) | `three banners of different colors on a single standard` |
+| `po4` | Todas las doctrinas (nueva) | `four colored banners around a golden crown seal` |
+| `gv` | Gabinete completo (nueva) | `three ornate chairs in a semicircle under a single golden crown` |
+| `lx` | Pionero lunar (nueva) | `an astronaut boot footprint next to a small amber flag on grey moon soil` |
+| `lb` | Base lunar completa (nueva) | `a complete lunar base with five linked domes on grey regolith` |
+| `pu` | Fortaleza avanzada (nueva) | `a massive fortified space outpost with turrets and a glowing energy shield` |
+| `qm1` | Fundición (nueva) | `a small foundry furnace pouring molten amber metal` |
+| `qm2` | Gran fundición (nueva) | `a large foundry with two crucibles and stacked metal ingots` |
+| `qm3` | Titán del metal (nueva) | `a colossal metal titan fist holding a glowing ingot with a golden crown` |
+| `qc1` | Cristalería (nueva) | `a small cluster of cyan crystals on a mining tray` |
+| `qc2` | Gran cristalería (nueva) | `a crystal refinery with tall cyan shards and pipes` |
+| `qc3` | Titán del cristal (nueva) | `a colossal cyan crystal titan emblem with a golden crown` |
+| `qg1` | Extractor (nueva) | `a small violet gas canister with a pressure valve` |
+| `qg2` | Gran extractor (nueva) | `a gas extraction platform with two tanks and violet vapor plumes` |
+| `qg3` | Titán del gas (nueva) | `a colossal violet gas sphere held by golden mechanical arms` |
+| `rf1` | Acogedor (nueva) | `an open hand offering a warm amber lantern to a small shuttle` |
+| `rf2` | Hogar de refugiados (nueva) | `a cozy lit house dome with a small family silhouette at the door` |
+| `rf3` | Puerto de esperanza (nueva) | `a great lighthouse guiding several small battered shuttles to harbor` |
+| `bl1` | Constructor (nueva) | `an amber construction crane lifting a single steel beam` |
+| `bl2` | Arquitecto (nueva) | `a rolled blueprint with a compass tool over a half built tower` |
+| `bl3` | Maestro de obras (nueva) | `a golden trowel and hammer crossed in front of a finished skyscraper with a laurel ring` |
+| `iv1` | Investigador (nueva) | `a single glass flask with cyan liquid and a small spark` |
+| `iv2` | Científico (nueva) | `a microscope beside an orbiting atom model` |
+| `iv3` | Gran sabio (nueva) | `an open glowing tome with a golden atom and laurel ring above it` |
+| `sh1` | Astillero activo (nueva) | `a small ship hull on a launch cradle with welding sparks` |
+| `sh2` | Flotista (nueva) | `a squadron of many identical small ships in neat rows` |
+| `sh3` | Almirante de astillero (nueva) | `an admiral hat with a golden anchor above a long orbital shipyard` |
+| `mi1` | Mensajero (nueva) | `a small capsule with a letter seal flying along a dotted line` |
+| `mi2` | Capitán de rutas (nueva) | `a ship captain cap above three crossing dotted flight routes` |
+| `mi3` | Señor de las rutas (nueva) | `a golden ship wheel with glowing routes radiating to many small planets` |
+| `lo1` | Rapiñador (nueva) | `a small cloth sack of metal ore with an amber grappling hook` |
+| `lo2` | Gran saqueador (nueva) | `an overflowing treasure chest of glowing crystals in a ship claw` |
+| `lo3` | Fortuna robada (nueva) | `a mountain of stolen crates, crystals and gold inside a huge open cargo hold` |
+| `tb1` | Cobrador (nueva) | `a small open coin purse with a few amber coins` |
+| `tb2` | Recaudador (nueva) | `an iron strongbox with a slot, filled with coins and crystals` |
+| `tb3` | Señor del tributo (nueva) | `a golden scepter standing on a pile of tribute coins` |
+| `er1` | Buen vasallo (nueva) | `an open amber scroll with a green check seal` |
+| `er2` | Hombre de confianza (nueva) | `a firm handshake between a metal glove and a small alien hand` |
+| `er3` | Protector de vasallos (nueva) | `a green shield sheltering a tiny outpost, golden laurel ring` |
+| `bu1` | Contrabandista (nueva) | `a hooded smuggler cloak and mask beside a small cargo crate` |
+| `bu2` | Traficante (nueva) | `a stealthy dark cargo ship with its lights off carrying two crates` |
+| `bu3` | Barón del Mercado negro (nueva) | `a hooded figure wearing a golden crown behind a pile of dim glowing crates` |
+| `dc1` | Constante (nueva) | `a small desk calendar page with a single amber check mark` |
+| `dc2` | Disciplinado (nueva) | `a calendar with a row of amber check marks and a small flame` |
+| `dc3` | Incansable (nueva) | `a tall eternal flame on a golden pedestal ringed by small check marks` |
+| `wc1` | Semanal (nueva) | `a weekly planner with seven slots and one amber star` |
+| `wc2` | Retador (nueva) | `a silver cup with a small calendar emblem` |
+| `wc3` | Campeón de la semana (nueva) | `a golden champion belt with a star and a calendar emblem` |
+| `ob1` | Aspirante (nueva) | `a single amber target with one small arrow` |
+| `ob2` | Cumplidor (nueva) | `a target with three arrows in the center and a green ribbon` |
+| `ob3` | Leyenda de objetivos (nueva) | `a golden trophy shaped like a target with a green laurel ring` |
+| `pp1` | Cazapiratas (nueva) | `a single broken pirate cutlass over a small skull emblem` |
+| `pp2` | Perseguidor de piratas (nueva) | `a cyan targeting reticle locked on a fleeing pirate ship` |
+| `pp3` | Pesadilla de piratas (nueva) | `a burning pirate flag torn apart by a golden lightning bolt` |
+| `ls1` | Oído lunar (nueva) | `a single ear-shaped radio dish on a grey moon receiving one cyan wave` |
+| `ls2` | Escucha de la luna (nueva) | `a tall lunar antenna array capturing several concentric cyan waves` |
+| `ls3` | Señor de las señales (nueva) | `a golden radar dish on a full moon surrounded by signal rings and a laurel` |
+| `ip1` | Defensor del sector (nueva) | `a red spiky alien beacon cracked by a single amber bolt` |
+| `ip2` | Rompedor de incursiones (nueva) | `a red alien beacon shattering into pieces under a heavy hammer` |
+| `ip3` | Azote alienígena (nueva) | `a golden spear piercing a broken red alien skull emblem` |
+| `iw1` | Incursión aplastada (nueva) | `a red alien ship crushed against a cyan energy shield` |
+| `iw2` | Muro del sector (nueva) | `a solid wall of three interlocked glowing shields` |
+| `iw3` | Guardián de la galaxia (nueva) | `a winged golden shield guarding a small spiral galaxy` |
+| `cq1` | Conquistador (nueva) | `an amber flag being planted over a fallen red alien banner on a small planet` |
+| `cq2` | Señor de la guerra (nueva) | `an amber armored commander helmet above two captured red planets` |
+| `cq3` | Emperador de colonias (nueva) | `a golden imperial throne with several conquered small planets orbiting it` |
+| `pa1` | Avanzadilla (nueva) | `a small single flag marker on a floating rock with a tiny antenna` |
+| `pa2` | Cadena de puestos (nueva) | `three small outpost towers linked by green signal lines` |
+| `pa3` | Red de avanzada (nueva) | `a wide web of green linked outposts spanning a star map with a golden center` |
+| `pc1` | Primeros pasos (nueva) | `a tiny rocket lifting off from a small launch pad` |
+| `pc2` | Fundador de mundos (nueva) | `a glowing hand shaping a new small planet` |
+| `pc3` | Señor de universos (nueva) | `a golden orrery holding several miniature planets and stars` |
+| `am1` | Primer amigo (nueva) | `two small spaceships side by side linked by a thin cyan beam` |
+| `am5` | Buena compañía (nueva) | `five small spaceships gathered in a ring around a warm amber beacon` |
+| `am10` | Círculo estelar (nueva) | `a circular space station with ten docked small ships around it` |
+| `am25` | Flota de amigos (nueva) | `a huge swirling formation of many tiny ships shaped like a star` |
+| `nv5` | Veterano (nueva) | `a bronze five pointed star medal with a single chevron` |
+| `nv10` | Comandante (nueva) | `a silver commander insignia with two wings and a star` |
+| `nv20` | Leyenda de la galaxia (nueva) | `a radiant golden star above a spiral galaxy with a laurel ring` |
+| `vi1` | Vencedor del Dominio (nueva) | `a red alien helmet split by a single amber sword` |
+| `vi3` | Cazador de imperios (nueva) | `three toppled red alien banners under an amber flag` |
+| `vi10` | Fin del Dominio Vorn (nueva) | `a golden boot crushing a shattered red alien crown with a laurel ring` |
+| `va1` | Hacia otra galaxia (nueva) | `an ark ship passing through a glowing cyan arrival ring` |
+| `va3` | Viajero del Arca (nueva) | `three ark ships flying in line toward a distant galaxy` |
+| `va10` | Gran migración (nueva) | `a great fleet of ark ships migrating across a golden spiral galaxy` |
 
 ### Naves del Mapa
 
