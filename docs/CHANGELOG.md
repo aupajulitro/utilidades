@@ -1,26 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
-## PLAN EN CURSO · Mensajes: chats de ex amigos y avisos con el juego cerrado
-
-**Objetivo (usuario):** «Mensajes: borrar chats con ex amigos y avisar de mensajes con el juego cerrado». «Con Github actions, que sea gratis».
-
-**Decidido:** los avisos salen de una tarea programada de GitHub Actions, sin librerías ni alojamiento nuevo (repositorio público, a confirmar; con repositorio público no se cobra). Se acepta que el aviso no es inmediato: se programa cada 5 minutos, pero GitHub puede retrasarlo (a veces media hora o más) y desactiva la tarea tras 60 días sin actividad en el repositorio.
-
-### Fase 1 · Borrar chats con ex amigos — HECHA (v569)
-- Eliminar y bloquear borran la conversación para los dos y al entrar en Mensajes se limpian los chats antiguos (`msWipe`, `msPurge`). Las reglas dejan borrar mensajes a cualquiera de las dos cuentas del chat: hay que publicarlas en la consola.
-- Pendiente de probar por el usuario y de decidir si se actualiza la guía.
-
-### Fase 2 · Avisos con el juego cerrado — PENDIENTE
-- Cliente: `sw.js` en la raíz (muestra un aviso genérico, sin el texto ni el autor, y abre el juego al tocarlo); módulo nuevo js/push.js (en `MODS`) para activar y desactivar los avisos en cada dispositivo, con un botón en la cuenta (games.js); al cerrar sesión se borra la suscripción. La CSP de index.html necesita `worker-src 'self'`.
-- Datos (propuesta): `avisos/<idCuenta>/<clave>` = `{e,t}` (dirección de envío y ms del último aviso), solo para su dueño en las reglas.
-- Envío: `.github/workflows/avisos.yml` (cron fuera de las horas en punto y lanzamiento a mano) y `tools/avisos.mjs`, solo con módulos de Node: lee las cuentas con `ch` sin leer (`l`) posterior al último aviso, envía un push vacío firmado (VAPID) y borra las suscripciones caducadas.
-- Secretos en GitHub: cuenta de servicio de Firebase (acceso total a la base) y clave privada VAPID; la pública va en el cliente. Los registros de la tarea son públicos: no escriben ids, nombres ni direcciones.
-- Límite: en iPhone solo funciona con el juego añadido a la pantalla de inicio.
-- Archivos a pedir: games.js, auth.js, manifest.webmanifest, .github/workflows/pages.yml (comprobar que publica `sw.js`), index.html y database.rules.json.
-- No se toca: partidas, reglas del juego ni el guardado.
-- Por decidir: texto del aviso y sitio del botón.
-- Probar: activar en dos dispositivos, enviar un mensaje con el juego cerrado, lanzar la tarea a mano, desactivar y cerrar sesión; revisar el registro de la tarea.
-
+- 2026-12-25 · v570 · [visible] Mensajes: avisos con el juego cerrado (campana en la tarjeta de la cuenta), enviados por una tarea de GitHub Actions cada 5 minutos o más. Toca sw.js, js/push.js, games.js, icons.js, storage.js, index.html (BUILD 569→570), .github/workflows/avisos.yml, tools/avisos.mjs, tools/vapid.html, database.rules.json (publicarlo), ARCHITECTURE, INDEX y STATE. Probar: activar en dos dispositivos, escribir con el juego cerrado, lanzar la tarea a mano, desactivar, cerrar sesión y revisar el registro.
 - 2026-12-25 · v569 · [visible] Mensajes, fase 1 del plan: eliminar o bloquear a un amigo borra la conversación para los dos (antes quedaba oculta) y al entrar en Mensajes se limpian los chats antiguos. Toca database.rules.json (publicarlo en la consola antes), friends.js, messages.js, index.html (BUILD 568→569), ARCHITECTURE, INDEX y STATE. Probar con dos cuentas: eliminar y bloquear con chat, volver a ser amigos (chat vacío) y abrir Mensajes con un chat antiguo oculto.
 - 2026-12-25 · v568 · Prompts de las 108 ilustraciones de logros que faltaban y BUILD para estrenar las tiras. Toca PROMPTS_IMAGES, index.html (BUILD 567→568), INDEX, STATE, BACKLOG y CHANGELOG. Probar: tras subir las tres tiras, abrir Logros.
 - 2026-12-25 · v567 · [docs] Plan en dos fases para Mensajes (ver «PLAN EN CURSO») y se retira del backlog. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
