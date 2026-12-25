@@ -20,6 +20,7 @@ BUGS:
 
 
 MEJORAS:
+Logro por subir cada edificio al máximo uno por cada uno y uno por tener todos y que esté en una grupo a parte de logros con marco y título
 
 
 MATERIALES:
@@ -38,7 +39,7 @@ OTROS:
 
 3.- Micro-animaciones contextuales en city.js: reflejar tormentas solares, escudos activos o el estado del Arca en el ambiente de la vista de colonia sin tocar la lógica
 
-5.- Modo multijugador: Se crea una partida y puedes invitar a 1 amigo a unirse (un botón en sección de amigos) y le llega la solicitud de unión y si acepta les aparece la partida en su lista de partidas de la cuenta. Una vez ha aceptado el otro el creador inicia la partida y ya pueden entrar y la partida es como una partida con osos pero q los dos son humanos…
+5.- Modo multijugador: Se crea una partida y puedes invitar a 1 amigo a unirse (un botón en sección de amigos) y le llega la solicitud de unión y si acepta les aparece la partida en su lista de partidas de la cuenta. Una vez ha aceptado el otro el creador inicia la partida y ya pueden entrar y la partida es como una partida con IA pero q los dos son humanos…
 
 
 ARQUITECTURA:
