@@ -2,8 +2,8 @@
  * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), arkDone, bic, stp, stpOk, tB, repT, prg. Escribe: nada de S ni de localStorage. Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima y al cerrarla la ciudad siga ahí). Estado propio (no se guarda): CIL, CIQ. Imágenes: casilla de la tira city (strips.js, una por edificio; si falta, se usa bic: casilla de buildings o SVG de BI).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
-const CI1=['a','s','l','u','d','h'],CI2=['m','c','g','f','o','k','p','q','v','w','t','y','r'];let CIL=0,CIQ='';
-/* Huecos en unidades de un lienzo de 400×400 centrado en 0: Centro de mando en medio, anillo interior de 6 y exterior de 13 (Murallas, Torretas y las maravillas Forja, Ateneo y Jardín con su tarjeta; el último, el Portal al Arca, solo se ve con el Arca completa). El exterior va algo girado y con casillas menores para que no se pisen. El Bastión (`x`) va en el centro de la vista Luna. */
+const CI1=['a','s','l','u','d','h'],CI2=['m','c','g','f','o','k','mu','p','q','v','w','t','y','r'];let CIL=0,CIQ='';
+/* Huecos en unidades de un lienzo de 400×400 centrado en 0: Centro de mando en medio, anillo interior de 6 y exterior de 14 (Murallas, Torretas y las maravillas Forja, Ateneo y Jardín con su tarjeta; el último, el Portal al Arca, solo se ve con el Arca completa). El exterior va algo girado y con casillas menores para que no se pisen. El Bastión (`x`) va en el centro de la vista Luna. */
 const ciLp=Object.fromEntries(LUK.map((k,i)=>{const t=(i*72-90)*Math.PI/180;return[k,[100*Math.cos(t),100*Math.sin(t)]]}));ciLp.x=[0,0];
 const ciPos=(()=>{const o={z:[0,0]},f=(a,r,b,g=0)=>a.forEach((k,i)=>{const t=(i*b+g-90)*Math.PI/180;o[k]=[r*Math.cos(t),r*Math.sin(t)]});f(CI1,84,60);f(CI2,148,360/CI2.length,7);return o})();
 const ciBic=(k,L,dm)=>stpOk('city',k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}">${stp('city',k)}</div>`:bic(k,L,dm);

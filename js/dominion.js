@@ -35,7 +35,7 @@ sg.forEach(e=>{const x=end(e,e.a,e.b),y=end(e,e.b,e.a);out[e.i]=(out[e.i]||'')+'
 function dmCan(i){const{anc}=dmZ();if(anc.has(i))return'';const a=dmAdj();for(const j of anc)if(a[i]&&a[i].has(j))return'';return'Requiere una zona contigua a una dominada'}
 const dmFree=i=>!S.ru.some(u=>fgGeo().of[u.id]===i),dmCand=i=>FGON&&i>0&&i!==dmC()&&i<fgGeo().z.length&&fgRv().has(i)&&dmFree(i)&&!dmHas(i)&&!dmOth(i);
 /* v283: cultura. Saldo en `S.cu`; N = zonas dominadas sin la central; el saldo no pasa de `cuCap` (las devoluciones tampoco, y nunca se resta saldo por el tope). Se paga al enviar (`m.cu`) y vuelve si la misión falla o se cancela */
-const cuN=()=>[...dmZ().dom].filter(i=>i!==dmC()).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>LVP.cu[5]*cuCo();
+const cuN=()=>[...dmZ().dom].filter(i=>i!==dmC()).length,cuCo=()=>cuCoN(cuN()),cuCap=()=>Math.round(LVP.cu[5]*cuCo()*(1+LVP.mu[1]*S.cs.filter(p=>lv(p,'mu')).length));
 /* Escenario «La cultura del capital» (`mat` de LVP.sc): no hay saldo de cultura; `v` puntos de cultura se pagan y se devuelven en materiales (`cuMat`) de la colonia `p` (por defecto la seleccionada) */
 const cuM=()=>scV('mat',0),cuMat=v=>({m:v*cuM()[0],c:v*cuM()[1],g:v*cuM()[2]}),
 cuPlus=(c,v)=>{const x=cuMat(v),o={...c};for(const k in x)o[k]=(o[k]||0)+x[k];return o},

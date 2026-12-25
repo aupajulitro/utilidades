@@ -56,6 +56,7 @@ s:L=>`Puede construir: ${Object.keys(SH).filter(t=>t!=='s'&&SH[t].s<=L).map(t=>S
 l:L=>`Permite investigar tecnologías hasta el nivel ${L}; investigaciones un ${infS(L)} % más rápidas.`,
 u:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${LVT.r(LVP.ut,L)} % más rápidos (se suma a la Fábrica de drones).`,
 d:L=>`Producción +${Math.round(100*LVP.up*L)} % y tiempos de obras, investigaciones y naves un ${LVT.r(LVP.ut,L)} % más rápidos (se suma a la Universidad).`,
+mu:L=>`+${LVP.mu[0]*L} de cultura por hora${L?` y +${LVT.p(LVP.mu[1])} % al máximo de cultura (fijo, no sube con el nivel)`:''}.`,
 h:()=>'Puede unirse a la red de recursos compartidos (requiere la tecnología Redes de transporte).',
 o:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,k:L=>`−${LVP.oc*L} de rebelión hacia la que tiende el planeta.`,
 w:L=>`+${Math.round(100*LVP.w*L)} % de defensa sobre el poder de la flota de la colonia (suma con las Torretas). Defensa mínima de ${infN(LVP.dd[0]*L)} aunque no haya flota.`,t:L=>`+${Math.round(100*LVP.t*L)} % de defensa sobre el poder de la flota de la colonia (suma con las Murallas). Defensa mínima de ${infN(LVP.dd[0]*L)} aunque no haya flota.`,

@@ -199,7 +199,7 @@ ACC.vg[g]=v;const l1=achCalc(ACC.vg),nw=l1.filter(e=>e.t&&!b.has(e.k)),n1=achLv(
 const achDv=()=>{const o={};try{const cs=(S.cs||[]).filter(p=>!p.oc),st=(k,v)=>{v=Math.min(1e6,Math.floor(+v||0));if(v>0)o[k]=v},tk=S.tech||{},mx=k=>(tk[k]||0)>=T[k].max,sz=x=>x.size!==undefined?x.size:Object.keys(x).length;
 st('co',cs.length);st('pe',(S.known||[]).length);st('zv',sz(fgRv()));st('zm',cuN());st('vs',dmPu().length);st('tc',Object.keys(T).filter(mx).length);
 TGR.forEach(g=>{if([g.k,...g.t].every(mx))o['b'+g.k]=1});
-const bk=Object.keys(B).filter(k=>!B[k].lu&&!B[k].wd&&k!=='r');if(cs.some(p=>bk.every(k=>lv(p,k)>=maxL(p,k))))o.ed=1;
+const bk=Object.keys(B).filter(k=>!B[k].lu&&!B[k].wd&&k!=='r'&&!(k==='mu'&&scV('mat',0)));if(cs.some(p=>bk.every(k=>lv(p,k)>=maxL(p,k))))o.ed=1;
 ['f','q','x','y'].forEach(k=>{if(cs.some(p=>lv(p,k)>0))o['w'+k]=1});
 st('po',new Set(cs.map(p=>p.pl&&p.pl.k).filter(Boolean)).size);st('gv',new Set(cs.flatMap(p=>gvA(p))).size);
 if(cs.some(p=>p.mn&&lxDone(p)))o.lx=1;const lk=Array.from(LUK);if(cs.some(p=>p.mn&&lk.every(k=>(p.b[k]||0)>=1)))o.lb=1;

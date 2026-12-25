@@ -16,11 +16,14 @@ const LVT={p:x=>Math.round(100*x),n:x=>String(+x.toFixed(2)).replace('.',','),k:
 const RN={m:'Metal',c:'Cristal',g:'Gas'},IDX={m:0,c:1,g:2},K=[.5,.3,.15];
 /* Maravillas (wonders.js; textos a aprobar): z = Centro de mando que exigen; f factor de producción, q factor de tiempo de investigación, x factor de defensa, y = [rebelión que quita, factor de cultura]. En `B` llevan `wd:1` (claves `WDK`) y `mo:1` las que solo caben en una luna */
 LVP.wd={z:8,f:1.5,q:.7,x:1.5,y:[15,2]};
+/* Museo (`mu`): [cultura por nivel y hora, fracción que sube el máximo de cultura cada colonia con Museo] */
+LVP.mu=[3,.1];
 const B={z:{n:'Centro de mando',d:'Coordina la colonia.',b:{m:150,c:100},f:1.7,max:10},m:{n:'Mina de metal',d:'Produce metal.',b:{m:60,c:15},f:1.6},c:{n:'Mina de cristal',d:'Produce cristal.',b:{m:48,c:24},f:1.6},g:{n:'Extractor de gas',d:'Produce gas.',b:{m:75,c:30},f:1.6},
 a:{n:'Almacén',d:'Aumenta la capacidad de recursos.',b:{m:100,c:50},f:1.8,max:12},
 s:{n:'Astillero',d:'Nivel 1 construye exploradores; nivel 2, colonizadores.',b:{m:200,c:100},f:1.7,max:8},
 l:{n:'Laboratorio',d:'Necesario para investigar en este planeta. Su nivel limita las tecnologías.',b:{m:150,c:200},f:1.7,max:10},
 u:{n:'Universidad',d:`Reduce los tiempos de este planeta (un ${LVT.r(LVP.ut,1)}% con el nivel 1; cada nivel añade algo menos) y da +${LVT.p(LVP.up)}% de producción por nivel.`,b:{m:180,c:220},f:1.7,max:10},
+mu:{n:'Museo',d:'Guarda la memoria de la colonia: cada nivel aporta cultura.',b:{m:220,c:260,g:80},f:1.7,max:10},
 h:{n:'Hangar de transporte',d:'Con la tecnología Redes de transporte, conecta este planeta a la red: sus recursos, su producción y su almacén se suman a los comunes.',b:{m:300,c:200,g:60},f:1,max:1},
 o:{n:'Centro de ocio',d:`Reduce un ${LVP.oc}% por nivel la rebelión hacia la que tiende este planeta.`,b:{m:150,c:120},f:1.6,max:10},
 k:{n:'Parque',d:`Reduce un ${LVP.oc}% por nivel la rebelión hacia la que tiende este planeta.`,b:{m:100,c:60},f:1.5,max:10},
@@ -77,7 +80,7 @@ k:{n:'Carguero',d:'Casi no combate, pero lleva mucho botín. {s} Puede conseguir
 a:{n:'Acorazado',d:'La nave de saqueo más poderosa. {s}',b:{m:1400,c:950,g:500},s:4,pw:4,cg:600,ls:20}};
 /* Las naves de saqueo (con `pw`) escriben su poder, carga y pérdida base en la descripción desde sus propios campos: el `{s}` de `d` se sustituye aquí. */
 Object.values(SH).forEach(s=>{if(s.pw!==undefined)s.d=s.d.replace('{s}',`Poder ${LVT.n(s.pw)}, carga ${LVT.k(s.cg)}, pérdida base al fallar ${s.ls}%.`)});
-const BT={m:15,c:15,g:15,a:40,s:60,l:60,u:50,d:50,h:60,o:40,k:30,w:40,t:50,p:50,z:40,v:50,r:1800,n:90,e:90,b:100,i:70,j:120,f:14400,q:14400,x:14400,y:14400},ST={e:30,c:90,m:90,r:60,f:90,k:75,a:150,s:75},ef=p=>1+LVP.ee*S.tech.e+LVP.ut*(lv(p,'u')+lv(p,'d'));
+const BT={m:15,c:15,g:15,a:40,s:60,l:60,u:50,mu:50,d:50,h:60,o:40,k:30,w:40,t:50,p:50,z:40,v:50,r:1800,n:90,e:90,b:100,i:70,j:120,f:14400,q:14400,x:14400,y:14400},ST={e:30,c:90,m:90,r:60,f:90,k:75,a:150,s:75},ef=p=>1+LVP.ee*S.tech.e+LVP.ut*(lv(p,'u')+lv(p,'d'));
 /* Políticas de colonia (v320): nombre, icono de `GLY` y frase de ambientación (textos a aprobar); las cifras salen de `LVP.pl` (`plTx` de policy.js) */
 const PL={i:{n:'Industrial',g:'build',d:'Fábricas a pleno rendimiento: lo importante es producir.'},c:{n:'Científica',g:'research',d:'Laboratorios y archivos primero: la colonia vive para investigar.'},m:{n:'Militar',g:'shield',d:'Cuarteles y vigilancia constante: una colonia lista para defenderse.'},o:{n:'Ocio',g:'culture',d:'Plazas, música y descanso: una colonia contenta y con cultura propia.'}};
 /* Gobernadores (v325): nombre, icono de `GLY` y frase de ambientación de cada tarea (textos a aprobar); las cifras salen de `LVP.gv` (`gvTx` de staff.js): `c` Centro de mando que da cada cupo (5 → 1, 10 → 2), `cd` enfriamiento en segundos y `f` factor por tarea (p producción, b tiempo de obras, d defensa) */

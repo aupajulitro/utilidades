@@ -2,7 +2,7 @@
  * Lee: BUILD (index.html), S y render (al acabar las pruebas), afDraw (relics.js). Escribe: STP (1 = la tira de esa carpeta cargó y mide N × alto; solo de sesión). Una sola prueba de carga por tira, al arrancar; las de logros y la de crónicas (`STRIP_LAZY`) solo se prueban cuando `stpLoad` las pide. Si falla, todo cae a los iconos de siempre. Nada se guarda.
  * NO debe: tocar S, guardado, reglas ni localStorage. Una imagen nueva = su clave en STRIP_ITEMS (en cualquier sitio de la lista) y regenerar la tira; nunca índices a mano. */
 /* Claves de los edificios (las de B de data.js; strips.js se carga antes que ui-art): una casilla por edificio en `buildings` y en `city`. Un edificio nuevo = su clave aquí; las maravillas no van aquí sino en `wonders` (no llamarla `BK`: ese nombre ya existe en storage.js). */
-const STRIP_BLD=['z','m','c','g','a','s','l','u','p','o','k','w','t','h','d','v','r','n','e','b','i','j'];
+const STRIP_BLD=['z','m','c','g','a','s','l','u','mu','p','o','k','w','t','h','d','v','r','n','e','b','i','j'];
 const STRIP_ITEMS={
 ark:['s','m','c','h','w','a'],
 buildings:STRIP_BLD.slice(),
