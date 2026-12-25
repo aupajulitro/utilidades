@@ -5,7 +5,7 @@ const PKS=['ano','rui','res','aba'],POC={ano:'pan',rui:'pru',res:'pre',aba:'pab'
 const PD={ano:'Los instrumentos captan una señal que no encaja con nada conocido.',rui:'Estructuras rotas asoman entre el polvo. Alguien vivió aquí hace mucho.',res:'Cascos partidos y chatarra a la deriva: los restos de una batalla antigua.',aba:'Una instalación sin luces ni respuesta por radio. Parece vacía.',pir:'Naves sin bandera han hecho de este lugar su guarida y defienden su botín.'};
 /* Punto como «planeta» para U: si ya no existe (caducó o se resolvió) devuelve un marcador inofensivo, por si el historial lo menciona */
 function poCd(){return LVP.po.cd*36e5*sdV('et',1)}
-function poU(id){const p=(S.po||[]).find(x=>x.id===id),g=p?null:S.mis.find(m=>m.to===id&&m.rs&&m.rs.d);if(g)return{id,name:g.rs.nm,dist:g.rs.d,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1};return p?{id,name:(p.pir?'Puesto pirata':PN[p.k])+' '+(id-2999),dist:p.dist,rich:p.rich,dp:p.pir?LVP.po.dp:0,po:1,k:p.k,pir:p.pir?1:0,z:p.z,t:p.t}:{id,name:'Lugar de interés',dist:1,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1}}
+function poU(id){const p=(S.po||[]).find(x=>x.id===id),g=p?null:S.mis.find(m=>m.to===id&&m.rs&&m.rs.d);if(g)return{id,name:g.rs.nm,dist:g.rs.d,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1};return p?{id,name:(p.ch?CNN[p.ch]:p.pir?'Puesto pirata':PN[p.k])+' '+(id-2999),dist:p.dist,rich:p.rich,dp:p.pir?LVP.po.dp:0,po:1,k:p.k,pir:p.pir?1:0,z:p.z,t:p.t,ch:p.ch}:{id,name:'Lugar de interés',dist:1,rich:[0,0,0],dp:0,po:1,k:'ano',pir:0,z:0,t:0,gone:1}}
 const poXY=id=>{const p=S.po.find(x=>x.id===id),g=p?null:S.mis.find(m=>m.to===id&&m.rs&&m.rs.d);return p?[p.x,p.y]:g?[g.rs.x,g.rs.y]:undefined};
 function poClean(){for(const k in S.rl){const i=+k.slice(1);if(i>=3000&&!S.po.some(p=>p.id===i))delete S.rl[k]}}
 /* Cada llamada de advance (con `f`, desde el modo dios, crea uno ya sin mirar S.pn ni las caducidades y sin tocar S.pn; sigue respetando el máximo por zona y devuelve false si no cabe): caducan los que nadie ha tocado (no los que tienen una misión en camino) y, cuando toca, aparece uno nuevo en una zona descubierta con hueco; con una ausencia larga solo sale uno */
@@ -13,19 +13,22 @@ function poTick(now,f){let ch=false;S.po=S.po||[];
 if(!f){const n0=S.po.length;S.po=S.po.filter(p=>p.t>now||p.t+poCd()>now||S.mis.some(m=>m.to===p.id));if(S.po.length!==n0){poClean();ch=true}
 if(now<S.pn)return ch;S.pn=now+(LVP.po.pn[0]+Math.random()*LVP.po.pn[1])*1000*sdV('et',1)}
 const g=fgGeo(),zs=Array.from(fgRv()).filter(i=>g.z[i]&&S.po.filter(p=>p.z===i).length<LVP.po.mx);if(!zs.length)return ch;
-const i=zs[Math.floor(Math.random()*zs.length)],z=g.z[i],id=S.pi++,r=rng(id*7919+5),v=z.po[Math.floor(r()*z.po.length)],t=.15+.4*r(),x=z.c[0]+t*(v[0]-z.c[0]),y=z.c[1]+t*(v[1]-z.c[1]),dist=Math.max(1,Math.round(Math.hypot(x-(S.hm?S.hm.x:0),y-(S.hm?S.hm.y:0))/MPR));
-S.po.push({id,z:i,k:PKS[Math.floor(Math.random()*PKS.length)],t:now,x:+x.toFixed(1),y:+y.toFixed(1),dist,rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+dist*.35))))});
-toast('Nueva señal detectada en '+z.name,null,'m');return true}
+const i=zs[Math.floor(Math.random()*zs.length)];poPut(i,PKS[Math.floor(Math.random()*PKS.length)],now);
+toast('Nueva señal detectada en '+g.z[i].name,null,'m');return true}
+/* Crea un punto del tipo `k` en la zona `i` y lo devuelve (también lo usan las cadenas, chains.js) */
+function poPut(i,k,now){const z=fgGeo().z[i],id=S.pi++,r=rng(id*7919+5),v=z.po[Math.floor(r()*z.po.length)],t=.15+.4*r(),x=z.c[0]+t*(v[0]-z.c[0]),y=z.c[1]+t*(v[1]-z.c[1]),dist=Math.max(1,Math.round(Math.hypot(x-(S.hm?S.hm.x:0),y-(S.hm?S.hm.y:0))/MPR));
+const p={id,z:i,k,t:now,x:+x.toFixed(1),y:+y.toFixed(1),dist,rich:[0,1,2].map(()=>Math.max(2,Math.min(12,Math.round(2+r()*6+dist*.35))))};S.po.push(p);return p}
 /* Modo dios: convierte en puesto pirata el primer punto que no lo sea ni tenga una misión en camino (false si no hay ninguno) */
-function poAmb(now){const p=S.po.find(x=>!x.pir&&!S.mis.some(m=>m.to===x.id));if(!p)return false;p.pir=1;p.t=now;return true}
+function poAmb(now){const p=S.po.find(x=>!x.pir&&!x.ch&&!S.mis.some(m=>m.to===x.id));if(!p)return false;p.pir=1;p.t=now;return true}
 /* Llegada de una misión a un punto de interés (engine.done la deriva aquí) */
 function poDone(m){const p=S.po.find(x=>x.id===m.to),u=poU(m.to),Ho=S.cs[0],back=fl=>{const f=mOr(m).fl;rdTy().forEach(x=>{f[x]=(f[x]||0)+(fl[x]||0)})},rm=()=>{S.po=S.po.filter(x=>x!==p);poClean()};
 if(m.k==='x'){const n=m.n||1;
 if(!p){mOr(m).fl.e+=n;toast('Un lugar de interés ya no está: los exploradores vuelven',null,'f');return}
 if(Math.random()>=m.pr){const tx=`Exploración fallida en ${u.name}: se pierde ${n>1?n+' exploradores':'el explorador'}`;histAdd('x',m.to,tx,0,'exp');toast(tx,null,'m');return}
+if(p.ch){cnDone(p,u,m);return}
 if(Math.random()<poPa(mOr(m))){p.pir=1;p.t=m.end;const q=poU(m.to),tx=`¡Emboscada! ${PN[p.k]} era una trampa: ahora es un ${q.name.toLowerCase()} (defensa ${rdDef(q)}). Puedes atacarlo con tu flota de saqueo para quedarte con su botín.`;histAdd('x',m.to,tx,0,'pir');evShow('pir',null,tx,0,{t:'Peligro',s:'−',ch:[['raid',`${q.name} · defensa ${rdDef(q)}`,'#ff8a8a']]});return}
 const k=p.k,e=S.tech.s||0,nv=S.cnt[POC[k]]||0,vm=poVm(nv),nt=fnResult(poEsc(mOr(m)),poVet(nv),p.id);let tx,rw;
-if(k==='ano'){chAdd({k,to:m.to,t:m.end,s:Math.round(chAnoS(e)*vm)});rm();S.cnt[POC[k]]=(S.cnt[POC[k]]||0)+1;toast(`Exploración de ${u.name} completada: la anomalía espera tu decisión.${nt}`,null,'m');return}
+if(k==='ano'){chAdd({k,to:m.to,t:m.end,s:Math.round(chAnoS(e)*vm)});rm();S.cnt[POC[k]]=(S.cnt[POC[k]]||0)+1;const eco=!cnOn()&&Math.random()<LVP.ch.cad.p?cnSpawn(2):'';eco&&histAdd('x',m.to,`${u.name}:${eco}`,0,'ano');toast(`Exploración de ${u.name} completada: la anomalía espera tu decisión.${nt}${eco}`,null,'m');return}
 {const mn=+((k==='rui'?LVP.rn[0]+LVP.rn[1]*e:LVP.po.mn[0]+LVP.po.mn[1]*e)*vm).toFixed(1),w=LVP.po.rw[k],g={};for(let i=0;i<3;i++){const c='mcg'[i];g[c]=Math.max(0,Math.round(Math.min(prod(Ho,i)*60*mn*w[i],capN(Ho,c)-R(Ho)[c])));R(Ho)[c]+=g[c]}tx=`Exploración de ${u.name} completada: hallas ${g.m} de metal, ${g.c} de cristal y ${g.g} de gas.`;rw={t:'Recibes',s:'+',r:g,ch:[['clock',`${String(mn).replace('.',',')} min de producción`,'#8fa3c8']]}}
 if(k==='rui'){const a=afDrop();tx+=' '+a;rw.ch.push(...afCh(a))}tx=tx.trim()+nt;rm();S.cnt[POC[k]]=(S.cnt[POC[k]]||0)+1;histAdd('x',m.to,tx,0,k);evShow(k,null,tx,0,rw);return}
 const fl=mFl(m);
@@ -55,12 +58,12 @@ if(s==='ok'){u.pir?openRaid(id):exOpen(id);return}
 if(s==='red'&&bm){rcOpen(bm.to,bm.end);return}toast(w)}
 function poLn(u){const bm=poM(u.id);return bm?`${{x:'Explorando',r:'Atacando',b:'Volviendo'}[bm.k]||'En misión'} · <span data-end="${bm.end}"></span>`:`Desaparece en <span data-end="${u.t+poCd()}"></span>`}
 /* Línea fija de la ficha: riesgo de emboscada según la escolta y progreso de veteranía (en un puesto pirata no cuentan) */
-function poSt(u){if(u.pir)return'';const bm=poM(u.id),p=bm?mOr(bm):P(SP),pw=aiMy(p.fl),pc=Math.round(poPa(p)*100),n=S.cnt[POC[u.k]]||0,v=poVet(n),[st,bn,mx]=LVP.po.vet;
+function poSt(u){if(u.pir)return'';if(u.ch)return`Rastro de una anomalía: señal ${u.ch} de 3<br>Sin emboscada`;const bm=poM(u.id),p=bm?mOr(bm):P(SP),pw=aiMy(p.fl),pc=Math.round(poPa(p)*100),n=S.cnt[POC[u.k]]||0,v=poVet(n),[st,bn,mx]=LVP.po.vet;
 return`Emboscada <b style="color:${semC(pc,20,40)}">${pc} %</b> · ${poEsc(p)?'con escolta':`escolta ${String(Math.floor(pw*10)/10).replace('.',',')}/${LVP.po.esc[0]}`}<br>Veteranía +${Math.round(v*bn*100)} % · ${v<mx?`${n}/${(v+1)*st}`:'máxima'}`}
 function poCard(u,mp){const id=u.id,bm=poM(id),kk=u.pir?'pir':u.k,inn=evInn(kk),sq=(k,ic,lb)=>rbSq(ic,poAct(id,k)[0],k,id,lb,'poTap',u.pir),zn=fgGeo().z[u.z],zr=zn?ztR(u.z):null;
 return`<div class=card style="border-color:${PIK[kk][1]}"><div class=pl style="min-height:60px"><span class=qi>${bm&&'xr'.includes(bm.k)?prg(inn,bm.end,mpDur(bm)):inn}</span><div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${u.name}</b><div class=st>Distancia ${u.dist}</div></div><div style="flex:none;text-align:right"><div class=st style="white-space:nowrap;font-size:11px">${u.pir?'Defensa':'Dificultad'} <b style="font-size:12px">${u.pir?rdDef(u):exDf(id)+'/5'}</b></div></div></div>
 <div class=st style="margin-top:8px;height:22px;overflow:hidden;white-space:nowrap;display:flex;align-items:center">${zn?zn.name+(zr?ztTk(zr):''):'Zona desconocida'}</div>
-${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${u.pir?PD.pir:fnNote(u.k,poEsc(P(SP)),poVet(S.cnt[POC[u.k]]||0),id)}</div>`}
+${mp?'':`<div class=st style="margin-top:6px;height:68px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;font-style:italic">${u.pir?PD.pir:u.ch?CND[u.ch]:fnNote(u.k,poEsc(P(SP)),poVet(S.cnt[POC[u.k]]||0),id)}</div>`}
 <div class=st style="margin-top:6px;height:34px;line-height:17px;overflow:hidden;white-space:nowrap;font-size:11px">${poSt(u)}</div>
 <div style="display:flex;gap:8px;margin-top:10px">${sq('r',u.pir?'raid':'scout',u.pir?'Atacar':'Explorar')+sq('c','recall','Cancelar misión')}</div>
 <div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${poLn(u)}</div></div>`}
