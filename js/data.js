@@ -96,7 +96,7 @@ back:{n:'Sin marcha atrás',c:'#e8a86a',g:'lock',d:'Lo hecho, hecho está: no se
 price:{n:'Todo tiene un precio',c:'#b9a2ff',g:'culture',d:'En el Contrabando se compra y se vende cultura, y no sale barata. Sin rival: se gana con el Arca.',sd:'',ia:0,ak:'zx5',am:'zxe',an:'A golpe de talonario',p:30},
 capital:{n:'La cultura del capital',c:'#f2c94c',g:'govern',d:'La cultura no existe: lo que costaba cultura se paga con materiales. Sin rival: se gana con el Arca.',sd:'',ia:0,ak:'zx6',am:'zxf',an:'Imperio S.A.',p:30}},scOk=k=>Object.prototype.hasOwnProperty.call(SCN,k);
 /* Rival IA (partidas con S.ia=1; a aprobar nombre y color): n nombre de la facción, c color en el mapa, p = [segundos por turno de la IA, turnos que se recuperan de golpe con la partida cerrada, probabilidad de intentar un ataque por turno, segundos de enfriamiento tras lanzar uno, margen mínimo de poder sobre tu defensa para atacar, niveles de edificios por cada edificio dañado al recuperar una colonia (mín. 1)]; `aiRun`, `aiTurn`, `aiAtk` de ai.js */
-LVP.ai={n:'Dominio Vorn',c:'#ff8a8a',p:[900,200,.5,7200,1,5,.5],sq:[.35,.7]};
+LVP.ai={n:'Dominio Vorn',c:'#ff8a8a',p:[300,600,.5,7200,1,5,.5,900],sq:[.35,.7]};
 /* Puesto de avanzada (plan «Rival IA», 7b-3b): `av` = [poder base fijo de un puesto; se suma al de su guarnición con el Armamento del dueño, `avDf` de rules.js] */
 LVP.av=[5];
 /* Módulos defensivos del puesto de avanzada (nombres y textos a aprobar): t Torretas (p = poder fijo que suman por nivel) y e Escudo (p = fracción de la defensa que suman por nivel); b coste base de {m,c,g}, f factor de coste por nivel, x niveles máximos; `amL`, `amC` y `avDf` de rules.js */
