@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-25 · v565 · [docs] Backlog: descartados cambiar el código de cuenta sin archivo, el aviso antes del golpe final a la IA y más logros de partida con victorias en la etiqueta. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
 - 2026-12-25 · v565 · [docs] Cerrados los pendientes de imágenes de maravillas y naves del mapa y de la segunda galaxia (imagen de llegada, textos y nombre «Nuevo Horizonte» aprobados). Toca BACKLOG, INDEX y CHANGELOG. Sin cambios en el código.
 - 2026-12-25 · v565 · [docs] Aprobados nombres, textos, coste y tiempo de las maravillas y los nombres de sus logros. Toca BACKLOG, INDEX y CHANGELOG. Sin cambios en el juego.
 - 2026-12-25 · v565 · Los iconos de bloques de tecnología y de rasgos de zona pasan a icons.js, sin cambios a la vista. Toca icons.js, techgroups.js, zones.js, index.html (BUILD 564→565), ARCHITECTURE, INDEX y BACKLOG. Probar: acordeones de Laboratorio, árbol, guía, insignia de rasgo en el mapa y su tarjeta.
