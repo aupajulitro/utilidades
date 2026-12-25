@@ -9,17 +9,18 @@ Julitro: 14:20 (error de IA a medias IMPORTANTE!!!)
 Julio: 12:50
 
 
-OrtilujZGZ: 11:30
+OrtilujZGZ: 16:30
 
 
 PREGUNTAS: 
-Me puedes meter en README una guía de todo lo q. Se ha tenido q ir configurando en el repo y firebase para tener una guía paso a paso de cómo configurar todo de cero?
 
 
 BUGS: 
 
 
 MEJORAS:
+No me gusta q la vista de colonia tenga espacio reservado para las maravillas q casi nunca están.. debería tener una sin maravillas y luego otros layouts para cuando hay una dos o tres maravillas y en la muna lo mismo… uno para cuando hay maravilla y otra para cuando no la hay
+
 Logro por subir cada edificio al máximo uno por cada uno y uno por tener todos y que esté en una grupo a parte de logros con marco y título
 
 
