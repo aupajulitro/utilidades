@@ -1,6 +1,6 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 3:40
+Apple (cnhprjhmvt@privaterelay.appleid.com): 9:50
 
 
 Julitro: 9:20
