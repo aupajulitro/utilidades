@@ -6,7 +6,7 @@ Apple (cnhprjhmvt@privaterelay.appleid.com): 3:40
 Julitro: 3:20
 
 
-Julio: 23:40
+Julio: 5:20
 
 
 OrtilujZGZ: 5:00
@@ -45,6 +45,8 @@ La idea:
 
 Adjunto: background.jpeg, composicion.jpeg, js/city.js, js/data.js, css/style.css
 e index.html.
+
+por ahora dejemos todo en una carpeta v2 por si esto es un desastre in cluidas imagenes por si esto es un desastre
 
 
 
