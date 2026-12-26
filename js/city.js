@@ -3,9 +3,9 @@
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
 let CIL=0,CIQ='';
-/* Capas de la ilustración (lienzo 1344×756), en orden de pintado: [x,y,ancho,alto del recorte, x,y de la etiqueta, silueta tocable]. `via` (calles y viaductos, sale con Universidad, Museo u Ocio) no se toca */
+/* Capas de la ilustración (lienzo 1344×756), en orden de pintado: [x,y,ancho,alto del recorte, x,y de la etiqueta, silueta tocable]. `via` (calles y viaductos, sale con las Murallas) no se toca */
 const SC={
-via:[289,418,525,138],
+via:[290,370,637,198],
 r:[65,115,177,131,152,246,'66,243 85,225 76,190 80,160 92,135 115,120 145,115 180,122 205,140 220,170 222,200 212,222 232,243 215,250 100,250'],
 f:[348,151,274,156,480,300,'348,300 350,265 362,252 383,250 385,200 405,200 408,225 420,175 440,157 473,148 478,170 495,168 505,170 510,150 530,148 555,170 570,210 570,245 575,208 586,208 590,255 610,265 620,295 600,305 480,310 400,305'],
 z:[669,30,166,223,750,246,'672,240 674,205 684,198 684,160 694,160 694,190 706,185 715,125 704,108 700,100 715,95 732,32 742,32 750,90 772,100 772,108 756,118 764,175 778,180 778,158 798,158 798,182 794,185 794,205 828,203 832,240 790,250 700,250'],
@@ -28,7 +28,7 @@ s:[827,540,226,204,930,700,'839,583 843,570 857,558 935,541 996,556 1010,575 101
 p:[1004,518,340,197,1100,685,'1010,640 1010,575 1064,571 1073,576 1081,564 1075,549 1078,537 1114,519 1124,540 1129,562 1136,569 1174,581 1274,605 1344,598 1344,665 1273,648 1234,640 1200,662 1170,672 1145,700 1110,712 1057,698 1007,667 1020,647'],
 h:[1135,493,209,127,1270,588,'1136,548 1145,526 1210,508 1272,494 1320,497 1344,504 1344,600 1308,619 1283,607 1274,605 1158,578 1136,569']};
 /* Capas de calles: con qué edificios sale cada una */
-const CIR={via:['u','mu','o']};
+const CIR={via:['w']};
 const ciImg=k=>`img/city/scene/${k}.webp?v=${BUILD}`;
 /* Vista Luna: Bastión en el centro y los lunares alrededor (lienzo de 400×400 centrado en 0); sin Bastión se juntan */
 const ciOn=(p,k)=>p.b[k]>0||!!(p.q&&!p.q.rep&&p.q.k===k);
