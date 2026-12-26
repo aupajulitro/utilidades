@@ -6,6 +6,7 @@
 
 **Decisiones tomadas (todas las fases):**
 - Sin cambios de reglas, estado ni guardado (ninguna fase es `[regla]`).
+- El Astillero y la Fábrica de drones exigen Almacén 1, así que en colonias nuevas siempre se ven con él.
 - Cada recorte se ajusta a lo estrictamente necesario. Lo que se quita de una capa y debe seguir viéndose pasa a la capa que le toca o a `bg.webp`; con todo construido debe verse como `img/city/scene/composicion.jpeg`.
 - Las carreteras que hoy salen con Universidad, Museo u Ocio (`via`) pasan a salir con las Murallas.
 - Al recortar, comprobar cada capa sola, con sus vecinas y con todo construido; en obra (oscurecida) y dañada (teñida).
@@ -19,7 +20,7 @@
 - Pruebas: con tormenta solar activa (modo dios) la vista no anima nada de tormenta; escudo y Arca siguen.
 
 **Fase 2 · Puerto sur: Astillero, Almacén y Fábrica de drones — PENDIENTE**
-- Astillero (`s`): «se corta un trocito en la izquierda en las grúas y otro en la parte de abajo a la izquierda que deja ver el agua».
+- Astillero (`s`): «se corta un trocito en la izquierda en las grúas y otro en la parte de abajo a la izquierda que deja ver el agua». El tramo de muelle de abajo a la izquierda ya es de `a.webp` (v595); faltan las grúas y comprobar el agua en el juego.
 - Almacén (`a`): «sacrificaría las vallas de la esquina superior izquierda para q se recortara la imagen por el lateral de la nave y por encima de las cajas y por el suelo de esa esquina», para quitar el efecto raro en obra; «también se está cortando parte de la esquina inferior izquierda», donde un edificio sale a medias.
 - Fábrica de drones (`d`): quitar la parte de la nave derecha del Almacén que incluye (efecto raro al subir de nivel); ajustar arriba, sobre todo las chimeneas; añadir el trozo de carretera que sustituye a las rocas del mar entre Almacén y Astillero.
 - Pedir: `s.webp`, `a.webp`, `d.webp` y capturas de la carretera que falta y de las dos esquinas del Almacén.
@@ -62,6 +63,7 @@
 - Pruebas: reparar un edificio dañado y desmantelar uno desde la vista; la ficha y el dibujo se actualizan.
 
 
+- 2026-12-26 · v595 · [regla] [visible] Astillero y Fábrica de drones requieren Almacén 1 (antes, no pedían Almacén); en «Ver colonia», el tramo de muelle pasa de la capa del Astillero a la del Almacén (v594 sin anotar). Toca rules.js, city.js, img/city/scene/a.webp y s.webp, index.html (BUILD 594→595), INDEX y CHANGELOG. Probar: colonia sin Almacén (no deja construir ninguno de los dos) y la vista con Almacén solo y con Astillero.
 - 2026-12-26 · v593 · [docs] Plan en curso «Refinado de la vista de colonia» en 7 fases (bloque de arriba). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-26 · v593 · [visible] «Ver colonia»: la capa de la carretera trasera se funde con la de la Fábrica de drones y road.webp se borra del repo; en las docs, composition.jpeg pasa a composicion.jpeg. Toca city.js, img/city/scene/d.webp, index.html (BUILD 592→593), INDEX, ARCHITECTURE y CHANGELOG. Probar: abrir la vista con la Fábrica, con y sin Extractor y Almacén.
 - 2026-12-26 · v592 · [visible] «Ver colonia»: la carretera trasera del Almacén sale solo con la Fábrica de drones, no con el Astillero. Toca city.js, index.html (BUILD 591→592), ARCHITECTURE y CHANGELOG. Probar: abrir la vista con Almacén y Astillero (sin carretera) y luego con la Fábrica.

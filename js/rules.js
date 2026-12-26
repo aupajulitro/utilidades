@@ -51,6 +51,7 @@ if(k in IDX&&tL>1&&(b.a||0)<10)nd('a',Math.ceil(tL/2));
 if(k==='l')nd('u',tL-2);
 if(k==='h'){nd('a',5);nd('s',1)}
 if(k==='p'){nd('a',4);nd('s',2)}
+if(k==='s'||k==='d')nd('a',1);
 if(k==='w')nd('m',3);
 if(k==='v')nd('l',2);
 if(k==='r'&&(!p.id||!arkDone()))o.push('Arca completa (solo en colonias)');
@@ -58,7 +59,7 @@ if((k==='w'||k==='t')&&tL>2*(S.tech.d||0))o.push(rqTk('d',Math.ceil(tL/2)));
 if((k==='a'||k==='d')&&tL>2*(S.tech.l||0))o.push(rqTk('l',Math.ceil(tL/2)));
 if(k==='t'){nd('l',4);nd('w',tL)}
 return o};
-const reqTxt=k=>(!'zok'.includes(k)&&!B[k].lu&&!B[k].wd?' Máx. nivel: Centro de mando + 2.':'')+(B[k].wd?` Maravilla: solo una en todo el imperio. Requiere Centro de mando ${LVP.wd.z}${B[k].mo?', luna y expedición lunar':''}. Se destruye si la colonia cambia de manos.`:'')+(B[k].lu?' Solo en colonias con luna.':'')+({m:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',c:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',g:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',l:' Máx. nivel: Universidad + 2.',h:' Requiere Almacén 5 y Astillero 1.',v:' Requiere Laboratorio 2.',p:' Requiere Almacén 4 y Astillero 2.',mu:' Requiere Universidad 3.',w:' Requiere Mina de metal 3. Máx. nivel: el doble de Ingeniería defensiva.',a:' Máx. nivel: el doble de Logística.',d:' Máx. nivel: el doble de Logística.',t:' Requiere Laboratorio 4 y nivel igual o menor que las Murallas. Máx. nivel: el doble de Ingeniería defensiva.',r:' Solo en colonias y con el Arca completa.'}[k]||'');
+const reqTxt=k=>(!'zok'.includes(k)&&!B[k].lu&&!B[k].wd?' Máx. nivel: Centro de mando + 2.':'')+(B[k].wd?` Maravilla: solo una en todo el imperio. Requiere Centro de mando ${LVP.wd.z}${B[k].mo?', luna y expedición lunar':''}. Se destruye si la colonia cambia de manos.`:'')+(B[k].lu?' Solo en colonias con luna.':'')+({m:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',c:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',g:' Máx. nivel: el doble del Almacén (sin límite con Almacén 10).',l:' Máx. nivel: Universidad + 2.',h:' Requiere Almacén 5 y Astillero 1.',v:' Requiere Laboratorio 2.',s:' Requiere Almacén 1.',p:' Requiere Almacén 4 y Astillero 2.',mu:' Requiere Universidad 3.',w:' Requiere Mina de metal 3. Máx. nivel: el doble de Ingeniería defensiva.',a:' Máx. nivel: el doble de Logística.',d:' Requiere Almacén 1. Máx. nivel: el doble de Logística.',t:' Requiere Laboratorio 4 y nivel igual o menor que las Murallas. Máx. nivel: el doble de Ingeniería defensiva.',r:' Solo en colonias y con el Arca completa.'}[k]||'');
 const repC=(p,k)=>Object.fromEntries(Object.entries(cost(B[k].b,B[k].f,p.b[k]-1)).map(([x,v])=>[x,Math.ceil(v/10)])),repT=(p,k)=>Math.max(5,Math.round(.25*tB(k,Math.max(0,p.b[k]-1),p)*(1-LVP.mt*(S.tech.h||0))));
 const CM={m:1,c:.75,g:.5},capK=(p,k)=>Math.round(CM[k]*cap(p)),capN=(p,k)=>p.nj?mem().reduce((a,q)=>a+capK(q,k),0):capK(p,k),prodN=(p,i)=>p.nj?mem().reduce((a,q)=>a+prod(q,i),0):prod(p,i);
 const maxL=(p,k)=>k in IDX?U(p.id).rich[IDX[k]]+((p.tf||{})[k]||0):B[k].max;
