@@ -1,5 +1,68 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Refinado de la vista de colonia
+
+**Objetivo (palabras del usuario):** «Revisión y refinado de colonia». Que los recortes de «Ver colonia» queden bien, sobre todo al construir, subir de nivel o estar dañado y, «una vez lo visual esté bien», que al clicar un edificio deje desmantelarlo y repararlo.
+
+**Decisiones tomadas (todas las fases):**
+- Sin cambios de reglas, estado ni guardado (ninguna fase es `[regla]`).
+- Cada recorte se ajusta a lo estrictamente necesario. Lo que se quita de una capa y debe seguir viéndose pasa a la capa que le toca o a `bg.webp`; con todo construido debe verse como `img/city/scene/composicion.jpeg`.
+- Las carreteras que hoy salen con Universidad, Museo u Ocio (`via`) pasan a salir con las Murallas.
+- Al recortar, comprobar cada capa sola, con sus vecinas y con todo construido; en obra (oscurecida) y dañada (teñida).
+- Riesgo común: lo que en la composición está tapado por otro edificio no tiene píxeles propios; recuperarlo exige retocar la imagen. Avisar antes de inventarlo.
+
+**Archivos comunes a las fases 2-6:** `js/city.js` (`SC`: posición, etiqueta y silueta), `index.html` (BUILD), `img/city/scene/composicion.jpeg`, `bg.webp` y las capas de la fase. No se tocan: reglas, `data.js`, `engine.js`, guardado, vista Luna.
+
+**Fase 1 · Quitar el efecto de tormenta — PENDIENTE**
+- Alcance: «los efectos de eventos naturales en general creo q hay q revisarlos (por ahora quitarlos de hecho y dejarlos en backlog)». Se quita el ambiente de tormenta de la vista; escudo y Arca se quedan (a confirmar). El tinte de edificio dañado y la penalización de producción no cambian.
+- Toca: `js/city.js` (`ciAm`, `ciFx`, `ciSg`), `css/style.css` (estilos `.cf*` que queden sin uso), `index.html`, BACKLOG (entrada), INDEX y ARCHITECTURE.
+- Pruebas: con tormenta solar activa (modo dios) la vista no anima nada de tormenta; escudo y Arca siguen.
+
+**Fase 2 · Puerto sur: Astillero, Almacén y Fábrica de drones — PENDIENTE**
+- Astillero (`s`): «se corta un trocito en la izquierda en las grúas y otro en la parte de abajo a la izquierda que deja ver el agua».
+- Almacén (`a`): «sacrificaría las vallas de la esquina superior izquierda para q se recortara la imagen por el lateral de la nave y por encima de las cajas y por el suelo de esa esquina», para quitar el efecto raro en obra; «también se está cortando parte de la esquina inferior izquierda», donde un edificio sale a medias.
+- Fábrica de drones (`d`): quitar la parte de la nave derecha del Almacén que incluye (efecto raro al subir de nivel); ajustar arriba, sobre todo las chimeneas; añadir el trozo de carretera que sustituye a las rocas del mar entre Almacén y Astillero.
+- Pedir: `s.webp`, `a.webp`, `d.webp` y capturas de la carretera que falta y de las dos esquinas del Almacén.
+- Decisión abierta: con qué edificio sale ese trozo de carretera (ver captura).
+
+**Fase 3 · Puerto comercial y Hangar de transporte — PENDIENTE**
+- Puerto comercial (`p`): recuperar lo perdido en el dique de la derecha; ajustar arriba y la grúa; debe incluir el suelo que llega hasta la parte inferior del Hangar.
+- Hangar (`h`): ajustar arriba; abajo, cortar en el límite del edificio y dejar el dique y el cemento de fuera al Puerto comercial.
+- Pedir: `p.webp`, `h.webp` y captura de la frontera entre los dos.
+
+**Fase 4 · Murallas, carreteras y lo que las rodea — PENDIENTE**
+- Murallas (`w`): quitar la parte de Universidad; ajustar arriba; mejorar las torres («se pueden dejar las torretas o parte pero sin cañones ni láseres»); no cortar las parabólicas del Laboratorio; al construirse, añadir las carreteras, incluidas las que faltan entre Museo, Jardín y Ocio y entre las puertas.
+- Ocio (`o`): edificio entero con su esquina inferior izquierda y las aceras, sin carreteras (hoy mete las que rodean Museo y Universidad).
+- Universidad (`u`): afinar arriba (mete muralla) y quitar las carreteras, también las del Museo.
+- Museo (`mu`): ajustar arriba e incluir la escalera que hoy solo sale con las carreteras.
+- Laboratorio (`l`): ajustar arriba (mete muralla) sin cortar las parabólicas.
+- Toca además: `CIR` de `city.js` (`via` sale con `w`, o se funde en `w.webp` y se borra `via.webp`), INDEX y ARCHITECTURE.
+- Pedir: `w.webp`, `via.webp`, `u.webp`, `mu.webp`, `o.webp`, `l.webp` y capturas de las carreteras que faltan.
+- Decisiones abiertas: fundir `via` en `w` o mantenerla aparte; cómo rematar las torres sin armas.
+
+**Fase 5 · Recortes sueltos — PENDIENTE**
+- Centro de mando (`z`): ajustar sobre todo arriba, para que quede mejor en obra.
+- Minas de metal y cristal (`m`, `c`): lo estrictamente necesario, sin montaña ni terreno de más.
+- Extractor de gas (`g`): ajuste ligero sin tocar la parte de abajo (aceras).
+- Estación de vigilancia (`v`): quitar la muralla, sobre todo a la izquierda; ajustar arriba y la parabólica.
+- Torretas (`t`): ajustar, sobre todo los láseres.
+- Portal al Arca (`r`) y Parque (`k`): ajuste ligero, sobre todo arriba.
+- Pedir: `z`, `m`, `c`, `g`, `v`, `t`, `r`, `k` (`.webp`) y `w.webp` ya hecha en la fase 4.
+
+**Fase 6 · Maravillas — PENDIENTE**
+- Forja Estelar (`f`), Jardín de los Mundos (`y`) y Gran Ateneo (`q`): «ajustar recortes».
+- Pedir: `f.webp`, `y.webp`, `q.webp`.
+
+**Fase 7 · Reparar y desmantelar desde la vista — PENDIENTE**
+- Alcance: al tocar un edificio, poder repararlo y desmantelarlo si cumple los requisitos.
+- Propuesta: botones en la ficha que ya abre el toque (`infoB`), usando `repair`, `dbOpen` y `dbWhy` tal cual; coste en rojo (`lack`); en colonia ocupada o partida finalizada, bloqueados como hoy.
+- Toca: `js/city.js`, `js/info.js` (o archivo propio si crece), `js/readonly.js` si hiciera falta, `index.html`, INDEX, ARCHITECTURE; preguntar por la guía.
+- Pedir: `city.js`, `info.js`, `actions.js`, `demolish.js`, `readonly.js`, `ui-views.js`, `index.html`.
+- Decisiones abiertas: si incluye cancelar y acelerar la reparación, y si vale también en la vista Luna.
+- Pruebas: reparar un edificio dañado y desmantelar uno desde la vista; la ficha y el dibujo se actualizan.
+
+
+- 2026-12-26 · v593 · [docs] Plan en curso «Refinado de la vista de colonia» en 7 fases (bloque de arriba). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-26 · v593 · [visible] «Ver colonia»: la capa de la carretera trasera se funde con la de la Fábrica de drones y road.webp se borra del repo; en las docs, composition.jpeg pasa a composicion.jpeg. Toca city.js, img/city/scene/d.webp, index.html (BUILD 592→593), INDEX, ARCHITECTURE y CHANGELOG. Probar: abrir la vista con la Fábrica, con y sin Extractor y Almacén.
 - 2026-12-26 · v592 · [visible] «Ver colonia»: la carretera trasera del Almacén sale solo con la Fábrica de drones, no con el Astillero. Toca city.js, index.html (BUILD 591→592), ARCHITECTURE y CHANGELOG. Probar: abrir la vista con Almacén y Astillero (sin carretera) y luego con la Fábrica.
 - 2026-12-26 · v591 · [visible] «Ver colonia»: se cierra la rendija en la capa del Extractor de gas y se quitan restos del Almacén en la de la Fábrica de drones. Toca img/city/scene/d.webp y g.webp, index.html (BUILD 590→591) y CHANGELOG. Probar: abrir la vista con el extractor y la Fábrica, con y sin Almacén.
