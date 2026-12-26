@@ -1,5 +1,5 @@
 /* info.js — Modal de información de edificios e investigaciones (la ⓘ de las tarjetas de Colonia y Laboratorio): imagen grande, texto largo, qué da y qué desbloquea el nivel actual y el siguiente. infoB(k) / infoT(k) / infoS(t) (naves del Astillero, sin niveles).
- * Lee: S, P(SP), B, T, SH y las fórmulas de rules (prod, rbT, capK, maxL, RQ, trq, lv). Escribe: nada.
+ * Lee: S, P(SP), B, T, SH y las fórmulas de rules (prod, rbT, capK, maxL, RQ, trq, lv). Escribe: nada (los botones de la ficha de «Ver colonia» llaman a repair, cancelRR, accel y dbOpen).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas. Los textos largos (INLB, INLT) son solo ambientación; las cifras salen de rules (y de `LVP` de data, `cvAt`, `warnP`) o, las que aún no tienen función, de las descripciones de data. Se cierra con closeM(). */
 const INLB={z:'Todo asentamiento empieza con una sala sin ventanas y un puñado de pantallas que nadie se atreve a apagar. Desde el Centro de mando se reparten los turnos, se vigilan los suministros y se decide qué se construye primero. Cuanto más crece, más lejos puede mirar la colonia sin perder el rumbo.',
 m:'Los primeros colonos aprendieron pronto que el cielo no regala nada y que el metal duerme bajo el polvo. Taladros, cintas y turnos sin descanso arrancan al planeta el hierro con el que se levanta todo lo demás. Cada nivel es un pozo más hondo y una cuadrilla más grande.',
@@ -110,10 +110,23 @@ Object.assign(INLB,{n:'Bajo el polvo gris de la luna hay vetas que la colonia no
 Object.assign(INLB,{f:'Un horno del tamaño de una ciudad, alimentado sin descanso. Todo lo que la colonia arranca al planeta pasa por sus crisoles y sale multiplicado.',q:'Salas sin fin donde se guarda todo lo que tu pueblo ha aprendido. Aquí ninguna pregunta se empieza desde cero.',x:'Una fortaleza anclada en la luna, con los cañones vueltos al vacío. Quien quiera la colonia tendrá que pasar antes bajo ella.',y:'Cúpulas con un bosque de cada mundo que habéis pisado. La gente pasea, discute y olvida por qué quería rebelarse.'});
 Object.assign(INEB,{f:()=>`+${LVT.p(LVP.wd.f-1)} % de producción en esta colonia.`,q:()=>`Investigaciones un ${LVT.p(1-LVP.wd.q)} % más cortas en esta colonia.`,x:()=>`+${LVT.p(LVP.wd.x-1)} % de defensa en esta colonia.`,y:()=>`−${LVP.wd.y[0]} de rebelión hacia la que tiende ${scV('mat',0)?'':` y cultura ×${LVP.wd.y[1]}`} en esta colonia.`});
 Object.assign(INEB,{n:L=>`Suma ${LVP.lu[0]} puntos al bonus de la mina lunar en metal, cristal y gas (hasta un ${LVP.lm[0]+LVP.lu[0]} %).`,e:L=>`Las misiones que salen de esta colonia recorren ${LVP.lu[1]} anillo menos que sin el muelle (${LVP.lm[1]+LVP.lu[1]} en total con la luna).`,b:L=>`Se salva el ${LVT.p(LVP.lu[2])} % de lo que roban en ataques rebeldes y contraataques.`,i:L=>`Suma ${LVT.p(LVP.lu[3])} puntos al preaviso de tormentas solares y meteoritos (el tope del preaviso sigue en ${LVT.p(LVP.vg[1])} %).`,j:L=>`Añade ${LVP.lu[4]} hueco a la cola de investigación de esta colonia (${RQN+LVP.lu[4]} en total).`});
-function infoB(k){const p=P(SP);if(!p||!B[k])return;const L=p.b[k],mx=maxL(p,k),dm=p.dm&&p.dm.includes(k),eff=l=>l||'zacmg'.includes(k)?INEB[k](l,p,infQ(p,k,l)):'Aún sin efecto.';
+function infoB(k,act){const p=P(SP);if(!p||!B[k])return;const L=p.b[k],mx=maxL(p,k),dm=p.dm&&p.dm.includes(k),eff=l=>l||'zacmg'.includes(k)?INEB[k](l,p,infQ(p,k,l)):'Aún sin efecto.';
 let h=infoBox(`Nivel actual (${L})`,(dm?gly('warn')+' '+dmTx(p,k)+'. ':'')+eff(L),infoUnB(p,k,L));
 h+=L<mx?infoBox(`Nivel siguiente (${L+1})`,eff(L+1),infoUnB(p,k,L+1),RQ(p,k,L+1).join(', ')):'<p class=st style="margin-top:10px">Nivel máximo en este planeta.</p>';
-infoOpen(bic(k,L,dm),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h)}
+infoOpen(bic(k,L,dm),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h);if(act)infoBtns(p,k)}
+/* Ficha abierta desde «Ver colonia» (act): reparar, cancelar, acelerar y desmantelar, con las mismas funciones que la tarjeta de Colonia; se rehace solo si cambia el estado del edificio */
+let IBK=null,IBT=0;
+const infoOn=()=>!!$('#inb')&&$('#md').style.display!=='none';
+const infoSg=(p,k)=>JSON.stringify([p.id,p.b[k],p.dm.includes(k),p.q&&[p.q.k,p.q.rep,p.q.acc],p.bq,p.dm.includes(k)?'':dbWhy(p,k)]);
+function infoAct(p,k){if(p.oc)return'';if(!p.dm.includes(k))return dbEx(p,k);
+const ra=p.q&&p.q.rep&&p.q.k===k,rqi=(p.bq||[]).find(it=>it.rep&&it.k===k),cr=repC(p,k),c=ra?(p.q.acc?null:cr):rqi?rqi.c:cr,fl=used(p)>=slots();
+const st=ra?`<p class=st>Reparándose · <span data-end="${p.q.end}"></span></p>`:rqi?'<p class=st>En cola de reparación</p>':'';
+const bt=ra?`<div class=row style="gap:8px;margin-top:8px"><button class=go style="background:#ff8a8a" onclick="cancelRR('${k}')">Cancelar</button>${rpAcc(p)}</div>`:rqi?`<button class="go nw" style="margin-top:8px;background:#ff8a8a" onclick="cancelRR('${k}')">Cancelar</button>`:`<button class="go nw" style="margin-top:8px" ${fl?'disabled data-off=1':`data-cost='${JSON.stringify(cr)}'`} onclick="repair('${k}')">${fl?aR('Reparar',`Cola llena (${used(p)}/${slots()})`):'Reparar'}</button>`;
+return`${st}<div class=chs${rqi?' style="opacity:.45"':''}>${c?(rqi?chipsS(c):chips(c)):''}<i class=ch>${gly('clock')} ${fmtT(repT(p,k))}</i></div>${bt}`}
+function infoBtns(p,k){const e=document.createElement('div');e.id='inb';e.setAttribute('onclick','infoRef()');e.innerHTML=infoAct(p,k);if(e.innerHTML)e.style.margin='10px 0';const c=$('#md>.card');c.querySelector(':scope>p').before(e);
+if(p.q&&p.q.rep&&p.q.k===k)c.querySelector('.big').innerHTML=prg(bic(k,p.b[k],false),p.q.end,repT(p,k));
+IBK={k,id:p.id,s:infoSg(p,k)};if(!IBT)IBT=setInterval(()=>{if(!S||!infoOn()){clearInterval(IBT);IBT=0;return}infoRef()},1000);prgUpd();tick(1)}
+function infoRef(){if(!infoOn())return;const p=P(SP);if(!p||p.id!==IBK.id){closeM();return}if(infoSg(p,IBK.k)===IBK.s)return;const y=$('#md>.card').scrollTop;infoB(IBK.k,1);$('#md>.card').scrollTop=y}
 const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b>${a.filter(Boolean).map(x=>x.startsWith('<div')?x:`<p>${x}</p>`).join('')}</div>`;
 /* Modal de una nave del Astillero (la ⓘ de sus tarjetas): como infoB/infoT, pero sin niveles: cuántas tienes, lo que hacen con tus mejoras y lo que cuesta y exige construirla. Solo lectura. */
 function infoS(t){const p=P(SP),d=SH[t];if(!p||!d)return;const hm=p.fl[t]||0,tt=statsFl(t),a=S.tech.a||0,b=S.tech.b||0,s=lv(p,'s');
