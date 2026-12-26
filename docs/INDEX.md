@@ -664,7 +664,7 @@ Onda de choque del mapa. Estado solo en memoria.
 - `SC` · capas de la ilustración en orden de pintado `{clave:[x,y,ancho,alto,xEtiqueta,yEtiqueta,silueta]}` (lienzo 1344×756; las capas de calles, solo las 4 primeras) · `CIR` `{capa de calles:[edificios con los que sale]}` (`via`, con las Murallas) · `ciImg(k)` ruta de la capa
 - `ciScene(p)` · p.b,p.dm,p.q · fondo, capas de lo construido o en obra, siluetas tocables (`infoB(k,1)`), etiquetas (nivel, aviso, progreso) y `ciFx` · → prg,tB,repT,gly,B
 - `ciOn(p,k)` ¿construido o en obra? · `ciPos(bx)` huecos de la vista Luna · `ciTile(p,k,o)` casilla de la vista Luna (el Bastión, con su recorte) · `ciBic(k,L,dm)` casilla de la tira `city` o `bic`
-- `ciSky()` cielo estrellado · `ciAm(p)` · S.sh · ambiente `{h,a}` · `ciFx(p)` capa SVG animada, sin toques (estilos `.cf*`)
+- `ciSky()` cielo estrellado · `ciAm()` · S.sh · ambiente `{h}` (escudo) · `ciFx()` capa SVG animada, sin toques (estilos `.cf*`)
 - `ciHtml(p)` · HTML de la capa: ilustración o, con `CIV`, la vista Luna (`moonBg`, `moonBd`, `lxCity`, `lpBd`) · `ciSg(p)` firma · `ciRef()` repinta conservando el arrastre (al abrir, centrada) · `ciOpen()` · `ciClose()` · `ciLive()` cada segundo repinta si cambia la firma · estado `CIL`, `CIQ`
 
 ## tree.js
