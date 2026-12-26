@@ -16,6 +16,9 @@ PREGUNTAS:
 
 
 BUGS: 
+en el astillero se corta un trocito en laizquierda
+
+la muralla un tiene parte de universidad
 
 
 MEJORAS:
