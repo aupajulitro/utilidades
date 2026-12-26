@@ -38,6 +38,7 @@
 - Toca además: `CIR` de `city.js` (`via` sale con `w`, o se funde en `w.webp` y se borra `via.webp`), INDEX y ARCHITECTURE.
 - Pedir: `w.webp`, `via.webp`, `u.webp`, `mu.webp`, `o.webp`, `l.webp` y capturas de las carreteras que faltan.
 - Decisiones abiertas: fundir `via` en `w` o mantenerla aparte; cómo rematar las torres sin armas.
+- Ojo: si cambian las torres, revisar las muescas de `q.webp` y `y.webp`.
 
 **Fase 5 · Recortes sueltos — HECHA (v597), antes que la 4**
 - Centro de mando (`z`): ajustar sobre todo arriba, para que quede mejor en obra.
@@ -48,9 +49,9 @@
 - Portal al Arca (`r`) y Parque (`k`): ajuste ligero, sobre todo arriba.
 - Aprendido: `w.webp` ya tiene muralla detrás de la torre de vigilancia; en `t` los láseres se recortan solo por el haz, sin el paisaje de alrededor.
 
-**Fase 6 · Maravillas — PENDIENTE**
+**Fase 6 · Maravillas — HECHA (v598), antes que la 4**
 - Forja Estelar (`f`), Jardín de los Mundos (`y`) y Gran Ateneo (`q`): «ajustar recortes».
-- Pedir: `f.webp`, `y.webp`, `q.webp`.
+- Aprendido: `bg.webp` es idéntico a la composición donde no hay edificios, así que el cielo (huecos de la Forja, anillos del Ateneo) se puede recortar por diferencia, translúcido. Los recortes del Ateneo y del Jardín llevan muescas donde los tapan las torres de la muralla.
 
 **Fase 7 · Reparar y desmantelar desde la vista — PENDIENTE**
 - Alcance: al tocar un edificio, poder repararlo y desmantelarlo si cumple los requisitos.
@@ -61,6 +62,7 @@
 - Pruebas: reparar un edificio dañado y desmantelar uno desde la vista; la ficha y el dibujo se actualizan.
 
 
+- 2026-12-26 · v598 · [visible] «Ver colonia»: nuevos recortes de las maravillas: la Forja Estelar y los anillos del Gran Ateneo sin parches de cielo, y el Jardín de los Mundos con la cúpula entera (fase 6 del plan). Toca city.js, img/city/scene/f, q e y.webp, index.html (BUILD 596→598) y CHANGELOG. Probar: cada maravilla sola, con las Murallas, en obra, dañada y al tocarla.
 - 2026-12-26 · v597 · [visible] «Ver colonia»: nuevos recortes de Centro de mando, minas, Extractor, Estación de vigilancia, Torretas, Portal y Parque, sin montaña, cielo ni muralla de más (fase 5 del plan). Toca city.js, img/city/scene/c, g, k, m, r, t, v y z.webp, index.html (BUILD 596→597) y CHANGELOG. Probar: cada edificio solo, todos juntos, en obra, dañados y al tocarlos.
 - 2026-12-26 · v596 · [visible] «Ver colonia»: nuevos recortes del Puerto comercial (dique derecho y suelo hasta el Hangar, grúa ajustada) y del Hangar (cortado en el límite del edificio); el Puerto deja de verse estrechado (fase 3 del plan). Toca city.js, img/city/scene/h.webp y p.webp, index.html (BUILD 595→596) y CHANGELOG. Probar: la vista con Puerto solo, Hangar solo y los dos; en obra, dañados y al tocarlos.
 - 2026-12-26 · v595 · [docs] Fases 1 y 2 del plan marcadas como hechas; BACKLOG, ARCHITECTURE e INDEX al día sin la tormenta en la vista. Sin cambios en el juego.
