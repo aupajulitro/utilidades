@@ -39,14 +39,14 @@
 - Pedir: `w.webp`, `via.webp`, `u.webp`, `mu.webp`, `o.webp`, `l.webp` y capturas de las carreteras que faltan.
 - Decisiones abiertas: fundir `via` en `w` o mantenerla aparte; cómo rematar las torres sin armas.
 
-**Fase 5 · Recortes sueltos — PENDIENTE**
+**Fase 5 · Recortes sueltos — HECHA (v597), antes que la 4**
 - Centro de mando (`z`): ajustar sobre todo arriba, para que quede mejor en obra.
 - Minas de metal y cristal (`m`, `c`): lo estrictamente necesario, sin montaña ni terreno de más.
 - Extractor de gas (`g`): ajuste ligero sin tocar la parte de abajo (aceras).
 - Estación de vigilancia (`v`): quitar la muralla, sobre todo a la izquierda; ajustar arriba y la parabólica.
 - Torretas (`t`): ajustar, sobre todo los láseres.
 - Portal al Arca (`r`) y Parque (`k`): ajuste ligero, sobre todo arriba.
-- Pedir: `z`, `m`, `c`, `g`, `v`, `t`, `r`, `k` (`.webp`) y `w.webp` ya hecha en la fase 4.
+- Aprendido: `w.webp` ya tiene muralla detrás de la torre de vigilancia; en `t` los láseres se recortan solo por el haz, sin el paisaje de alrededor.
 
 **Fase 6 · Maravillas — PENDIENTE**
 - Forja Estelar (`f`), Jardín de los Mundos (`y`) y Gran Ateneo (`q`): «ajustar recortes».
@@ -61,6 +61,7 @@
 - Pruebas: reparar un edificio dañado y desmantelar uno desde la vista; la ficha y el dibujo se actualizan.
 
 
+- 2026-12-26 · v597 · [visible] «Ver colonia»: nuevos recortes de Centro de mando, minas, Extractor, Estación de vigilancia, Torretas, Portal y Parque, sin montaña, cielo ni muralla de más (fase 5 del plan). Toca city.js, img/city/scene/c, g, k, m, r, t, v y z.webp, index.html (BUILD 596→597) y CHANGELOG. Probar: cada edificio solo, todos juntos, en obra, dañados y al tocarlos.
 - 2026-12-26 · v596 · [visible] «Ver colonia»: nuevos recortes del Puerto comercial (dique derecho y suelo hasta el Hangar, grúa ajustada) y del Hangar (cortado en el límite del edificio); el Puerto deja de verse estrechado (fase 3 del plan). Toca city.js, img/city/scene/h.webp y p.webp, index.html (BUILD 595→596) y CHANGELOG. Probar: la vista con Puerto solo, Hangar solo y los dos; en obra, dañados y al tocarlos.
 - 2026-12-26 · v595 · [docs] Fases 1 y 2 del plan marcadas como hechas; BACKLOG, ARCHITECTURE e INDEX al día sin la tormenta en la vista. Sin cambios en el juego.
 - 2026-12-26 · v595 · [regla] [visible] Astillero y Fábrica de drones requieren Almacén 1 (antes, no pedían Almacén); en «Ver colonia», el tramo de muelle pasa de la capa del Astillero a la del Almacén. Toca rules.js, city.js, img/city/scene/a.webp y s.webp, index.html (BUILD 594→595), INDEX y CHANGELOG. Probar: colonia sin Almacén (no deja construir ninguno de los dos) y la vista con Almacén solo y con Astillero.
