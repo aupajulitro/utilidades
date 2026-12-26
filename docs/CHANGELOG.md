@@ -12,24 +12,22 @@
 - Al recortar, comprobar cada capa sola, con sus vecinas y con todo construido; en obra (oscurecida) y dañada (teñida).
 - Riesgo común: lo que en la composición está tapado por otro edificio no tiene píxeles propios; recuperarlo exige retocar la imagen. Avisar antes de inventarlo.
 
-**Archivos comunes a las fases 2-6:** `js/city.js` (`SC`: posición, etiqueta y silueta), `index.html` (BUILD), `img/city/scene/composicion.jpeg`, `bg.webp` y las capas de la fase. No se tocan: reglas, `data.js`, `engine.js`, guardado, vista Luna.
+**Archivos comunes a las fases 3-6:** `js/city.js` (`SC`: posición, etiqueta y silueta), `index.html` (BUILD), `img/city/scene/composicion.jpeg`, `bg.webp` y las capas de la fase. No se tocan: reglas, `data.js`, `engine.js`, guardado, vista Luna.
 
-**Fase 1 · Quitar el efecto de tormenta — PENDIENTE**
-- Alcance: «los efectos de eventos naturales en general creo q hay q revisarlos (por ahora quitarlos de hecho y dejarlos en backlog)». Se quita el ambiente de tormenta de la vista; escudo y Arca se quedan (a confirmar). El tinte de edificio dañado y la penalización de producción no cambian.
+**Fase 1 · Quitar el efecto de tormenta — HECHA (v594)**
+- Alcance: «los efectos de eventos naturales en general creo q hay q revisarlos (por ahora quitarlos de hecho y dejarlos en backlog)». Se quita el ambiente de tormenta de la vista; escudo y Arca se quedan. El tinte de edificio dañado y la penalización de producción no cambian.
 - Toca: `js/city.js` (`ciAm`, `ciFx`, `ciSg`), `css/style.css` (estilos `.cf*` que queden sin uso), `index.html`, BACKLOG (entrada), INDEX y ARCHITECTURE.
 - Pruebas: con tormenta solar activa (modo dios) la vista no anima nada de tormenta; escudo y Arca siguen.
 
-**Fase 2 · Puerto sur: Astillero, Almacén y Fábrica de drones — PENDIENTE**
-- Astillero (`s`): «se corta un trocito en la izquierda en las grúas y otro en la parte de abajo a la izquierda que deja ver el agua». El tramo de muelle de abajo a la izquierda ya es de `a.webp` (v595); faltan las grúas y comprobar el agua en el juego.
+**Fase 2 · Puerto sur: Astillero, Almacén y Fábrica de drones — HECHA (v595)**
+- Astillero (`s`): «se corta un trocito en la izquierda en las grúas y otro en la parte de abajo a la izquierda que deja ver el agua».
 - Almacén (`a`): «sacrificaría las vallas de la esquina superior izquierda para q se recortara la imagen por el lateral de la nave y por encima de las cajas y por el suelo de esa esquina», para quitar el efecto raro en obra; «también se está cortando parte de la esquina inferior izquierda», donde un edificio sale a medias.
 - Fábrica de drones (`d`): quitar la parte de la nave derecha del Almacén que incluye (efecto raro al subir de nivel); ajustar arriba, sobre todo las chimeneas; añadir el trozo de carretera que sustituye a las rocas del mar entre Almacén y Astillero.
-- Pedir: `s.webp`, `a.webp`, `d.webp` y capturas de la carretera que falta y de las dos esquinas del Almacén.
-- Decisión abierta: con qué edificio sale ese trozo de carretera (ver captura).
 
-**Fase 3 · Puerto comercial y Hangar de transporte — PENDIENTE**
+**Fase 3 · Puerto comercial y Hangar de transporte — HECHA (v596)**
 - Puerto comercial (`p`): recuperar lo perdido en el dique de la derecha; ajustar arriba y la grúa; debe incluir el suelo que llega hasta la parte inferior del Hangar.
-- Hangar (`h`): ajustar arriba; abajo, cortar en el límite del edificio y dejar el dique y el cemento de fuera al Puerto comercial.
-- Pedir: `p.webp`, `h.webp` y captura de la frontera entre los dos.
+- Hangar (`h`): ajustar arriba; abajo, cortar en el límite del edificio y dejar el dique y el cemento de fuera al Puerto comercial. Las cajas pegadas a la pared van con el Hangar.
+- Aprendido: recortar directamente de `composicion.jpeg` y comprobar que el tamaño del `.webp` coincide con el de `SC` (el Puerto comercial se estaba dibujando estrechado).
 
 **Fase 4 · Murallas, carreteras y lo que las rodea — PENDIENTE**
 - Murallas (`w`): quitar la parte de Universidad; ajustar arriba; mejorar las torres («se pueden dejar las torretas o parte pero sin cañones ni láseres»); no cortar las parabólicas del Laboratorio; al construirse, añadir las carreteras, incluidas las que faltan entre Museo, Jardín y Ocio y entre las puertas.
@@ -63,7 +61,10 @@
 - Pruebas: reparar un edificio dañado y desmantelar uno desde la vista; la ficha y el dibujo se actualizan.
 
 
-- 2026-12-26 · v595 · [regla] [visible] Astillero y Fábrica de drones requieren Almacén 1 (antes, no pedían Almacén); en «Ver colonia», el tramo de muelle pasa de la capa del Astillero a la del Almacén (v594 sin anotar). Toca rules.js, city.js, img/city/scene/a.webp y s.webp, index.html (BUILD 594→595), INDEX y CHANGELOG. Probar: colonia sin Almacén (no deja construir ninguno de los dos) y la vista con Almacén solo y con Astillero.
+- 2026-12-26 · v596 · [visible] «Ver colonia»: nuevos recortes del Puerto comercial (dique derecho y suelo hasta el Hangar, grúa ajustada) y del Hangar (cortado en el límite del edificio); el Puerto deja de verse estrechado (fase 3 del plan). Toca city.js, img/city/scene/h.webp y p.webp, index.html (BUILD 595→596) y CHANGELOG. Probar: la vista con Puerto solo, Hangar solo y los dos; en obra, dañados y al tocarlos.
+- 2026-12-26 · v595 · [docs] Fases 1 y 2 del plan marcadas como hechas; BACKLOG, ARCHITECTURE e INDEX al día sin la tormenta en la vista. Sin cambios en el juego.
+- 2026-12-26 · v595 · [regla] [visible] Astillero y Fábrica de drones requieren Almacén 1 (antes, no pedían Almacén); en «Ver colonia», el tramo de muelle pasa de la capa del Astillero a la del Almacén. Toca rules.js, city.js, img/city/scene/a.webp y s.webp, index.html (BUILD 594→595), INDEX y CHANGELOG. Probar: colonia sin Almacén (no deja construir ninguno de los dos) y la vista con Almacén solo y con Astillero.
+- 2026-12-26 · v594 · [visible] «Ver colonia»: se quita el ambiente de tormenta (fase 1 del plan). Toca city.js y BUILD. Probar: con tormenta solar activa la vista no la anima; escudo y Arca siguen.
 - 2026-12-26 · v593 · [docs] Plan en curso «Refinado de la vista de colonia» en 7 fases (bloque de arriba). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-26 · v593 · [visible] «Ver colonia»: la capa de la carretera trasera se funde con la de la Fábrica de drones y road.webp se borra del repo; en las docs, composition.jpeg pasa a composicion.jpeg. Toca city.js, img/city/scene/d.webp, index.html (BUILD 592→593), INDEX, ARCHITECTURE y CHANGELOG. Probar: abrir la vista con la Fábrica, con y sin Extractor y Almacén.
 - 2026-12-26 · v592 · [visible] «Ver colonia»: la carretera trasera del Almacén sale solo con la Fábrica de drones, no con el Astillero. Toca city.js, index.html (BUILD 591→592), ARCHITECTURE y CHANGELOG. Probar: abrir la vista con Almacén y Astillero (sin carretera) y luego con la Fábrica.
