@@ -34,13 +34,10 @@
 - Murallas: borde nítido, sin halo ni restos de láser, y dos torres rematadas copiando la parte alta de otra.
 - Aprendido: `w.webp` ya tenía muralla pintada detrás de Universidad, la torre de vigilancia y las parabólicas. Donde un edificio tapa una carretera no hay píxeles: el tramo acaba ahí y se completa al construirlo. Lo que tapaban las chimeneas y el humo del Extractor se copió de la propia vía.
 
-**Fase 4b · Universidad, Museo, Ocio y Laboratorio — PENDIENTE** (tras la 4a)
-- Ocio (`o`): edificio entero con su esquina inferior izquierda y las aceras, sin carreteras (hoy mete las que rodean Museo y Universidad).
-- Universidad (`u`): afinar arriba (mete muralla) y quitar las carreteras, también las del Museo.
-- Museo (`mu`): ajustar arriba e incluir la escalera que hoy solo sale con las carreteras (quitarla de la capa de carreteras).
-- Laboratorio (`l`): ajustar arriba (mete muralla) sin cortar las parabólicas.
-- Pedir: `u.webp`, `mu.webp`, `o.webp`, `l.webp` y las capas de Murallas y carreteras tal como queden tras la 4a.
-- Pruebas: cada edificio solo, con y sin Murallas, y todo construido; en obra, dañado y al tocarlo.
+**Fase 4b · Universidad, Museo, Ocio y Laboratorio — HECHA (v600)**
+- Ocio (`o`): edificio entero con su esquina inferior izquierda y las aceras, sin carreteras.
+- Universidad (`u`): arriba sin muralla, sin carreteras. Museo (`mu`): ajustado arriba, con la escalera baja (quitada de `via`). Laboratorio (`l`): arriba sin muralla ni rocas, parabólicas enteras.
+- Aprendido: al medir sobre una ampliación, comprobar la escala real con la rejilla (la imagen puede verse reducida). Queda sin capa un tramo de carretera entre Universidad y Ocio, que ya faltaba antes.
 
 **Fase 5 · Recortes sueltos — HECHA (v597), antes que la 4**
 - Centro de mando (`z`): ajustar sobre todo arriba, para que quede mejor en obra.
@@ -64,6 +61,7 @@
 - Pruebas: reparar un edificio dañado y desmantelar uno desde la vista; la ficha y el dibujo se actualizan.
 
 
+- 2026-12-26 · v600 · [visible] «Ver colonia»: nuevos recortes de Universidad, Museo, Ocio y Laboratorio, sin muralla ni carreteras de más; la escalera baja sale con el Museo (fase 4b del plan). Toca city.js, img/city/scene/l, mu, o, u y via.webp, index.html (BUILD 599→600) y CHANGELOG. Probar: cada edificio solo, con y sin Murallas, en obra, dañado y al tocarlo.
 - 2026-12-26 · v599 · [visible] «Ver colonia»: las carreteras salen todas con las Murallas y la muralla tiene el borde y dos torres rematados (fase 4a del plan). Toca city.js, img/city/scene/via.webp y w.webp, index.html (BUILD 598→599), INDEX, ARCHITECTURE y CHANGELOG. Probar: Murallas solas, con Universidad, Museo y Ocio, en obra, dañadas y al tocarlas.
 - 2026-12-26 · v598 · [docs] La fase 4 del plan se divide en 4a (Murallas y carreteras) y 4b (Universidad, Museo, Ocio y Laboratorio). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-26 · v598 · [visible] «Ver colonia»: nuevos recortes de las maravillas: la Forja Estelar y los anillos del Gran Ateneo sin parches de cielo, y el Jardín de los Mundos con la cúpula entera (fase 6 del plan). Toca city.js, img/city/scene/f, q e y.webp, index.html (BUILD 596→598) y CHANGELOG. Probar: cada maravilla sola, con las Murallas, en obra, dañada y al tocarla.
