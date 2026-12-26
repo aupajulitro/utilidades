@@ -3,9 +3,10 @@
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
 let CIL=0,CIQ='';
-/* Capas de la ilustración (lienzo 1344×756), en orden de pintado: [x,y,ancho,alto del recorte, x,y de la etiqueta, silueta tocable]. `via` (calles y viaductos) no se toca y sale con Universidad, Museo u Ocio */
+/* Capas de la ilustración (lienzo 1344×756), en orden de pintado: [x,y,ancho,alto del recorte, x,y de la etiqueta, silueta tocable]. `via` (calles y viaductos, sale con Universidad, Museo u Ocio) y `road` (carretera junto al Almacén, sale con Fábrica de drones o Astillero) no se tocan */
 const SC={
 via:[289,418,525,138],
+road:[403,582,336,174],
 r:[63,112,173,142,152,246,'66,243 85,225 76,190 80,160 92,135 115,120 145,115 180,122 205,140 220,170 222,200 212,222 232,243 215,250 100,250'],
 f:[345,145,279,169,480,300,'348,300 350,265 362,252 383,250 385,200 405,200 408,225 420,175 440,157 473,148 478,170 495,168 505,170 510,150 530,148 555,170 570,210 570,245 575,208 586,208 590,255 610,265 620,295 600,305 480,310 400,305'],
 z:[669,29,167,225,750,246,'672,240 674,205 684,198 684,160 694,160 694,190 706,185 715,125 704,108 700,100 715,95 732,32 742,32 750,90 772,100 772,108 756,118 764,175 778,180 778,158 798,158 798,182 794,185 794,205 828,203 832,240 790,250 700,250'],
@@ -23,10 +24,12 @@ g:[330,444,202,172,440,605,'330,590 345,570 352,545 362,515 380,505 395,515 410,
 c:[9,487,240,120,120,590,'12,580 15,530 40,505 80,492 130,490 175,505 200,515 225,525 245,560 240,575 220,582 180,578 150,590 130,602 70,605 25,600'],
 m:[0,552,406,204,190,725,'0,640 30,610 90,598 140,590 200,572 260,583 300,575 330,560 355,555 345,565 320,580 350,595 385,615 402,640 398,665 370,690 330,710 290,730 240,756 0,756'],
 d:[669,519,173,135,752,632,'672,620 672,590 700,570 700,550 745,545 752,525 758,522 766,545 778,522 786,525 788,560 815,568 835,580 838,605 825,625 760,650 720,648'],
-a:[403,582,336,174,570,735,'406,690 412,660 470,632 472,602 535,595 562,585 600,592 640,603 672,625 700,640 735,655 735,710 690,740 650,756 560,756 500,735 440,712'],
+a:[403,582,336,174,570,735,'406,690 412,660 470,632 472,602 535,595 562,585 600,592 640,603 672,625 682,640 685,662 735,680 735,710 690,740 650,756 560,756 500,735 440,712'],
 s:[822,537,227,219,930,700,'825,665 838,645 850,640 845,565 852,555 870,545 920,540 935,545 960,540 992,555 1004,565 1004,625 1000,635 1022,650 1022,668 1005,675 1035,690 1045,700 1025,712 995,708 955,735 955,752 915,756 870,735 875,715 840,705 862,690'],
 p:[1007,512,222,204,1100,685,'1010,668 1020,650 1062,630 1062,570 1090,550 1100,515 1118,515 1112,540 1090,560 1098,590 1112,600 1140,605 1165,595 1190,600 1215,620 1225,645 1215,658 1150,668 1142,690 1145,700 1110,712 1075,700 1040,695'],
 h:[1127,492,217,131,1270,610,'1130,570 1140,520 1180,510 1205,500 1250,495 1300,505 1340,525 1344,530 1344,620 1310,615 1270,605 1225,600 1140,595']};
+/* Capas de calles: con qué edificios sale cada una */
+const CIR={via:['u','mu','o'],road:['d','s']};
 const ciImg=k=>`img/city/scene/${k}.webp?v=${BUILD}`;
 /* Vista Luna: Bastión en el centro y los lunares alrededor (lienzo de 400×400 centrado en 0); sin Bastión se juntan */
 const ciOn=(p,k)=>p.b[k]>0||!!(p.q&&!p.q.rep&&p.q.k===k);
@@ -48,10 +51,10 @@ else if(a){o+='<g class="cforb">';for(let i=0;i<a;i++)o+=`<circle ${pt(176,i*360
 return`<svg class="cfx" viewBox="-200 -200 400 400" aria-hidden="true"><defs><radialGradient id="cfg"><stop offset=".6" stop-color="#76d6f2" stop-opacity="0"/><stop offset="1" stop-color="#76d6f2" stop-opacity=".22"/></radialGradient></defs>${o}</svg>`}
 /* Ilustración: capas, siluetas tocables (la de delante gana) y etiquetas (nivel, aviso de daño, % de obra o reparación). En obra o reparando la capa se oscurece; dañada se tiñe */
 function ciScene(p){let im='',hit='',lb='';const pc=(v,t)=>(v*100/t).toFixed(3)+'%';
-for(const k in SC){const[x,y,w,h,lx,ly,pts]=SC[k],via=k==='via';if(!(via?['u','mu','o'].some(j=>ciOn(p,j)):ciOn(p,k)))continue;
+for(const k in SC){const[x,y,w,h,lx,ly,pts]=SC[k],rd=CIR[k];if(!(rd?rd.some(j=>ciOn(p,j)):ciOn(p,k)))continue;
 const L=p.b[k]||0,dm=p.dm.includes(k),q=p.q&&p.q.k===k?p.q:null;
 im+=`<img class="csl${q?' ob':dm?' dm':''}" src="${ciImg(k)}" alt="" style="left:${pc(x,1344)};top:${pc(y,756)};width:${pc(w,1344)};height:${pc(h,756)}">`;
-if(via)continue;
+if(rd)continue;
 hit+=`<polygon points="${pts}" onclick="infoB('${k}')"><title>${B[k].n}</title></polygon>`;
 lb+=`<div class=csb style="left:${pc(lx,1344)};top:${pc(ly,756)}">${q?prg('<span class=csd></span>',q.end,q.rep?repT(p,k):tB(k,L,p)):''}${dm&&!(q&&q.rep)?gly('warn',15,'#f2c94c'):''}${L?`<i>${L}</i>`:''}</div>`}
 return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx(p)}`}
