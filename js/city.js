@@ -1,5 +1,5 @@
 /* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
- * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, stp, stpOk, tB, repT, prg, S.sh, p.st, arkBn, arkN, gxOn, gxFly. Escribe: nada de S ni de localStorage. Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio (no se guarda): CIL, CIQ.
+ * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, stp, stpOk, tB, repT, prg, S.sh, arkBn, arkN, gxOn, gxFly. Escribe: nada de S ni de localStorage. Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio (no se guarda): CIL, CIQ.
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
 let CIL=0,CIQ='';
@@ -22,9 +22,9 @@ k:[821,397,268,127,952,510,'824,506 834,478 846,470 850,450 866,425 896,408 940,
 g:[330,444,229,182,440,605,'330,590 345,570 352,545 362,515 380,505 395,515 410,505 425,500 436,505 440,485 438,465 455,450 478,447 470,470 484,468 488,480 510,470 515,450 508,465 490,500 496,535 515,545 528,560 524,585 490,598 440,612 390,600'],
 c:[9,487,240,120,120,590,'12,580 15,530 40,505 80,492 130,490 175,505 200,515 225,525 245,560 240,575 220,582 180,578 150,590 130,602 70,605 25,600'],
 m:[0,552,406,204,190,725,'0,640 30,610 90,598 140,590 200,572 260,583 300,575 330,560 355,555 345,565 320,580 350,595 385,615 402,640 398,665 370,690 330,710 290,730 240,756 0,756'],
-d:[452,519,401,176,752,632,'637,569 668,560 702,550 732,544 757,542 759,525 778,531 780,554 815,564 830,573 832,623 798,630 721,640 637,609'],
-a:[403,584,405,172,570,735,'406,690 412,660 470,632 472,602 535,595 562,585 600,592 640,603 672,625 682,640 685,662 735,680 735,710 690,740 650,756 560,756 500,735 440,712'],
-s:[822,537,227,219,930,700,'825,665 838,645 850,640 845,565 852,555 870,545 920,540 935,545 960,540 992,555 1004,565 1004,625 1000,635 1022,650 1022,668 1005,675 1035,690 1045,700 1025,712 995,708 955,735 955,752 915,756 870,735 875,715 840,705 862,690'],
+d:[464,528,377,165,752,632,'637,569 668,560 702,550 732,544 757,542 759,525 778,531 780,554 815,564 830,573 832,623 798,630 721,640 637,609'],
+a:[441,600,384,156,570,735,'443,698 461,663 480,657 478,628 505,611 532,615 558,601 569,603 665,640 692,644 692,668 736,688 797,676 819,690 823,746 782,756 578,756 520,732'],
+s:[817,540,236,204,930,700,'839,583 843,570 857,558 935,541 996,556 1010,575 1011,637 1028,657 1017,674 1045,684 1052,708 1045,715 984,699 947,708 962,731 932,743 880,720 820,740 820,678 841,659 839,590'],
 p:[1007,512,222,204,1100,685,'1010,668 1020,650 1062,630 1062,570 1090,550 1100,515 1118,515 1112,540 1090,560 1098,590 1112,600 1140,605 1165,595 1190,600 1215,620 1225,645 1215,658 1150,668 1142,690 1145,700 1110,712 1075,700 1040,695'],
 h:[1127,492,217,131,1270,610,'1130,570 1140,520 1180,510 1205,500 1250,495 1300,505 1340,525 1344,530 1344,620 1310,615 1270,605 1225,600 1140,595']};
 /* Capas de calles: con qué edificios sale cada una */
@@ -38,11 +38,10 @@ const ciBic=(k,L,dm)=>stpOk('city',k)?`<div class="ic sp im bs${L?'':' off'}${dm
 function ciSky(){const r=rng(31),t=Date.now()/1000,dl=(d,o)=>`--d:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`;let s='';
 for(let i=0;i<90;i++){const z=i%11?1+(r()<.3):2.5;s+=`<i${i%3?'':' class=tw'} style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.25+r()*.45).toFixed(2)};${i%3?'':dl((2.5+r()*3).toFixed(1),r()*9)}"></i>`}
 return`<div class=cisky aria-hidden="true">${s}<b style="left:8%;top:14%;${dl(19,0)}"></b><b style="left:52%;top:74%;${dl(31,13)}"></b></div>`}
-/* Ambiente de la colonia (solo adorno, sin toques): tormenta solar, escudo y Arca. `ciAm` dice qué toca: s tormenta, h escudo, a Arca (0 nada, 1-5 en obra en el Hogar según su avance, 'b' completa, 'f' viajando) */
-const ciAm=p=>({s:+(p.st>Date.now()),h:+(S.sh>0),a:gxOn()?(gxFly()&&!p.id?'f':0):arkBn(p)?'b':!p.id&&arkN()?Math.ceil(arkN()/6):0});
-function ciFx(p){const{s,h,a}=ciAm(p);if(!s&&!h&&!a)return'';let o='';
+/* Ambiente de la colonia (solo adorno, sin toques): escudo y Arca. `ciAm` dice qué toca: h escudo, a Arca (0 nada, 1-5 en obra en el Hogar según su avance, 'b' completa, 'f' viajando) */
+const ciAm=p=>({h:+(S.sh>0),a:gxOn()?(gxFly()&&!p.id?'f':0):arkBn(p)?'b':!p.id&&arkN()?Math.ceil(arkN()/6):0});
+function ciFx(p){const{h,a}=ciAm(p);if(!h&&!a)return'';let o='';
 const pt=(r,g)=>`cx="${(r*Math.cos(g*Math.PI/180)).toFixed(1)}" cy="${(r*Math.sin(g*Math.PI/180)).toFixed(1)}"`;
-if(s){o+='<circle class="cfsun" r="196" fill="#ff9f43"/>';for(let i=0;i<7;i++)o+=`<path class="cfray" style="animation-delay:-${(i*.37).toFixed(2)}s" d="M${-150+i*45} ${-175+(i*53)%90}l-22 40" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"/>`}
 if(h)o+='<circle class="cfsh" r="195" fill="url(#cfg)" stroke="#76d6f2" stroke-width="3"/><circle class="cfspin" r="195" fill="none" stroke="#c8f3ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="60 342"/>';
 if(a==='b')o+='<circle class="cfark" r="176" fill="none" stroke="#e8a86a" stroke-width="10"/>';
 else if(a==='f')o+='<g class="cffly"><path d="M-26 10L0 0" stroke="#e8a86a" stroke-width="3" stroke-linecap="round"/><circle r="4" fill="#fff"/></g>';
