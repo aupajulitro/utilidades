@@ -3,10 +3,9 @@
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
 let CIL=0,CIQ='';
-/* Capas de la ilustración (lienzo 1344×756), en orden de pintado: [x,y,ancho,alto del recorte, x,y de la etiqueta, silueta tocable]. `via` (calles y viaductos, sale con Universidad, Museo u Ocio) y `road` (carretera junto al Almacén, sale con Fábrica de drones o Astillero) no se tocan */
+/* Capas de la ilustración (lienzo 1344×756), en orden de pintado: [x,y,ancho,alto del recorte, x,y de la etiqueta, silueta tocable]. `via` (calles y viaductos, sale con Universidad, Museo u Ocio) no se toca */
 const SC={
 via:[289,418,525,138],
-road:[403,584,405,172],
 r:[63,112,173,142,152,246,'66,243 85,225 76,190 80,160 92,135 115,120 145,115 180,122 205,140 220,170 222,200 212,222 232,243 215,250 100,250'],
 f:[345,145,279,169,480,300,'348,300 350,265 362,252 383,250 385,200 405,200 408,225 420,175 440,157 473,148 478,170 495,168 505,170 510,150 530,148 555,170 570,210 570,245 575,208 586,208 590,255 610,265 620,295 600,305 480,310 400,305'],
 z:[669,29,167,225,750,246,'672,240 674,205 684,198 684,160 694,160 694,190 706,185 715,125 704,108 700,100 715,95 732,32 742,32 750,90 772,100 772,108 756,118 764,175 778,180 778,158 798,158 798,182 794,185 794,205 828,203 832,240 790,250 700,250'],
@@ -29,7 +28,7 @@ s:[822,537,227,219,930,700,'825,665 838,645 850,640 845,565 852,555 870,545 920,
 p:[1007,512,222,204,1100,685,'1010,668 1020,650 1062,630 1062,570 1090,550 1100,515 1118,515 1112,540 1090,560 1098,590 1112,600 1140,605 1165,595 1190,600 1215,620 1225,645 1215,658 1150,668 1142,690 1145,700 1110,712 1075,700 1040,695'],
 h:[1127,492,217,131,1270,610,'1130,570 1140,520 1180,510 1205,500 1250,495 1300,505 1340,525 1344,530 1344,620 1310,615 1270,605 1225,600 1140,595']};
 /* Capas de calles: con qué edificios sale cada una */
-const CIR={via:['u','mu','o'],road:['d','s']};
+const CIR={via:['u','mu','o']};
 const ciImg=k=>`img/city/scene/${k}.webp?v=${BUILD}`;
 /* Vista Luna: Bastión en el centro y los lunares alrededor (lienzo de 400×400 centrado en 0); sin Bastión se juntan */
 const ciOn=(p,k)=>p.b[k]>0||!!(p.q&&!p.q.rep&&p.q.k===k);
