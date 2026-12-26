@@ -347,14 +347,9 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 #cio .cfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cio .cfsh{opacity:.7;animation:cfbreath 3s ease-in-out infinite alternate}
 #cio .cfspin{opacity:.8;animation:cfturn 7s linear infinite}
-#cio .cfark{opacity:.14;animation:cfbreath2 4s ease-in-out infinite alternate}
-#cio .cforb{animation:cfturn 24s linear infinite}
-#cio .cffly{animation:cfcross 9s linear infinite}
 @keyframes cfbreath{to{opacity:.35}}
-@keyframes cfbreath2{to{opacity:.34}}
 @keyframes cfturn{to{transform:rotate(360deg)}}
-@keyframes cfcross{0%{opacity:0;transform:translate(-190px,-95px)}15%,55%{opacity:1}70%,100%{opacity:0;transform:translate(190px,-180px)}}
-@media (prefers-reduced-motion:reduce){#cio .cfx *{animation:none}#cio .cffly{display:none}}
+@media (prefers-reduced-motion:reduce){#cio .cfx *{animation:none}}
 
 /* Ilustración de la colonia (city.js): fondo, capas por edificio, siluetas tocables y etiquetas */
 #cio .cisc{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x}
