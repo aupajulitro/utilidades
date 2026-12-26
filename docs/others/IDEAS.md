@@ -16,41 +16,21 @@ PREGUNTAS:
 
 
 BUGS: 
-en el astillero se corta un trocito en laizquierda
+en el astillero se corta un trocito en laizquierda probablemente lo está machacando la fábrica de drones?
 
-la muralla un tiene parte de universidad
+El laboratorio debe ajustarse más sus recortes está metiendo parte de la muralla y además parece q se recortan sus para olivas 
+
+Centro de ocio está mal recortado. Pierde parte de sus esquinas inferiores debería de tener el edificio entero y las aceras (sin carreteras. Además está añadiendo sin sentido las carreteras…
+
+La torre de vigilancia hay q ajustar los recortes porque pinta algo de muralla sobretodo a la izquierda y está además cogiendo trozos inecesarios en la parte superior q afean la imagen durante la construcción 
+
+En el puesto de mando se ve bien pero podría ajustarse el recorte sobretodo arriba para q quede mejor mientras se construye o está dañado pasa igual en la mina de cristal 
+
+la muralla un tiene parte de universidad y alguna parte de las torres se ve bastante fulera por el recorte no sé si se puede mejorar eso igual se pueden dejar las torretas o parte pero sin cañones ni láseres 
 
 
 MEJORAS:
 Efectos en colonia del arca. rehacer con imagenes o quitar
-
-
-
-Quiero que «Ver colonia» sea una ilustración que se vaya formando según construyo.
-
-Tengo dos imágenes de 1344×756 (no las tengo a más resolución):
-- background.jpeg: el paisaje vacío.
-- composicion.jpeg: el mismo paisaje con todos los edificios.
-
-Ya hemos probado que fuera de los edificios coinciden casi al píxel, y que recortando
-de composicion.jpeg cada edificio y poniéndolo sobre el fondo queda muy bien.
-
-La idea:
-- Cada edificio es una capa WebP transparente que aparece al construirlo,
-  y al tocarla se abre su ficha.
-- Los recortes los haces tú. Murallas, torretas, puentes y vías irían como capas
-  propias o ligadas a un edificio.
-- En obra o dañado: oscurecer o teñir la capa. El nivel no cambia el dibujo.
-- Hay que decidir el solapamiento entre edificios y casar cada dibujo con el suyo;
-  si falta alguno, avísame.
-- El Bastión Orbital (el que flota en el cielo) va en la vista Luna, como ahora.
-- No cambian reglas ni guardado, y sin librerías.
-
-Adjunto: background.jpeg, composicion.jpeg, js/city.js, js/data.js, css/style.css
-e index.html.
-
-por ahora dejemos todo en una carpeta v2 por si esto es un desastre in cluidas imagenes por si esto es un desastre
-
 
 
 ESCENARIOS:
