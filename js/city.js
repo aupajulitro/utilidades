@@ -1,8 +1,9 @@
 /* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
- * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, stp, stpOk, tB, repT, prg, S.sh. Escribe: nada de S ni de localStorage. Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio (no se guarda): CIL, CIQ.
+ * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, stp, stpOk, tB, repT, prg, S.sh. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
-let CIL=0,CIQ='';
+let CIL=0,CIQ='',CIN=1;
+try{CIN=localStorage.getItem('je_lv')==='0'?0:1}catch(e){}
 /* Capas de la ilustración (lienzo 1344×756), en orden de pintado: [x,y,ancho,alto del recorte, x,y de la etiqueta, silueta tocable]. Las `via_*` (carreteras y viaductos) no se tocan */
 const SC={
 via_mu:[290,419,546,149],
@@ -51,17 +52,19 @@ const L=p.b[k]||0,dm=p.dm.includes(k),q=p.q&&p.q.k===k?p.q:null;
 im+=`<img class="csl${q?' ob':dm?' dm':''}" src="${ciImg(k)}" alt="" style="left:${pc(x,1344)};top:${pc(y,756)};width:${pc(w,1344)};height:${pc(h,756)}">`;
 if(rd)continue;
 hit+=`<polygon points="${pts}" onclick="infoB('${k}',1)"><title>${B[k].n}</title></polygon>`;
-lb+=`<div class=csb style="left:${pc(lx,1344)};top:${pc(ly,756)}">${q?prg('<span class=csd></span>',q.end,q.rep?repT(p,k):tB(k,L,p)):''}${dm&&!(q&&q.rep)?gly('warn',15,'#f2c94c'):''}${L?`<i>${L}</i>`:''}</div>`}
+lb+=`<div class=csb style="left:${pc(lx,1344)};top:${pc(ly,756)}">${q?prg('<span class=csd></span>',q.end,q.rep?repT(p,k):tB(k,L,p)):''}${dm&&!(q&&q.rep)?gly('warn',15,'#f2c94c'):''}${L?`<i class=nv>${L}</i>`:''}</div>`}
 return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx()}`}
 /* Vista Luna: un edificio en su hueco (sin construir, apagado; con obra o reparación, `prg`); el Bastión usa su recorte de la ilustración */
 function ciTile(p,k,o){const q=o[k],L=p.b[k]||0,dm=p.dm.includes(k),x=k==='x',ob=p.q&&!p.q.rep&&p.q.k===k,rp=p.q&&p.q.rep&&p.q.k===k,ic=(l,d)=>x?`<img class="csx${d?' dm':''}" src="${ciImg('x')}" alt="">`:ciBic(k,l,d),im=rp?prg(ic(L,false),p.q.end,repT(p,k)):ob?prg(ic(Math.max(L,1),false),p.q.end,tB(k,L,p)):ic(L,dm);
 return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${x?30:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}',1)">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
 function ciHtml(p){const lu=p.mn&&CIV,lx=lu&&!lxDone(p),bx=ciOn(p,'x'),o=ciPos(bx),ks=lx?[]:[...LUK,...(bx?['x']:[])];
-return`${ciSky()}${lu?`<div id=cit>${moonBg(p)}${ks.map(k=>ciTile(p,k,o)).join('')}${lx?lxCity(p):''}${moonBd(p)}${!lx&&p.lp.k?lpBd(p):''}</div>`:ciScene(p)}<div class=cii><b>${lu?'Luna de ':''}${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button>${moonTabs(p)}`}
+return`${ciSky()}${lu?`<div id=cit>${moonBg(p)}${ks.map(k=>ciTile(p,k,o)).join('')}${lx?lxCity(p):''}${moonBd(p)}${!lx&&p.lp.k?lpBd(p):''}</div>`:ciScene(p)}<div class=cii><b>${lu?'Luna de ':''}${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button><button class="cix cil${CIN?'':' off'}" type=button aria-label="${CIN?'Ocultar':'Mostrar'} niveles" title="${CIN?'Ocultar':'Mostrar'} niveles" onclick="ciLvl()">Nv</button>${moonTabs(p)}`}
 const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!STP.city,!!STP.buildings,ciAm(),p.mn,p.mr,MNI,MNB,p.mn&&CIV,p.lx,p.lp]);
 /* Al repintar conserva el arrastre; al abrir (o volver de la Luna) sale centrada en el Centro de mando */
-function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;const c=o.querySelector('.cisc'),x=c?c.scrollLeft:null;CIQ=ciSg(p);o.innerHTML=ciHtml(p);const n=o.querySelector('.cisc');if(n)n.scrollLeft=x===null?(n.scrollWidth-n.clientWidth)/2:x;prgUpd()}
+function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;const c=o.querySelector('.cisc'),x=c?c.scrollLeft:null;CIQ=ciSg(p);o.classList.toggle('nolv',!CIN);o.innerHTML=ciHtml(p);const n=o.querySelector('.cisc');if(n)n.scrollLeft=x===null?(n.scrollWidth-n.clientWidth)/2:x;prgUpd()}
 function ciOpen(){if(!S||!P(SP))return;CIV=0;let o=$('#cio');if(!o){o=document.createElement('div');o.id='cio';document.body.appendChild(o)}ciRef();if(!CIL)CIL=setInterval(ciLive,1000)}
+/* Ocultar o mostrar los niveles (Colonia y Luna); se recuerda en este dispositivo */
+function ciLvl(){CIN=CIN?0:1;try{localStorage.setItem('je_lv',CIN)}catch(e){}ciRef()}
 function ciClose(){const o=$('#cio');if(o)o.remove()}
 /* Cada segundo repinta solo si cambia algo de la colonia (obra terminada, daño, otra colonia seleccionada…); se para sola al cerrar. */
 function ciLive(){if(!$('#cio')){clearInterval(CIL);CIL=0;return}if(!S){ciClose();return}const p=P(SP);if(p&&ciSg(p)!==CIQ)ciRef()}
