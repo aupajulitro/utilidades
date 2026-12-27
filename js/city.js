@@ -1,5 +1,5 @@
-/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
- * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, plHue, stp, stpOk, tB, repT, prg, S.sh. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
+/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Encima, escudo, tormenta solar e incursión (`ciFx`). Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
+ * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, plHue, stp, stpOk, tB, repT, prg, ivB, S.sh, p.st. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
 let CIL=0,CIQ='',CIN=1;
@@ -41,10 +41,15 @@ const ciBic=(k,L,dm)=>stpOk('city',k)?`<div class="ic sp im bs${L?'':' off'}${dm
 function ciSky(){const r=rng(31),t=Date.now()/1000,dl=(d,o)=>`--d:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`;let s='';
 for(let i=0;i<90;i++){const z=i%11?1+(r()<.3):2.5;s+=`<i${i%3?'':' class=tw'} style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.25+r()*.45).toFixed(2)};${i%3?'':dl((2.5+r()*3).toFixed(1),r()*9)}"></i>`}
 return`<div class=cisky aria-hidden="true">${s}<b style="left:8%;top:14%;${dl(19,0)}"></b><b style="left:52%;top:74%;${dl(31,13)}"></b></div>`}
-/* Ambiente de la colonia (solo adorno, sin toques): el escudo */
-const ciAm=()=>({h:+(S.sh>0)});
-function ciFx(){if(!ciAm().h)return'';
-return`<svg class="cfx" viewBox="-200 -200 400 400" aria-hidden="true"><defs><radialGradient id="cfg"><stop offset=".6" stop-color="#76d6f2" stop-opacity="0"/><stop offset="1" stop-color="#76d6f2" stop-opacity=".22"/></radialGradient></defs><circle class="cfsh" r="195" fill="url(#cfg)" stroke="#76d6f2" stroke-width="3"/><circle class="cfspin" r="195" fill="none" stroke="#c8f3ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="60 342"/></svg>`}
+/* Ambiente de la colonia (solo adorno, sin toques): escudo `h`, tormenta solar `t` e incursión en su zona `i`. Los retardos salen del reloj, como en ciSky */
+const ciAm=p=>({h:+(S.sh>0),t:+(p.st>Date.now()),i:+(ivB(p.id,0)<1)});
+function ciFx(p){const a=ciAm(p),t=Date.now()/1000,an=(d,o=0)=>`animation-duration:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`,r=rng(47);let s='';
+if(a.t){let g='';for(let i=0;i<22;i++)g+=`<i style="left:${(r()*105).toFixed(1)}%;top:${(r()*45-8).toFixed(1)}%;${an((1.6+r()*1.8).toFixed(2),r()*9)}"></i>`;
+s+=`<div class=cfst><u style="${an(8)}"></u>${g}</div>`}
+if(a.i){const sh=`<svg viewBox="0 0 64 30"><ellipse cx="32" cy="17" rx="30" ry="8" fill="#2a1420" stroke="#ff8a8a" stroke-width="1.5"/><path d="M19 14a13 11 0 0126 0z" fill="#ff8a8a" opacity=".75"/><g fill="#ffd0d0"><circle cx="14" cy="18" r="2"/><circle cx="32" cy="21" r="2"/><circle cx="50" cy="18" r="2"/></g></svg>`;
+s+=`<div class=cfiv><u style="${an(6)}"></u>${[[20,17,54,11],[57,9,40,13],[79,21,46,9]].map(([x,y,w,d],i)=>`<span style="left:${x}%;top:${y}%;width:${w}px;${an(d,i*3)}">${sh}<i style="${an(4,i*1.3)}"></i></span>`).join('')}</div>`}
+if(a.h)s+=`<svg class=cfsh viewBox="0 0 100 100" preserveAspectRatio="none" style="${an(8)}"><defs><radialGradient id="cfg" cx=".5" cy="1" r="1"><stop offset=".65" stop-color="#76d6f2" stop-opacity="0"/><stop offset="1" stop-color="#76d6f2" stop-opacity=".2"/></radialGradient></defs><path d="M0 100C0-28 100-28 100 100Z" fill="url(#cfg)"/><path d="M0 100C0-28 100-28 100 100" fill="none" stroke="#76d6f2" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M2 100C2-22 98-22 98 100" fill="none" stroke="#c8f3ff" stroke-width="1" stroke-opacity=".5" vector-effect="non-scaling-stroke"/></svg>`;
+return s?`<div class=cfx aria-hidden="true">${s}</div>`:''}
 /* Capa suelta de la ilustración, colocada en píxeles del lienzo */
 const ciLy=(k,x,y,w,h,c='')=>`<img class="csl${c}" src="${ciImg(k)}" alt="" style="left:${(x*100/1344).toFixed(3)}%;top:${(y*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%">`;
 /* Ilustración: capas, siluetas tocables (la de delante gana) y etiquetas (nivel, aviso de daño, % de obra o reparación). En obra o reparando la capa se oscurece; dañada se tiñe */
@@ -56,13 +61,13 @@ if(rd)continue;
 hit+=`<polygon points="${pts}" onclick="infoB('${k}',1)"><title>${B[k].n}</title></polygon>`;
 lb+=`<div class=csb style="left:${pc(lx,1344)};top:${pc(ly,756)}">${q?prg('<span class=csd></span>',q.end,q.rep?repT(p,k):tB(k,L,p)):''}${dm&&!(q&&q.rep)?gly('warn',15,'#f2c94c'):''}${L?`<i class=nv>${L}</i>`:''}</div>`}
 const tn=p.id?`<i class=cstn style="background:hsl(${plHue(p.id)} 60% 50%)"></i>`:'';
-return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}${tn}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx()}`}
+return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}${tn}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx(p)}`}
 /* Vista Luna: un edificio en su hueco (sin construir, apagado; con obra o reparación, `prg`); el Bastión usa su recorte de la ilustración */
 function ciTile(p,k,o){const q=o[k],L=p.b[k]||0,dm=p.dm.includes(k),x=k==='x',ob=p.q&&!p.q.rep&&p.q.k===k,rp=p.q&&p.q.rep&&p.q.k===k,ic=(l,d)=>x?`<img class="csx${d?' dm':''}" src="${ciImg('x')}" alt="">`:ciBic(k,l,d),im=rp?prg(ic(L,false),p.q.end,repT(p,k)):ob?prg(ic(Math.max(L,1),false),p.q.end,tB(k,L,p)):ic(L,dm);
 return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${x?30:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}',1)">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
 function ciHtml(p){const lu=p.mn&&CIV,lx=lu&&!lxDone(p),bx=ciOn(p,'x'),o=ciPos(bx),ks=lx?[]:[...LUK,...(bx?['x']:[])];
 return`${ciSky()}${lu?`<div id=cit>${moonBg(p)}${ks.map(k=>ciTile(p,k,o)).join('')}${lx?lxCity(p):''}${moonBd(p)}${!lx&&p.lp.k?lpBd(p):''}</div>`:ciScene(p)}<div class=cii><b>${lu?'Luna de ':''}${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button><button class="cix cil${CIN?'':' off'}" type=button aria-label="${CIN?'Ocultar':'Mostrar'} niveles" title="${CIN?'Ocultar':'Mostrar'} niveles" onclick="ciLvl()">Nv</button>${moonTabs(p)}`}
-const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!STP.city,!!STP.buildings,ciAm(),p.mn,p.mr,MNI,MNB,p.mn&&CIV,p.lx,p.lp]);
+const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,!!STP.city,!!STP.buildings,ciAm(p),p.mn,p.mr,MNI,MNB,p.mn&&CIV,p.lx,p.lp]);
 /* Al repintar conserva el arrastre; al abrir (o volver de la Luna) sale centrada en el Centro de mando */
 function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;const c=o.querySelector('.cisc'),x=c?c.scrollLeft:null;CIQ=ciSg(p);o.classList.toggle('nolv',!CIN);o.innerHTML=ciHtml(p);const n=o.querySelector('.cisc');if(n)n.scrollLeft=x===null?(n.scrollWidth-n.clientWidth)/2:x;prgUpd()}
 function ciOpen(){if(!S||!P(SP))return;CIV=0;let o=$('#cio');if(!o){o=document.createElement('div');o.id='cio';document.body.appendChild(o)}ciRef();if(!CIL)CIL=setInterval(ciLive,1000)}
