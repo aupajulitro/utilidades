@@ -16,9 +16,7 @@ PREGUNTAS:
 
 
 BUGS: 
-Los % de avance d construcción se ven en cuadrados con esquinas redondeadas pero luego el fondo se sale de ese redondeo..
 
-Que es ese puto círculo ámbar en la colonia?
 
 MEJORAS:
 
