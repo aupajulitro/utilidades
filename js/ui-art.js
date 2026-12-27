@@ -3,7 +3,7 @@
  * NO debe: mutar S ni contener reglas.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
 const icon=(p,c)=>`<div class="ic ${c||''}"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
-const bic=(k,L,dm)=>{const c=stpOk('wonders',k)?'wonders':'buildings';return stpOk(c,k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}">${stp(c,k)}</div>`:icon(BI[k],k in IDX?k:'')};
+const bic=(k,L,dm,pid)=>{const c=stpOk('wonders',k)?'wonders':'buildings',tn=pid&&!B[k].lu&&!B[k].mo;return stpOk(c,k)?`<div class="ic sp im bs${L?'':' off'}${dm?' dmg':''}${tn?` tn" style="--tn:${plHue(pid)}`:''}">${stp(c,k)}</div>`:icon(BI[k],k in IDX?k:'')};
 const BI={f:`<path d="M8 40h32M12 40l4-14h16l4 14"/><path d="M24 4c6 8 8 11 4 16h-8c-4-5-2-8 4-16z"/>`,
 q:`<path d="M6 16L24 6l18 10zM6 42h36M12 20v18M20 20v18M28 20v18M36 20v18"/>`,
 x:`<path d="M24 10l12 6v8c0 8-5 12-12 14-7-2-12-6-12-14v-8z"/><path d="M4 30c4 10 36 10 40 0"/>`,
@@ -60,7 +60,7 @@ s:`<path d="M6 32h36l-5 9H11z"/><rect x="12" y="18" width="10" height="10"/><rec
 const tic=k=>stpOk('research',k)?`<div class="ic im">${stp('research',k)}</div>`:icon(TI[k]);
 /* Imágenes de naves: casilla `k` de la tira img/strips/ships.webp (una por clave de SH). Mismo esquema que tic: si falta o no carga, el SVG de SI. */
 const sic=k=>stpOk('ships',k)?`<div class="ic im">${stp('ships',k)}</div>`:icon(SI[k]);
-/* Imágenes de edificios: casilla `k` de la tira img/strips/buildings.webp (strips.js, una por edificio, sin variantes por nivel; apagado y dañado se hacen por CSS). Si falta o no carga, se usa el SVG de BI. */
+/* Imágenes de edificios: casilla `k` de la tira img/strips/buildings.webp (strips.js, una por edificio, sin variantes por nivel; apagado y dañado se hacen por CSS; con `pid` de una colonia que no es el Hogar, tinte del color del planeta, salvo en los lunares). Si falta o no carga, se usa el SVG de BI. */
 Object.assign(BI,{n:`<path d="M8 40h32"/><path d="M12 40l6-14 6 8 6-12 6 18"/><circle cx="36" cy="12" r="4"/>`,e:`<path d="M10 40h28"/><path d="M24 8v24M16 16l8-8 8 8"/><path d="M14 40v-6h20v6"/>`,b:`<path d="M8 40V28a16 12 0 0132 0v12z"/><path d="M20 40V31h8v9"/>`,i:`<path d="M24 40V24M16 40h16"/><path d="M14 18a14 14 0 0120 0M18 22a8 8 0 0112 0"/><circle cx="24" cy="24" r="2"/>`,j:`<path d="M19 8h10M21 8v12L11 38a3 3 0 003 4h20a3 3 0 003-4L27 20V8"/><path d="M16 32h16"/>`});
 /* Progreso en la imagen (estándar para todo lo que tiene imagen y cuenta atrás: obra, investigación, nave). prg(img,end,seg): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho, con el % en el centro; end = fin en ms, seg = duración total en segundos (de tB/tT/tS). prgUpd() la llama tick cada segundo y no repinta la vista. */
 const prg=(img,end,seg)=>`<div class=pg data-pe="${end}" data-pt="${Math.round(seg*1000)}">${img}<i class=pgs></i><b class=pgp></b></div>`;

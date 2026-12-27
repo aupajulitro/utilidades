@@ -113,7 +113,7 @@ Object.assign(INEB,{n:L=>`Suma ${LVP.lu[0]} puntos al bonus de la mina lunar en 
 function infoB(k,act){const p=P(SP);if(!p||!B[k])return;const L=p.b[k],mx=maxL(p,k),dm=p.dm&&p.dm.includes(k),eff=l=>l||'zacmg'.includes(k)?INEB[k](l,p,infQ(p,k,l)):'Aún sin efecto.';
 let h=infoBox(`Nivel actual (${L})`,(dm?gly('warn')+' '+dmTx(p,k)+'. ':'')+eff(L),infoUnB(p,k,L));
 h+=L<mx?infoBox(`Nivel siguiente (${L+1})`,eff(L+1),infoUnB(p,k,L+1),RQ(p,k,L+1).join(', ')):'<p class=st style="margin-top:10px">Nivel máximo en este planeta.</p>';
-infoOpen(bic(k,L,dm),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h);if(act)infoBtns(p,k)}
+infoOpen(bic(k,L,dm,p.id),B[k].n,`Nivel ${L}/${mx} · ${U(p.id).name}`,INLB[k]||'',B[k].d+reqTxt(k),h);if(act)infoBtns(p,k)}
 /* Ficha abierta desde «Ver colonia» (act): reparar, cancelar, acelerar y desmantelar, con las mismas funciones que la tarjeta de Colonia; se rehace solo si cambia el estado del edificio */
 let IBK=null,IBT=0;
 const infoOn=()=>!!$('#inb')&&$('#md').style.display!=='none';
@@ -124,7 +124,7 @@ const st=ra?`<p class=st>Reparándose · <span data-end="${p.q.end}"></span></p>
 const bt=ra?`<div class=row style="gap:8px;margin-top:8px"><button class=go style="background:#ff8a8a" onclick="cancelRR('${k}')">Cancelar</button>${rpAcc(p)}</div>`:rqi?`<button class="go nw" style="margin-top:8px;background:#ff8a8a" onclick="cancelRR('${k}')">Cancelar</button>`:`<button class="go nw" style="margin-top:8px" ${fl?'disabled data-off=1':`data-cost='${JSON.stringify(cr)}'`} onclick="repair('${k}')">${fl?aR('Reparar',`Cola llena (${used(p)}/${slots()})`):'Reparar'}</button>`;
 return`${st}<div class=chs${rqi?' style="opacity:.45"':''}>${c?(rqi?chipsS(c):chips(c)):''}<i class=ch>${gly('clock')} ${fmtT(repT(p,k))}</i></div>${bt}`}
 function infoBtns(p,k){const e=document.createElement('div');e.id='inb';e.setAttribute('onclick','infoRef()');e.innerHTML=infoAct(p,k);if(e.innerHTML)e.style.margin='10px 0';const c=$('#md>.card');c.querySelector(':scope>p').before(e);
-if(p.q&&p.q.rep&&p.q.k===k)c.querySelector('.big').innerHTML=prg(bic(k,p.b[k],false),p.q.end,repT(p,k));
+if(p.q&&p.q.rep&&p.q.k===k)c.querySelector('.big').innerHTML=prg(bic(k,p.b[k],false,p.id),p.q.end,repT(p,k));
 IBK={k,id:p.id,s:infoSg(p,k)};if(!IBT)IBT=setInterval(()=>{if(!S||!infoOn()){clearInterval(IBT);IBT=0;return}infoRef()},1000);prgUpd();tick(1)}
 function infoRef(){if(!infoOn())return;const p=P(SP);if(!p||p.id!==IBK.id){closeM();return}if(infoSg(p,IBK.k)===IBK.s)return;const y=$('#md>.card').scrollTop;infoB(IBK.k,1);$('#md>.card').scrollTop=y}
 const infoBx=(t,a)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:6px"><b>${t}</b>${a.filter(Boolean).map(x=>x.startsWith('<div')?x:`<p>${x}</p>`).join('')}</div>`;
