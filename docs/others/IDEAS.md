@@ -1,15 +1,15 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 19:20
+Apple (cnhprjhmvt@privaterelay.appleid.com): 0:50
 
 
 Julitro: 21:50
 
 
-Julio: 20:40
+Julio: 1:40
 
 
-OrtilujZGZ: 19:00
+OrtilujZGZ: 0:20
 
 
 PREGUNTAS: 
@@ -18,9 +18,14 @@ PREGUNTAS:
 BUGS: 
 El bastión defensivo q se construye en la luna debería verse en la colonia cerca de la luna
 
+Hay q aplicar el coloreado del planeta también en las fotos de edificios en colonia tanto en la ficha de la lista como en el detalle
+
 
 MEJORAS:
-Colonia viva: naves en el Hangar según tu flota, luces y humo en lo que está produciendo. Es solo visual, sin riesgo para las partidas.
+Que la luna en colonia sea clicable y te lleve a la luna como si pulsaras la pastilla de luna. Mover las pastillas arriba donde ahora está el nombre del planeta, se quita ese nombre y en la pastilla donde ahora pone colonia pasa a poner el nombre del Planeta y la de nv que ponga niveles y sea bien visible como las otras pastillas
+
+Colonia viva: añadir algunos toques de acción en la colonia sin saturar demasiado pero q se vea movimiento se me ocurren como ideas chispas en el astillero y en el arca en construcción, que la estrella del centro de ocio parpade lentamente también el libro de la unoversodad y los cristales de la mina, que en el hangar se apaguen las
+Luces y se cierre y al rato se abra y se enciendan las luces y en el almacén también. Que algunas ventanas de edificios se apaguen y encientan de vez en cuando aleatoriamente. Si alguna no se puede pues ok ysi se te Ocurren más estoy abierto a ideas
 
 
 ESCENARIOS:
