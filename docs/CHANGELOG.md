@@ -42,6 +42,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v617 · [visible] «Ver colonia»: con una incursión activa, se ve en todas las colonias, también en el Hogar; la penalización de producción sigue siendo solo en las zonas invadidas. Toca city.js, index.html (BUILD 616→617), ARCHITECTURE, CHANGELOG e INDEX. Probar: incursión desde el modo dios y mirar el Hogar y una colonia.
 - 2026-12-27 · v616 · [visible] «Ver colonia»: la tormenta solar es un cielo de llamaradas y auroras detrás de los edificios, y no se dibuja si hay incursión. Toca city.js, style.css, img/city/scene/stsky.webp (nueva), index.html (BUILD 615→616), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: tormenta sola, con escudo y con incursión.
 - 2026-12-27 · v615 · [visible] «Ver colonia»: la incursión se ve con naves alienígenas y, con escudo, sus disparos contra la cúpula (fase 3b del plan). Toca city.js, style.css, img/city/scene/invsky e invfire.webp (nuevas), index.html (BUILD 614→615), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: incursión sola y con escudo y tormenta, en móvil, y tocar edificios.
 - 2026-12-27 · v614 · [visible] «Ver colonia»: el escudo activo se ve como una cúpula hexagonal. Toca city.js, style.css, img/city/scene/shield.webp (nueva), index.html (BUILD 613→614), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: con escudo (modo dios) en Hogar y colonia, solo y con tormenta e incursión; tocar edificios bajo la cúpula.
