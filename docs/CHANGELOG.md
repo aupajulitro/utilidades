@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-27 · v609 · [regla] [visible] Mundo con historia (antes no existía): cada 24–48 h un pueblo civilizado trae una historia de 2 decisiones, con premio seguro o doble al 60 %. Toca stories.js (nuevo), choices.js, data.js, engine.js, storage.js, index.html (BUILD 608→609), ARCHITECTURE, CHANGELOG, INDEX y STATE. Probar: con un pueblo civilizado, las dos partes, recargar entre ellas y perder el pueblo.
 - 2026-12-27 · v608 · [docs] BACKLOG: sustituir las imágenes de edificios, después de rehacer la luna. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v608 · [visible] Guía: cuenta que en «Ver colonia» la luna se ve en el cielo si la colonia la tiene. Toca guide.js, index.html (BUILD 607→608) y CHANGELOG. Probar: la guía, en la página de edificios.
 - 2026-12-27 · v607 · [visible] «Ver colonia»: se quita el Bastión del cielo; queda solo la luna. Toca city.js, index.html (BUILD 606→607), ARCHITECTURE, CHANGELOG e INDEX. Probar: colonia con luna y Bastión, y la vista Luna.

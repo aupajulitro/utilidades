@@ -91,6 +91,8 @@ Desde v442: `hm` = {x,y} posición de tu Hogar en el mapa (plan «Hogares aleato
 
 Desde v563: cadenas de exploración: un punto de `S.po` puede llevar `ch` = 2 o 3 (señal de la cadena; ausente = punto normal; `prep` borra otros valores) y `S.ch` admite `k` = `cad` (decisión de la segunda señal: `to` = id del punto ya explorado, `r` = premio seguro, que cobra el Hogar). No hay más campos: hay cadena activa si algún punto lleva `ch`.
 
+Desde v609: `sy` = {n,p,h,s,a} historia de un pueblo civilizado (`n` = ms de la próxima decisión o historia, 0 = sin programar; `p` = id del pueblo o 0; `h` historia 0-2; `s` parte 0/1; `a` = 1 si en la primera se arriesgó); sin historia `p` = 0; `prep` lo sanea y lo pone a ceros por defecto. Su decisión pendiente va en `ch` con `k` = `sto`, `to` = `p` y `r` = recursos del premio seguro; una versión anterior la descarta y `syRun` la repone.
+
 Desde v506: `ch[]` decisiones pendientes `{k,to,t,s?,r?}` (`k` = `ano` o clave de `LP`; `to` = id del punto de interés, o de la colonia en las señales lunares; `t` = ms de llegada del explorador; `s` = segundos del bonus seguro, solo `ano`; `r` = {m,c,g} premio seguro sin recortar al almacén, solo señales); `[]` por defecto en `prep`, que descarta lo mal formado y deja las 20 últimas. Sin caducidad; las de señales de una colonia que ya no es tuya se borran. Firebase descarta los arrays vacíos: al cargar puede faltar.
 
 `cnt.pir` (puestos piratas de interés derrotados) y `cnt.lun` (señales lunares exploradas) son contadores de `S.cnt`, con `||0`. También `cnt.ipt` (puntos de incursión destruidos) y `cnt.iaz` (incursiones alienígenas terminadas), con `||0`.
