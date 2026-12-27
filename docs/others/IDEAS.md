@@ -35,6 +35,8 @@ Luces y se cierre y al rato se abra y se enciendan las luces y en el almacén ta
 en imperio lo de colas que la parte de inactivos que sea un acordeon que se pueda abrir y cerrar y que por defecto este cerrado
 
 
+un evento que sea un gran impacto en el planeta que deja todos los edificios dañados pero forma una luna solo pueda saltar en planetas que no tienen luna
+
 ESCENARIOS:
 
 
