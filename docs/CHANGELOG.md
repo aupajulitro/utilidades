@@ -12,12 +12,9 @@
 - Fuera del Hogar, una capa `.cstn` (mezcla `color`, opacidad .3) con el tono del planeta (`plHue`) tiñe fondo, capas y luna del cielo. Sin estado ni imágenes nuevas.
 - Para las fases siguientes: lo que se dibuje antes de `.cstn` en `ciScene` sale teñido (p. ej. el Arca); los efectos de `ciFx` quedan fuera.
 
-### Fase 2 · Escudo, tormenta solar e incursión — PENDIENTE
-- Alcance: rehacer el efecto del escudo (`S.sh`), volver a poner la tormenta solar (`p.st`) y añadir uno para la incursión (colonias con `ivB(p.id,0)<1`). Se tienen que entender juntos sin tapar la ilustración y parar con «reducir movimiento».
-- Toca: `city.js` (`ciAm`, `ciFx`, `ciSg`), `style.css` (`.cf*`), `guide.js` si se aprueba. Pedir: `city.js`, `style.css`, `composicion.jpeg`.
-- No se toca: `events.js`, `invasion.js`, efectos en la producción.
-- Decisiones abiertas: dibujo por código (propuesta) o imágenes; si el escudo se añade al modo dios (la tormenta y la incursión ya se pueden forzar).
-- Probar: cada efecto solo y los tres a la vez, con modo dios para tormenta e incursión.
+### Fase 2 · Escudo, tormenta solar e incursión — HECHA (v611)
+- Dibujados por código en `ciFx(p)`, encima de la vista y sin toques: cúpula cian (`S.sh`), luz ámbar y estelas en el cielo (`p.st`) y platillos con borde rojo (`ivB(p.id,0)<1`). Se paran con «reducir movimiento». El escudo se fuerza en el modo dios.
+- Para la fase 3: el cielo (arriba) lo comparten la tormenta y los platillos; el Arca no debe depender de que quede despejado.
 
 ### Fase 3 · Arca en construcción y construida — PENDIENTE
 - Alcance: el Arca en la vista con imágenes propias: en construcción (según `arkPct`) y completa (`arkDone`).
@@ -42,6 +39,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v611 · [visible] «Ver colonia»: nuevo efecto del escudo, vuelve la tormenta solar y se ve la incursión en las colonias afectadas; el modo dios pone y quita el escudo (fase 2 del plan). Toca city.js, style.css, godmode.js, index.html (BUILD 610→611), ARCHITECTURE, CHANGELOG e INDEX. Probar: cada efecto solo y los tres a la vez, en móvil, y con «reducir movimiento».
 - 2026-12-27 · v610 · [docs] La guía del plan en curso se actualiza al final, no fase por fase. Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v610 · [visible] «Ver colonia»: fuera del Hogar, la escena toma el color de la atmósfera del planeta (fase 1 del plan). Toca city.js, style.css, ui-art.js, index.html (BUILD 609→610), ARCHITECTURE, CHANGELOG e INDEX. Probar: varias colonias y el Hogar, con edificios en obra y dañados, también en el móvil.
 - 2026-12-27 · v609 · [docs] Plan en curso «Variantes, eventos, luna e imágenes de la vista de colonia» en 5 fases (bloque de arriba); sus dos ideas salen del BACKLOG. Toca CHANGELOG y BACKLOG. Sin cambios en el juego.
