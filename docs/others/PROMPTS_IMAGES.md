@@ -88,7 +88,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 
 ### Edificios Planetarios
 
-* **Ruta:** `img/buildings/ y `img/city/` *(requiere copia idéntica en ambas carpetas)` | **Estilo:** A | **Formato:** `256×256 .webp`
+* **Ruta:** `img-src/buildings/` (tira `img/strips/buildings.webp`) | **Formato:** `256×256 .webp`. La imagen no se genera aparte: se recorta de la capa del edificio en `img/city/scene/` sobre el fondo de su vista; el motivo sirve para generar esa capa.
 
 | ID | Edificio | Motivo (Prompt) | 
 | ----- | ----- | ----- | 
@@ -113,7 +113,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 
 ### Maravillas
 
-* **Ruta:** `img-src/wonders/` (tira `img/strips/wonders.webp`) | **Estilo:** A | **Formato:** `256×256 .webp`
+* **Ruta:** `img-src/wonders/` (tira `img/strips/wonders.webp`) | **Formato:** `256×256 .webp`. Se recorta de la capa de la maravilla, igual que los edificios.
 
 | ID | Maravilla | Motivo (Prompt) |
 | ----- | ----- | ----- |
@@ -210,7 +210,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 
 ### Edificios Lunares
 
-* **Rutas:** `img/buildings/` y `img/city/` *(requiere copia idéntica en ambas carpetas)* | **Estilo:** A | **Formato:** `256×256 .webp`
+* **Ruta:** `img-src/buildings/` (tira `img/strips/buildings.webp`) | **Formato:** `256×256 .webp`. La imagen no se genera aparte: se recorta de la capa del edificio en `img/city/scene/` sobre el fondo de su vista; el motivo sirve para generar esa capa.
 
 | ID | Edificio | Motivo (Prompt) | 
 | ----- | ----- | ----- | 
