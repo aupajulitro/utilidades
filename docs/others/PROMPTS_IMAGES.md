@@ -36,6 +36,13 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 > 
 > ```
 
+> **Estilo E — Capas de la colonia (4:3 · Fondo transparente)**
+> *Uso: capas sueltas de «Ver colonia». Adjuntar como referencia `img/city/scene/composicion.jpeg` (y `img/ark/ark.webp` para el Arca).*
+>
+> ```
+> Same painted sci-fi style, three-quarter aerial view and warm dusk light from the left as the reference city. One single structure, centered, seen whole, resting on the ground, wider than tall (4:3). Transparent background (if not possible, flat pure magenta #ff00ff). No landscape, no sky, no text.
+> ```
+
 ## 2. Catálogo de Imágenes por Carpeta
 
 ### Naves
@@ -127,6 +134,15 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `h` | Hábitat | `large glass garden dome with a hospital wing, warm amber lights` | 
 | `w` | Coraza | `fully reinforced armored hull with a glowing cyan deflector shield bubble` | 
 | `a` | Armamento | `large laser cannon array with amber glow and a full defense grid` | 
+
+### Colonia (capas de la ilustración)
+
+* **Ruta:** `img/city/scene/` | **Estilo:** E | **Formato:** `.webp` con fondo transparente
+
+| ID | Nombre | Motivo (Prompt) |
+| ----- | ----- | ----- |
+| `arkwip` (nueva) | Arca en obra | `The colossal ark ship from the reference under construction in a dry dock: exposed ribs and keel, partial hull plates, scaffolding, cranes, welding sparks` |
+| `arkfull` (nueva) | Arca completa | `The same ark ship finished on its launch cradle: full armored hull, lit windows, amber engines, a few cyan lights` |
 
 ### Zonas del Mapa
 
