@@ -16,14 +16,9 @@
 - Dibujados por código en `ciFx(p)`, encima de la vista y sin toques: cúpula cian (`S.sh`), luz ámbar y estelas en el cielo (`p.st`) y platillos con borde rojo (`ivB(p.id,0)<1`). Se paran con «reducir movimiento». El escudo se fuerza en el modo dios.
 - Para la fase 3: el cielo (arriba) lo comparten la tormenta y los platillos; el Arca no debe depender de que quede despejado.
 
-### Fase 3 · Arca en construcción y construida — PENDIENTE (código hecho en v612; faltan las imágenes)
-- Hecho: capas `arkwip.webp` y `arkfull.webp` en el hueco [40,108,186,140] de `ciScene`; al tocar abre `arkOpen`; lanzada el Arca no se ve.
-- Prompts en `PROMPTS_IMAGES.md` (estilo E). Falta: generar las dos imágenes, recortarlas y ajustar el hueco si hace falta.
-- Alcance: el Arca en la vista, solo en el Hogar, con dos imágenes propias: en construcción (desde el primer nivel) y completa (`arkDone`). Va en la meseta del Portal al Arca (arriba a la izquierda), libre en el Hogar porque el Portal solo existe en colonias, sin tapar la luna del cielo.
-- Toca: `city.js` (`ciScene`, `ciSg`), `style.css`, `img/city/scene/` (dos capas nuevas), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `style.css`, `ark.js`, `composicion.jpeg`, `bg.webp`, `r.webp`, `img/ark/ark.webp`, `PROMPTS_IMAGES.md`.
-- No se toca: costes, requisitos ni ventana del Arca.
-- Decidido: al tocarla abre la ventana del Arca; cuando ya ha partido no se ve nada.
-- Probar: sin Arca, en construcción, completa y lanzada (modo dios `arcn`).
+### Fase 3 · Arca en construcción y construida — HECHA (v613)
+- En el Hogar, capas `arkwip.webp` y `arkfull.webp` (posición y silueta en `CKS`, city.js); al tocarlas abre `arkOpen`; con el Arca lanzada no se ven.
+- Para las fases siguientes: las capas salieron de regenerar `composicion.jpeg` con el objeto ya puesto y recortarlo contra `bg.webp`; el método funciona bien.
 
 ### Fase 3b · Incursión con imágenes — PENDIENTE
 - Alcance: los platillos en SVG de `ciFx` se sustituyen por imágenes (naves con fondo transparente). Escudo, tormenta y borde rojo no cambian.
@@ -48,6 +43,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v613 · [visible] «Ver colonia»: imágenes del Arca en obra y completa en el Hogar (fase 3 del plan). Toca city.js, style.css, img/city/scene/arkwip y arkfull.webp (nuevas), index.html (BUILD 612→613), ARCHITECTURE, CHANGELOG e INDEX. Probar: Arca en obra, completa (modo dios) y lanzada; tocarla; con y sin Murallas y luna.
 - 2026-12-27 · v612 · [docs] Prompts de las dos capas del Arca (`arkwip`, `arkfull`) con estilo propio para las capas de la colonia. Toca PROMPTS_IMAGES y CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v612 · [visible] «Ver colonia»: en el Hogar se verá el Arca en obra o completa, y al tocarla se abre su ventana (fase 3 del plan; faltan las dos imágenes). Toca city.js, style.css, index.html (BUILD 611→612), ARCHITECTURE, CHANGELOG e INDEX. Probar: con las imágenes subidas, sin Arca, en obra, completa (modo dios) y lanzada.
 - 2026-12-27 · v611 · [docs] Plan en curso: decisiones de la fase 3 (Arca solo en el Hogar, dos imágenes) y nueva fase 3b (incursión con imágenes). Toca CHANGELOG. Sin cambios en el juego.
