@@ -662,7 +662,7 @@ Onda de choque del mapa. Estado solo en memoria.
 
 ## city.js
 - `SC` · capas de la ilustración en orden de pintado `{clave:[x,y,ancho,alto,xEtiqueta,yEtiqueta,silueta]}` (lienzo 1344×756; las capas de carreteras, solo las 4 primeras) · `CIR` `{capa de carretera:[edificios que hacen falta, todos]}` (`via_u`, Murallas y Universidad; `via_mu`, Murallas y Museo; `via_o`, Murallas y Centro de ocio) · `ciImg(k)` ruta de la capa · `ciLy(k,x,y,w,h,c)` `<img>` de una capa en píxeles del lienzo, con clase extra `c`
-- `ciScene(p)` · p.b,p.dm,p.q,p.mn · fondo, con luna la capa `moon` (y el recorte `x` si el Bastión está construido; sin toques), capas de lo construido o en obra, siluetas tocables (`infoB(k,1)`), etiquetas (nivel, aviso, progreso) y `ciFx` · → prg,tB,repT,gly,B
+- `ciScene(p)` · p.b,p.dm,p.q,p.mn · fondo, con luna la capa `moon` (sin toques), capas de lo construido o en obra, siluetas tocables (`infoB(k,1)`), etiquetas (nivel, aviso, progreso) y `ciFx` · → prg,tB,repT,gly,B
 - `ciOn(p,k)` ¿construido o en obra? · `ciPos(bx)` huecos de la vista Luna · `ciTile(p,k,o)` casilla de la vista Luna (el Bastión, con su recorte) · `ciBic(k,L,dm)` casilla de la tira `city` o `bic`
 - `ciSky()` cielo estrellado · `ciAm()` · S.sh · ambiente `{h}` (escudo) · `ciFx()` capa SVG animada, sin toques (estilos `.cf*`)
 - `ciHtml(p)` · HTML de la capa: ilustración o, con `CIV`, la vista Luna (`moonBg`, `moonBd`, `lxCity`, `lpBd`) · `ciSg(p)` firma · `ciRef()` repinta conservando el arrastre (al abrir, centrada) · `ciOpen()` · `ciClose()` · `ciLive()` cada segundo repinta si cambia la firma · `ciLvl()` oculta o muestra los niveles en Colonia y Luna (botón «Nv»; clase `nolv` en `#cio`) · localStorage getItem:je_lv,setItem:je_lv · estado `CIL`, `CIQ`, `CIN`
