@@ -17,11 +17,18 @@
 - Para la fase 3: el cielo (arriba) lo comparten la tormenta y los platillos; el Arca no debe depender de que quede despejado.
 
 ### Fase 3 · Arca en construcción y construida — PENDIENTE
-- Alcance: el Arca en la vista con imágenes propias: en construcción (según `arkPct`) y completa (`arkDone`).
-- Toca: `city.js` (`ciScene`, `ciSg`), `style.css`, `img/city/scene/` (capas nuevas), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `style.css`, `ark.js`, `composicion.jpeg`, `bg.webp`, `img/ark/ark.webp`, `PROMPTS_IMAGES.md`.
+- Alcance: el Arca en la vista, solo en el Hogar, con dos imágenes propias: en construcción (desde el primer nivel) y completa (`arkDone`). Va en la meseta del Portal al Arca (arriba a la izquierda), libre en el Hogar porque el Portal solo existe en colonias, sin tapar la luna del cielo.
+- Toca: `city.js` (`ciScene`, `ciSg`), `style.css`, `img/city/scene/` (dos capas nuevas), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `style.css`, `ark.js`, `composicion.jpeg`, `bg.webp`, `r.webp`, `img/ark/ark.webp`, `PROMPTS_IMAGES.md`.
 - No se toca: costes, requisitos ni ventana del Arca.
-- Decisiones abiertas: cuántas etapas de obra (propuesta: 3 más la completa); si sale solo en el Hogar (propuesta) o también en colonias con Portal; qué se ve cuando ya ha partido (propuesta: nada).
-- Probar: sin Arca, cada etapa, completa y lanzada (modo dios `arcn`).
+- Decisiones abiertas: si al tocarla abre la ventana del Arca (propuesta: sí); qué se ve cuando ya ha partido (propuesta: nada).
+- Probar: sin Arca, en construcción, completa y lanzada (modo dios `arcn`).
+
+### Fase 3b · Incursión con imágenes — PENDIENTE
+- Alcance: los platillos en SVG de `ciFx` se sustituyen por imágenes (naves con fondo transparente). Escudo, tormenta y borde rojo no cambian.
+- Toca: `city.js` (`ciFx`), `style.css` (`.cfiv`), `img/city/scene/` (imágenes nuevas), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `style.css`, `composicion.jpeg`, `PROMPTS_IMAGES.md`.
+- No se toca: `invasion.js` ni la penalización.
+- Decisiones abiertas: cuántas naves distintas (propuesta: 1, repetida en tres tamaños); si se conserva el rayo.
+- Probar: con incursión (modo dios), junto a escudo y tormenta, en móvil.
 
 ### Fase 4 · Luna como la colonia — PENDIENTE
 - Alcance: la vista Luna pasa de huecos a una ilustración que se forma al construir, con una capa tocable por edificio (`n`, `e`, `b`, `i`, `j` y el Bastión `x`), obra, daño y niveles como en la colonia. Se mantienen la expedición, las señales y el botón ⓘ.
@@ -39,6 +46,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v611 · [docs] Plan en curso: decisiones de la fase 3 (Arca solo en el Hogar, dos imágenes) y nueva fase 3b (incursión con imágenes). Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v611 · [visible] «Ver colonia»: nuevo efecto del escudo, vuelve la tormenta solar y se ve la incursión en las colonias afectadas; el modo dios pone y quita el escudo (fase 2 del plan). Toca city.js, style.css, godmode.js, index.html (BUILD 610→611), ARCHITECTURE, CHANGELOG e INDEX. Probar: cada efecto solo y los tres a la vez, en móvil, y con «reducir movimiento».
 - 2026-12-27 · v610 · [docs] La guía del plan en curso se actualiza al final, no fase por fase. Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v610 · [visible] «Ver colonia»: fuera del Hogar, la escena toma el color de la atmósfera del planeta (fase 1 del plan). Toca city.js, style.css, ui-art.js, index.html (BUILD 609→610), ARCHITECTURE, CHANGELOG e INDEX. Probar: varias colonias y el Hogar, con edificios en obra y dañados, también en el móvil.
