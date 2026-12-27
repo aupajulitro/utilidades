@@ -347,13 +347,19 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 @keyframes citw{to{opacity:.08}}
 @keyframes cicom{0%{opacity:0;transform:rotate(27deg) translateX(0)}1%{opacity:.85}5%,100%{opacity:0;transform:rotate(27deg) translateX(200px)}}
 @media (prefers-reduced-motion:reduce){#cio .cisky i{animation:none}#cio .cisky b{display:none}}
-#cio .cfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#cio .cfsh{opacity:.7;animation:cfbreath 3s ease-in-out infinite alternate}
-#cio .cfspin{opacity:.8;animation:cfturn 7s linear infinite}
-@keyframes cfbreath{to{opacity:.35}}
-@keyframes cfturn{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){#cio .cfx *{animation:none}}
-
+#cio .cfx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#cio .cfx div,#cio .cfx u{position:absolute;inset:0}
+#cio .cfsh{position:absolute;inset:0;width:100%;height:100%;animation:cfbreath ease-in-out infinite}
+#cio .cfst u{bottom:45%;background:linear-gradient(#ffb02e73,#ffd66b26 55%,#ffd66b00);animation:cfbreath ease-in-out infinite}
+#cio .cfst i{position:absolute;width:2px;height:46px;border-radius:2px;background:linear-gradient(#ffd66b00,#fff0b8);transform:rotate(28deg);opacity:0;animation:cffall linear infinite}
+#cio .cfiv u{box-shadow:inset 0 0 70px 14px #ff3b4f66;animation:cfbreath ease-in-out infinite}
+#cio .cfiv span{position:absolute;animation:cfhover ease-in-out infinite}#cio .cfiv svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px #ff3b4f)}
+#cio .cfiv i{position:absolute;left:50%;top:80%;width:3px;margin-left:-1.5px;height:12vh;background:linear-gradient(#ff8a8a,#ff8a8a00);opacity:0;animation:cfray linear infinite}
+@keyframes cfbreath{50%{opacity:.45}}
+@keyframes cffall{15%,70%{opacity:.85}100%{opacity:0;translate:-90px 170px}}
+@keyframes cfhover{33%{transform:translate(26px,7px)}66%{transform:translate(-18px,-6px)}}
+@keyframes cfray{0%,70%,88%,100%{opacity:0}74%,82%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){#cio .cfx *{animation:none}#cio .cfst i,#cio .cfiv i{display:none}}
 /* Ilustración de la colonia (city.js): fondo, capas por edificio, siluetas tocables y etiquetas */
 #cio .cisc{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x}
 #cio .csw{position:relative;flex:none;margin:auto;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9}
