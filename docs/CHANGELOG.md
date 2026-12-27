@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-27 · v608 · [visible] Guía: cuenta que en «Ver colonia» la luna se ve en el cielo si la colonia la tiene. Toca guide.js, index.html (BUILD 607→608) y CHANGELOG. Probar: la guía, en la página de edificios.
 - 2026-12-27 · v607 · [visible] «Ver colonia»: se quita el Bastión del cielo; queda solo la luna. Toca city.js, index.html (BUILD 606→607), ARCHITECTURE, CHANGELOG e INDEX. Probar: colonia con luna y Bastión, y la vista Luna.
 - 2026-12-27 · v606 · [visible] «Ver colonia»: la luna del cielo sale solo en colonias con luna, con el Bastión a su lado si está construido; recorte del Bastión limpio. Toca city.js, img/city/scene/bg.webp, moon.webp (nueva) y x.webp, index.html (BUILD 605→606), ARCHITECTURE, CHANGELOG e INDEX. Probar: sin luna, con luna, con Bastión y la vista Luna.
 - 2026-12-27 · v605 · [visible] «Ver colonia»: botón «Nv» para ocultar o mostrar los niveles de los edificios, también en la Luna; se recuerda en el dispositivo (je_lv). Toca city.js, style.css, index.html (BUILD 604→605), ARCHITECTURE, CHANGELOG, INDEX y STATE. Probar: ocultar, cambiar a Luna, cerrar y recargar.
