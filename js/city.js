@@ -46,8 +46,7 @@ const ciAm=p=>({h:+(S.sh>0),t:+(p.st>Date.now()),i:+(ivB(p.id,0)<1)});
 function ciFx(p){const a=ciAm(p),t=Date.now()/1000,an=(d,o=0)=>`animation-duration:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`,r=rng(47);let s='';
 if(a.t){let g='';for(let i=0;i<22;i++)g+=`<i style="left:${(r()*105).toFixed(1)}%;top:${(r()*45-8).toFixed(1)}%;${an((1.6+r()*1.8).toFixed(2),r()*9)}"></i>`;
 s+=`<div class=cfst><u style="${an(8)}"></u>${g}</div>`}
-if(a.i){const sh=`<svg viewBox="0 0 64 30"><ellipse cx="32" cy="17" rx="30" ry="8" fill="#2a1420" stroke="#ff8a8a" stroke-width="1.5"/><path d="M19 14a13 11 0 0126 0z" fill="#ff8a8a" opacity=".75"/><g fill="#ffd0d0"><circle cx="14" cy="18" r="2"/><circle cx="32" cy="21" r="2"/><circle cx="50" cy="18" r="2"/></g></svg>`;
-s+=`<div class=cfiv><u style="${an(6)}"></u>${[[20,17,54,11],[57,9,40,13],[79,21,46,9]].map(([x,y,w,d],i)=>`<span style="left:${x}%;top:${y}%;width:${w}px;${an(d,i*3)}">${sh}<i style="${an(4,i*1.3)}"></i></span>`).join('')}</div>`}
+if(a.i)s+=`<div class=cfiv><u style="${an(6)}"></u></div>`;
 return s?`<div class=cfx aria-hidden="true">${s}</div>`:''}
 /* El Arca (solo en el Hogar y antes de partir): 0 nada, `arkwip` en obra, `arkfull` completa. Si su imagen no ha cargado, no se dibuja ni se puede tocar. CKS = [x,y,ancho,alto, silueta tocable] de cada capa */
 const CKS={arkwip:[11,99,271,184,'281,241 267,274 260,279 183,282 46,274 11,252 16,169 38,115 69,100 195,125 263,180'],arkfull:[10,123,260,167,'266,196 268,236 245,276 216,286 105,279 15,259 10,252 10,229 44,124 190,130']};
@@ -66,7 +65,9 @@ hit+=`<polygon points="${pts}" onclick="infoB('${k}',1)"><title>${B[k].n}</title
 lb+=`<div class=csb style="left:${pc(lx,1344)};top:${pc(ly,756)}">${q?prg('<span class=csd></span>',q.end,q.rep?repT(p,k):tB(k,L,p)):''}${dm&&!(q&&q.rep)?gly('warn',15,'#f2c94c'):''}${L?`<i class=nv>${L}</i>`:''}</div>`}
 if(S.sh>0)im+=ciLy('shield',236,32,916,400,' csh');
 const tn=p.id?`<i class=cstn style="background:hsl(${plHue(p.id)} 60% 50%)"></i>`:'';
-return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}${tn}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx(p)}`}
+/* Incursión: naves de la imagen y, con escudo, sus disparos; van sobre el color del planeta */
+const iv=ciAm(p).i?ciLy('invsky',56,0,1288,201,' civ')+(S.sh>0?ciLy('invfire',56,26,1259,294,' civf'):''):'';
+return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}${tn}${iv}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx(p)}`}
 /* Vista Luna: un edificio en su hueco (sin construir, apagado; con obra o reparación, `prg`); el Bastión usa su recorte de la ilustración */
 function ciTile(p,k,o){const q=o[k],L=p.b[k]||0,dm=p.dm.includes(k),x=k==='x',ob=p.q&&!p.q.rep&&p.q.k===k,rp=p.q&&p.q.rep&&p.q.k===k,ic=(l,d)=>x?`<img class="csx${d?' dm':''}" src="${ciImg('x')}" alt="">`:ciBic(k,l,d),im=rp?prg(ic(L,false),p.q.end,repT(p,k)):ob?prg(ic(Math.max(L,1),false),p.q.end,tB(k,L,p)):ic(L,dm);
 return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${x?30:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}',1)">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
