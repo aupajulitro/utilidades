@@ -1,4 +1,4 @@
-/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon` y, con el Bastión construido, su recorte encima. Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
+/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
  * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, stp, stpOk, tB, repT, prg, S.sh. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
@@ -48,7 +48,7 @@ return`<svg class="cfx" viewBox="-200 -200 400 400" aria-hidden="true"><defs><ra
 /* Capa suelta de la ilustración, colocada en píxeles del lienzo */
 const ciLy=(k,x,y,w,h,c='')=>`<img class="csl${c}" src="${ciImg(k)}" alt="" style="left:${(x*100/1344).toFixed(3)}%;top:${(y*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%">`;
 /* Ilustración: capas, siluetas tocables (la de delante gana) y etiquetas (nivel, aviso de daño, % de obra o reparación). En obra o reparando la capa se oscurece; dañada se tiñe */
-function ciScene(p){let im=p.mn?ciLy('moon',228,56,121,121)+(p.b.x>0?ciLy('x',302,122,64,58,p.dm.includes('x')?' dm':''):''):'',hit='',lb='';const pc=(v,t)=>(v*100/t).toFixed(3)+'%';
+function ciScene(p){let im=p.mn?ciLy('moon',228,56,121,121):'',hit='',lb='';const pc=(v,t)=>(v*100/t).toFixed(3)+'%';
 for(const k in SC){const[x,y,w,h,lx,ly,pts]=SC[k],rd=CIR[k];if(!(rd?rd.every(j=>ciOn(p,j)):ciOn(p,k)))continue;
 const L=p.b[k]||0,dm=p.dm.includes(k),q=p.q&&p.q.k===k?p.q:null;
 im+=ciLy(k,x,y,w,h,q?' ob':dm?' dm':'');
