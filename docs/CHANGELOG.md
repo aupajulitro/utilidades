@@ -28,7 +28,7 @@
 
 ### Fase 4 · Luna como la colonia — PENDIENTE
 - Alcance: la vista Luna pasa de huecos a una ilustración que se forma al construir, con una capa tocable por edificio (`n`, `e`, `b`, `i`, `j` y el Bastión `x`), obra, daño y niveles como en la colonia. Se mantienen la expedición, las señales y el botón ⓘ.
-- Toca: `city.js` (`ciHtml`, `ciPos`, `ciTile` y una tabla como `SC`), `style.css`, `img/city/scene/` (fondo y capas de la luna), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `moon.js`, `style.css`, `PROMPTS_IMAGES.md`, `x.webp`, `moonbg.webp` y la ilustración completa de la luna (hay que generarla antes).
+- Toca: `city.js` (`ciHtml`, `ciPos`, `ciTile` y una tabla como `SC`), `style.css`, `img/city/scene/` (fondo y capas de la luna), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `moon.js`, `style.css`, `PROMPTS_IMAGES.md`, `x.webp`, `moonbg.webp` y el fondo y la composición completa con edificios de la luna (el usuario ya los tiene; se hace igual que la colonia).
 - No se toca: reglas lunares, `p.lx`, `p.lp`, luna del cielo de la colonia.
 - Decisiones abiertas: si los edificios sin construir dejan hueco tocable; si conviene partir la fase en dos (ilustración y recortes).
 - Probar: luna sin edificios, con cada uno, con todos, en obra, dañados, con expedición y con señal.
@@ -42,6 +42,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v617 · [docs] Plan en curso, fase 4: el fondo y la composición de la luna ya están generados. Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v617 · [visible] «Ver colonia»: con una incursión activa, se ve en todas las colonias, también en el Hogar; la penalización de producción sigue siendo solo en las zonas invadidas. Toca city.js, index.html (BUILD 616→617), ARCHITECTURE, CHANGELOG e INDEX. Probar: incursión desde el modo dios y mirar el Hogar y una colonia.
 - 2026-12-27 · v616 · [visible] «Ver colonia»: la tormenta solar es un cielo de llamaradas y auroras detrás de los edificios, y no se dibuja si hay incursión. Toca city.js, style.css, img/city/scene/stsky.webp (nueva), index.html (BUILD 615→616), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: tormenta sola, con escudo y con incursión.
 - 2026-12-27 · v615 · [visible] «Ver colonia»: la incursión se ve con naves alienígenas y, con escudo, sus disparos contra la cúpula (fase 3b del plan). Toca city.js, style.css, img/city/scene/invsky e invfire.webp (nuevas), index.html (BUILD 614→615), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: incursión sola y con escudo y tormenta, en móvil, y tocar edificios.
