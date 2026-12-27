@@ -20,6 +20,10 @@ El bastión defensivo q se construye en la luna debería verse en la colonia cer
 
 Hay q aplicar el coloreado del planeta también en las fotos de edificios en colonia tanto en la ficha de la lista como en el detalle
 
+no deja explorar a vasallos del otro jugador
+
+parece que el outpost no tiene modal de detalle en el mapa
+
 
 MEJORAS:
 los edifcios de la vista de colonia deberia bajarlos en strip (si es qeu es posible que igual no... o con canvas y grid y una tira no se...) si no esa bajando muchas imagenes...
