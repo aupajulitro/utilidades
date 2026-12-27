@@ -4,7 +4,7 @@
 
 **Objetivo (palabras del usuario):** «¿Variantes de colonia con un bg igual pero cambiando color?». «Rehacer eventos de colonia (Arca con la fase construcción y construida, con imágenes y bien… escudo y tormenta solar, también durante la incursión)». «Rehacer luna con algo tipo lo de colonia». «Imágenes de edificios nuevas con lo puesto en luna y colonia».
 
-**Decidido:** solo cambia lo que se ve; no hay reglas, tiempos ni campos nuevos en `S` o `p`. Cada fase se entrega por separado, con `BUILD` subido y docs al día, y al cerrarla se pregunta por la guía.
+**Decidido:** solo cambia lo que se ve; no hay reglas, tiempos ni campos nuevos en `S` o `p`. Cada fase se entrega por separado, con `BUILD` subido y docs al día, y la guía (`js/guide.js`) se actualiza una sola vez, al final del plan, con todo lo hecho en sus fases (incluido el color por planeta de la fase 1).
 
 **Común:** funciones de partida en `city.js` (`SC`, `CIR`, `ciScene`, `ciHtml`, `ciAm`, `ciFx`, `ciSg`, `ciRef`); capas en `img/city/scene/` (lienzo 1344×756). Lo que cambie lo dibujado tiene que entrar en `ciSg` para que la vista se repinte sola.
 
@@ -42,6 +42,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v610 · [docs] La guía del plan en curso se actualiza al final, no fase por fase. Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v610 · [visible] «Ver colonia»: fuera del Hogar, la escena toma el color de la atmósfera del planeta (fase 1 del plan). Toca city.js, style.css, ui-art.js, index.html (BUILD 609→610), ARCHITECTURE, CHANGELOG e INDEX. Probar: varias colonias y el Hogar, con edificios en obra y dañados, también en el móvil.
 - 2026-12-27 · v609 · [docs] Plan en curso «Variantes, eventos, luna e imágenes de la vista de colonia» en 5 fases (bloque de arriba); sus dos ideas salen del BACKLOG. Toca CHANGELOG y BACKLOG. Sin cambios en el juego.
 - 2026-12-27 · v609 · [regla] [visible] Mundo con historia (antes no existía): cada 24–48 h un pueblo civilizado trae una historia de 2 decisiones, con premio seguro o doble al 60 %. Toca stories.js (nuevo), choices.js, data.js, engine.js, storage.js, index.html (BUILD 608→609), ARCHITECTURE, CHANGELOG, INDEX y STATE. Probar: con un pueblo civilizado, las dos partes, recargar entre ellas y perder el pueblo.
