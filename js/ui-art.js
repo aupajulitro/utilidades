@@ -65,10 +65,12 @@ Object.assign(BI,{n:`<path d="M8 40h32"/><path d="M12 40l6-14 6 8 6-12 6 18"/><c
 /* Progreso en la imagen (estándar para todo lo que tiene imagen y cuenta atrás: obra, investigación, nave). prg(img,end,seg): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho, con el % en el centro; end = fin en ms, seg = duración total en segundos (de tB/tT/tS). prgUpd() la llama tick cada segundo y no repinta la vista. */
 const prg=(img,end,seg)=>`<div class=pg data-pe="${end}" data-pt="${Math.round(seg*1000)}">${img}<i class=pgs></i><b class=pgp></b></div>`;
 function prgUpd(){const n=Date.now();document.querySelectorAll('.pg[data-pe]').forEach(e=>{const t=+e.dataset.pt,x=t>0?Math.min(1,Math.max(0,1-(e.dataset.pe-n)/t)):0;e.style.setProperty('--p',(x*100).toFixed(1)+'%');const b=e.querySelector('.pgp'),q=Math.floor(x*100)+'%';if(b.textContent!==q)b.textContent=q})}
+/* Tono de la atmósfera de un planeta: el de su dibujo y el tinte de «Ver colonia» */
+const plHue=id=>(id*47+20)%360;
 let gid=0;
 function planet(id,sz,unk){
 if(unk)return `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" style="flex:none"><circle cx="32" cy="32" r="22" fill="#111c31" stroke="#2a3b5e" stroke-width="2" stroke-dasharray="4 4"/><text x="32" y="41" text-anchor="middle" font-size="24" fill="#93a4c4" font-family="Chakra Petch,sans-serif">?</text></svg>`;
-const r=rng(id*7919+3),h=(id*47+20)%360,g='pg'+(++gid);let d='';
+const r=rng(id*7919+3),h=plHue(id),g='pg'+(++gid);let d='';
 for(let i=0;i<4;i++){const y=10+r()*44,hh=4+r()*9;d+=`<rect x="0" y="${y.toFixed(1)}" width="64" height="${hh.toFixed(1)}" fill="hsl(${(h+r()*50-25)|0} 55% ${r()<.5?25:62}%)" opacity=".35"/>`}
 for(let i=0;i<2+id%3;i++)d+=`<circle cx="${(16+r()*32)|0}" cy="${(16+r()*32)|0}" r="${(2+r()*4)|0}" fill="#000" opacity=".18"/>`;
 const ring=id%3===0?`<ellipse cx="32" cy="34" rx="30" ry="8" fill="none" stroke="hsl(${h} 40% 75%)" stroke-width="2.5" opacity=".7" transform="rotate(-18 32 32)"/>`:'';

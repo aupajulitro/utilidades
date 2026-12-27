@@ -1,5 +1,5 @@
-/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
- * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, stp, stpOk, tB, repT, prg, S.sh. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
+/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
+ * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, plHue, stp, stpOk, tB, repT, prg, S.sh. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
 let CIL=0,CIQ='',CIN=1;
@@ -55,7 +55,8 @@ im+=ciLy(k,x,y,w,h,q?' ob':dm?' dm':'');
 if(rd)continue;
 hit+=`<polygon points="${pts}" onclick="infoB('${k}',1)"><title>${B[k].n}</title></polygon>`;
 lb+=`<div class=csb style="left:${pc(lx,1344)};top:${pc(ly,756)}">${q?prg('<span class=csd></span>',q.end,q.rep?repT(p,k):tB(k,L,p)):''}${dm&&!(q&&q.rep)?gly('warn',15,'#f2c94c'):''}${L?`<i class=nv>${L}</i>`:''}</div>`}
-return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx()}`}
+const tn=p.id?`<i class=cstn style="background:hsl(${plHue(p.id)} 60% 50%)"></i>`:'';
+return`<div class=cisc><div class=csw><img class=csbg src="${ciImg('bg')}" alt="">${im}${tn}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>${ciFx()}`}
 /* Vista Luna: un edificio en su hueco (sin construir, apagado; con obra o reparación, `prg`); el Bastión usa su recorte de la ilustración */
 function ciTile(p,k,o){const q=o[k],L=p.b[k]||0,dm=p.dm.includes(k),x=k==='x',ob=p.q&&!p.q.rep&&p.q.k===k,rp=p.q&&p.q.rep&&p.q.k===k,ic=(l,d)=>x?`<img class="csx${d?' dm':''}" src="${ciImg('x')}" alt="">`:ciBic(k,l,d),im=rp?prg(ic(L,false),p.q.end,repT(p,k)):ob?prg(ic(Math.max(L,1),false),p.q.end,tB(k,L,p)):ic(L,dm);
 return`<div class="ct${L||ob?'':' z0'}" style="left:${(50+q[0]/4).toFixed(2)}%;top:${(50+q[1]/4).toFixed(2)}%;width:${x?30:14}%;transform:translate(-50%,-50%)" onclick="infoB('${k}',1)">${im}${L?`<i class=cl>${L}</i>`:''}${dm&&!rp?`<i class=cb>${gly('warn',15,'#f2c94c')}</i>`:''}</div>`}
