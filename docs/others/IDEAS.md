@@ -9,7 +9,7 @@ Julitro: 2:50
 Julio: 1:40
 
 
-OrtilujZGZ: 0:20
+OrtilujZGZ: 5:20
 
 
 PREGUNTAS: 
@@ -24,12 +24,10 @@ no deja explorar a vasallos del otro jugador
 
 parece que el outpost no tiene modal de detalle en el mapa
 
+limpieza de imagenes que no se usan y estan en img y/o en img-src
 
 MEJORAS:
 los edifcios de la vista de colonia deberia bajarlos en strip (si es qeu es posible que igual no... o con canvas y grid y una tira no se...) si no esa bajando muchas imagenes...
-
-
-Mover las pastillas arriba donde ahora está el nombre del planeta, se quita ese nombre y en la pastilla donde ahora pone colonia pasa a poner el nombre del Planeta y la de nv que ponga niveles y sea bien visible como las otras pastillas. el detalle que hay en la luna con la "i" que abre un modal deberia abrirse al pulsar sobre la luna en la colonia y desaparecer de la vista de la luna. la anomalia en la luna no deberia ser ese boton ocn icono si no una anomalia pintada en el terreno que fuera clicable esta en la composicion de img\city\scene\composicion_luna
 
 
 Colonia viva: añadir algunos toques de acción en la colonia sin saturar demasiado pero q se vea movimiento se me ocurren como ideas chispas en el astillero y en el arca en construcción, que la estrella del centro de ocio parpade lentamente también el libro de la unoversodad y los cristales de la mina, que en el hangar se apaguen las

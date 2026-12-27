@@ -80,13 +80,14 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
 #mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
-/* Vista de colonia a pantalla completa (city.js): capa propia #cio bajo #md (z 20); ilustración y, en la vista Luna, `#cit` (cuadrado centrado sin toques propios) para sus botones */
+/* Vista de colonia a pantalla completa (city.js): capa propia #cio bajo #md (z 20); ilustración y, en la vista Luna, `#cit` (cuadrado centrado sin toques propios) para el resumen de la expedición; arriba, las pastillas `.cip` */
 #cio{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden;overscroll-behavior:contain;touch-action:none}
 #cio #cit{position:absolute;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);transform:translate(-50%,-50%);pointer-events:none}#cio #cit>*{pointer-events:auto}
 #cio .cix{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
-#cio .cii{position:absolute;top:calc(var(--sat) + 8px);left:10px;max-width:calc(100% - 118px);background:#16213ae6;border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu);z-index:2}
-#cio .cil{right:58px;font-size:13px}
-#cio .cil.off{color:var(--mu);text-decoration:line-through}
+#cio .cip{position:absolute;top:calc(var(--sat) + 8px);left:10px;right:58px;display:flex;gap:6px;z-index:2;pointer-events:none}
+#cio .cip button{pointer-events:auto;flex:none;width:auto;min-width:0;margin:0;height:40px;display:flex;align-items:center;gap:5px;padding:0 9px;border-radius:20px;border:2px solid #2c3a58;background:#0f1626e6;color:#8fa3c8;font:700 13px system-ui,sans-serif;cursor:pointer}
+#cio .cip button.on{background:#1d2b49;color:var(--tx);border-color:#8fa3c8}
+#cio .cip button.cin{flex:0 1 auto}#cio .cip .cin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cio.nolv .nv{display:none}
 /* Árbol de tecnologías a pantalla completa (tree.js): capa propia #tro bajo #md (z 20); lista con scroll, tecnologías en HTML por píxeles y líneas en SVG */
 #tro{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden}
@@ -355,7 +356,7 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 #cio .csl{position:absolute;pointer-events:none}#cio .csl.csh{mix-blend-mode:screen;animation:cish 4s ease-in-out infinite alternate}@keyframes cish{from{opacity:.75}}@media (prefers-reduced-motion:reduce){#cio .csl.csh{animation:none}}#cio .csl.ob{filter:brightness(.45) saturate(.5)}
 #cio .csl.cst{animation:cist 4s ease-in-out infinite alternate}@keyframes cist{from{opacity:.7}}@media (prefers-reduced-motion:reduce){#cio .csl.cst{animation:none}}#cio .csl.civ{animation:ciiv 4s ease-in-out infinite alternate}@keyframes ciiv{to{translate:-4px -3px}}#cio .csl.civf{mix-blend-mode:screen;animation:ciivf 1.3s ease-in-out infinite alternate}@keyframes ciivf{from{opacity:.35}}@media (prefers-reduced-motion:reduce){#cio .csl.civ,#cio .csl.civf{animation:none}}
 #cio .csl.dm{filter:sepia(1) saturate(4) hue-rotate(-35deg) brightness(.8)}
-#cio .csw polygon{fill:transparent;cursor:pointer}
+#cio .csw polygon,#cio .csw circle{fill:transparent;cursor:pointer}
 #cio .csb{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;pointer-events:none}
 #cio .csb i{font-style:normal;background:#16213ae6;border:1px solid var(--ln);border-radius:8px;padding:2px 5px;font-size:11px;line-height:1;color:var(--tx)}
 #cio .csd{display:block;width:40px;height:40px;background:#16213a}#cio .csb .pg{width:40px;height:40px}#cio .csb .pgp{font-size:11px}

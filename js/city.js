@@ -1,4 +1,4 @@
-/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. En el Hogar, con el Arca empezada y sin partir, la capa `arkwip` o, completa, `arkfull` (`ciArk`); al tocarla abre su ventana (`arkOpen`). Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Con escudo, la cúpula `shield` sobre las capas (la tiñe el color del planeta). Con tormenta solar y sin incursión, el cielo `stsky` detrás de todo. Encima, borde rojo de incursión (`ciFx`). Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna es otra ilustración (`lbg`) con la capa de cada edificio lunar y del Bastión (`SL`), igual que la colonia; con la expedición lunar incompleta, además el resumen `lxCity`.
+/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`; al tocarla abre la tarjeta de la luna (`moonOpen`). En el Hogar, con el Arca empezada y sin partir, la capa `arkwip` o, completa, `arkfull` (`ciArk`); al tocarla abre su ventana (`arkOpen`). Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Con escudo, la cúpula `shield` sobre las capas (la tiñe el color del planeta). Con tormenta solar y sin incursión, el cielo `stsky` detrás de todo. Encima, borde rojo de incursión (`ciFx`). Si no cabe a lo ancho, se arrastra a los lados. Arriba, pastillas con el nombre del planeta y, con luna, Luna (`moonTabs`, moon.js; `CIV`), y la de Niveles: la vista Luna es otra ilustración (`lbg`) con la capa de cada edificio lunar y del Bastión (`SL`), igual que la colonia; con la expedición lunar incompleta, además el resumen `lxCity`. Con una señal lunar (`p.lp`), la capa `anom` pintada en el terreno (`CIA`), tocable (`lxOpen`) y con el % mientras se explora.
  * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), plHue, tB, repT, prg, ivOn, S.sh, p.st, S.cs, arkN, arkDone, gxOn. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
@@ -57,6 +57,8 @@ const CKI={};if(typeof Image!=='undefined')['arkwip','arkfull'].forEach(k=>{cons
 const ciArk=p=>{if(p.id!==S.cs[0].id||gxOn()||!arkN())return 0;const k=arkDone()?'arkfull':'arkwip';return CKI[k]?k:0};
 /* Capa suelta de la ilustración, colocada en píxeles del lienzo */
 const ciLy=(k,x,y,w,h,c='')=>`<img class="csl${c}" src="${ciImg(k)}" alt="" style="left:${(x*100/1344).toFixed(3)}%;top:${(y*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%">`;
+/* Señal lunar pintada en la vista Luna: [x,y,ancho,alto del recorte, x,y del progreso, silueta tocable]; la misma imagen para todos los tipos */
+const CIA=[625,0,220,278,737,225,'740,60 772,130 800,180 832,215 845,245 815,262 755,276 700,250 636,234 660,200 666,160 700,115'];
 /* Edificios de una ilustración (`T` = SC o SL): capas, siluetas tocables (la de delante gana) y etiquetas (nivel, aviso de daño, % de obra o reparación). En obra o reparando la capa se oscurece; dañada se tiñe */
 const ciPc=(v,t)=>(v*100/t).toFixed(3)+'%';
 function ciBld(p,T){let im='',hit='',lb='';
@@ -71,7 +73,7 @@ return[im,hit,lb]}
 const ciBox=(v,bg,im,hit,lb)=>`<div class=cisc data-v=${v}><div class=csw><img class=csbg src="${ciImg(bg)}" alt="">${im}<svg viewBox="0 0 1344 756">${hit}</svg>${lb}</div></div>`;
 /* Ilustración de la colonia: cielo, Arca, edificios y ambiente */
 function ciScene(p){const am=ciAm(p);/* la tormenta es el cielo, detrás de todo; con incursión no sale */
-let im=am.t&&!am.i?ciLy('stsky',420,0,924,236,' cst'):'';im+=p.mn?ciLy('moon',228,56,121,121):'';let hit='';
+let im=am.t&&!am.i?ciLy('stsky',420,0,924,236,' cst'):'';im+=p.mn?ciLy('moon',228,56,121,121):'';let hit=p.mn?'<circle cx="288" cy="116" r="61" onclick="moonOpen()"><title>Luna</title></circle>':'';
 const ak=ciArk(p);if(ak){const[x,y,w,h,pts]=CKS[ak];im+=ciLy(ak,x,y,w,h);hit+=`<polygon points="${pts}" onclick="arkOpen()"><title>El Arca</title></polygon>`}
 const[bi,bh,lb]=ciBld(p,SC);im+=bi;hit+=bh;
 if(S.sh>0)im+=ciLy('shield',236,32,916,400,' csh');
@@ -79,10 +81,13 @@ const tn=p.id?`<i class=cstn style="background:hsl(${plHue(p.id)} 60% 50%)"></i>
 /* Incursión: naves de la imagen y, con escudo, sus disparos; van sobre el color del planeta */
 const iv=ciAm(p).i?ciLy('invsky',56,0,1288,201,' civ')+(S.sh>0?ciLy('invfire',56,26,1259,294,' civf'):''):'';
 return ciBox(0,'bg',im+tn+iv,hit,lb)+ciFx(p)}
-/* Vista Luna: paisaje y edificios */
-const ciMoon=p=>ciBox(1,'lbg',...ciBld(p,SL));
+/* Vista Luna: paisaje, señal lunar (detrás de los edificios) y edificios */
+function ciMoon(p){let[im,hit,lb]=ciBld(p,SL);const q=p.lp;
+if(q.k){const[x,y,w,h,lx,ly,pts]=CIA;im=ciLy('anom',x,y,w,h)+im;hit=`<polygon points="${pts}" onclick="lxOpen()"><title>Señal lunar: ${LP[q.k].n}</title></polygon>`+hit;
+if(q.e>0)lb+=`<div class=csb style="left:${ciPc(lx,1344)};top:${ciPc(ly,756)}">${prg('<span class=csd></span>',q.e,LVP.lp.ex)}</div>`}
+return ciBox(1,'lbg',im,hit,lb)}
 function ciHtml(p){const lu=p.mn&&CIV,lx=lu&&!lxDone(p);
-return`${ciSky()}${lu?`${ciMoon(p)}<div id=cit>${lx?lxCity(p):''}${moonBd(p)}${!lx&&p.lp.k?lpBd(p):''}</div>`:ciScene(p)}<div class=cii><b>${lu?'Luna de ':''}${U(p.id).name}</b></div><button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button><button class="cix cil${CIN?'':' off'}" type=button aria-label="${CIN?'Ocultar':'Mostrar'} niveles" title="${CIN?'Ocultar':'Mostrar'} niveles" onclick="ciLvl()">Nv</button>${moonTabs(p)}`}
+return`${ciSky()}${lu?`${ciMoon(p)}${lx?`<div id=cit>${lxCity(p)}</div>`:''}`:ciScene(p)}<button class=cix type=button aria-label=Cerrar onclick="ciClose()">✕</button><div class=cip>${moonTabs(p)}<button type=button${CIN?' class=on':''} aria-pressed="${!!CIN}" title="${CIN?'Ocultar':'Mostrar'} niveles" onclick="ciLvl()">Niveles</button></div>`}
 const ciSg=p=>JSON.stringify([p.id,p.b,p.dm,p.q&&p.q.k,p.q&&p.q.end,p.q&&p.q.rep,ciAm(p),ciArk(p),p.mn,p.mr,p.mn&&CIV,p.lx,p.lp]);
 /* Al repintar conserva el arrastre; al abrir (o volver de la Luna) sale centrada */
 function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;const c=o.querySelector('.cisc'),x=c?c.scrollLeft:0,v=c&&c.dataset.v;CIQ=ciSg(p);o.classList.toggle('nolv',!CIN);o.innerHTML=ciHtml(p);const n=o.querySelector('.cisc');if(n)n.scrollLeft=n.dataset.v===v?x:(n.scrollWidth-n.clientWidth)/2;prgUpd()}
