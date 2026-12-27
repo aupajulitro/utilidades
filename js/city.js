@@ -50,14 +50,15 @@ if(a.i){const sh=`<svg viewBox="0 0 64 30"><ellipse cx="32" cy="17" rx="30" ry="
 s+=`<div class=cfiv><u style="${an(6)}"></u>${[[20,17,54,11],[57,9,40,13],[79,21,46,9]].map(([x,y,w,d],i)=>`<span style="left:${x}%;top:${y}%;width:${w}px;${an(d,i*3)}">${sh}<i style="${an(4,i*1.3)}"></i></span>`).join('')}</div>`}
 if(a.h)s+=`<svg class=cfsh viewBox="0 0 100 100" preserveAspectRatio="none" style="${an(8)}"><defs><radialGradient id="cfg" cx=".5" cy="1" r="1"><stop offset=".65" stop-color="#76d6f2" stop-opacity="0"/><stop offset="1" stop-color="#76d6f2" stop-opacity=".2"/></radialGradient></defs><path d="M0 100C0-28 100-28 100 100Z" fill="url(#cfg)"/><path d="M0 100C0-28 100-28 100 100" fill="none" stroke="#76d6f2" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M2 100C2-22 98-22 98 100" fill="none" stroke="#c8f3ff" stroke-width="1" stroke-opacity=".5" vector-effect="non-scaling-stroke"/></svg>`;
 return s?`<div class=cfx aria-hidden="true">${s}</div>`:''}
-/* El Arca (solo en el Hogar y antes de partir): 0 nada, `arkwip` en obra, `arkfull` completa. Si su imagen no ha cargado, no se dibuja ni se puede tocar */
+/* El Arca (solo en el Hogar y antes de partir): 0 nada, `arkwip` en obra, `arkfull` completa. Si su imagen no ha cargado, no se dibuja ni se puede tocar. CKS = [x,y,ancho,alto, silueta tocable] de cada capa */
+const CKS={arkwip:[11,99,271,184,'281,241 267,274 260,279 183,282 46,274 11,252 16,169 38,115 69,100 195,125 263,180'],arkfull:[10,123,260,167,'266,196 268,236 245,276 216,286 105,279 15,259 10,252 10,229 44,124 190,130']};
 const CKI={};if(typeof Image!=='undefined')['arkwip','arkfull'].forEach(k=>{const i=new Image();i.onload=()=>{CKI[k]=1};i.src=ciImg(k)});
 const ciArk=p=>{if(p.id!==S.cs[0].id||gxOn()||!arkN())return 0;const k=arkDone()?'arkfull':'arkwip';return CKI[k]?k:0};
 /* Capa suelta de la ilustración, colocada en píxeles del lienzo */
 const ciLy=(k,x,y,w,h,c='')=>`<img class="csl${c}" src="${ciImg(k)}" alt="" style="left:${(x*100/1344).toFixed(3)}%;top:${(y*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%">`;
 /* Ilustración: capas, siluetas tocables (la de delante gana) y etiquetas (nivel, aviso de daño, % de obra o reparación). En obra o reparando la capa se oscurece; dañada se tiñe */
 function ciScene(p){let im=p.mn?ciLy('moon',228,56,121,121):'',hit='',lb='';const pc=(v,t)=>(v*100/t).toFixed(3)+'%';
-const ak=ciArk(p);if(ak){im+=ciLy(ak,40,108,186,140,' cak');hit+=`<polygon points="40,108 226,108 226,248 40,248" onclick="arkOpen()"><title>El Arca</title></polygon>`}
+const ak=ciArk(p);if(ak){const[x,y,w,h,pts]=CKS[ak];im+=ciLy(ak,x,y,w,h);hit+=`<polygon points="${pts}" onclick="arkOpen()"><title>El Arca</title></polygon>`}
 for(const k in SC){const[x,y,w,h,lx,ly,pts]=SC[k],rd=CIR[k];if(!(rd?rd.every(j=>ciOn(p,j)):ciOn(p,k)))continue;
 const L=p.b[k]||0,dm=p.dm.includes(k),q=p.q&&p.q.k===k?p.q:null;
 im+=ciLy(k,x,y,w,h,q?' ob':dm?' dm':'');
