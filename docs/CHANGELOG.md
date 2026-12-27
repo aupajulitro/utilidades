@@ -8,13 +8,9 @@
 
 **Común:** funciones de partida en `city.js` (`SC`, `CIR`, `ciScene`, `ciHtml`, `ciAm`, `ciFx`, `ciSg`, `ciRef`); capas en `img/city/scene/` (lienzo 1344×756). Lo que cambie lo dibujado tiene que entrar en `ciSg` para que la vista se repinte sola.
 
-### Fase 1 · Variantes de color — PENDIENTE
-- Alcance: el mismo `bg.webp` con distinto color según la colonia. La variante se calcula al pintar (propuesta: por el `id` del planeta) y no se guarda; el Hogar mantiene el color actual. Sin imágenes nuevas: filtro CSS.
-- Riesgo: varias capas llevan trozos de suelo, acera o carretera; si solo se tiñe el fondo pueden verse parches. Antes de decidir, probar dos opciones: solo el fondo o la escena entera con tinte suave.
-- Toca: `city.js`, `style.css`. Pedir: `city.js`, `style.css`, `composicion.jpeg`, `bg.webp` y las capas con suelo (`a`, `d`, `g`, `h`, `p`, `via_mu`, `via_o`, `via_u`, `w`).
-- No se toca: recortes, siluetas, vista Luna.
-- Decisiones abiertas: color por planeta o por rasgo de zona; cuántas variantes (propuesta: 4).
-- Probar: varias colonias, todo construido, en obra y dañado.
+### Fase 1 · Color por planeta — HECHA (v610)
+- Fuera del Hogar, una capa `.cstn` (mezcla `color`, opacidad .3) con el tono del planeta (`plHue`) tiñe fondo, capas y luna del cielo. Sin estado ni imágenes nuevas.
+- Para las fases siguientes: lo que se dibuje antes de `.cstn` en `ciScene` sale teñido (p. ej. el Arca); los efectos de `ciFx` quedan fuera.
 
 ### Fase 2 · Escudo, tormenta solar e incursión — PENDIENTE
 - Alcance: rehacer el efecto del escudo (`S.sh`), volver a poner la tormenta solar (`p.st`) y añadir uno para la incursión (colonias con `ivB(p.id,0)<1`). Se tienen que entender juntos sin tapar la ilustración y parar con «reducir movimiento».
@@ -46,6 +42,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v610 · [visible] «Ver colonia»: fuera del Hogar, la escena toma el color de la atmósfera del planeta (fase 1 del plan). Toca city.js, style.css, ui-art.js, index.html (BUILD 609→610), ARCHITECTURE, CHANGELOG e INDEX. Probar: varias colonias y el Hogar, con edificios en obra y dañados, también en el móvil.
 - 2026-12-27 · v609 · [docs] Plan en curso «Variantes, eventos, luna e imágenes de la vista de colonia» en 5 fases (bloque de arriba); sus dos ideas salen del BACKLOG. Toca CHANGELOG y BACKLOG. Sin cambios en el juego.
 - 2026-12-27 · v609 · [regla] [visible] Mundo con historia (antes no existía): cada 24–48 h un pueblo civilizado trae una historia de 2 decisiones, con premio seguro o doble al 60 %. Toca stories.js (nuevo), choices.js, data.js, engine.js, storage.js, index.html (BUILD 608→609), ARCHITECTURE, CHANGELOG, INDEX y STATE. Probar: con un pueblo civilizado, las dos partes, recargar entre ellas y perder el pueblo.
 - 2026-12-27 · v608 · [docs] BACKLOG: sustituir las imágenes de edificios, después de rehacer la luna. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.

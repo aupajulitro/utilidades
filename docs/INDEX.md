@@ -547,6 +547,7 @@ Imágenes en tiras (ver ARCHITECTURE). Solo de sesión; nada se guarda.
 - `SI`
 - `gid`
 - `planet(id,sz,unk)` · → rng
+- `plHue(id)` · tono (0-359) de la atmósfera del planeta; lo usan `planet` y el tinte de la vista de colonia
 - `orb(id)`
 - `prg(img,end,seg)` · progreso en la imagen de lo que está en curso (estándar, ver CONVENTIONS): envuelve la imagen con una capa oscura que se abre en sentido horario desde las 12 según el % hecho y con el % en el centro; `end` en ms, `seg` duración total en segundos (`tB`/`tT`/`tS`); lo usa `view` en el edificio en obra (Colonia), la tecnología en curso (Laboratorio; en la colonia que la investiga, aunque no sea la seleccionada) la nave en construcción (Astillero), el nodo en curso del árbol (`trNd`), los edificios con obra o reparación de la ciudad (`ciTile`) y el edificio dañado que se repara (Colonia; en curso se pinta sin el gris de dañado, con `bic(k,L,false)`, para que el barrido lo «recupere») · `prgUpd()` · pone `--p` y el texto de todos los `.pg` con `Date.now()` (acotado 0-100 %); la llama `tick` cada segundo
 - `TI.j` (cadena de montaje: tres cajas sobre una cinta) hasta que exista su casilla en la tira `research`
@@ -663,7 +664,7 @@ Onda de choque del mapa. Estado solo en memoria.
 
 ## city.js
 - `SC` · capas de la ilustración en orden de pintado `{clave:[x,y,ancho,alto,xEtiqueta,yEtiqueta,silueta]}` (lienzo 1344×756; las capas de carreteras, solo las 4 primeras) · `CIR` `{capa de carretera:[edificios que hacen falta, todos]}` (`via_u`, Murallas y Universidad; `via_mu`, Murallas y Museo; `via_o`, Murallas y Centro de ocio) · `ciImg(k)` ruta de la capa · `ciLy(k,x,y,w,h,c)` `<img>` de una capa en píxeles del lienzo, con clase extra `c`
-- `ciScene(p)` · p.b,p.dm,p.q,p.mn · fondo, con luna la capa `moon` (sin toques), capas de lo construido o en obra, siluetas tocables (`infoB(k,1)`), etiquetas (nivel, aviso, progreso) y `ciFx` · → prg,tB,repT,gly,B
+- `ciScene(p)` · p.b,p.dm,p.q,p.mn · fondo, con luna la capa `moon` (sin toques), capas de lo construido o en obra, fuera del Hogar la capa de color del planeta (`.cstn`), siluetas tocables (`infoB(k,1)`), etiquetas (nivel, aviso, progreso) y `ciFx` · → prg,tB,repT,gly,plHue,B
 - `ciOn(p,k)` ¿construido o en obra? · `ciPos(bx)` huecos de la vista Luna · `ciTile(p,k,o)` casilla de la vista Luna (el Bastión, con su recorte) · `ciBic(k,L,dm)` casilla de la tira `city` o `bic`
 - `ciSky()` cielo estrellado · `ciAm()` · S.sh · ambiente `{h}` (escudo) · `ciFx()` capa SVG animada, sin toques (estilos `.cf*`)
 - `ciHtml(p)` · HTML de la capa: ilustración o, con `CIV`, la vista Luna (`moonBg`, `moonBd`, `lxCity`, `lpBd`) · `ciSg(p)` firma · `ciRef()` repinta conservando el arrastre (al abrir, centrada) · `ciOpen()` · `ciClose()` · `ciLive()` cada segundo repinta si cambia la firma · `ciLvl()` oculta o muestra los niveles en Colonia y Luna (botón «Nv»; clase `nolv` en `#cio`) · localStorage getItem:je_lv,setItem:je_lv · estado `CIL`, `CIQ`, `CIN`
