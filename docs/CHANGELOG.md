@@ -1,5 +1,52 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Variantes, eventos, luna e imágenes de la vista de colonia
+
+**Objetivo (palabras del usuario):** «¿Variantes de colonia con un bg igual pero cambiando color?». «Rehacer eventos de colonia (Arca con la fase construcción y construida, con imágenes y bien… escudo y tormenta solar, también durante la incursión)». «Rehacer luna con algo tipo lo de colonia». «Imágenes de edificios nuevas con lo puesto en luna y colonia».
+
+**Decidido:** solo cambia lo que se ve; no hay reglas, tiempos ni campos nuevos en `S` o `p`. Cada fase se entrega por separado, con `BUILD` subido y docs al día, y al cerrarla se pregunta por la guía.
+
+**Común:** funciones de partida en `city.js` (`SC`, `CIR`, `ciScene`, `ciHtml`, `ciAm`, `ciFx`, `ciSg`, `ciRef`); capas en `img/city/scene/` (lienzo 1344×756). Lo que cambie lo dibujado tiene que entrar en `ciSg` para que la vista se repinte sola.
+
+### Fase 1 · Variantes de color — PENDIENTE
+- Alcance: el mismo `bg.webp` con distinto color según la colonia. La variante se calcula al pintar (propuesta: por el `id` del planeta) y no se guarda; el Hogar mantiene el color actual. Sin imágenes nuevas: filtro CSS.
+- Riesgo: varias capas llevan trozos de suelo, acera o carretera; si solo se tiñe el fondo pueden verse parches. Antes de decidir, probar dos opciones: solo el fondo o la escena entera con tinte suave.
+- Toca: `city.js`, `style.css`. Pedir: `city.js`, `style.css`, `composicion.jpeg`, `bg.webp` y las capas con suelo (`a`, `d`, `g`, `h`, `p`, `via_mu`, `via_o`, `via_u`, `w`).
+- No se toca: recortes, siluetas, vista Luna.
+- Decisiones abiertas: color por planeta o por rasgo de zona; cuántas variantes (propuesta: 4).
+- Probar: varias colonias, todo construido, en obra y dañado.
+
+### Fase 2 · Escudo, tormenta solar e incursión — PENDIENTE
+- Alcance: rehacer el efecto del escudo (`S.sh`), volver a poner la tormenta solar (`p.st`) y añadir uno para la incursión (colonias con `ivB(p.id,0)<1`). Se tienen que entender juntos sin tapar la ilustración y parar con «reducir movimiento».
+- Toca: `city.js` (`ciAm`, `ciFx`, `ciSg`), `style.css` (`.cf*`), `guide.js` si se aprueba. Pedir: `city.js`, `style.css`, `composicion.jpeg`.
+- No se toca: `events.js`, `invasion.js`, efectos en la producción.
+- Decisiones abiertas: dibujo por código (propuesta) o imágenes; si el escudo se añade al modo dios (la tormenta y la incursión ya se pueden forzar).
+- Probar: cada efecto solo y los tres a la vez, con modo dios para tormenta e incursión.
+
+### Fase 3 · Arca en construcción y construida — PENDIENTE
+- Alcance: el Arca en la vista con imágenes propias: en construcción (según `arkPct`) y completa (`arkDone`).
+- Toca: `city.js` (`ciScene`, `ciSg`), `style.css`, `img/city/scene/` (capas nuevas), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `style.css`, `ark.js`, `composicion.jpeg`, `bg.webp`, `img/ark/ark.webp`, `PROMPTS_IMAGES.md`.
+- No se toca: costes, requisitos ni ventana del Arca.
+- Decisiones abiertas: cuántas etapas de obra (propuesta: 3 más la completa); si sale solo en el Hogar (propuesta) o también en colonias con Portal; qué se ve cuando ya ha partido (propuesta: nada).
+- Probar: sin Arca, cada etapa, completa y lanzada (modo dios `arcn`).
+
+### Fase 4 · Luna como la colonia — PENDIENTE
+- Alcance: la vista Luna pasa de huecos a una ilustración que se forma al construir, con una capa tocable por edificio (`n`, `e`, `b`, `i`, `j` y el Bastión `x`), obra, daño y niveles como en la colonia. Se mantienen la expedición, las señales y el botón ⓘ.
+- Toca: `city.js` (`ciHtml`, `ciPos`, `ciTile` y una tabla como `SC`), `style.css`, `img/city/scene/` (fondo y capas de la luna), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `moon.js`, `style.css`, `PROMPTS_IMAGES.md`, `x.webp`, `moonbg.webp` y la ilustración completa de la luna (hay que generarla antes).
+- No se toca: reglas lunares, `p.lx`, `p.lp`, luna del cielo de la colonia.
+- Decisiones abiertas: si los edificios sin construir dejan hueco tocable; si conviene partir la fase en dos (ilustración y recortes).
+- Probar: luna sin edificios, con cada uno, con todos, en obra, dañados, con expedición y con señal.
+
+### Fase 5 · Imágenes de edificios nuevas — PENDIENTE (después de la 4)
+- Alcance: las imágenes de las fichas pasan a ser las mismas que se ven en la colonia y en la luna.
+- Toca: `img/strips/buildings.webp`, `city.webp` y `wonders.webp`, `img-src/`, `index.html` (`BUILD`). Sin claves nuevas en `STRIP_BLD`.
+- Pedir: las capas finales de `img/city/scene/`, las imágenes sueltas de `img-src/buildings`, `city` y `wonders`, y `strips.js`.
+- No se toca: capas de la ilustración, `strips.js` (salvo que no cuadren las claves).
+- Decisiones abiertas: sacarlas recortando las capas sobre un fondo común (propuesta) o generarlas aparte.
+- Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
+
+
+- 2026-12-27 · v609 · [docs] Plan en curso «Variantes, eventos, luna e imágenes de la vista de colonia» en 5 fases (bloque de arriba); sus dos ideas salen del BACKLOG. Toca CHANGELOG y BACKLOG. Sin cambios en el juego.
 - 2026-12-27 · v609 · [regla] [visible] Mundo con historia (antes no existía): cada 24–48 h un pueblo civilizado trae una historia de 2 decisiones, con premio seguro o doble al 60 %. Toca stories.js (nuevo), choices.js, data.js, engine.js, storage.js, index.html (BUILD 608→609), ARCHITECTURE, CHANGELOG, INDEX y STATE. Probar: con un pueblo civilizado, las dos partes, recargar entre ellas y perder el pueblo.
 - 2026-12-27 · v608 · [docs] BACKLOG: sustituir las imágenes de edificios, después de rehacer la luna. Toca BACKLOG y CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v608 · [visible] Guía: cuenta que en «Ver colonia» la luna se ve en el cielo si la colonia la tiene. Toca guide.js, index.html (BUILD 607→608) y CHANGELOG. Probar: la guía, en la página de edificios.
