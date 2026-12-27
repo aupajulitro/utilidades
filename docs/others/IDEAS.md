@@ -27,6 +27,8 @@ Que la luna en colonia sea clicable y te lleve a la luna como si pulsaras la pas
 Colonia viva: añadir algunos toques de acción en la colonia sin saturar demasiado pero q se vea movimiento se me ocurren como ideas chispas en el astillero y en el arca en construcción, que la estrella del centro de ocio parpade lentamente también el libro de la unoversodad y los cristales de la mina, que en el hangar se apaguen las
 Luces y se cierre y al rato se abra y se enciendan las luces y en el almacén también. Que algunas ventanas de edificios se apaguen y encientan de vez en cuando aleatoriamente. Si alguna no se puede pues ok ysi se te Ocurren más estoy abierto a ideas
 
+en imperio lo de colas que la parte de inactivos que sea un acordeon que se pueda abrir y cerrar y que por defecto este cerrado
+
 
 ESCENARIOS:
 
