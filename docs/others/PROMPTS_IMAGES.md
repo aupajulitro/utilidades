@@ -21,7 +21,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 > ```
 
 > **Estilo C — Ilustraciones Grandes / Fondos (1:1 · 512×512 px · `.webp`)**
-> *Uso: Login (`hero`) y Fondo lunar (`moonbg`).*
+> *Uso: Login (`hero`).*
 >
 > ```
 > Flat vector illustration, one centered subject, soft light from the top left, navy blue / steel blue / amber #e8a86a palette with cyan accents, solid background #111c31, no text, no border, square 1:1, 
@@ -197,7 +197,16 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | ID | Nombre | Tamaño | Estilo | Motivo (Prompt) | 
 | ----- | ----- | ----- | ----- | ----- | 
 | `moon` | Luna (icono) | 256×256 | A | `a grey cratered moon seen from a colony, with a faint amber glow of a mining outpost on its surface` | 
-| `moonbg` | Fondo vista Luna | 512×512 | C | `large grey cratered moon surface seen from above, soft light, no object on it` | 
+
+### Vista Luna (capas de la ilustración)
+
+* **Ruta:** `img/city/scene/` | **Formato:** `.webp` (capas con fondo transparente) | **Lienzo:** 1344×756
+* Las capas se recortan de `composicion_luna.jpeg` comparándola con `lbg.webp`. Para añadir algo se edita la composición, sin moverle nada.
+
+| ID | Nombre | Motivo (Prompt) |
+| ----- | ----- | ----- |
+| `e` (edición) | Muelle lunar sobre la composición | `Edit this image: add one lunar docking station on the flat ground in the center, between the small dome and the orange-light tower: a landing pad with guide lights, a small cargo spacecraft parked on it, a docking arm and a few crates. Same style, scale, lighting and camera angle. Do not move, redraw or change anything else; keep the same size (16:9).` |
+
 
 ### Edificios Lunares
 
