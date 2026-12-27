@@ -15,6 +15,7 @@
 ### Fase 2 · Escudo, tormenta solar e incursión — HECHA (v611)
 - Dibujados por código en `ciFx(p)`, encima de la vista y sin toques: cúpula cian (`S.sh`), luz ámbar y estelas en el cielo (`p.st`) y platillos con borde rojo (`ivB(p.id,0)<1`). Se paran con «reducir movimiento». El escudo se fuerza en el modo dios.
 - La cúpula ya no es código: es la capa `shield.webp` en `ciScene`, bajo `.cstn` (desde v614).
+- La tormenta ya no es código: es el cielo `stsky.webp` en `ciScene`, y con incursión no sale (desde v616).
 - Para la fase 3: el cielo (arriba) lo comparten la tormenta y los platillos; el Arca no debe depender de que quede despejado.
 
 ### Fase 3 · Arca en construcción y construida — HECHA (v613)
@@ -41,6 +42,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v616 · [visible] «Ver colonia»: la tormenta solar es un cielo de llamaradas y auroras detrás de los edificios, y no se dibuja si hay incursión. Toca city.js, style.css, img/city/scene/stsky.webp (nueva), index.html (BUILD 615→616), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: tormenta sola, con escudo y con incursión.
 - 2026-12-27 · v615 · [visible] «Ver colonia»: la incursión se ve con naves alienígenas y, con escudo, sus disparos contra la cúpula (fase 3b del plan). Toca city.js, style.css, img/city/scene/invsky e invfire.webp (nuevas), index.html (BUILD 614→615), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: incursión sola y con escudo y tormenta, en móvil, y tocar edificios.
 - 2026-12-27 · v614 · [visible] «Ver colonia»: el escudo activo se ve como una cúpula hexagonal. Toca city.js, style.css, img/city/scene/shield.webp (nueva), index.html (BUILD 613→614), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: con escudo (modo dios) en Hogar y colonia, solo y con tormenta e incursión; tocar edificios bajo la cúpula.
 - 2026-12-27 · v613 · [visible] «Ver colonia»: imágenes del Arca en obra y completa en el Hogar (fase 3 del plan). Toca city.js, style.css, img/city/scene/arkwip y arkfull.webp (nuevas), index.html (BUILD 612→613), ARCHITECTURE, CHANGELOG e INDEX. Probar: Arca en obra, completa (modo dios) y lanzada; tocarla; con y sin Murallas y luna.
