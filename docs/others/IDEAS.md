@@ -22,6 +22,8 @@ Hay q aplicar el coloreado del planeta también en las fotos de edificios en col
 
 
 MEJORAS:
+los edifcios de la vista de colonia deberia bajarlos en strip (si es qeu es posible que igual no... o con canvas y grid y una tira no se...) si no esa bajando muchas imagenes...
+
 Que la luna en colonia sea clicable y te lleve a la luna como si pulsaras la pastilla de luna. Mover las pastillas arriba donde ahora está el nombre del planeta, se quita ese nombre y en la pastilla donde ahora pone colonia pasa a poner el nombre del Planeta y la de nv que ponga niveles y sea bien visible como las otras pastillas
 
 Colonia viva: añadir algunos toques de acción en la colonia sin saturar demasiado pero q se vea movimiento se me ocurren como ideas chispas en el astillero y en el arca en construcción, que la estrella del centro de ocio parpade lentamente también el libro de la unoversodad y los cristales de la mina, que en el hangar se apaguen las
