@@ -39,6 +39,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas y guía.
 
 
+- 2026-12-27 · v619 · [visible] «Ver colonia»: recortes afinados en la vista Luna, sin suelo, escaleras sueltas ni restos de otros edificios. Toca img/city/scene/b, e, i, j, n y x.webp, index.html (BUILD 618→619) y CHANGELOG. Probar: cada edificio lunar solo y todos juntos, en obra, dañados y al tocarlos.
 - 2026-12-27 · v618 · [visible] «Ver colonia»: la vista Luna es una ilustración que se forma al construir, con una capa tocable por edificio y sin huecos para lo no construido (fase 4 del plan). Toca city.js, moon.js, style.css, img/city/scene/lbg, n, e, b, i, j (nuevas) y x.webp, index.html (BUILD 617→618), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES; se borra img/moon/moonbg.webp. Probar: luna sin edificios, con cada uno y con todos, en obra, dañados, con expedición y con señal.
 - 2026-12-27 · v617 · [docs] Plan en curso, fase 4: el fondo y la composición de la luna ya están generados. Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v617 · [visible] «Ver colonia»: con una incursión activa, se ve en todas las colonias, también en el Hogar; la penalización de producción sigue siendo solo en las zonas invadidas. Toca city.js, index.html (BUILD 616→617), ARCHITECTURE, CHANGELOG e INDEX. Probar: incursión desde el modo dios y mirar el Hogar y una colonia.
