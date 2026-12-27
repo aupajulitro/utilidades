@@ -144,6 +144,8 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `arkwip` (nueva) | Arca en obra | `The colossal ark ship from the reference under construction in a dry dock: exposed ribs and keel, partial hull plates, scaffolding, cranes, welding sparks` |
 | `arkfull` (nueva) | Arca completa | `The same ark ship finished on its launch cradle: full armored hull, lit windows, amber engines, a few cyan lights` |
 | `shield` (nueva) | Escudo activo (fondo negro, sin transparencia; se mezcla en modo pantalla). La actual está recortada de una composición con la cúpula; prompt para rehacerla sola | `Only a huge translucent hexagonal energy shield dome, thin glowing cyan edges fading to violet on the right, faint fill, on a pure black background, same 16:9 framing and dome position as the reference, no buildings, no ground` |
+| `invsky` (nueva) | Incursión: naves y nubes (fondo transparente). Recortada de una composición con la invasión | `Alien invasion fleet in the upper sky: one huge organic dark warship with green and purple lights on the right, several small fighters, dark storm clouds with red vortexes, same 16:9 framing as the reference, city unchanged` |
+| `invfire` (nueva) | Incursión: disparos e impactos sobre el escudo (fondo negro, modo pantalla) | `Orange and pink laser beams from the alien ships exploding with electric arcs on the energy shield dome, on a pure black background, same framing as the reference` |
 
 ### Zonas del Mapa
 
