@@ -26,22 +26,20 @@
 - Capas `invsky.webp` (naves y nubes) e `invfire.webp` (disparos, solo con escudo) en `ciScene`, sobre `.cstn`; `ciFx` deja solo el borde rojo.
 - Para las fases siguientes: comparar píxel a píxel la imagen editada con la anterior separa limpio lo añadido; conviene pedir las imágenes como ediciones de la composición.
 
-### Fase 4 · Luna como la colonia — PENDIENTE
-- Alcance: la vista Luna pasa de huecos a una ilustración que se forma al construir, con una capa tocable por edificio (`n`, `e`, `b`, `i`, `j` y el Bastión `x`), obra, daño y niveles como en la colonia. Se mantienen la expedición, las señales y el botón ⓘ.
-- Toca: `city.js` (`ciHtml`, `ciPos`, `ciTile` y una tabla como `SC`), `style.css`, `img/city/scene/` (fondo y capas de la luna), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `moon.js`, `style.css`, `PROMPTS_IMAGES.md`, `x.webp`, `moonbg.webp` y el fondo y la composición completa con edificios de la luna (el usuario ya los tiene; se hace igual que la colonia).
-- No se toca: reglas lunares, `p.lx`, `p.lp`, luna del cielo de la colonia.
-- Decisiones abiertas: si los edificios sin construir dejan hueco tocable; si conviene partir la fase en dos (ilustración y recortes).
-- Probar: luna sin edificios, con cada uno, con todos, en obra, dañados, con expedición y con señal.
+### Fase 4 · Luna como la colonia — HECHA (v618)
+- Vista Luna: ilustración `lbg.webp` con capas `n`, `e`, `b`, `i`, `j` y `x` (`SL` en city.js); lo no construido no deja hueco. Se quitan los huecos (`ciTile`) y el fondo `moonbg`.
+- Para la fase 5: las capas lunares salen de `composicion_luna.jpeg`; ya no hay código que pinte la tira `city`.
 
 ### Fase 5 · Imágenes de edificios nuevas — PENDIENTE (después de la 4)
 - Alcance: las imágenes de las fichas pasan a ser las mismas que se ven en la colonia y en la luna.
-- Toca: `img/strips/buildings.webp`, `city.webp` y `wonders.webp`, `img-src/`, `index.html` (`BUILD`). Sin claves nuevas en `STRIP_BLD`.
+- Toca: `img/strips/buildings.webp` y `wonders.webp`, `img-src/`, `index.html` (`BUILD`). Sin claves nuevas en `STRIP_BLD`. La tira `city.webp` ya no se usa: quitarla de `strips.js`, `img/strips/` e `img-src/`, y de las docs.
 - Pedir: las capas finales de `img/city/scene/`, las imágenes sueltas de `img-src/buildings`, `city` y `wonders`, y `strips.js`.
-- No se toca: capas de la ilustración, `strips.js` (salvo que no cuadren las claves).
+- No se toca: capas de la ilustración.
 - Decisiones abiertas: sacarlas recortando las capas sobre un fondo común (propuesta) o generarlas aparte.
-- Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
+- Probar: Colonia, Colas, «¿Qué está parado?», maravillas y guía.
 
 
+- 2026-12-27 · v618 · [visible] «Ver colonia»: la vista Luna es una ilustración que se forma al construir, con una capa tocable por edificio y sin huecos para lo no construido (fase 4 del plan). Toca city.js, moon.js, style.css, img/city/scene/lbg, n, e, b, i, j (nuevas) y x.webp, index.html (BUILD 617→618), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES; se borra img/moon/moonbg.webp. Probar: luna sin edificios, con cada uno y con todos, en obra, dañados, con expedición y con señal.
 - 2026-12-27 · v617 · [docs] Plan en curso, fase 4: el fondo y la composición de la luna ya están generados. Toca CHANGELOG. Sin cambios en el juego.
 - 2026-12-27 · v617 · [visible] «Ver colonia»: con una incursión activa, se ve en todas las colonias, también en el Hogar; la penalización de producción sigue siendo solo en las zonas invadidas. Toca city.js, index.html (BUILD 616→617), ARCHITECTURE, CHANGELOG e INDEX. Probar: incursión desde el modo dios y mirar el Hogar y una colonia.
 - 2026-12-27 · v616 · [visible] «Ver colonia»: la tormenta solar es un cielo de llamaradas y auroras detrás de los edificios, y no se dibuja si hay incursión. Toca city.js, style.css, img/city/scene/stsky.webp (nueva), index.html (BUILD 615→616), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: tormenta sola, con escudo y con incursión.
