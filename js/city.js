@@ -1,5 +1,5 @@
 /* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. En el Hogar, con el Arca empezada y sin partir, la capa `arkwip` o, completa, `arkfull` (`ciArk`); al tocarla abre su ventana (`arkOpen`). Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Con escudo, la cúpula `shield` sobre las capas (la tiñe el color del planeta). Con tormenta solar y sin incursión, el cielo `stsky` detrás de todo. Encima, borde rojo de incursión (`ciFx`). Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
- * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, plHue, stp, stpOk, tB, repT, prg, ivB, S.sh, p.st, S.cs, arkN, arkDone, gxOn. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
+ * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, plHue, stp, stpOk, tB, repT, prg, ivOn, S.sh, p.st, S.cs, arkN, arkDone, gxOn. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
 let CIL=0,CIQ='',CIN=1;
@@ -41,8 +41,8 @@ const ciBic=(k,L,dm)=>stpOk('city',k)?`<div class="ic sp im bs${L?'':' off'}${dm
 function ciSky(){const r=rng(31),t=Date.now()/1000,dl=(d,o)=>`--d:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`;let s='';
 for(let i=0;i<90;i++){const z=i%11?1+(r()<.3):2.5;s+=`<i${i%3?'':' class=tw'} style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.25+r()*.45).toFixed(2)};${i%3?'':dl((2.5+r()*3).toFixed(1),r()*9)}"></i>`}
 return`<div class=cisky aria-hidden="true">${s}<b style="left:8%;top:14%;${dl(19,0)}"></b><b style="left:52%;top:74%;${dl(31,13)}"></b></div>`}
-/* Ambiente de la colonia (solo adorno, sin toques): escudo `h`, tormenta solar `t` e incursión en su zona `i`. Los retardos salen del reloj, como en ciSky */
-const ciAm=p=>({h:+(S.sh>0),t:+(p.st>Date.now()),i:+(ivB(p.id,0)<1)});
+/* Ambiente de la colonia (solo adorno, sin toques): escudo `h`, tormenta solar `t` e incursión activa `i` (se ve en todas las colonias; la penalización sigue siendo por zona). Los retardos salen del reloj, como en ciSky */
+const ciAm=p=>({h:+(S.sh>0),t:+(p.st>Date.now()),i:+ivOn()});
 function ciFx(p){const a=ciAm(p),t=Date.now()/1000,an=(d,o=0)=>`animation-duration:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`;let s='';
 if(a.i)s+=`<div class=cfiv><u style="${an(6)}"></u></div>`;
 return s?`<div class=cfx aria-hidden="true">${s}</div>`:''}
