@@ -1,4 +1,4 @@
-/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. En el Hogar, con el Arca empezada y sin partir, la capa `arkwip` o, completa, `arkfull` (`ciArk`); al tocarla abre su ventana (`arkOpen`). Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Con escudo, la cúpula `shield` sobre las capas (la tiñe el color del planeta). Encima, tormenta solar e incursión (`ciFx`). Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
+/* city.js — Vista de colonia a pantalla completa (ciOpen). Colonia: una ilustración (fondo `img/city/scene/bg.webp`) a la que cada edificio construido o en obra añade su capa recortada (`SC`, en orden de atrás adelante); se toca por su silueta y abre su ⓘ (infoB). Con luna (`p.mn`), el cielo lleva la capa `moon`. En el Hogar, con el Arca empezada y sin partir, la capa `arkwip` o, completa, `arkfull` (`ciArk`); al tocarla abre su ventana (`arkOpen`). Fuera del Hogar, una capa del color del planeta (`plHue`) tiñe la escena. Con escudo, la cúpula `shield` sobre las capas (la tiñe el color del planeta). Con tormenta solar y sin incursión, el cielo `stsky` detrás de todo. Encima, borde rojo de incursión (`ciFx`). Si no cabe a lo ancho, se arrastra a los lados. Con luna, pastillas Colonia / Luna (`moonTabs`, moon.js; `CIV`): la vista Luna pone la luna de fondo (`moonBg`), los edificios lunares (`LUK`) y el Bastión en huecos (`ciPos`, `ciTile`); con la expedición lunar incompleta, el resumen `lxCity`.
  * Lee: S, SP, P(SP) (b, dm, q; q.rep = reparación), bic, plHue, stp, stpOk, tB, repT, prg, ivB, S.sh, p.st, S.cs, arkN, arkDone, gxOn. Escribe: nada de S; localStorage je_lv (niveles ocultos). Crea y borra su propio `#cio` (no usa `#md`, para que la ⓘ se abra encima). Estado propio: CIL, CIQ (no se guardan) y CIN (je_lv).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas.
  */
@@ -43,9 +43,7 @@ for(let i=0;i<90;i++){const z=i%11?1+(r()<.3):2.5;s+=`<i${i%3?'':' class=tw'} st
 return`<div class=cisky aria-hidden="true">${s}<b style="left:8%;top:14%;${dl(19,0)}"></b><b style="left:52%;top:74%;${dl(31,13)}"></b></div>`}
 /* Ambiente de la colonia (solo adorno, sin toques): escudo `h`, tormenta solar `t` e incursión en su zona `i`. Los retardos salen del reloj, como en ciSky */
 const ciAm=p=>({h:+(S.sh>0),t:+(p.st>Date.now()),i:+(ivB(p.id,0)<1)});
-function ciFx(p){const a=ciAm(p),t=Date.now()/1000,an=(d,o=0)=>`animation-duration:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`,r=rng(47);let s='';
-if(a.t){let g='';for(let i=0;i<22;i++)g+=`<i style="left:${(r()*105).toFixed(1)}%;top:${(r()*45-8).toFixed(1)}%;${an((1.6+r()*1.8).toFixed(2),r()*9)}"></i>`;
-s+=`<div class=cfst><u style="${an(8)}"></u>${g}</div>`}
+function ciFx(p){const a=ciAm(p),t=Date.now()/1000,an=(d,o=0)=>`animation-duration:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`;let s='';
 if(a.i)s+=`<div class=cfiv><u style="${an(6)}"></u></div>`;
 return s?`<div class=cfx aria-hidden="true">${s}</div>`:''}
 /* El Arca (solo en el Hogar y antes de partir): 0 nada, `arkwip` en obra, `arkfull` completa. Si su imagen no ha cargado, no se dibuja ni se puede tocar. CKS = [x,y,ancho,alto, silueta tocable] de cada capa */
@@ -55,7 +53,8 @@ const ciArk=p=>{if(p.id!==S.cs[0].id||gxOn()||!arkN())return 0;const k=arkDone()
 /* Capa suelta de la ilustración, colocada en píxeles del lienzo */
 const ciLy=(k,x,y,w,h,c='')=>`<img class="csl${c}" src="${ciImg(k)}" alt="" style="left:${(x*100/1344).toFixed(3)}%;top:${(y*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%">`;
 /* Ilustración: capas, siluetas tocables (la de delante gana) y etiquetas (nivel, aviso de daño, % de obra o reparación). En obra o reparando la capa se oscurece; dañada se tiñe */
-function ciScene(p){let im=p.mn?ciLy('moon',228,56,121,121):'',hit='',lb='';const pc=(v,t)=>(v*100/t).toFixed(3)+'%';
+function ciScene(p){const am=ciAm(p);/* la tormenta es el cielo, detrás de todo; con incursión no sale */
+let im=am.t&&!am.i?ciLy('stsky',420,0,924,236,' cst'):'';im+=p.mn?ciLy('moon',228,56,121,121):'',hit='',lb='';const pc=(v,t)=>(v*100/t).toFixed(3)+'%';
 const ak=ciArk(p);if(ak){const[x,y,w,h,pts]=CKS[ak];im+=ciLy(ak,x,y,w,h);hit+=`<polygon points="${pts}" onclick="arkOpen()"><title>El Arca</title></polygon>`}
 for(const k in SC){const[x,y,w,h,lx,ly,pts]=SC[k],rd=CIR[k];if(!(rd?rd.every(j=>ciOn(p,j)):ciOn(p,k)))continue;
 const L=p.b[k]||0,dm=p.dm.includes(k),q=p.q&&p.q.k===k?p.q:null;
