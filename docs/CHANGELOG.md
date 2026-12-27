@@ -21,12 +21,9 @@
 - En el Hogar, capas `arkwip.webp` y `arkfull.webp` (posición y silueta en `CKS`, city.js); al tocarlas abre `arkOpen`; con el Arca lanzada no se ven.
 - Para las fases siguientes: las capas salieron de regenerar `composicion.jpeg` con el objeto ya puesto y recortarlo contra `bg.webp`; el método funciona bien.
 
-### Fase 3b · Incursión con imágenes — PENDIENTE
-- Alcance: los platillos en SVG de `ciFx` se sustituyen por imágenes (naves con fondo transparente). Escudo, tormenta y borde rojo no cambian.
-- Toca: `city.js` (`ciFx`), `style.css` (`.cfiv`), `img/city/scene/` (imágenes nuevas), `PROMPTS_IMAGES.md`. Pedir: `city.js`, `style.css`, `composicion.jpeg`, `PROMPTS_IMAGES.md`.
-- No se toca: `invasion.js` ni la penalización.
-- Decisiones abiertas: cuántas naves distintas (propuesta: 1, repetida en tres tamaños); si se conserva el rayo.
-- Probar: con incursión (modo dios), junto a escudo y tormenta, en móvil.
+### Fase 3b · Incursión con imágenes — HECHA (v615)
+- Capas `invsky.webp` (naves y nubes) e `invfire.webp` (disparos, solo con escudo) en `ciScene`, sobre `.cstn`; `ciFx` deja solo el borde rojo.
+- Para las fases siguientes: comparar píxel a píxel la imagen editada con la anterior separa limpio lo añadido; conviene pedir las imágenes como ediciones de la composición.
 
 ### Fase 4 · Luna como la colonia — PENDIENTE
 - Alcance: la vista Luna pasa de huecos a una ilustración que se forma al construir, con una capa tocable por edificio (`n`, `e`, `b`, `i`, `j` y el Bastión `x`), obra, daño y niveles como en la colonia. Se mantienen la expedición, las señales y el botón ⓘ.
@@ -44,6 +41,7 @@
 - Probar: Colonia, Colas, «¿Qué está parado?», maravillas, vista Luna y guía.
 
 
+- 2026-12-27 · v615 · [visible] «Ver colonia»: la incursión se ve con naves alienígenas y, con escudo, sus disparos contra la cúpula (fase 3b del plan). Toca city.js, style.css, img/city/scene/invsky e invfire.webp (nuevas), index.html (BUILD 614→615), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: incursión sola y con escudo y tormenta, en móvil, y tocar edificios.
 - 2026-12-27 · v614 · [visible] «Ver colonia»: el escudo activo se ve como una cúpula hexagonal. Toca city.js, style.css, img/city/scene/shield.webp (nueva), index.html (BUILD 613→614), ARCHITECTURE, CHANGELOG, INDEX y PROMPTS_IMAGES. Probar: con escudo (modo dios) en Hogar y colonia, solo y con tormenta e incursión; tocar edificios bajo la cúpula.
 - 2026-12-27 · v613 · [visible] «Ver colonia»: imágenes del Arca en obra y completa en el Hogar (fase 3 del plan). Toca city.js, style.css, img/city/scene/arkwip y arkfull.webp (nuevas), index.html (BUILD 612→613), ARCHITECTURE, CHANGELOG e INDEX. Probar: Arca en obra, completa (modo dios) y lanzada; tocarla; con y sin Murallas y luna.
 - 2026-12-27 · v612 · [docs] Prompts de las dos capas del Arca (`arkwip`, `arkfull`) con estilo propio para las capas de la colonia. Toca PROMPTS_IMAGES y CHANGELOG. Sin cambios en el juego.
