@@ -103,6 +103,11 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #cio .cfo{border-radius:50%;background:radial-gradient(closest-side,#3d362c99 40%,#3d362c00);opacity:0;animation-name:cfdk}
 #cio .cfc{width:5%;height:1.5px;border-radius:2px;background:linear-gradient(90deg,#e4f1ff00,#fff);opacity:0;animation-name:cfco}
 @keyframes cfco{0%{opacity:0;transform:rotate(24deg) translateX(0)}1%{opacity:1}4.5%,100%{opacity:0;transform:rotate(24deg) translateX(260%)}}
+#cio .cfp{border-radius:50%;animation-name:cfpo;animation-timing-function:ease-in-out}@keyframes cfpo{0%,100%{background:#04101a99;box-shadow:none}50%{background:#c8f6ff73;box-shadow:0 0 5px 2px #7fe9ff66}}
+#cio .cfnd{border-radius:50%;background:radial-gradient(closest-side,#2a1400d9 70%,#2a140000);opacity:0;animation-name:cfnd}@keyframes cfnd{0%,45%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+#cio .cfnl{border-radius:50%;background:radial-gradient(closest-side,#fff2c8 0,#ffa126cc 30%,transparent 100%);mix-blend-mode:screen;animation-name:cfnl}@keyframes cfnl{0%,45%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
+#cio .cfa{mix-blend-mode:screen;opacity:0;animation-name:cfa;animation-timing-function:ease-in-out}#cio .cfa img{display:block;width:100%;height:100%;filter:brightness(1.35) saturate(1.2)}@keyframes cfa{0%,100%{opacity:0}50%{opacity:.8}}
+#cio .cft{mix-blend-mode:screen;opacity:0;animation-name:cft;animation-timing-function:ease-in-out}#cio .cft path{fill:#e6fffb}@keyframes cft{0%,70%,100%{opacity:0;transform:scale(.3)}82%{opacity:1;transform:scale(1) rotate(20deg)}}
 @media (prefers-reduced-motion:reduce){#cio .cie{display:none}}
 /* Árbol de tecnologías a pantalla completa (tree.js): capa propia #tro bajo #md (z 20); lista con scroll, tecnologías en HTML por píxeles y líneas en SVG */
 #tro{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden}
