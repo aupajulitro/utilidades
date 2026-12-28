@@ -41,3 +41,12 @@ html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"][style*=
 html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"][style*="background:#f2c94c"]{background:linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-run.webp)!important}
 html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"][style*="background:#2a2410"]{background:linear-gradient(#2a2410,#2a2410) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-run.webp)!important}
 html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"].ro{background:linear-gradient(#26344f,#26344f) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-off.webp)!important}
+/* Recuadros de recursos y chips de coste: el marco de las casillas, dibujado hacia dentro (no cambian de tamaño) */
+html.th :is(.rs,.ch){border-color:transparent;border-image:url(../img/ui/sq-off.webp) 30/9px stretch;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box}
+html.th .rs{padding:8px 6px;border-image-width:7px;background-size:calc(100% - 4px) calc(100% - 4px)}
+html.th .rs strong{font-size:clamp(10px,3.3vw,14px)!important}
+html.th .ch{border-image-width:6px;background-size:calc(100% - 4px) calc(100% - 4px)}
+html.th .ch.lack{border-image-source:url(../img/ui/sq-red.webp);background:linear-gradient(#3a1d24,#3a1d24) center/calc(100% - 4px) calc(100% - 4px) no-repeat border-box}
+/* Barra de progreso: marco de `_6`; el relleno conserva su color */
+html.th .achp{height:18px;border:solid transparent;border-width:5px 8px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0;background:#0c1117 padding-box}
+html.th .achp i{border-radius:2px}
