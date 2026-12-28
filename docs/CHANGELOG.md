@@ -18,12 +18,9 @@
 - Aprendido: los colores escritos en los JS se cubren desde `theme.css` con selectores `[style*=…]` (no hay que tocar los JS); las casillas y botones con `data-rc` siguen como en Clásico.
 - Recorte usado: máscara por brillo y saturación sobre el fondo de cuadrícula, pieza mayor rellena.
 
-**Fase 2a · Casillas — PENDIENTE**
-- Alcance: casillas de nivel y de cola, casillas de 44 px de las fichas y botón «Desbloquear» (incluye las de `rcSt`, `data-rc`).
-- Piezas: casillas de `_2` y `_5`.
-- Archivos a pedir: `css/style.css`, `css/theme.css`, `index.html`, `js/colbar.js`, `js/levels.js`, `js/raidbar.js`, `js/render.js`, `js/shipq.js`, `js/techgroups.js`, `js/ui-views.js`.
-- No se toca: colores semánticos, verde o gris según materiales ni la altura estable de las fichas.
-- Probar: Colonia, Laboratorio, Astillero y Lugares con obra y cola en marcha, y sin recursos; una ficha de zona del mapa.
+**Fase 2a · Casillas — HECHA (v632)**
+- `css/theme.css` e `img/ui/sq-*.webp` (marco de `_5`, con las luces teñidas de verde, amarillo y rojo; `_2` no se ha usado).
+- Aprendido: no hace falta tocar los JS; las casillas se reconocen por su `style`. El marco va como fondo, así que no cambian de tamaño.
 
 **Fase 2b · Recursos y barras — PENDIENTE**
 - Alcance: recuadros de recursos, chips de coste y barras de progreso (las de Imperio, `stats.js`, van en la fase 3).
@@ -39,6 +36,7 @@
 - No se toca: las ilustraciones de colonia y luna ni el dibujo del mapa.
 - Probar: cada pantalla en ambos temas, en móvil.
 
+- 2026-12-28 · v632 · Tema «Acero» (fase 2a): las casillas de nivel, de cola, de las fichas y «Desbloquear» llevan marco de metal. `theme.css`, `index.html`, `img/ui/sq-off|ok|run|red.webp`. Probar: Colonia, Laboratorio, Astillero y Lugares con obra y cola y sin recursos, una ficha de zona y el tema Clásico.
 - 2026-12-28 · v631 · Tema «Acero» (fase 1 del plan): se elige en «Editar cuenta», solo en ese dispositivo; cambia botones, pestañas, menú inferior, tarjetas, modales y deslizadores. `theme.js` y `theme.css` (nuevos), `friends.js`, `index.html`, `img/ui/` (nuevas). Probar: cambiar de tema y recargar; las 5 pestañas, una modal con deslizador, botón desactivado y de peligro, en móvil.
 - 2026-12-28 · v630 · Vista de colonia: las capas de edificios y carreteras van juntas en `img/strips/city.webp` y sus imágenes ya no se vuelven a bajar en cada versión; las fuentes pasan a `img-src/city/`. `city.js`, `cityatlas.js` (nuevo), `index.html`, `tools/atlas.html` (nuevo). Probar: «Ver colonia» en móvil con edificios en obra, dañados y en una colonia que no sea el Hogar.
 - 2026-12-28 · v629 · «Colonia viva»: balizas rojas en las antenas del radar, del laboratorio y del búnker lunares. `cityfx.js`, `index.html`. Probar: vista Luna.
