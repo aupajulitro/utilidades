@@ -89,6 +89,21 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #cio .cip button.on{background:#1d2b49;color:var(--tx);border-color:#8fa3c8}
 #cio .cip button.cin{flex:0 1 auto}#cio .cip .cin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cio.nolv .nv{display:none}
+/* «Colonia viva» (cityfx.js): adornos sin toques sobre la ilustración */
+#cio .cie{position:absolute;pointer-events:none;animation-iteration-count:infinite;animation-timing-function:linear;font-style:normal}
+#cio .cie svg{display:block;width:100%;height:100%;overflow:visible}
+#cio .cfw{background:#1c1a22e6;box-shadow:0 0 2px 1px #1c1a2299;opacity:0;animation-name:cfoff}@keyframes cfoff{0%,62%{opacity:0}63%,86%{opacity:1}87%,100%{opacity:0}}
+#cio .cfg{border-radius:50%;background:radial-gradient(closest-side,#fff 0,var(--c) 30%,transparent 100%);mix-blend-mode:screen;animation-name:cfglow;animation-timing-function:ease-in-out}@keyframes cfglow{0%,100%{opacity:0;transform:scale(.7)}50%{opacity:.85;transform:scale(1.1)}}
+#cio .cfr{border-radius:50%;background:#ff5a5a;box-shadow:0 0 5px 2px #ff3b3bcc;animation-name:cfbl}@keyframes cfbl{0%,22%{opacity:1}30%,92%{opacity:.08}100%{opacity:1}}
+#cio .cfs{mix-blend-mode:screen;opacity:0;animation-name:cfsp}#cio .cfs path{stroke:#ffd27a;stroke-width:.9;stroke-linecap:round;fill:none}#cio .cfs.cie circle{fill:#fff6d8}
+@keyframes cfsp{0%{opacity:1;transform:scale(.5)}3%{opacity:.2}5%{opacity:1;transform:scale(1) rotate(20deg)}9%{opacity:.3}11%{opacity:1;transform:scale(.8) rotate(-25deg)}16%{opacity:.9;transform:scale(1.1) rotate(8deg)}20%,100%{opacity:0;transform:scale(.6)}}
+#cio .cfdk{fill:#080b12;opacity:0;animation:cfdk linear infinite}@keyframes cfdk{0%,50%{opacity:0}54%,94%{opacity:.75}98%,100%{opacity:0}}
+#cio .cfl{transform:translate(var(--x),var(--y));animation:cfl ease-in-out infinite}@keyframes cfl{0%,56%{transform:translate(var(--x),var(--y))}65%,83%{transform:translate(0,0)}92%,100%{transform:translate(var(--x),var(--y))}}
+#cio .cfd .cfl polygon{fill:#45474c;stroke:#222429;stroke-width:1.2}#cio .cfl path{stroke:#2b2d32;stroke-width:1.6}
+#cio .cfo{border-radius:50%;background:radial-gradient(closest-side,#3d362ccc 40%,#3d362c00);opacity:0;animation-name:cfdk}
+#cio .cfc{width:5%;height:1.5px;border-radius:2px;background:linear-gradient(90deg,#e4f1ff00,#fff);opacity:0;animation-name:cfco}
+@keyframes cfco{0%{opacity:0;transform:rotate(24deg) translateX(0)}1%{opacity:1}4.5%,100%{opacity:0;transform:rotate(24deg) translateX(260%)}}
+@media (prefers-reduced-motion:reduce){#cio .cie{display:none}}
 /* Árbol de tecnologías a pantalla completa (tree.js): capa propia #tro bajo #md (z 20); lista con scroll, tecnologías en HTML por píxeles y líneas en SVG */
 #tro{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden}
 #tro #trs{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 0 24px}
