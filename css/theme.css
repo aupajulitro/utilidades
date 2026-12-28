@@ -112,11 +112,12 @@ html.th:not(#_):not(#_) .card button.sdb{border-image-source:url(../img/ui/b-gra
 html.th:not(#_):not(#_) .card button.sdb.on{border-image-source:url(../img/ui/b-sel.webp)!important}
 html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:2px solid transparent!important;border-radius:0!important;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;color:var(--tx)!important;padding:10px 12px!important}
 html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-image-source:url(../img/ui/sq-run.webp)!important;background:linear-gradient(#33291a,#33291a) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-/* Modales: marco atornillado y título integrado en su barra (la clase `mdt` la pone index.html); la ✕ va en la barra */
-html.th #md>.card:not([style*="border"]){border:18px solid transparent;border-image:url(../img/ui/modal.webp) 66 72 74 72/20px 22px 22px stretch;background:linear-gradient(var(--pn),var(--pn)) padding-box;padding:2px 3px}
-html.th #md .mdt{display:block;position:sticky;top:0;z-index:1;box-sizing:border-box;min-height:44px;margin:0 -3px 10px;padding:8px 21% 11px;background:url(../img/ui/title.webp) center/100% 100% no-repeat,linear-gradient(var(--pn),var(--pn));text-align:center;font-size:13px;line-height:1.25;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000}
+/* Modales: el título (clase `mdt`, la pone index.html) y la ✕ forman la franja superior del marco; el contenido no toca el borde */
+html.th #md{padding:12px 8px!important}
+html.th #md>.card:not([style*="border"]){border:15px solid transparent;border-image:url(../img/ui/modal.svg) 18/15px stretch;border-radius:0;background:linear-gradient(var(--pn),var(--pn)) padding-box;padding:10px 12px 14px}
+html.th #md .mdt{display:block;position:sticky;top:-10px;z-index:1;box-sizing:border-box;min-height:44px;margin:-10px -12px 12px;padding:12px 48px 10px;border:solid transparent;border-width:0 46px;border-image:url(../img/ui/title.svg) 0 50 fill/0 46px stretch;padding-left:2px;padding-right:2px;text-align:center;font-size:14px;line-height:1.35;color:#fff;text-shadow:0 1px 2px #000}
 html.th #md>.card:has(.mdt)>.mxw{height:0;margin:0;top:0;z-index:3}
-html.th:not(#_) #md>.card:has(.mdt)>.mxw>.mx{top:5px;right:4px}
+html.th:not(#_) #md>.card:has(.mdt)>.mxw>.mx{top:-3px;right:-6px}
 /* Avisos: el aviso emergente en franja azul y la línea de estado de la colonia en placas (roja si la rebelión es peligrosa) */
 html.th #toast{background:none;color:#fff;border:solid transparent;border-width:0 34px;border-image:url(../img/ui/info.webp) 0 150 fill/0 56px stretch;border-radius:0;min-height:48px;text-shadow:0 1px 3px #000}
 html.th #rbi{display:flex;flex-wrap:wrap;gap:4px}
