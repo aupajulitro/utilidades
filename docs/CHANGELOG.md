@@ -18,12 +18,19 @@
 - Aprendido: los colores escritos en los JS se cubren desde `theme.css` con selectores `[style*=…]` (no hay que tocar los JS); las casillas y botones con `data-rc` siguen como en Clásico.
 - Recorte usado: máscara por brillo y saturación sobre el fondo de cuadrícula, pieza mayor rellena.
 
-**Fase 2 · Recursos, casillas y barras — PENDIENTE**
-- Alcance: recuadros de recursos, chips de coste, casillas de nivel y de cola, casillas de 44 px de las fichas y barras de progreso.
-- Piezas: casillas de `_2` y `_5`; barras de `_2` y `_6`. Incluye «Desbloquear» y las casillas de `rcSt` (`data-rc`).
-- Archivos a pedir: `css/theme.css`, `index.html`, `js/levels.js`, `js/shipq.js`, `js/raidbar.js`, `js/colbar.js`, `js/render.js`, `js/ui-views.js`.
+**Fase 2a · Casillas — PENDIENTE**
+- Alcance: casillas de nivel y de cola, casillas de 44 px de las fichas y botón «Desbloquear» (incluye las de `rcSt`, `data-rc`).
+- Piezas: casillas de `_2` y `_5`.
+- Archivos a pedir: `css/style.css`, `css/theme.css`, `index.html`, `js/colbar.js`, `js/levels.js`, `js/raidbar.js`, `js/render.js`, `js/shipq.js`, `js/techgroups.js`, `js/ui-views.js`.
+- No se toca: colores semánticos, verde o gris según materiales ni la altura estable de las fichas.
+- Probar: Colonia, Laboratorio, Astillero y Lugares con obra y cola en marcha, y sin recursos; una ficha de zona del mapa.
+
+**Fase 2b · Recursos y barras — PENDIENTE**
+- Alcance: recuadros de recursos, chips de coste y barras de progreso (las de Imperio, `stats.js`, van en la fase 3).
+- Piezas: casillas de `_2`; barras de `_2` y `_6`.
+- Archivos a pedir: `css/style.css`, `css/theme.css`, `index.html`, `js/render.js`, `js/ui-core.js`.
 - No se toca: colores semánticos, `lack` en rojo ni la altura estable de las fichas.
-- Probar: Colonia, Laboratorio, Astillero y Lugares con obra y cola en marcha, y sin recursos.
+- Probar: cabecera y fichas con y sin recursos, y almacén lleno.
 
 **Fase 3 · Resto de pantallas — PENDIENTE**
 - Alcance: menú de la cuenta (Partidas, Amigos, Mensajes, Logros), mapa, «Ver colonia», árbol, Imperio y modales de evento; preguntar entonces por la guía.
