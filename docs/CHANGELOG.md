@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-28 · v630 · Vista de colonia: las capas de edificios y carreteras van juntas en `img/strips/city.webp` y sus imágenes ya no se vuelven a bajar en cada versión; las fuentes pasan a `img-src/city/`. `city.js`, `cityatlas.js` (nuevo), `index.html`, `tools/atlas.html` (nuevo). Probar: «Ver colonia» en móvil con edificios en obra, dañados y en una colonia que no sea el Hogar.
 - 2026-12-28 · v629 · «Colonia viva»: balizas rojas en las antenas del radar, del laboratorio y del búnker lunares. `cityfx.js`, `index.html`. Probar: vista Luna.
 - 2026-12-28 · v628 · «Colonia viva» llega a la Luna: piloto de la mina que parpadea, ojos de buey que suben y bajan de luz y cristales de la señal lunar que laten y destellan. `city.js`, `cityfx.js`, `style.css`, `index.html`. Probar: vista Luna con señal (modo dios) y con la mina o el laboratorio dañados.
 - 2026-12-28 · v627 · «Colonia viva»: las ventanas se apagan con su forma real y más suave (se quita la del Centro de mando, que no existía), balizas más pequeñas y translúcidas y la de la grúa del puerto en su sitio. `cityfx.js`, `style.css`, `index.html`. Probar: «Ver colonia» un par de minutos.
