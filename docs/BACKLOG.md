@@ -3,3 +3,4 @@
 - Formato: `idea — módulos probables — riesgo`.
 - Una anomalía pintada distinta para cada tipo de señal lunar (hoy las tres usan `anom.webp`) — `city.js`, `img/city/scene` — bajo.
 - Pensar más efectos para «Colonia viva» (ideas: dron que sale de la fábrica, vapor en las minas, nave que despega de tarde en tarde) — `cityfx.js`, `style.css` — bajo.
+- «Colonia viva»: que las personas y las puertas sean imágenes en vez de dibujos por código — `cityfx.js`, `style.css`, `img/city/scene` — bajo.
