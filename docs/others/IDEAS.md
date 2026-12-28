@@ -16,6 +16,8 @@ PREGUNTAS:
 
 
 BUGS: 
+regenerar strip de mapships
+
 los vasallos dl otro jugador deberían de identificarse sin tener q clicar… entiendo q deberían de salir con el bolito de ser vasallo pero con es círculo discontinuo rojo de ser del rival
 
 parece que el outpost no tiene modal de detalle en el mapa
