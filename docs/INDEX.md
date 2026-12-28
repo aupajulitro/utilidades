@@ -886,8 +886,8 @@ Solo genera HTML; no muta S.
 - (arranque) listeners `touchstart`, `touchend` y `touchcancel` en `document`
 
 ## render.js
-- `render()` · guarda `#app.scrollTop` antes de repintar y lo restaura al final (el scroll no se mueve solo) · sin partida abierta pinta `glLogView()` o `glView()` · S.cs · p.nj · cabecera (pestañas de colonia sin las ocupadas; si `SP` es una ocupada, `render` la cambia al Hogar; el icono de red va sin texto): `v${BUILD}` junto al estado de guardado · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` · → tabVis,tabAct,warn,planet,orb,selPlanet,openObj,openGuide,gdNew,load,logout,view,arkIc
-- `tick(skip)` · S.sh · p.rb,p.st,p.b · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
+- `render()` · guarda `#app.scrollTop` antes de repintar y lo restaura al final (el scroll no se mueve solo) · sin partida abierta pinta `glLogView()` o `glView()` · S.cs · p.nj · cabecera (pestañas de colonia sin las ocupadas; si `SP` es una ocupada, `render` la cambia al Hogar; el icono de red va sin texto): `v${BUILD}` junto al estado de guardado · botón 📖 de la guía a la derecha de la 🏅 (`openGuide`, con puntito `gdd` si `gdNew()`) · el menú de secciones llama a `tabGo` y cada botón lleva su icono `.ni` (solo visible en Acero) · → tabVis,tabAct,warn,planet,orb,selPlanet,openObj,openGuide,gdNew,load,logout,view,arkIc
+- `tick(skip)` · S.sh · p.rb,p.st,p.b · pinta la línea de estado `#rbi` como placas `.av` (`.al` con rebelión ≥ 40; solo se reescribe si cambia) · → warnP,lv,afford,fmt,fmtT,rbT,defRed,advance,obReady,avSet,prgUpd
 - `tick` con `S.fin`: no genera desafíos (`obReady`) y la línea de rebelión añade «Partida finalizada · solo lectura»
 - `avTx(s)` · texto corto de un tiempo (45 s, 3 min, 2 h) · `avSet(b,c,p)` · añade « · en X» / «Sube el Almacén» / «Sin producción» al botón deshabilitado por recursos (solo `build`, `research`, `ship`, sin hijos); guarda el texto original en `data-t0` y lo restaura al poder pagar · → avT,avTx
 - `render()` pone o quita la clase `inv` de `<html>` según `ivOn()` y pinta `ivTop()` en la fila del Arca y la red
