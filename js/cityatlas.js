@@ -1,0 +1,4 @@
+/* cityatlas.js — Generado por tools/atlas.html (no editar a mano): dónde está cada capa de edificio y de carretera dentro de img/strips/city.webp.
+ * `CAT` = {ancho, alto, versión del atlas, capas {clave:[x,y,ancho,alto]}}. Lo lee city.js. Fuentes de las capas: img-src/city/.
+ * NO debe: tocar S ni tener lógica. */
+const CAT={W:2048,H:812,v:'68f39baa',k:{"z":[0,0,166,223],"q":[170,0,230,211],"s":[404,0,226,204],"p":[634,0,340,197],"m":[978,0,406,189],"g":[1388,0,228,170],"d":[1620,0,377,165],"v":[0,227,63,164],"a":[67,227,442,156],"f":[513,227,274,156],"via_mu":[791,227,546,149],"t":[0,395,1320,142],"y":[1324,395,222,141],"w":[0,541,1337,140],"u":[1341,541,232,139],"mu":[1577,541,187,135],"r":[1768,541,177,131],"h":[0,685,209,127],"c":[213,685,207,120],"o":[424,685,181,120],"k":[609,685,265,115],"l":[878,685,245,110],"via_u":[1127,685,298,89],"via_o":[1429,685,314,63]}};

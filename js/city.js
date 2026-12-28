@@ -41,7 +41,7 @@ b:[261,245,291,194,400,414,'266,374 322,364 340,354 344,336 362,313 387,299 374,
 e:[537,417,506,237,810,626,'548,540 582,515 586,442 596,432 604,445 599,505 620,497 660,496 664,515 692,514 762,456 830,434 872,440 892,450 956,444 988,432 992,502 1012,510 1036,540 1000,570 1030,605 980,616 920,588 868,594 862,610 690,606 662,590 576,585 556,560'],
 i:[87,391,362,322,215,706,'118,425 135,400 170,397 232,414 276,391 264,422 298,466 325,520 322,542 285,557 234,560 228,590 250,606 302,574 364,590 366,624 432,656 420,666 348,658 345,678 300,692 95,682 95,668 118,625 148,598 150,578 142,558 150,520 122,465'],
 n:[865,319,479,402,1150,700,'1118,338 1134,330 1150,340 1154,356 1146,366 1158,420 1166,500 1190,560 1218,590 1248,595 1272,625 1268,636 1204,648 1165,668 1160,686 1148,686 1130,666 1030,655 1048,615 1076,578 1098,515 1110,450 1120,370']};
-const ciImg=k=>`img/city/scene/${k}.webp?v=${BUILD}`;
+const ciImg=k=>`img/city/scene/${k}.webp`;
 const ciOn=(p,k)=>p.b[k]>0||!!(p.q&&!p.q.rep&&p.q.k===k);
 /* Cielo común a Colonia y Luna, solo de adorno: estrellas fijas (algunas titilan) y dos estrellas fugaces de ciclo largo; los retardos salen del reloj para que un repintado no las reinicie */
 function ciSky(){const r=rng(31),t=Date.now()/1000,dl=(d,o)=>`--d:${d}s;animation-delay:-${((t+o)%d).toFixed(2)}s`;let s='';
@@ -56,8 +56,11 @@ return s?`<div class=cfx aria-hidden="true">${s}</div>`:''}
 const CKS={arkwip:[11,99,271,184,'281,241 267,274 260,279 183,282 46,274 11,252 16,169 38,115 69,100 195,125 263,180'],arkfull:[10,123,260,167,'266,196 268,236 245,276 216,286 105,279 15,259 10,252 10,229 44,124 190,130']};
 const CKI={};if(typeof Image!=='undefined')['arkwip','arkfull'].forEach(k=>{const i=new Image();i.onload=()=>{CKI[k]=1};i.src=ciImg(k)});
 const ciArk=p=>{if(p.id!==S.cs[0].id||gxOn()||!arkN())return 0;const k=arkDone()?'arkfull':'arkwip';return CKI[k]?k:0};
-/* Capa suelta de la ilustración, colocada en píxeles del lienzo */
-const ciLy=(k,x,y,w,h,c='')=>`<img class="csl${c}" src="${ciImg(k)}" alt="" style="left:${(x*100/1344).toFixed(3)}%;top:${(y*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%">`;
+/* Capa de la ilustración, colocada en píxeles del lienzo: recorte del atlas (`CAT`) si la clave está en él y, si no, imagen suelta */
+const ciLy=(k,x,y,w,h,c='')=>{const st=`left:${(x*100/1344).toFixed(3)}%;top:${(y*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%`,a=CAT.k[k];
+if(!a)return`<img class="csl${c}" src="${ciImg(k)}" alt="" style="${st}">`;
+const[ax,ay,aw,ah]=a,pc=(v,t)=>(t?v*100/t:0).toFixed(4)+'%';
+return`<i class="csl${c}" style="${st};background:url(img/strips/city.webp?a=${CAT.v}) ${pc(ax,CAT.W-aw)} ${pc(ay,CAT.H-ah)}/${pc(CAT.W,aw)} ${pc(CAT.H,ah)} no-repeat"></i>`};
 /* Señal lunar pintada en la vista Luna: [x,y,ancho,alto del recorte, x,y del progreso, silueta tocable]; la misma imagen para todos los tipos */
 const CIA=[625,0,220,278,737,225,'740,60 772,130 800,180 832,215 845,245 815,262 755,276 700,250 636,234 660,200 666,160 700,115'];
 /* Edificios de una ilustración (`T` = SC o SL): capas, siluetas tocables (la de delante gana) y etiquetas (nivel, aviso de daño, % de obra o reparación). En obra o reparando la capa se oscurece; dañada se tiñe */
