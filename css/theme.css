@@ -1,0 +1,28 @@
+/* Tema «Acero»: todo cuelga de html.th (lo pone js/theme.js). Piezas de img/ui/, recortadas de las láminas de img-src/ui/ */
+html.th:not(.inv){--bg:#0a1016;--pn:#161e27;--ln:#45556a;--mu:#9badc0}
+/* Tarjetas y modales: marco de metal; el panel va metido bajo el marco */
+html.th .card:not(.fm,.msrr,[style*="border"]){border:9px solid transparent;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:5px 6px;border-radius:0;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+html.th #md>.card:not([style*="border"]){border-width:14px;border-image-width:18px;background-size:calc(100% - 14px) calc(100% - 14px)}
+/* Botones */
+html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab),.gmh button.gso,.tab,.card button.tab,.lgt button,.gsn button,nav button):not([data-rc]){background:none!important;border:0 solid transparent;border-radius:0;box-shadow:none;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch}
+html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab)):not([data-rc]){border-image-source:url(../img/ui/b-main.webp);color:#2b1800;padding:11px 14px}
+html.th :is(.go,.card button):not([data-rc]):is([style*="26344f"],[style*="1d2b49"],[style*="1a2336"]){border-image-source:url(../img/ui/b-gray.webp)!important;color:var(--tx)}
+html.th :is(.go,.card button):not([data-rc])[style*="e8a86a"]:not([style*="color:#e8a86a"]){border-image-source:url(../img/ui/b-sec.webp)!important;color:#04202c}
+html.th :is(.go,.card button):not([data-rc])[style*="background:#ff8a8a"]{border-image-source:url(../img/ui/b-red.webp)!important;color:#fff}
+html.th :is(.go,.card button:not(.gib,.mx)):not([data-rc]):is(:disabled,.ro){border-image-source:url(../img/ui/b-off.webp)!important}
+/* Pestañas */
+html.th :is(.tab,.card button.tab,.lgt button,.gsn button){border-image-width:9px 13px!important;color:var(--tx)}
+html.th .tab{padding:7px 15px}
+html.th .tab.warn{color:#ffb547}
+html.th :is(.tab.on,.card button.tab.on,.lgt button.on,.gsn button.on){border-image-source:url(../img/ui/b-sel.webp)}
+html.th .hd .tab.on{color:#fff}
+/* Menú inferior */
+html.th nav{background:#070b10}
+html.th nav button{border-image-width:10px 7px!important}
+html.th nav button.on{border-image-source:url(../img/ui/b-act.webp)!important;color:#bfefff}
+/* Deslizadores */
+html.th input[type=range]{-webkit-appearance:none;appearance:none;height:28px!important;border:0 solid transparent!important;background:none!important;border-image:url(../img/ui/sl-track.webp) 0 56 fill/0 28px stretch!important}
+html.th input[type=range]::-webkit-slider-runnable-track{height:28px;background:none}
+html.th input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:28px;border:0;background:url(../img/ui/sl-thumb.webp) center/contain no-repeat}
+html.th input[type=range]::-moz-range-track{background:none}
+html.th input[type=range]::-moz-range-thumb{width:30px;height:28px;border:0;border-radius:0;background:url(../img/ui/sl-thumb.webp) center/contain no-repeat}

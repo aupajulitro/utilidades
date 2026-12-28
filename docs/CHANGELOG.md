@@ -5,6 +5,7 @@
 **Objetivo (palabras del usuario):** un tema nuevo que se pueda elegir en «Editar cuenta», con los elementos de las láminas `ui_example_1` a `ui_example_7` (`img-src/ui/`). «No crees cosas raras».
 
 **Decisiones tomadas**
+- El tema nuevo se llama «Acero» (`je_th` = `a`).
 - Se usan piezas recortadas de esas láminas (no imitaciones en CSS). Las láminas sin guion bajo (`ui_example1`, `ui_example2`, `ui_example2_limpia`, `ui_example3`) no se usan.
 - Estilo oscuro de metal con luces naranja y azul, como las láminas. El tema actual se llama «Clásico», sigue siendo el de por defecto y no cambia.
 - El tema se guarda por dispositivo en localStorage (`je_th`): no toca `S`, Firebase ni las reglas del juego.
@@ -12,19 +13,14 @@
 - Ningún texto, regla, coste ni tiempo cambia. No entra en el modo dios.
 - Sin uso previsto (no meterlos sin pedirlo): radar, palanca, escudos, hexágonos y piezas sueltas de `_3` y `_7`.
 
-**Fase 1 · Base del tema — PENDIENTE (será la v631)**
-- Alcance: selector «Clásico / nuevo» en «Editar cuenta», paleta, botones, pestañas, menú inferior, tarjetas, modales y deslizadores.
-- Piezas: de `_2` (1344×756), botones en recortes x,y→x,y: normal 40,35→362,185 (gris) · seleccionado 370,35→690,185 (borde naranja) · principal 710,35→990,185 (naranja lleno) · activo 40,190→362,340 (borde azul) · desactivado 370,190→690,340 (oxidado) · secundario 710,190→990,340 (azul lleno); y deslizadores (franja y 370–560). De `_1` y `_6`, marcos para tarjetas y modales.
-- Recorte probado con los botones: máscara por borde y brillo sobre el fondo de cuadrícula, quedándose con la pieza mayor rellena. Se estiran con `border-image` (9 trozos).
-- Archivos a pedir: `css/style.css`, `index.html`, `js/friends.js` (`frEdit`, `frPk`, `frEdSave`), `js/games.js`, `js/render.js`, `js/ui-core.js`, `js/ui-views.js`. Las láminas se leen del repo.
-- Docs: STATE (clave `je_th`), ARCHITECTURE (`theme` y orden de carga), INDEX.
-- No se toca: `data`, `rules`, `engine`, `storage`, `style.css` del tema Clásico.
-- Riesgos: las piezas centrales y laterales de los marcos se deforman al estirar (usar esquinas y tramos lisos); en móvil el marco quita ancho (fino en tarjetas); hay colores de botón escritos en los JS (`#26344f`, `#1d2b49`, `#e8a86a`, `#ff8a8a`) que ganan al CSS del tema (marcarlos con clase sin cambiar el Clásico); las láminas no traen botón rojo (teñir el gris).
-- Probar: cambiar de tema y recargar; las 5 pestañas, una modal con deslizador, botón desactivado y botón de peligro, en móvil; el Clásico se ve igual que antes.
+**Fase 1 · Base del tema — HECHA (v631)**
+- `js/theme.js`, `css/theme.css` e `img/ui/` (botones de `_2` a 96 px de alto, `b-red` teñido del gris, `sl-track`, `sl-thumb` y `frame`, el marco cuadrado de `_6` para tarjetas y modales; `_1` no se ha usado).
+- Aprendido: los colores escritos en los JS se cubren desde `theme.css` con selectores `[style*=…]` (no hay que tocar los JS); las casillas y botones con `data-rc` siguen como en Clásico.
+- Recorte usado: máscara por brillo y saturación sobre el fondo de cuadrícula, pieza mayor rellena.
 
 **Fase 2 · Recursos, casillas y barras — PENDIENTE**
 - Alcance: recuadros de recursos, chips de coste, casillas de nivel y de cola, casillas de 44 px de las fichas y barras de progreso.
-- Piezas: casillas de `_2` y `_5`; barras de `_2` y `_6`.
+- Piezas: casillas de `_2` y `_5`; barras de `_2` y `_6`. Incluye «Desbloquear» y las casillas de `rcSt` (`data-rc`).
 - Archivos a pedir: `css/theme.css`, `index.html`, `js/levels.js`, `js/shipq.js`, `js/raidbar.js`, `js/colbar.js`, `js/render.js`, `js/ui-views.js`.
 - No se toca: colores semánticos, `lack` en rojo ni la altura estable de las fichas.
 - Probar: Colonia, Laboratorio, Astillero y Lugares con obra y cola en marcha, y sin recursos.
@@ -36,9 +32,7 @@
 - No se toca: las ilustraciones de colonia y luna ni el dibujo del mapa.
 - Probar: cada pantalla en ambos temas, en móvil.
 
-**Decisiones abiertas**
-- Nombre del tema nuevo: se propuso «Hangar», pero ya hay un edificio con ese nombre; alternativa «Acero».
-
+- 2026-12-28 · v631 · Tema «Acero» (fase 1 del plan): se elige en «Editar cuenta», solo en ese dispositivo; cambia botones, pestañas, menú inferior, tarjetas, modales y deslizadores. `theme.js` y `theme.css` (nuevos), `friends.js`, `index.html`, `img/ui/` (nuevas). Probar: cambiar de tema y recargar; las 5 pestañas, una modal con deslizador, botón desactivado y de peligro, en móvil.
 - 2026-12-28 · v630 · Vista de colonia: las capas de edificios y carreteras van juntas en `img/strips/city.webp` y sus imágenes ya no se vuelven a bajar en cada versión; las fuentes pasan a `img-src/city/`. `city.js`, `cityatlas.js` (nuevo), `index.html`, `tools/atlas.html` (nuevo). Probar: «Ver colonia» en móvil con edificios en obra, dañados y en una colonia que no sea el Hogar.
 - 2026-12-28 · v629 · «Colonia viva»: balizas rojas en las antenas del radar, del laboratorio y del búnker lunares. `cityfx.js`, `index.html`. Probar: vista Luna.
 - 2026-12-28 · v628 · «Colonia viva» llega a la Luna: piloto de la mina que parpadea, ojos de buey que suben y bajan de luz y cristales de la señal lunar que laten y destellan. `city.js`, `cityfx.js`, `style.css`, `index.html`. Probar: vista Luna con señal (modo dios) y con la mina o el laboratorio dañados.
