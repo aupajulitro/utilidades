@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Atlas de la vista de colonia</title>
+<style>body{font:15px sans-serif;max-width:700px;margin:20px auto;padding:0 12px;background:#111c31;color:#e8edf7}#z{border:2px dashed #8fa3c8;border-radius:12px;padding:40px;text-align:center}canvas{max-width:100%;margin-top:12px;background:#26344f}a{display:inline-block;margin:10px 16px 0 0;color:#76d6f2}</style>
+<h1>Atlas de «Ver colonia»</h1>
+<p>Arrastra <b>todas</b> las capas de <code>img-src/city/</code>. Descarga los dos archivos: <code>city.webp</code> va a <code>img/strips/</code> y <code>cityatlas.js</code> a <code>js/</code>. Sube también <code>BUILD</code> en <code>index.html</code>. Usa Chrome, Edge o Firefox.</p>
+<div id="z">Suelta aquí las imágenes<br><input type="file" id="f" multiple accept="image/*"></div><div id="o"></div>
+<script>
+const W=2048,G=4,o=document.getElementById('o'),z=document.getElementById('z');
+async function go(fs){o.textContent='';
+const l=[];for(const f of fs)l.push({k:f.name.replace(/\.\w+$/,''),i:await createImageBitmap(f)});
+l.sort((a,b)=>a.k<b.k?-1:1).sort((a,b)=>b.i.height-a.i.height);
+let x=0,y=0,h=0;const p={};
+for(const{k,i}of l){if(x+i.width>W){x=0;y+=h+G;h=0}p[k]=[x,y,i.width,i.height];x+=i.width+G;h=Math.max(h,i.height)}
+const c=document.createElement('canvas');c.width=W;c.height=y+h;
+const g=c.getContext('2d');for(const{k,i}of l)g.drawImage(i,p[k][0],p[k][1]);
+const b=await new Promise(r=>c.toBlob(r,'image/webp',.9));
+if(!b||b.type!=='image/webp'){o.textContent='Este navegador no guarda WebP: usa Chrome, Edge o Firefox.';return}
+let v=2166136261;for(const n of new Uint8Array(await b.arrayBuffer()))v=Math.imul(v^n,16777619);
+const js=`/* cityatlas.js — Generado por tools/atlas.html (no editar a mano): dónde está cada capa de edificio y de carretera dentro de img/strips/city.webp.
+ * \`CAT\` = {ancho, alto, versión del atlas, capas {clave:[x,y,ancho,alto]}}. Lo lee city.js. Fuentes de las capas: img-src/city/.
+ * NO debe: tocar S ni tener lógica. */
+const CAT={W:${W},H:${c.height},v:'${(v>>>0).toString(16)}',k:${JSON.stringify(p)}};
+`;
+const n=document.createElement('p');n.textContent=l.length+' capas: '+l.map(e=>e.k).sort().join(', ');o.append(n);
+for(const[nm,bl]of[['city.webp',b],['cityatlas.js',new Blob([js],{type:'text/javascript'})]]){const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;a.textContent='Descargar '+nm;o.append(a)}
+o.append(c)}
+z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();go(e.dataTransfer.files)};
+document.getElementById('f').onchange=e=>go(e.target.files);
+</script></html>
