@@ -1,19 +1,19 @@
 /* cityfx.js — «Colonia viva»: adornos animados de la vista de colonia (chispas, brillos, balizas, ventanas, puertas y estrella fugaz). Solo devuelve HTML; coordenadas en píxeles del lienzo de city.js (1344×756) y animaciones en style.css (`.cie`).
  * Lee: nada de S (city.js decide qué edificios los llevan). Escribe: nada.
  * NO debe: mutar S, recibir toques, tocar colas, guardado ni fórmulas. */
-/* Por edificio (`ark` = Arca en obra): s chispas [x,y,tamaño] · g brillos [x,y,ancho,alto,color] · b balizas [x,y] · w ventanas que se apagan [x,y,ancho,alto] */
+/* Por edificio (`ark` = Arca en obra): s chispas [x,y,tamaño] · g brillos [x,y,ancho,alto,color] · b balizas [x,y] · w ventanas que se apagan ('x,y' de sus 4 esquinas) */
 const CFX={
 ark:{s:[[107,241,30],[210,238,26],[171,201,22]],b:[[71,101],[33,156]]},
 s:{s:[[960,655,34],[915,641,20]]},
-z:{b:[[739,33],[691,165],[789,156]],w:[[771,99,9,5]]},
-v:{b:[[261,287]],w:[[237,336,8,6],[251,336,8,6]]},
-p:{b:[[1090,522]]},
-o:{g:[[752,396,46,46,'#ffe9a8']],w:[[790,409,11,5],[808,408,11,5],[793,422,11,6],[720,420,10,6]]},
-u:{g:[[553,420,52,46,'#7fe9ff']],w:[[447,409,4,8],[467,407,4,8],[445,422,4,8],[467,421,4,8],[423,428,4,8],[530,397,4,7]]},
+z:{b:[[739,33],[691,165],[789,156]]},
+v:{b:[[261,287]],w:['231.6,332.5 238.9,332.9 239.2,338.8 232.4,338.5','249.4,332.8 256,332.3 255.4,338.2 249.2,338.7']},
+p:{b:[[1111,519]]},
+o:{g:[[752,396,46,46,'#ffe9a8']],w:['780.2,407.4 801,406 801.2,410.8 780.4,412','802,406 820,404.9 820.3,409.7 802.2,410.8','781.5,418.8 801.5,417.8 801.6,429.4 781.8,430.2','708.8,397.5 724.8,401.9 724.6,408 708.6,403.2']},
+u:{g:[[553,420,52,46,'#7fe9ff']],w:['450.3,405.9 453.5,405.9 453.5,412.3 450.3,412.3','458.0,405.2 461.2,405.2 461.2,411.6 458.0,411.6','465.4,403.4 468.6,403.4 468.6,409.8 465.4,409.8','443.4,421.6 446.6,421.6 446.6,428.0 443.4,428.0','450.3,421.2 453.5,421.2 453.5,427.6 450.3,427.6','458.2,419.8 461.4,419.8 461.4,426.2 458.2,426.2','465.7,418.8 468.9,418.8 468.9,425.2 465.7,425.2']},
 c:{g:[[88,551,56,62,'#6ff0ff'],[215,553,40,40,'#6ff0ff'],[108,594,30,30,'#6ff0ff']]},
-mu:{w:[[598,490,4,9],[618,486,4,9],[618,503,4,9],[697,475,4,9]]},
-a:{w:[[492,644,16,6],[518,655,16,6],[545,666,16,6],[571,677,16,6]]},
-h:{w:[[1307,557,13,6],[1330,549,13,6]]}};
+mu:{w:['596.4,486.5 599.8,486.5 599.8,493.5 596.4,493.5','606.7,484.8 610.1,484.8 610.1,491.8 606.7,491.8','596.4,501.2 599.8,501.2 599.8,510.8 596.4,510.8','695.9,484.4 698.9,484.4 698.9,492.4 695.9,492.4']},
+a:{w:['484.8,637.9 501.2,645.2 501,649.6 484.8,642.5','510.2,648.5 526.5,655.6 526.2,660.2 510.2,653.1','536.5,660.4 553.2,667.2 553,671.9 536.5,664.8','562.8,671.5 580.8,678.8 580.5,683.8 562.8,676.2']},
+h:{w:['1300.3,557 1314,552.4 1314.7,557 1301,561.4','1323.5,548.8 1336.7,544.3 1337.3,548.8 1324.2,553.3']}};
 /* Puertas: `t` desfase (s) dentro del ciclo de 60 s, para que hangar y almacén no se cierren a la vez; `l` luces que se apagan [x,y]; por hueco, `q` = sus 4 esquinas y `n` = hojas [puntos cerrada, x, y que la sacan del hueco] */
 const CFD={
 h:{t:0,l:[[1152,536],[1186,533],[1216,536],[1245,544],[1280,561]],d:[{q:[[1174.5,537.5],[1257.5,554.5],[1257.5,599],[1174.5,581]],
@@ -26,6 +26,9 @@ const cfT=(d,o)=>`animation-duration:${d}s;animation-delay:-${((Date.now()/1000+
 /* Caja centrada en (x,y) del lienzo */
 const cfB=(c,x,y,w,h,st,inner='')=>`<i class="cie ${c}" style="left:${((x-w/2)*100/1344).toFixed(3)}%;top:${((y-h/2)*100/756).toFixed(3)}%;width:${(w*100/1344).toFixed(3)}%;height:${(h*100/756).toFixed(3)}%;${st}">${inner}</i>`;
 const cfSp='<svg viewBox="-10 -10 20 20"><path d="M1 0 9-2M.5 1 6 7M-1 .5-8 5M-.5-1-5-7M1-1 4-8M0 1-1 9"/><circle r="2.4"/></svg>';
+/* Cuadrilátero `q` (4 esquinas del lienzo) recortado sobre su caja */
+const cfQ=(c,q,st,inner)=>{const xs=q.map(a=>a[0]),ys=q.map(a=>a[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+return cfB(c,x+w/2,y+h/2,w,h,`clip-path:polygon(${q.map(([a,b])=>`${((a-x)*100/w).toFixed(1)}% ${((b-y)*100/h).toFixed(1)}%`).join(',')});${st}`,inner)};
 /* Lamas de la persiana: líneas entre los lados de las esquinas a,b (arriba) y c,e (abajo) */
 const cfSl=(a,b,c,e)=>{const[A,B,C,E]=[a,b,c,e].map(v=>v.split(',').map(Number)),m=(u,v,t)=>`${(u[0]+(v[0]-u[0])*t).toFixed(1)},${(u[1]+(v[1]-u[1])*t).toFixed(1)}`;return[1,2,3,4,5,6].map(i=>`M${m(A,E,i/7)}L${m(B,C,i/7)}`).join('')};
 function cfDoor(k){const{t,l,d}=CFD[k];let s='';
@@ -35,9 +38,9 @@ s+=cfB('cfd',x+w/2,y+h/2,w,h,`clip-path:polygon(${cp})`,`<svg viewBox="${x} ${y}
 return s+l.map(([x,y])=>cfB('cfo',x,y,11,9,cfT(60,t))).join('')}
 /* Adornos de un edificio construido, sano y sin obra (o del Arca en obra, `ark`); van justo encima de su capa, así los de delante los tapan */
 function cfHtml(k){const f=CFX[k];let s=CFD[k]?cfDoor(k):'';if(!f)return s;
-(f.w||[]).forEach(([x,y,w,h],i)=>{const d=23+(x*7+y)%31;s+=cfB('cfw',x,y,w,h,cfT(d,x%d+i*5))});
+(f.w||[]).forEach((p,i)=>{const[x,y]=p.split(/[ ,]/).map(Number),d=23+(x*7+y)%31;s+=cfQ('cfw',p.split(' ').map(c=>c.split(',').map(Number)),cfT(d,x%d+i*5))});
 (f.g||[]).forEach(([x,y,w,h,c],i)=>{s+=cfB('cfg',x,y,w,h,`--c:${c};${cfT(5.5+i,x%5)}`)});
-(f.b||[]).forEach(([x,y],i)=>{s+=cfB('cfr',x,y,6,6,cfT(2.6,i*.9+x%2))});
+(f.b||[]).forEach(([x,y],i)=>{s+=cfB('cfr',x,y,3.5,3.5,cfT(2.6,i*.9+x%2))});
 (f.s||[]).forEach(([x,y,z],i)=>{s+=cfB('cfs',x,y,z,z,cfT(4.7+i*1.3,x%4),cfSp)});
 return s}
 /* Estrella fugaz sobre el cielo de la ilustración, detrás de los edificios */
