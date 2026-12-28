@@ -2,9 +2,8 @@
 html.th:not(.inv){--bg:#0a1016;--pn:#161e27;--ln:#45556a;--mu:#9badc0}
 /* Tarjetas y modales: marco de metal; el panel va metido bajo el marco */
 html.th .card:not(.fm,.msrr,[style*="border"]){border:9px solid transparent;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:5px 6px;border-radius:0;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
-html.th #md>.card:not([style*="border"]){border-width:14px;border-image-width:18px;background-size:calc(100% - 14px) calc(100% - 14px)}
 /* Botones */
-html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab),.gmh button.gso,.tab,.card button.tab,.lgt button,.gsn button,nav button):not([data-rc]){background:none!important;border:0 solid transparent;border-radius:0;box-shadow:none;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch}
+html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab),.gmh button.gso,.tab,.card button.tab,.lgt button,.gsn button):not([data-rc]){background:none!important;border:0 solid transparent;border-radius:0;box-shadow:none;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch}
 html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab)):not([data-rc]){border-image-source:url(../img/ui/b-main.webp);color:#2b1800;padding:11px 14px}
 html.th :is(.go,.card button):not([data-rc]):is([style*="26344f"],[style*="1d2b49"],[style*="1a2336"]){border-image-source:url(../img/ui/b-gray.webp)!important;color:var(--tx)}
 html.th :is(.go,.card button):not([data-rc])[style*="e8a86a"]:not([style*="color:#e8a86a"]){border-image-source:url(../img/ui/b-sec.webp)!important;color:#04202c}
@@ -16,10 +15,15 @@ html.th .tab{padding:7px 15px}
 html.th .tab.warn{color:#ffb547}
 html.th :is(.tab.on,.card button.tab.on,.lgt button.on,.gsn button.on){border-image-source:url(../img/ui/b-sel.webp)}
 html.th .hd .tab.on{color:#fff}
-/* Menú inferior */
-html.th nav{background:#070b10}
-html.th nav button{border-image-width:10px 7px!important}
-html.th nav button.on{border-image-source:url(../img/ui/b-act.webp)!important;color:#bfefff}
+/* Menú inferior: consola con un hexágono por sección; solo se ilumina la actual */
+html.th nav{background:linear-gradient(#1b2632,#070b10 70%);border-top:2px solid #6b7c92;box-shadow:0 -1px 0 #000,0 -6px 14px #0009}
+html.th nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:6px 0 7px;font-size:11px;color:var(--mu)}
+html.th nav button .ni{display:grid;place-items:center;width:40px;height:42px;background:url(../img/ui/hex.webp) center/contain no-repeat}
+html.th nav .ni .gi{width:20px;height:20px;margin:0}
+html.th nav button.on{color:#ffd9a8;font-weight:700}
+html.th nav button.on .ni{background-image:url(../img/ui/hex-on.webp);color:#fff;filter:drop-shadow(0 0 6px #e8a86acc)}
+html.th #tt{bottom:calc(82px + var(--sab))}
+html.sc.th #app{padding-bottom:calc(84px + var(--sab))}
 /* Deslizadores */
 html.th input[type=range]{-webkit-appearance:none;appearance:none;height:28px!important;border:0 solid transparent!important;background:none!important;border-image:url(../img/ui/sl-track.webp) 0 56 fill/0 28px stretch!important}
 html.th input[type=range]::-webkit-slider-runnable-track{height:28px;background:none}
@@ -108,3 +112,15 @@ html.th:not(#_):not(#_) .card button.sdb{border-image-source:url(../img/ui/b-gra
 html.th:not(#_):not(#_) .card button.sdb.on{border-image-source:url(../img/ui/b-sel.webp)!important}
 html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:2px solid transparent!important;border-radius:0!important;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;color:var(--tx)!important;padding:10px 12px!important}
 html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-image-source:url(../img/ui/sq-run.webp)!important;background:linear-gradient(#33291a,#33291a) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+/* Modales: marco atornillado y título integrado en su barra (la clase `mdt` la pone index.html); la ✕ va en la barra */
+html.th #md>.card:not([style*="border"]){border:18px solid transparent;border-image:url(../img/ui/modal.webp) 66 72 74 72/20px 22px 22px stretch;background:linear-gradient(var(--pn),var(--pn)) padding-box;padding:2px 3px}
+html.th #md .mdt{display:block;position:sticky;top:0;z-index:1;box-sizing:border-box;min-height:44px;margin:0 -3px 10px;padding:8px 21% 11px;background:url(../img/ui/title.webp) center/100% 100% no-repeat,linear-gradient(var(--pn),var(--pn));text-align:center;font-size:13px;line-height:1.25;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000}
+html.th #md>.card:has(.mdt)>.mxw{height:0;margin:0;top:0;z-index:3}
+html.th:not(#_) #md>.card:has(.mdt)>.mxw>.mx{top:5px;right:4px}
+/* Avisos: el aviso emergente en franja azul y la línea de estado de la colonia en placas (roja si la rebelión es peligrosa) */
+html.th #toast{background:none;color:#fff;border:solid transparent;border-width:0 34px;border-image:url(../img/ui/info.webp) 0 150 fill/0 56px stretch;border-radius:0;min-height:48px;text-shadow:0 1px 3px #000}
+html.th #rbi{display:flex;flex-wrap:wrap;gap:4px}
+html.th #rbi .sep{display:none}
+html.th #rbi .av{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid #45556a;border-left:3px solid #e8a86a;background:#121a23;border-radius:3px}
+html.th #rbi .av.al{border:0 solid transparent;border-width:0 24px;border-image:url(../img/ui/alert.webp) 0 100 fill/0 36px stretch;background:none;padding:4px 2px;text-shadow:0 1px 2px #000}
+html.th #rbi .av.al span{color:#fff!important}

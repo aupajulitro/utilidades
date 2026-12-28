@@ -33,6 +33,7 @@ html{touch-action:manipulation}nav{z-index:10;touch-action:manipulation;position
 nav button{flex:1;background:none;border:0;color:var(--mu);padding:14px 0;font-size:11px}
 nav button:disabled{background:none!important;opacity:.35}
 nav button.on{color:var(--ok);font-weight:700}
+html:not(.th) nav .ni{display:none}
 input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit;margin:10px 0}
 #toast{position:fixed;top:calc(var(--sat) + 8px);left:12px;right:12px;max-width:616px;margin:auto;background:var(--ok);color:#06231a;border-radius:10px;padding:10px 12px;font-weight:600;z-index:25;display:none;align-items:center;gap:10px}
 .pl{display:flex;gap:10px;align-items:center}.pl .orb{width:34px;height:34px}
