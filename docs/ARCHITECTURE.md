@@ -90,7 +90,7 @@ Los scripts se cargan en este orden desde la lista `MODS` de `index.html` (un `<
 | 35j | rename | Nombre propio de las colonias: modal del lápiz de Colonia (`rnOpen`) y guardado (`rnSave`); estado `p.nm`, que `U` de state.js aplica en toda la interfaz; en `MODS`, tras `staff` y antes de `ui-views` | tocar `S.u`, colas, reglas, localStorage |
 | 35k | wonders | Maravillas (edificios `wd` de `B`): dónde está cada una (`wdAt`, lo usa `RQ`), destruirlas al cambiar la colonia de manos (`wdDrop`, lo usa `ocTake`) y el grupo «Maravillas» de Colonia (`wdAcc`); sin estado propio; en `MODS`, tras `rename` y antes de `ui-views` | definir cifras o fórmulas, tocar colas, recursos, guardado |
 | 35l | terraform | Terraformación: botón en la tarjeta de una mina pobre y confirmación para subir en 1 su nivel máximo en esa colonia pagando muy caro (`tfBtn`, `tfOpen`, `terraform`); estado en `p.tf`, fórmulas `tfCan`/`tfC` y `maxL` en rules; en `MODS`, tras `wonders` y antes de `ui-views` | tocar `S.u`, colas, otras colonias; definir fórmulas; actuar para la IA |
-| 35m | idle | Panel «¿Qué está parado?» (`idleView`, arriba en Imperio → Colas): colonias no ocupadas sin obra, investigación o nave en marcha que podrían empezar alguna (sin mirar recursos), con un botón para ir; sin estado; en `MODS`, tras `terraform` y antes de `ui-views` | mutar S, dar órdenes, definir reglas |
+| 35m | idle | Panel «¿Qué está parado?» (`idleView`, arriba en Imperio → Colas, acordeón cerrado al entrar, estado `IDA`): colonias no ocupadas sin obra, investigación o nave en marcha que podrían empezar alguna (sin mirar recursos), con un botón para ir; sin estado; en `MODS`, tras `terraform` y antes de `ui-views` | mutar S, dar órdenes, definir reglas |
 | 36 | ui-views | contenido de cada pestaña y sub-pestaña (`view`, `portView`, `shipView`, `empireView`, `queueView`, `missionsView`, `tradeView`) | mutar S directo |
 | 37 | guide | guía para nuevos jugadores: botón 📖 de la cabecera (lo pinta `render`, con un puntito hasta que se abre una vez, `gdNew`) que abre una modal sobre `#md` con índice de temas, buscador y una página por tema en bloques cortos con «Saber más» plegable (`openGuide`, `gdDraw`, `gdFind`, `gdTo`); los temas son el array `GUIDE`, con un botón «Ir a…» opcional que cierra la guía (`gdGo`); solo lectura; único localStorage: `je_guide` | mutar S, tocar colas, guardado, fórmulas; poner cifras de reglas en los textos |
 | 37b | readonly | Órdenes bloqueadas. En «Sin marcha atrás» (`nb` de `LVP.sc`) rechaza con aviso y pinta en gris lo que deshace algo (cancelar, desmantelar, abandonar y cambiar o quitar doctrina o gobernador; `nbMark`). Partida finalizada (`S.fin`): único punto que deja en solo lectura las órdenes del jugador; marca grises y sin clic los controles de `ROU` según se pintan en cualquier capa (`roMark`), envuelve sin aviso las funciones de orden de `RO` y no deja abrir las modales de refugiados ni de encargo; mapa, árbol, crónicas, estadísticas, guía, informes y copias siguen disponibles | tocar S, guardado, reglas, localStorage; envolver lo que no sea una orden |
@@ -231,6 +231,8 @@ Informe de combate: `battle` devuelve los datos, `engine` y `counter` los pasan 
 
 `push`→`authFetch`, `AUT` (auth.js), `DB`, `ACC`, `toast`, `$`; `games`→`psOpen` y `storage`→`psOff` (solo en ejecución).
 
+`dominion`→`infoOpen`, `infoBx` (`avInfo`, la ficha de detalle del puesto de avanzada) y `map`→`avInfo`, `dmOv` (solo en ejecución).
+
 ## Convenciones técnicas que no se pueden romper
 - Cientos de `onclick="fn(...)"` inline → toda función llamada desde HTML debe ser **global** (declaración top-level). Nada de ES modules ni `type="module"`.
 - Nombres top-level únicos en todo el juego (comparten ámbito).
@@ -249,4 +251,4 @@ Informe de combate: `battle` devuelve los datos, `engine` y `counter` los pasan 
 - Archivo nuevo: `js/x.js` con cabecera de 3 líneas + su nombre en la lista `MODS` de `index.html`, en el sitio correcto del orden (antes de `render` si es lógica o vista).
 
 ## Zonas sensibles (reglas y compatibilidad)
-`data.js`, `rules.js`, `engine.js`, `norm`/`prep` en `storage.js` y los textos de juego. Se tocan solo si lo pedido lo requiere, avisando antes de qué cambia exactamente; el resto debe quedar idéntico.
+`data.js`, `rules.js`, `engine.js`, `norm`/`prep` en `storage.js` y los textos de juego. Se tocan solo si lo pedido lo requiere, avisando antes de qué cambia exactamente; el resto debe quedar idéntico.
