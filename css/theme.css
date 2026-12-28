@@ -69,3 +69,28 @@ html.th .tn::before{content:"";position:absolute;inset:-5px;background:url(../im
 html.th .apb{height:7px;border:1px solid #6b7c92;background:#0c1117}
 html.th [style*="height:6px;border-radius:3px;background:#26344f"]{box-sizing:content-box;border:2px solid #56687f;background:#0c1117!important}
 html.th [style*="height:22px;background:var(--bg);border-radius:6px"]{border:solid transparent;border-width:5px 9px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0!important}
+/* ✕ de modales y botones sin relleno («Cerrar» de las copias) */
+html.th:not(#_) .mx{width:34px;height:34px;border:0;border-radius:0;color:#fff;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat}
+html.th:not(#_) .card button.go[style*="background:none;color:var(--mu)"]{border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
+/* Campos de texto y listas desplegables de colonia */
+html.th input:not([type=range],[type=checkbox],[type=file]){border:2px solid #56687f;border-radius:4px;background:#0c1117}
+html.th :is(.tpl,.mpcl){border:9px solid transparent;border-image:url(../img/ui/frame.webp) 46/9px stretch;border-radius:0;background:linear-gradient(var(--pn),var(--pn)) padding-box;padding:2px}
+html.th:not(#_) :is(.tpl,.mpcl) button{border-bottom:1px solid var(--ln);border-radius:0}
+html.th:not(#_) :is(.tpl,.mpcl) button.on{background:#1d2b49;color:var(--ok)}
+/* Filtros de Partidas */
+html.th .gfe{border:0;background:none;padding:0}
+html.th:not(#_) :is(.gfe button,.gfc,.sdb){background:none;border:0 solid transparent;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/9px 12px stretch;color:var(--tx)}
+html.th:not(#_) :is(.gfe button.on,.gfc.on,.sdb.on){border-image-source:url(../img/ui/b-sel.webp)}
+html.th:not(#_) .gfbt{border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
+html.th:not(#_) .gfbt.on{background-image:url(../img/ui/sq-ok.webp)}
+/* Escenarios y tutorial */
+html.th:not(#_) .scl{border:solid transparent;border-width:2px;border-radius:0;border-image:url(../img/ui/sq-off.webp) 30/10px stretch;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box}
+/* Políticas y gobernadores: un bloque por colonia o gobernador, con su placa */
+html.th #plh>div[style*="margin-top:14px"]{border:solid transparent;border-width:9px;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:2px 3px 6px}
+html.th :is(#plh>div[style*="margin-top:14px"]>b,#gvm>.st[style]){display:block;border:solid transparent;border-width:5px 12px;border-image:url(../img/ui/plate.webp) 16 90 fill/8px 34px stretch;color:var(--tx);text-shadow:0 1px 2px #000}
+html.th:not(#_) .card button.go:is([style*="background:#1d2b49"]){border:2px solid transparent!important;border-radius:0;padding:10px;border-image:url(../img/ui/sq-off.webp) 30/10px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) .card button.go[style*="border:1px solid #e8a86a"]{border-image-source:url(../img/ui/sq-run.webp)!important}
+/* Archivo de artefactos y páginas de las crónicas */
+html.th [style*="aspect-ratio:1;background:#111c31"]{border:2px solid transparent!important;border-radius:0!important;border-image:url(../img/ui/sq-run.webp) 30/11px stretch}
+html.th [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-image-source:url(../img/ui/sq-off.webp)}
+html.th .crf{border:10px solid transparent;border-image:url(../img/ui/frame.webp) 46/10px stretch;border-radius:0;box-shadow:none;padding:0;width:120px;height:120px}

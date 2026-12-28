@@ -380,3 +380,6 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 #cio .csb{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;pointer-events:none}
 #cio .csb i{font-style:normal;background:#16213ae6;border:1px solid var(--ln);border-radius:8px;padding:2px 5px;font-size:11px;line-height:1;color:var(--tx)}
 #cio .csd{display:block;width:40px;height:40px;background:#16213a}#cio .csb .pg{width:40px;height:40px}#cio .csb .pgp{font-size:11px}
+
+/* Lista de partidas: las etiquetas de la partida pasan de línea en vez de pisar los botones */
+.glr .gnl{flex-wrap:wrap;gap:2px 8px}.glr .gnl b{max-width:100%}.glr .gnl .glf{white-space:normal}
