@@ -664,9 +664,9 @@ Onda de choque del mapa. Estado solo en memoria.
 
 ## cityfx.js
 «Colonia viva»: adornos animados de la vista de colonia. Sin estado; solo devuelve HTML.
-- `CFX` · por edificio (o `ark`, Arca en obra): `s` chispas, `g` brillos, `b` balizas, `w` ventanas que se apagan · `CFD` puertas del hangar (`h`, dos hojas correderas) y del almacén (`a`, persianas), con sus luces y su desfase en un ciclo de 60 s
+- `CFX` · por edificio (o `ark`, Arca en obra): `s` chispas, `g` brillos, `b` balizas, `w` ventanas que se apagan, `o` ojos de buey que suben y bajan de luz, `n` piloto que parpadea (`o` y `n`, en la vista Luna) · `CFD` puertas del hangar (`h`, dos hojas correderas) y del almacén (`a`, persianas), con sus luces y su desfase en un ciclo de 60 s
 - `cfT(d,o)` retardo según el reloj, para que un repintado no reinicie la animación · `cfB` caja en píxeles del lienzo
-- `cfHtml(k)` adornos de `k` (la usa `ciBld` y, en el Arca, `ciScene`) · `cfDoor(k)`, `cfSl` lamas de la persiana · `cfStar()` estrellas fugaces del cielo de la ilustración (la usa `ciScene`)
+- `cfHtml(k)` adornos de `k` (la usa `ciBld` y, en el Arca, `ciScene`) · `cfDoor(k)`, `cfSl` lamas de la persiana · `cfStar()` estrellas fugaces del cielo de la ilustración (la usa `ciScene`) · `cfCrystal(src,x,y,w,h)` latido, halos y destellos de los cristales de la señal lunar (la usa `ciMoon`)
 
 ## city.js
 - `SC` · capas de la ilustración en orden de pintado `{clave:[x,y,ancho,alto,xEtiqueta,yEtiqueta,silueta]}` (lienzo 1344×756; las capas de carreteras, solo las 4 primeras; `x` es el Bastión visto desde la colonia, con la imagen `xsky`) · `CIR` `{capa de carretera:[edificios que hacen falta, todos]}` (`via_u`, Murallas y Universidad; `via_mu`, Murallas y Museo; `via_o`, Murallas y Centro de ocio) · `ciImg(k)` ruta de la capa · `ciLy(k,x,y,w,h,c)` `<img>` de una capa en píxeles del lienzo, con clase extra `c`
