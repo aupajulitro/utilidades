@@ -1,7 +1,7 @@
-/* cityfx.js — «Colonia viva»: adornos animados de la vista de colonia (chispas, brillos, balizas, ventanas, puertas y estrella fugaz). Solo devuelve HTML; coordenadas en píxeles del lienzo de city.js (1344×756) y animaciones en style.css (`.cie`).
+/* cityfx.js — «Colonia viva»: adornos animados de la vista de colonia (chispas, brillos, balizas, ventanas, puertas y estrella fugaz; en la Luna, piloto, ojos de buey y cristales). Solo devuelve HTML; coordenadas en píxeles del lienzo de city.js (1344×756) y animaciones en style.css (`.cie`).
  * Lee: nada de S (city.js decide qué edificios los llevan). Escribe: nada.
  * NO debe: mutar S, recibir toques, tocar colas, guardado ni fórmulas. */
-/* Por edificio (`ark` = Arca en obra): s chispas [x,y,tamaño] · g brillos [x,y,ancho,alto,color] · b balizas [x,y] · w ventanas que se apagan ('x,y' de sus 4 esquinas) */
+/* Por edificio (`ark` = Arca en obra): s chispas [x,y,tamaño] · g brillos [x,y,ancho,alto,color] · b balizas [x,y] · w ventanas que se apagan ('x,y' de sus 4 esquinas) · o ojos de buey que suben y bajan de luz [x,y,ancho,alto,giro] · n piloto que parpadea [x,y,diámetro] */
 const CFX={
 ark:{s:[[107,241,30],[210,238,26],[171,201,22]],b:[[71,101],[33,156]]},
 s:{s:[[960,655,34],[915,641,20]]},
@@ -13,7 +13,11 @@ u:{g:[[553,420,52,46,'#7fe9ff']],w:['450.3,405.9 453.5,405.9 453.5,412.3 450.3,4
 c:{g:[[88,551,56,62,'#6ff0ff'],[215,553,40,40,'#6ff0ff'],[108,594,30,30,'#6ff0ff']]},
 mu:{w:['596.4,486.5 599.8,486.5 599.8,493.5 596.4,493.5','606.7,484.8 610.1,484.8 610.1,491.8 606.7,491.8','596.4,501.2 599.8,501.2 599.8,510.8 596.4,510.8','695.9,484.4 698.9,484.4 698.9,492.4 695.9,492.4']},
 a:{w:['484.8,637.9 501.2,645.2 501,649.6 484.8,642.5','510.2,648.5 526.5,655.6 526.2,660.2 510.2,653.1','536.5,660.4 553.2,667.2 553,671.9 536.5,664.8','562.8,671.5 580.8,678.8 580.5,683.8 562.8,676.2']},
-h:{w:['1300.3,557 1314,552.4 1314.7,557 1301,561.4','1323.5,548.8 1336.7,544.3 1337.3,548.8 1324.2,553.3']}};
+h:{w:['1300.3,557 1314,552.4 1314.7,557 1301,561.4','1323.5,548.8 1336.7,544.3 1337.3,548.8 1324.2,553.3']},
+/* Vista Luna: j laboratorio, b búnker (ojo y franja), n mina */
+j:{o:[[956.7,258.7,8,14,25],[979.2,262.8,15,16,20],[1016.3,263.7,17,15,0],[1056.7,262.5,16,14,-20],[1080.8,259.7,9,14,-30],[952.7,300.8,9,9,0]]},
+b:{o:[[426.9,341.9,20,21,0],[373.8,377.8,19,5,0]]},
+n:{n:[[1134.8,348,31]]}};
 /* Puertas: `t` desfase (s) dentro del ciclo de 60 s, para que hangar y almacén no se cierren a la vez; `l` luces que se apagan [x,y]; por hueco, `q` = sus 4 esquinas y `n` = hojas [puntos cerrada, x, y que la sacan del hueco] */
 const CFD={
 h:{t:0,l:[[1152,536],[1186,533],[1216,536],[1245,544],[1280,561]],d:[{q:[[1174.5,537.5],[1257.5,554.5],[1257.5,599],[1174.5,581]],
@@ -42,6 +46,14 @@ function cfHtml(k){const f=CFX[k];let s=CFD[k]?cfDoor(k):'';if(!f)return s;
 (f.g||[]).forEach(([x,y,w,h,c],i)=>{s+=cfB('cfg',x,y,w,h,`--c:${c};${cfT(5.5+i,x%5)}`)});
 (f.b||[]).forEach(([x,y],i)=>{s+=cfB('cfr',x,y,3.5,3.5,cfT(2.6,i*.9+x%2))});
 (f.s||[]).forEach(([x,y,z],i)=>{s+=cfB('cfs',x,y,z,z,cfT(4.7+i*1.3,x%4),cfSp)});
+(f.o||[]).forEach(([x,y,w,h,r],i)=>{s+=cfB('cfp',x,y,w,h,`rotate:${r}deg;${cfT(5+(i*1.7)%4,x%5+i*1.3)}`)});
+(f.n||[]).forEach(([x,y,d])=>{s+=cfB('cfnd',x,y,d,d,cfT(2.4,0))+cfB('cfnl',x,y,d*2.6,d*2.6,cfT(2.4,0))});
+return s}
+/* Cristales de la señal lunar: copia de su capa (`src`, en la caja x,y,ancho,alto) que late, halos y destellos en las puntas */
+const cfSt='<svg viewBox="-10 -10 20 20"><path d="M0-10 1.4-1.4 10 0 1.4 1.4 0 10-1.4 1.4-10 0-1.4-1.4Z"/></svg>';
+function cfCrystal(src,x,y,w,h){let s=cfB('cfa',x+w/2,y+h/2,w,h,cfT(3.6,0),`<img src="${src}" alt="">`);
+[[739,226,150,80,0],[736,178,70,100,1.8]].forEach(([a,b,c,d,o])=>{s+=cfB('cfg',a,b,c,d,`--c:#5ff0dc;${cfT(3.6,o)}`)});
+[[736,146,17],[685,199,13],[784,193,14],[711,149,9],[765,175,10]].forEach(([a,b,z],i)=>{s+=cfB('cft',a,b,z,z,cfT(3.1+i*.7,i*1.9),cfSt)});
 return s}
 /* Estrella fugaz sobre el cielo de la ilustración, detrás de los edificios */
 const cfStar=()=>`<i class="cie cfc" style="left:34%;top:5%;${cfT(29,0)}"></i><i class="cie cfc" style="left:64%;top:3%;${cfT(47,21)}"></i>`;

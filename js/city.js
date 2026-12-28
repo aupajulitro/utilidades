@@ -66,7 +66,7 @@ function ciBld(p,T){let im='',hit='',lb='';
 for(const k in T){const[x,y,w,h,lx,ly,pts]=T[k],rd=CIR[k];if(!(rd?rd.every(j=>ciOn(p,j)):ciOn(p,k)))continue;
 const L=p.b[k]||0,dm=p.dm.includes(k),q=p.q&&p.q.k===k?p.q:null;
 im+=ciLy(T===SC&&k==='x'?'xsky':k,x,y,w,h,q?' ob':dm?' dm':'');
-if(T===SC&&L&&!q&&!dm)im+=cfHtml(k);
+if(L&&!q&&!dm)im+=cfHtml(k);
 if(rd)continue;
 hit+=`<polygon points="${pts}" onclick="infoB('${k}',1)"><title>${B[k].n}</title></polygon>`;
 lb+=`<div class=csb style="left:${ciPc(lx,1344)};top:${ciPc(ly,756)}">${q?prg('<span class=csd></span>',q.end,q.rep?repT(p,k):tB(k,L,p)):''}${dm&&!(q&&q.rep)?gly('warn',15,'#f2c94c'):''}${L?`<i class=nv>${L}</i>`:''}</div>`}
@@ -85,7 +85,7 @@ const iv=ciAm(p).i?ciLy('invsky',56,0,1288,201,' civ')+(S.sh>0?ciLy('invfire',56
 return ciBox(0,'bg',im+tn+iv,hit,lb)+ciFx(p)}
 /* Vista Luna: paisaje, señal lunar (detrás de los edificios) y edificios */
 function ciMoon(p){let[im,hit,lb]=ciBld(p,SL);const q=p.lp;
-if(q.k){const[x,y,w,h,lx,ly,pts]=CIA;im=ciLy('anom',x,y,w,h)+im;hit=`<polygon points="${pts}" onclick="lxOpen()"><title>Señal lunar: ${LP[q.k].n}</title></polygon>`+hit;
+if(q.k){const[x,y,w,h,lx,ly,pts]=CIA;im=ciLy('anom',x,y,w,h)+cfCrystal(ciImg('anom'),x,y,w,h)+im;hit=`<polygon points="${pts}" onclick="lxOpen()"><title>Señal lunar: ${LP[q.k].n}</title></polygon>`+hit;
 if(q.e>0)lb+=`<div class=csb style="left:${ciPc(lx,1344)};top:${ciPc(ly,756)}">${prg('<span class=csd></span>',q.e,LVP.lp.ex)}</div>`}
 return ciBox(1,'lbg',im,hit,lb)}
 function ciHtml(p){const lu=p.mn&&CIV,lx=lu&&!lxDone(p);
