@@ -16,11 +16,7 @@ PREGUNTAS:
 
 
 BUGS: 
-El bastión defensivo q se construye en la luna debería verse en la colonia cerca de la luna
-
-Hay q aplicar el coloreado del planeta también en las fotos de edificios en colonia tanto en la ficha de la lista como en el detalle
-
-no deja explorar a vasallos del otro jugador
+los vasallos dl otro jugador deberían de identificarse sin tener q clicar… entiendo q deberían de salir con el bolito de ser vasallo pero con es círculo discontinuo rojo de ser del rival
 
 parece que el outpost no tiene modal de detalle en el mapa
 
