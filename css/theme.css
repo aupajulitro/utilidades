@@ -50,3 +50,22 @@ html.th .ch.lack{border-image-source:url(../img/ui/sq-red.webp);background:linea
 /* Barra de progreso: marco de `_6`; el relleno conserva su color */
 html.th .achp{height:18px;border:solid transparent;border-width:5px 8px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0;background:#0c1117 padding-box}
 html.th .achp i{border-radius:2px}
+/* Cabeceras (acordeones, títulos del menú de la cuenta y colonia del árbol): placa de `_6` */
+html.th :is(.gtt,.tpc),html.th .card.card[onclick*="Tog("]{border:solid transparent;border-width:6px 14px;border-image:url(../img/ui/plate.webp) 16 90 fill/9px 40px stretch;background:none;border-radius:0;color:var(--tx);text-shadow:0 1px 2px #000}
+html.th .gtt{padding:2px 4px}
+html.th .tpc{display:inline-block;padding:2px 6px}
+/* Botones de icono y casillas de logro: marco de metal sin cambiar su tamaño */
+html.th:not(#_) :is(.gib,.mpx,.cix,.mpz button,.trzb,.msh button){border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
+html.th:not(#_) .gib:is(.ok,.on){background-image:url(../img/ui/sq-ok.webp);color:#6fcf97}
+html.th:not(#_) .achg button.ach{padding:8px 2px 6px;color:var(--mu);border-color:transparent;border-radius:0;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) .achg button.ach.on{color:var(--tx);border-image-source:url(../img/ui/sq-run.webp)!important}
+html.th:not(#_) .achg button.ach.sel{outline:2px solid var(--tx);outline-offset:-5px}
+/* Pastillas del mapa y de «Ver colonia» */
+html.th:not(#_) :is(.mpr button,.mpf>button,.cip button){background:none;border:0 solid transparent;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/10px 14px stretch;color:var(--tx)}
+html.th:not(#_) :is(.mpr button[aria-pressed=true],.mpf>button.on,.cip button.on){border-image-source:url(../img/ui/b-sel.webp)}
+/* Árbol: aro de metal detrás de cada nodo; el aro de estado queda encima */
+html.th .tn::before{content:"";position:absolute;inset:-5px;background:url(../img/ui/ring.webp) center/contain no-repeat;pointer-events:none}
+/* Barras que faltaban: logro, almacén (Imperio) y Arca */
+html.th .apb{height:7px;border:1px solid #6b7c92;background:#0c1117}
+html.th [style*="height:6px;border-radius:3px;background:#26344f"]{box-sizing:content-box;border:2px solid #56687f;background:#0c1117!important}
+html.th [style*="height:22px;background:var(--bg);border-radius:6px"]{border:solid transparent;border-width:5px 9px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0!important}
