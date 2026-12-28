@@ -22,20 +22,18 @@
 - `css/theme.css` e `img/ui/sq-*.webp` (marco de `_5`, con las luces teñidas de verde, amarillo y rojo; `_2` no se ha usado).
 - Aprendido: no hace falta tocar los JS; las casillas se reconocen por su `style`. El marco va como fondo, así que no cambian de tamaño.
 
-**Fase 2b · Recursos y barras — PENDIENTE**
-- Alcance: recuadros de recursos, chips de coste y barras de progreso (las de Imperio, `stats.js`, van en la fase 3).
-- Piezas: casillas de `_2`; barras de `_2` y `_6`.
-- Archivos a pedir: `css/style.css`, `css/theme.css`, `index.html`, `js/render.js`, `js/ui-core.js`.
-- No se toca: colores semánticos, `lack` en rojo ni la altura estable de las fichas.
-- Probar: cabecera y fichas con y sin recursos, y almacén lleno.
+**Fase 2b · Recursos y barras — HECHA (v633)**
+- `css/theme.css` e `img/ui/bar.webp` (marco de barra de `_6`); recursos y chips usan `sq-off` y `sq-red`; `_2` no se ha usado.
+- Aprendido: basta con CSS (`.rs`, `.ch`, `.achp`). Quedan para la fase 3 la barrita de cada logro (`.apb`, muy fina) y las barras de `stats.js` y `ark.js`.
 
 **Fase 3 · Resto de pantallas — PENDIENTE**
 - Alcance: menú de la cuenta (Partidas, Amigos, Mensajes, Logros), mapa, «Ver colonia», árbol, Imperio y modales de evento; preguntar entonces por la guía.
-- Piezas: marcos y cabeceras de `_4`, `_5` y `_6`.
+- Piezas: marcos y cabeceras de `_4`, `_5` y `_6`. Incluye las barras que faltan (`.apb`, `stats.js`, `ark.js`).
 - Archivos a pedir: `css/theme.css`, `index.html`, `js/games.js`, `js/friends.js`, `js/messages.js`, `js/achievements.js`, `js/map.js`, `js/city.js`, `js/tree.js`, `js/stats.js`, `js/evcard.js` (ajustar al abrir la fase).
 - No se toca: las ilustraciones de colonia y luna ni el dibujo del mapa.
 - Probar: cada pantalla en ambos temas, en móvil.
 
+- 2026-12-28 · v633 · Tema «Acero» (fase 2b): los recuadros de recursos, los chips de coste y la barra de nivel de Logros llevan marco de metal. `theme.css`, `index.html`, `img/ui/bar.webp`. Probar en móvil: cifras de recursos largas y almacén lleno, chips en rojo, Logros y el tema Clásico.
 - 2026-12-28 · v632 · Tema «Acero» (fase 2a): las casillas de nivel, de cola, de las fichas y «Desbloquear» llevan marco de metal. `theme.css`, `index.html`, `img/ui/sq-off|ok|run|red.webp`. Probar: Colonia, Laboratorio, Astillero y Lugares con obra y cola y sin recursos, una ficha de zona y el tema Clásico.
 - 2026-12-28 · v631 · Tema «Acero» (fase 1 del plan): se elige en «Editar cuenta», solo en ese dispositivo; cambia botones, pestañas, menú inferior, tarjetas, modales y deslizadores. `theme.js` y `theme.css` (nuevos), `friends.js`, `index.html`, `img/ui/` (nuevas). Probar: cambiar de tema y recargar; las 5 pestañas, una modal con deslizador, botón desactivado y de peligro, en móvil.
 - 2026-12-28 · v630 · Vista de colonia: las capas de edificios y carreteras van juntas en `img/strips/city.webp` y sus imágenes ya no se vuelven a bajar en cada versión; las fuentes pasan a `img-src/city/`. `city.js`, `cityatlas.js` (nuevo), `index.html`, `tools/atlas.html` (nuevo). Probar: «Ver colonia» en móvil con edificios en obra, dañados y en una colonia que no sea el Hogar.
