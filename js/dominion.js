@@ -191,6 +191,11 @@ return`<g pointer-events="none" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y=
 /* Mapa: insignia del puesto de avanzada en el centro de la zona (id tocable 4000 + nº de zona; la pinta mpSvg), su panel y el panel de una zona donde se puede construir */
 const dmIm=s=>stpOk('dominion','outpost')?stp('dominion','outpost',`width:${s}px;height:${s}px;border-radius:10px`):`<span style="display:flex;width:${s}px;height:${s}px;align-items:center;justify-content:center;background:#13233f;border-radius:10px">${gly('outpost',Math.round(s*.6))}</span>`;
 const DMK='#4da3ff';
+/* ficha de detalle del puesto de avanzada (casilla de la ficha de zona del mapa); ai = 1, el del rival (textos a aprobar) */
+function avInfo(ai){infoOpen(dmIm(128),'Puesto de avanzada',ai?LVP.ai.n:'Tu imperio','Unos módulos presurizados, una baliza y una bandera clavada en roca ajena. Desde aquí se vigilan las rutas de la zona y se prepara el salto a lo que hay más allá.','Solo se levanta en zonas sin puestos rivales.',
+infoBx('Efecto',[ai?`La zona queda bajo el control del ${LVP.ai.n} y le abre las zonas contiguas.`:'La zona queda dominada y te abre las zonas contiguas.'])
++infoBx('Defensa',['La forman la base del puesto y las naves de su guarnición.',`Los módulos ${LVP.am.t.n} y ${LVP.am.e.n} la refuerzan.`])
++(ai?infoBx('Conquista',['Antes no le pueden quedar planetas ni vasallos en la zona.']):''))}
 function dmBd(z,i,zt){if(!dmHas(i))return'';const k=zt&&ztR(i);
 if(k){const t=ZT[k],h=(c,f)=>`<path d="M0 -14A14 14 0 0 ${f} 0 14Z" fill="#0d1523" fill-opacity=".9" stroke="${c}" stroke-width="1.8"/>`,ic=(c,x,g,id)=>`<clipPath id="dmc${id}${i}"><rect x="${x}" y="-12" width="12" height="24"/></clipPath><g clip-path="url(#dmc${id}${i})"><svg x="-11" y="-11" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${g}</svg></g>`;
 return`<g data-pid="${z.id}" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.c[1].toFixed(1)}"><circle r="22" fill="transparent"/>${MPS===z.id?'<circle r="18" fill="none" stroke="#fff" stroke-width="1.5"/>':''}${h(t.c,0)}${h(DMK,1)}${ic(t.c,-12,GLY['zt'+k],'l')}${ic(DMK,0,GLY.outpost,'r')}</g>`}
