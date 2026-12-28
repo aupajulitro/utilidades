@@ -103,3 +103,8 @@ html.th [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]::
 /* Páginas de las crónicas: marco de metal alrededor de la piedra o el cristal */
 html.th .crp::after{inset:0;border-width:16px;border-image:url(../img/ui/frame.webp) 46/16px stretch}
 html.th .crp{border-color:transparent;border-radius:0;padding-left:22px;padding-right:22px;padding-top:max(22px,1em);padding-bottom:22px}
+/* Crear partida: semillas y opciones con el mismo estilo, sea cual sea su color (así no los pillan las reglas de botón por color) */
+html.th:not(#_):not(#_) .card button.sdb{border-image-source:url(../img/ui/b-gray.webp)!important;color:var(--tx)}
+html.th:not(#_):not(#_) .card button.sdb.on{border-image-source:url(../img/ui/b-sel.webp)!important}
+html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:2px solid transparent!important;border-radius:0!important;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;color:var(--tx)!important;padding:10px 12px!important}
+html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-image-source:url(../img/ui/sq-run.webp)!important;background:linear-gradient(#33291a,#33291a) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
