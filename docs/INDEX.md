@@ -894,6 +894,7 @@ Solo genera HTML; no muta S.
 - `render()` pinta `gly('moon')` en la cabecera, a la derecha de `arkIc(p)`, si `p.mn`; `view` ya no pinta la línea «Esta colonia tiene una luna» de Colonia (ui-views.js)
 - `render()` pinta siempre el icono `errand` a la derecha de la medalla de recompensas (`#eri`, `erIc`): apagado sin encargo; con `erOn()`, en color y con punto pulsante (`data-on`); `tick` repinta la cabecera cuando cambia
 - `render()` pinta entre la medalla de recompensas y el 📖 el icono `relic` con `onclick="afOpen()"` (relics.js; sin contador; con un punto `#afd` si hay piezas en `S.afn`)
+- `hdL(c)` pilotos de la placa de la colonia `c` en Acero (Arca si `arkBn`, luna y red; encendidos si los tiene; en Clásico van ocultos y se ven los iconos de la fila) · → arkBn,gly
 - `hdB(ok,ic,f,w,lb)` icono de cabecera que abre `f` o, apagado, avisa con `w` · `render()` pinta antes de la medalla los iconos `map` (`mpOpen`; exige `tabAct('p')`) y `tree` (`trOpen`; exige `tabAct('i',p)`) y, en la medalla, el punto `#obd` que `tick` muestra si `obReady()` · → tabAct,mpOpen,trOpen,obReady
 - `render()` pinta tras el Archivo el icono `chron` (`openChron`, chronicle.js; con punto `#crd` si hay páginas en `S.crn`); `tick` repinta la cabecera cuando el punto no coincide con `S.crn`; la fila de iconos va con 8 px de separación
 - `render()` pinta tras el Archivo el icono `culture` (`cuOpen`; con punto `#cud`) y el icono `govern` (`plHub`) · `tick` muestra `#cud` si `cuWhy()` está vacío (hay saldo y ninguna misión de cultura en camino) · → cuWhy
