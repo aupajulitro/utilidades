@@ -130,10 +130,9 @@ html.th:not(#_) #md .card button.go:not([data-rc]):is(:disabled,.ro){color:var(-
 html.th:not(#_) #md .card button.go:not([data-rc])[style*="background:#ff8a8a"]{border-image:url(../img/ui/b-red.webp) 34 54 fill/11px 18px stretch!important}
 /* Cerrar: siempre gris, sea cual sea el color que traiga del JS */
 html.th:not(#_):not(#_) #md button[onclick="closeM()"]:not(.mhx,.mx){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/mb-gray.webp) 24 fill/10px stretch!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
-/* Avisos: el aviso emergente en franja azul y la línea de estado de la colonia en placas (roja si la rebelión es peligrosa) */
+/* Avisos: el aviso emergente en franja azul */
 html.th #toast{background:none;color:#fff;border:solid transparent;border-width:0 34px;border-image:url(../img/ui/info.webp) 0 150 fill/0 56px stretch;border-radius:0;min-height:48px;text-shadow:0 1px 3px #000}
-html.th #rbi{display:flex;flex-wrap:wrap;gap:4px}
-html.th #rbi .sep{display:none}
-html.th #rbi .av{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid #45556a;border-left:3px solid #e8a86a;background:#121a23;border-radius:3px}
-html.th #rbi .av.al{border:0 solid transparent;border-width:0 24px;border-image:url(../img/ui/alert.webp) 0 100 fill/0 36px stretch;background:none;padding:4px 2px;text-shadow:0 1px 2px #000}
-html.th #rbi .av.al span{color:#fff!important}
+/* Recuadros de recursos: la capacidad va en su propia línea para que no se salga */
+html.th .rs strong i{display:block;font-size:11px;opacity:.75}
+/* «Ver colonia» y el lápiz: botón gris (su estilo en línea coincide con el de «Desbloquear») */
+html.th:not(#_):not(#_) button:is([onclick^="ciOpen"],[onclick^="rnOpen"]){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
