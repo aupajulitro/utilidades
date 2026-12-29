@@ -22,7 +22,8 @@
 - Reconquistar una colonia tuya ocupada también exige tu puesto en la zona (salvo en una zona Hogar).
 - La contigüidad para construir y para atacar sigue como hoy. El coste del puesto, su guarnición, sus módulos y las fórmulas de combate no cambian.
 
-### Fase 1 · Tus acciones, puestos, colores, partidas en curso y tutorial — PENDIENTE
+### Fase 1 · Tus acciones, puestos, colores, partidas en curso y tutorial — HECHA (v666)
+- Además: el primer puesto no cuesta cultura (100 → 0), y la IA ya puede levantar puestos en zonas con puestos rivales (sin eso no podría someter).
 - `[regla]` Colonizar, civilizar y someter fuera de tu zona Hogar: sin puesto → exigen puesto propio.
 - `[regla]` Puesto en zonas con puestos rivales, o con cosas del otro sin puesto: no → sí.
 - `[regla]` Cultura al someter: `cuCo()` (en «La cultura del capital», sus materiales) → 0.
@@ -36,10 +37,11 @@
 - Pruebas: partida real con vasallos y colonias fuera del Hogar (aparecen los puestos una sola vez, también tras recargar); zona con rivales sin puesto (solo explorar, saquear, comerciar); construir el puesto y someter sin cultura; cancelar y fallar misiones; partida nueva; escenarios «La cultura del capital» y «Un solo mundo»; lecciones del tutorial; `test/smoke.html`.
 
 ### Fase 2 · Ataques, defensa, Hogar e IA — PENDIENTE
+- Ya hecho en la fase 1: puestos de la IA en zonas con rivales, y la IA necesita puesto para someter y civilizar.
 - `[regla]` Atacar un puesto: solo sin planetas ni vasallos del dueño en la zona (`avPr`) → siempre (con frontera y, para ti, sondeo como hoy), y antes que lo demás.
 - `[regla]` Conquistar colonia o vasallo del otro fuera de las zonas Hogar: con frontera → además, puesto propio en la zona. En zonas Hogar, sin puesto.
 - `[regla]` Hogar atacable: sin otras colonias propias → sin otras colonias, vasallos ni puestos.
-- IA: primero el puesto y luego colonizar, civilizar, someter o atacar; puede levantar puestos en zonas con rivales.
+- IA: primero el puesto y luego colonizar o atacar; puede levantar puestos en zonas con colonias o vasallos tuyos sin puesto (`AIZB`, `aiBz`). `send` y `done` eximen hoy a la IA de la regla de colonizar (`!AIX`): quitarlo.
 - Misiones `cq`, `at` y colonizaciones de la IA en vuelo que ya no cumplen: vuelven sin combate.
 - Regalo de nuevo (`S.zp` 1 → 2) para lo que la IA haya colonizado entre fases.
 - Funciones: `aiCqWhy`, `aiGo`, `aiArr`, `aiHg`, `avPr`, `avTake`, `aiTg`, `aiTz`, `aiAtk`, `aiAtkArr`, `aiLose`, `aiFz`, `aiCd`, `aiBot`, `aiTurn`, `cbAct`, `rbAct`, `zpAct`, `prep`.
@@ -56,6 +58,7 @@
 
 ## Historial
 
+- 2026-12-29 · v666 · [regla] Dominio por puesto de avanzada (fase 1 del plan): fuera del Hogar, colonizar, civilizar y someter exigen puesto; puesto también en zonas con rivales; someter sin cultura (antes `cuCo()` → 0); primer puesto sin cultura (100 → 0); zona dominada = puesto o central; en partidas en curso se regalan los puestos. `actions.js`, `ai.js`, `colbar.js`, `dominion.js`, `engine.js`, `map.js`, `raids.js`, `storage.js`, `tutorial.js`, `index.html`. Probar: las pruebas de la fase 1.
 - 2026-12-29 · v665 · La línea de rebelión y defensas ocupa siempre dos líneas, y la cabecera no cambia de alto al pasar de colonia. `style.css`, `index.html`. Probar en móvil y en ambos temas: colonias con y sin preaviso, y con escudo y tormenta a la vez.
 - 2026-12-29 · v664 · Tema «Acero»: los pilotos van pegados a la izquierda de la placa, dos arriba y uno abajo, y el planeta y los indicadores vuelven a su sitio. `theme.css`, `index.html`. Probar en móvil: colonia central y laterales, y pantalla estrecha.
 - 2026-12-29 · v663 · Tema «Acero»: el Arca, la luna y la red pasan a ser pilotos en triángulo dentro de la placa de cada colonia, encendidos si los tiene. `render.js`, `theme.css`, `style.css`, `index.html`. Probar en móvil: deslizar colonias con y sin luna y red, pantalla estrecha y el tema Clásico.
