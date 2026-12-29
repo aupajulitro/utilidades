@@ -386,3 +386,5 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 
 /* Lista de partidas: las etiquetas de la partida pasan de línea en vez de pisar los botones */
 .glr .gnl{flex-wrap:wrap;gap:2px 8px}.glr .gnl b{max-width:100%}.glr .gnl .glf{white-space:normal}
+/* rebelión y defensas: siempre dos líneas, para que la cabecera no cambie de alto entre colonias */
+#rbi{box-sizing:content-box;height:32px;line-height:16px;overflow:hidden;align-content:center}
