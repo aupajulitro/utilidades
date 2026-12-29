@@ -122,43 +122,44 @@ html.th #md:has(.evx) .mhx{display:none}
 html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 19px 19px;border-image:url(../img/ui/modal-body.webp) 0 213 212/0 76px 76px stretch;border-radius:0;background:#16222e padding-box;padding:8px 6px 6px}
 html.th #md>.card>.mxw,html.th #md .mdt{display:none}
 html.th #md .mdt+*{margin-top:0!important}
-/* Dentro de la modal: paneles de línea fina y botones planos biselados */
-html.th #md>.card .card:not([style*="border"]){border:1px solid #3a4d60;border-image:none;border-radius:8px;background:#1a2532;padding:10px}
-html.th:not(#_) #md .card button.go:not([data-rc]){border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/mb-main.webp) 24 fill/10px stretch!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
-html.th:not(#_) #md .card button.go:not([data-rc]):is([style*="26344f"],[style*="1d2b49"],[style*="1a2336"],[style*="background:none"],:disabled,.ro){border-image-source:url(../img/ui/mb-gray.webp)!important}
-html.th:not(#_) #md .card button.go:not([data-rc]):is(:disabled,.ro){color:var(--mu)!important;opacity:.7}
-html.th:not(#_) #md .card button.go:not([data-rc])[style*="background:#ff8a8a"]{border-image:url(../img/ui/b-red.webp) 34 54 fill/11px 18px stretch!important}
-/* Cerrar: siempre gris, sea cual sea el color que traiga del JS */
-html.th:not(#_):not(#_) #md button[onclick="closeM()"]:not(.mhx,.mx){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/mb-gray.webp) 24 fill/10px stretch!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
 /* Avisos: el aviso emergente en franja azul */
 html.th #toast{background:none;color:#fff;border:solid transparent;border-width:0 34px;border-image:url(../img/ui/info.webp) 0 150 fill/0 56px stretch;border-radius:0;min-height:48px;text-shadow:0 1px 3px #000}
 /* Recuadros de recursos: la capacidad va en su propia línea para que no se salga */
 html.th .rs strong i{display:block;font-size:11px;opacity:.75}
 /* «Ver colonia» y el lápiz: botón gris (su estilo en línea coincide con el de «Desbloquear») */
 html.th:not(#_):not(#_) button:is([onclick^="ciOpen"],[onclick^="rnOpen"]){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
-/* Dentro de la modal no hay más metal: líneas de luz tenues, como pintadas en la pantalla (el metal queda en el marco exterior, la cabecera y los botones) */
-html.th #md{--hl:#76d6f238;--glow:0 0 6px #76d6f21f,inset 0 0 10px #76d6f20f}
-html.th #md>.card .card:not([style*="border"]){border-color:var(--hl);box-shadow:var(--glow)}
-html.th #md :is(.rs,.ch){border-image:none;border-color:var(--hl);border-radius:6px;background:#ffffff08;box-shadow:var(--glow)}
-html.th #md .ch.lack{border-image:none;border-color:#ff8a8a80;background:#3a1d24;box-shadow:0 0 6px #ff8a8a33}
-html.th #md :is(.achp,.apb){border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow)}
-html.th #md [style*="height:22px;background:var(--bg);border-radius:6px"]{border:1px solid var(--hl)!important;border-image:none;border-radius:6px!important;box-shadow:var(--glow)}
+/* Dentro de la modal: una pantalla. Fondo con cuadrícula, paneles de luz con esquinas marcadas y botones planos con brillo; el metal queda en el marco exterior y la cabecera */
+html.th #md{--hl:#5c9cc04d;--hi:#8fdcf5;--glow:0 0 8px #4fb8e026,inset 0 0 18px #4fb8e014}
+html.th #md>.card:not([style*="border"]){background-color:#0b1622;background-image:radial-gradient(120% 55% at 50% 0,#2b628433,transparent 70%),linear-gradient(#76c8f21f 1px,transparent 1px),linear-gradient(90deg,#76c8f21f 1px,transparent 1px),linear-gradient(#76c8f20d 1px,transparent 1px),linear-gradient(90deg,#76c8f20d 1px,transparent 1px);background-size:100% 100%,32px 32px,32px 32px,8px 8px,8px 8px;background-position:center top;background-clip:padding-box}
+/* Paneles: cuatro esquinas encendidas sobre una línea tenue */
+html.th #md>.card .card:not([style*="border"]),html.th #md #plh>div[style*="margin-top:14px"]{--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow);padding:10px;background:var(--k) 0 0/14px 2px,var(--k) 0 0/2px 14px,var(--k) 100% 0/14px 2px,var(--k) 100% 0/2px 14px,var(--k) 0 100%/14px 2px,var(--k) 0 100%/2px 14px,var(--k) 100% 100%/14px 2px,var(--k) 100% 100%/2px 14px,linear-gradient(#1b344899,#10202f99);background-repeat:no-repeat}
+/* Franja de título con rayas inclinadas */
+html.th #md :is(#plh>div[style*="margin-top:14px"]>b,#gvm>.st[style]){display:block;margin:-10px -10px 8px;padding:8px 10px;border:0;border-bottom:1px solid var(--hl);border-image:none;color:var(--tx);background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px center/46px 8px no-repeat,linear-gradient(90deg,#2a5572cc,#1a354a66)}
+html.th #md #gvm>.st[style]{margin:10px 0 6px}
+/* Botones: piezas de luz, con filo claro arriba */
+html.th:not(#_) #md .card button.go:not([data-rc]){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 10px #ffffff14,0 0 8px color-mix(in srgb,var(--b) 35%,transparent)!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
+html.th:not(#_) #md .card button.go:not([data-rc]):is([style*="26344f"],[style*="1d2b49"],[style*="1a2336"],[style*="background:none"]),html.th:not(#_):not(#_) #md button[onclick="closeM()"]:not(.mhx,.mx){--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px!important;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
+html.th:not(#_) #md .card button.go:not([data-rc])[style*="background:#ff8a8a"]{--b:#ff8a8a;--f1:#8e2f36;--f2:#4c171d}
+html.th:not(#_):not(#_) #md .card button.go:not([data-rc]):is(:disabled,.ro){border:1px solid #47606f!important;background:#0e1a2599!important;box-shadow:none!important;color:var(--mu)!important;text-shadow:none}
+/* Opciones de Políticas y gobernadores: filas de pantalla con barra de luz a la izquierda */
+html.th:not(#_) #md #plh .card button.go,html.th:not(#_) #md #plh button.go:not([data-rc]){border-width:1px 1px 1px 3px!important;border-color:var(--hl) var(--hl) var(--hl) var(--hi)!important;background:linear-gradient(90deg,#24506e99,#12263766)!important;box-shadow:inset 0 0 14px #4fb8e01a!important}
+/* Cajas, barras, campos, casillas y fichas */
+html.th #md :is(.rs,.ch){border-image:none;border-color:var(--hl);border-radius:3px;background:#1b344880;box-shadow:var(--glow)}
+html.th #md .ch.lack{border-image:none;border-color:#ff8a8a99;background:#3a1d24;box-shadow:0 0 6px #ff8a8a40}
+html.th #md :is(.achp,.apb){border:1px solid var(--hl);border-image:none;border-radius:2px;background:#06101a}
+html.th #md .apb i,html.th #md .achp i{box-shadow:0 0 8px #8fdcf5aa}
+html.th #md [style*="height:22px;background:var(--bg);border-radius:6px"]{border:1px solid var(--hl)!important;border-image:none;border-radius:3px!important;box-shadow:var(--glow)}
 html.th #md [style*="height:6px;border-radius:3px;background:#26344f"]{border:1px solid var(--hl)}
-html.th #md input:not([type=range],[type=checkbox],[type=file]){border:1px solid var(--hl);box-shadow:var(--glow)}
-/* Políticas y gobernadores */
-html.th #md #plh>div[style*="margin-top:14px"]{border:1px solid var(--hl);border-image:none;border-radius:8px;box-shadow:var(--glow);padding:8px}
-html.th #md :is(#plh>div[style*="margin-top:14px"]>b,#gvm>.st[style]){border:0;border-bottom:1px solid var(--hl);border-image:none;padding:2px 2px 6px}
-/* Archivo de artefactos y crónicas */
-html.th #md [style*="aspect-ratio:1;background:#111c31"]{border:1px solid #e8a86a99!important;border-image:none;border-radius:8px!important;box-shadow:0 0 8px #e8a86a40}
-html.th #md [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-color:var(--hl)!important;box-shadow:var(--glow)}
-html.th #md [style*="aspect-ratio:1;background:#111c31"]::after{content:none}
-html.th #md .crf{border:1px solid var(--hl);border-image:none;border-radius:8px;box-shadow:var(--glow)}
-html.th #md .crp::after{border:1px solid var(--hl);border-image:none;border-radius:10px;box-shadow:var(--glow)}
-html.th #md .crp{border-radius:10px}
-/* Casillas de logro, botones de icono y escenarios */
-html.th:not(#_) #md :is(.gib,.achg button.ach,.scl){border:1px solid var(--hl)!important;border-image:none!important;border-radius:8px;background:#1a2532!important;box-shadow:var(--glow)}
+html.th #md input:not([type=range],[type=checkbox],[type=file]){border:1px solid var(--hl);border-radius:3px;background:#06101acc;box-shadow:inset 0 0 14px #4fb8e026}
+html.th:not(#_) #md :is(.gdt,.gib,.achg button.ach,.scl){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px;background:linear-gradient(#1f3d5599,#0f1f2e99)!important;box-shadow:var(--glow)}
+html.th #md .gdt .gi{filter:drop-shadow(0 0 5px #76d6f2aa)}
 html.th:not(#_) #md .gib:is(.ok,.on){border-color:#6fcf9799!important}
 html.th:not(#_) #md .achg button.ach.on{border-color:#e8a86a99!important;box-shadow:0 0 8px #e8a86a40}
-/* Filtros, semillas y opciones de partida: apagado, línea fría; elegido, línea ámbar */
-html.th:not(#_):not(#_) #md .card button:is(.gfc,.sdb,[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:1px solid var(--hl)!important;border-image:none!important;border-radius:8px!important;background:#1a2532!important;box-shadow:var(--glow)}
+html.th:not(#_):not(#_) #md .card button:is(.gfc,.sdb,[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#152b3dcc!important;box-shadow:var(--glow)}
 html.th:not(#_):not(#_) #md .card button:is(.gfc.on,.sdb.on),html.th:not(#_):not(#_) #md .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-color:#e8a86a!important;background:#33291a!important;box-shadow:0 0 8px #e8a86a40}
+/* Archivo de artefactos y crónicas */
+html.th #md [style*="aspect-ratio:1;background:#111c31"]{border:1px solid #e8a86acc!important;border-image:none;border-radius:4px!important;box-shadow:0 0 10px #e8a86a59}
+html.th #md [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-color:var(--hl)!important;box-shadow:var(--glow)}
+html.th #md [style*="aspect-ratio:1;background:#111c31"]::after{content:none}
+html.th #md :is(.crf,.crp::after){border:1px solid var(--hl);border-image:none;border-radius:6px;box-shadow:var(--glow)}
+html.th #md .crp{border-radius:6px}
