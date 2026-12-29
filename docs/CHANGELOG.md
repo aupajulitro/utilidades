@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-28 · v643 · Archivo de artefactos: sin la frase de arriba y la tercera columna ya no queda pisada por el marco. `relics.js`, `index.html`. Probar en móvil y en ambos temas: la cuadrícula y una ficha.
 - 2026-12-28 · v642 · Tema «Acero»: se quita el hueco que quedaba bajo la cabecera de las modales (Políticas y gobernadores). `theme.css`, `index.html`. Probar: esa modal y alguna más.
 - 2026-12-28 · v641 · Arreglados en Acero el título de Objetivos, crónicas y guía, que no subía a la cabecera, y el scroll de Objetivos al reclamar; Políticas y gobernadores pierde la frase de arriba. `index.html`, `theme.css`, `policy.js`. Probar: esas modales y reclamar un objetivo estando abajo.
 - 2026-12-28 · v640 · Tema «Acero»: modales con el marco de tu captura (cabecera fija con título y ✕ roja), paneles de línea fina y botones biselados. `theme.css`, `style.css`, `index.html`, `img/ui/modal-head|modal-body|modal-x|mb-main|mb-gray.webp` (fuera `modal.svg` y `title.svg`). Probar en móvil: Objetivos, Archivo, una confirmación, un saqueo, un evento, refugiados y el tema Clásico.
