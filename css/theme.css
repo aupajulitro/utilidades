@@ -195,14 +195,28 @@ html.th .hd>.tabs{gap:0;padding:0;overflow-y:hidden;scrollbar-width:none;scroll-
 html.th .hd>.tabs::-webkit-scrollbar{display:none}
 html.th .hd>.tabs::before,html.th .hd>.tabs::after{content:"";flex:0 0 31.25%}
 /* Todos los huecos miden lo mismo (los vecinos caen en el centro de las ventanas laterales): al cambiar de colonia nada se recoloca; la del centro solo se escala y aclara con `--k` (render.js) */
-html.th:not(#_) .hd>.tabs>.tab{position:relative;flex:0 0 37.5%;min-width:0;height:48px;scroll-snap-align:center;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:5px;row-gap:0;padding:0 19px 7px;background:none!important;border:0;border-image:none;color:color-mix(in srgb,#fff calc(var(--k,0)*100%),var(--mu));font:700 12px/1.15 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000;transform:scale(calc(.9 + .3*var(--k,0)))}
+html.th:not(#_) .hd>.tabs>.tab{position:relative;flex:0 0 37.5%;min-width:0;height:48px;scroll-snap-align:center;display:grid;grid-template-columns:auto auto auto;justify-content:center;align-content:center;align-items:center;column-gap:4px;row-gap:0;padding:0 19px 7px;background:none!important;border:0;border-image:none;color:color-mix(in srgb,#fff calc(var(--k,0)*100%),var(--mu));font:700 12px/1.15 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000;transform:scale(calc(.9 + .3*var(--k,0)))}
 html.th:not(#_) .hd>.tabs>.tab.warn{color:#ffb547}
-html.th .hd .tab>svg:first-child{grid-area:1/1;justify-self:end;width:20px;height:20px}
+html.th .hd .tab>svg:first-child{grid-area:1/2;width:20px;height:20px}
 html.th .hd .tab>.gi{position:absolute;right:8px;top:6px}
-html.th .hd .pnm{grid-area:2/1/3/3;justify-self:center;line-height:1.25;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.th .hd .ind{grid-area:1/2;margin:0;font-size:11px}
+html.th .hd .pnm{grid-area:2/1/3/4;justify-self:center;line-height:1.25;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.th .hd .ind{grid-area:1/3;margin:0;font-size:11px}
 html.th .hd .ind i{font-size:11px}
 html.th .hd .ind .gi{width:11px;height:11px}
+/* Pilotos de Arca, luna y red en triángulo; en la fila de iconos solo se ven en Clásico */
+html.th .hd .idl{display:none}
+html.th .hd .lts{grid-area:1/1;display:grid;grid-template-columns:repeat(4,6px);grid-template-rows:9px 9px}
+html.th .hd .lts i{grid-column:span 2;display:flex;align-items:center;justify-content:center;color:#8fa9c2;opacity:.35;filter:grayscale(1)}
+html.th .hd .lts i:nth-child(1){grid-column:2/4}
+html.th .hd .lts i:nth-child(2){grid-area:2/1/3/3}
+html.th .hd .lts i:nth-child(3){grid-area:2/3/3/5}
+html.th .hd .lts .gi{width:9px;height:9px;margin:0}
+html.th .hd .lts i.on{opacity:1;filter:drop-shadow(0 0 3px currentColor)}
+html.th .hd .lts i.ark.on{color:#ffc06a}
+html.th .hd .lts i.moon.on{color:#e4ecff}
+html.th .hd .lts i.net.on{color:#8fe9ff}
+/* en pantallas muy estrechas las laterales encogen más para que quepan en su ventana */
+@media (max-width:359px){html.th:not(#_) .hd>.tabs>.tab{column-gap:2px;transform:scale(calc(.76 + .44*var(--k,0)))}}
 /* Modales de evento: cajas de decisión y botones con la barra de flechas de `ui_example2` (verde, rojo, azul y ámbar) */
 html.th #md #evc :is(.rw,.rwm,.rwc){border-radius:3px}
 html.th:not(#_):not(#_) #md #evc button.go{--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
