@@ -113,6 +113,7 @@ html.th #md:has(.evx) .mhx{display:none}
 html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 15px 15px;border-image:url(../img/ui/modal-body.webp) 0 213 212/0 76px 76px stretch;border-radius:0;background:#16222e padding-box;padding:8px 10px 10px}
 html.th #md>.card>.mxw,html.th #md .mdt{display:none}
 html.th #md .mdt+*{margin-top:0!important}
+html.th #md:has(#evc:is([data-k=aia],[data-k=ail])) .mht{color:#ff8a8a}
 /* Avisos: el aviso emergente en franja azul */
 html.th #toast{background:none;color:#fff;border:solid transparent;border-width:0 34px;border-image:url(../img/ui/info.webp) 0 150 fill/0 56px stretch;border-radius:0;min-height:48px;text-shadow:0 1px 3px #000}
 /* Recuadros de recursos: la capacidad va en su propia línea para que no se salga */
