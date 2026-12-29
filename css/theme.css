@@ -161,3 +161,7 @@ html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-rat
 html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"])[style*="solid var(--ln)"]>*{visibility:hidden}
 /* Ficha de una reliquia: las esquinas del marco, encendidas como en los paneles */
 html.th #md [style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"]::after{--k:linear-gradient(var(--hi),var(--hi));content:"";position:absolute;inset:-1px;pointer-events:none;background:var(--k) 0 0/22px 2px,var(--k) 0 0/2px 22px,var(--k) 100% 0/22px 2px,var(--k) 100% 0/2px 22px,var(--k) 0 100%/22px 2px,var(--k) 0 100%/2px 22px,var(--k) 100% 100%/22px 2px,var(--k) 100% 100%/2px 22px;background-repeat:no-repeat}
+/* Objetivos: cada sección con la franja de título de Políticas y gobernadores; las rayas van junto al contador para no taparlo */
+html.th #md .card>.obs{margin:-10px -10px 8px;padding:8px 10px;border-bottom:1px solid var(--hl);background:linear-gradient(90deg,#2a5572cc,#1a354a66)}
+html.th #md .card>.obs:last-child{margin-bottom:-10px;border-bottom:0}
+html.th #md .obs .lv::before{content:"";display:inline-block;width:46px;height:8px;margin-right:10px;background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px)}
