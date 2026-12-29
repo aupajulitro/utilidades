@@ -1,15 +1,15 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 13:20
+Apple (cnhprjhmvt@privaterelay.appleid.com): 10:30
 
 
-Julitro: 13:00
+Julitro: límite semanal viernes a las 6:00
 
 
-Julio: 17:30
+Julio: 12:10
 
 
-OrtilujZGZ: 17:10
+OrtilujZGZ: 12:40
 
 
 PREGUNTAS: 
@@ -19,6 +19,16 @@ BUGS:
 
 
 MEJORAS:
+Los aceptar y rechazar en modales de eventos quedan raros con los nuevos colores del resto de elementos y aceñas tan redondeados y esos.. no están bien..podrían hacerse a partir de los rojos q hay en la derecha abajo en img-src/ui_example2_limpia Cambiando colores
+
+Los planetas quedan ligeramente descentrados en la header y hace un efecto algo raro de resize al moverse de uno a otro desplazando en pantalla táctil 
+
+Las secciones en laboratorio y colonia no deberían ser de estas azules como en objetivos con header y luego las cajitas En lugar de esos marcos de hierro? También el puerto, mercado, e imperio… en general tsmbien los plis y esas secciones de las tab deberían estar como pintadas en pantalla no?
+
+Tal vez sería interesante bloquear q se gire la ventana a horizontal?
+
+Permitir alejarse cuando se está en la vista de colonia
+
 un evento que sea un gran impacto en el planeta que deja todos los edificios dañados pero forma una luna solo pueda saltar en planetas que no tienen luna
 
 
@@ -35,30 +45,3 @@ ARQUITECTURA:
 Responsive Versión tablet y PC
 
 Versión sin amigos ni mensajes y sin firebase, full local y que pueda ser validada por Apple Store y App Store 
-
-
-
-
-index
-style
-friends
-games
-ui-core
-ui-views
-render
-
-fase 1 del plan
-
-Primero reviso los archivos que has subido contra las docs y miro las láminas en el repo.
-
-Tus archivos cuadran con las docs en lo que toca a esta fase (BUILD 630), y las láminas ya las leo del repo.
-
-Plan de la fase 1 (v631)
-
-js/theme.js y css/theme.css nuevos, con las piezas de _1, _2 y _6 en img/ui/*.webp; index.html los carga y sube el BUILD.
-En «Editar cuenta», selector «Clásico / Acero» que se aplica al pulsar Guardar y se recuerda en je_th, solo en ese dispositivo.
-Solo cambian friends.js e index.html: los colores escritos en los JS los cubro desde el CSS, como ya hace el tinte de incursión, así que games.js, render.js, ui-core.js, ui-views.js y style.css quedan igual.
-Riesgos: marcos deformados al estirar, menos ancho en móvil, botón de peligro teñido (no hay rojo en las láminas) y el tinte de incursión, que tendrá que seguir viéndose con Acero.
-Docs: STATE, ARCHITECTURE, INDEX y CHANGELOG; partidas, Firebase y reglas no se tocan.
-
-¿Me das el OK con el nombre «Acero»? Lo propongo porque «Hangar» ya es un edificio; si prefieres otro, dímelo.
