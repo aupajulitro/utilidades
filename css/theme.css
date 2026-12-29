@@ -115,7 +115,7 @@ html.th .mht{position:absolute;left:22%;right:22%;top:30%;bottom:14%;display:fle
 html.th .mht .gi{margin:0}
 html.th .mhx{position:absolute;left:94%;top:55%;width:36px;height:36px;transform:translate(-50%,-50%);padding:0;border:0;background:url(../img/ui/modal-x.webp) center/24px 24px no-repeat}
 html.th #md:has(.evx) .mhx{display:none}
-html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 19px 19px;border-image:url(../img/ui/modal-body.webp) 0 213 212/0 76px 76px stretch;border-radius:0;background:#16222e padding-box;padding:8px 6px 6px}
+html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 15px 15px;border-image:url(../img/ui/modal-body.webp) 0 213 212/0 76px 76px stretch;border-radius:0;background:#16222e padding-box;padding:8px 10px 10px}
 html.th #md>.card>.mxw,html.th #md .mdt{display:none}
 html.th #md .mdt+*{margin-top:0!important}
 /* Avisos: el aviso emergente en franja azul */
