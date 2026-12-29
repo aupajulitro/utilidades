@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-29 · v654 · Tema «Acero»: en el Archivo de artefactos, cada familia va en su bloque con franja de título, como en Objetivos. `relics.js`, `theme.css`, `index.html`. Probar: la cuadrícula en el móvil, que entren las tres columnas.
 - 2026-12-29 · v653 · Tema «Acero»: en Objetivos, cada sección lleva la franja de título de Políticas y gobernadores. `objectives.js`, `theme.css`, `index.html`. Probar: esa ventana, con una sección completada si la tienes.
 - 2026-12-29 · v652 · Tema «Acero»: el marco de la ficha de una reliquia lleva las esquinas encendidas, como los paneles. `theme.css`, `index.html`. Probar: ficha de una pieza conseguida y de otra sin conseguir.
 - 2026-12-29 · v651 · Tema «Acero»: en el Archivo se quitan los marcos dorados y la ficha de una pieza sin conseguir sale también tachada. `theme.css`, `index.html`. Probar: cuadrícula y fichas de una pieza conseguida y de otra sin conseguir.
@@ -24,4 +25,3 @@
 - 2026-12-28 · v632 · Tema «Acero» (fase 2a): las casillas de nivel, de cola, de las fichas y «Desbloquear» llevan marco de metal. `theme.css`, `index.html`, `img/ui/sq-off|ok|run|red.webp`. Probar: Colonia, Laboratorio, Astillero y Lugares con obra y cola y sin recursos, una ficha de zona y el tema Clásico.
 - 2026-12-28 · v631 · Tema «Acero» (fase 1 del plan): se elige en «Editar cuenta», solo en ese dispositivo; cambia botones, pestañas, menú inferior, tarjetas, modales y deslizadores. `theme.js` y `theme.css` (nuevos), `friends.js`, `index.html`, `img/ui/` (nuevas). Probar: cambiar de tema y recargar; las 5 pestañas, una modal con deslizador, botón desactivado y de peligro, en móvil.
 - 2026-12-28 · v630 · Vista de colonia: las capas de edificios y carreteras van juntas en `img/strips/city.webp` y sus imágenes ya no se vuelven a bajar en cada versión; las fuentes pasan a `img-src/city/`. `city.js`, `cityatlas.js` (nuevo), `index.html`, `tools/atlas.html` (nuevo). Probar: «Ver colonia» en móvil con edificios en obra, dañados y en una colonia que no sea el Hogar.
-- 2026-12-28 · v629 · «Colonia viva»: balizas rojas en las antenas del radar, del laboratorio y del búnker lunares. `cityfx.js`, `index.html`. Probar: vista Luna.
