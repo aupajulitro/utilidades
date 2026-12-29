@@ -68,7 +68,7 @@ html.th:not(#_) .achg button.ach.sel{outline:2px solid var(--tx);outline-offset:
 html.th:not(#_) :is(.mpr button,.mpf>button,.cip button){background:none;border:0 solid transparent;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/10px 14px stretch;color:var(--tx)}
 html.th:not(#_) :is(.mpr button[aria-pressed=true],.mpf>button.on,.cip button.on){border-image-source:url(../img/ui/b-sel.webp)}
 /* Árbol: aro de metal detrás de cada nodo; el aro de estado queda encima */
-html.th .tn::before{content:"";position:absolute;inset:-5px;background:url(../img/ui/ring.webp) center/contain no-repeat;pointer-events:none}
+html.th #tro .tn::before{content:"";position:absolute;inset:-5px;background:url(../img/ui/ring.webp) center/contain no-repeat;pointer-events:none}
 /* Barras que faltaban: logro, almacén (Imperio) y Arca */
 html.th .apb{height:7px;border:1px solid #6b7c92;background:#0c1117}
 html.th [style*="height:6px;border-radius:3px;background:#26344f"]{box-sizing:content-box;border:2px solid #56687f;background:#0c1117!important}
@@ -165,20 +165,29 @@ html.th #md [style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"]::a
 html.th #md :is(.card,.afs)>.obs{margin:-10px -10px 8px;padding:8px 10px;border-bottom:1px solid var(--hl);background:linear-gradient(90deg,#2a5572cc,#1a354a66)}
 html.th #md .card>.obs:last-child{margin-bottom:-10px;border-bottom:0}
 html.th #md .obs>span::before{content:"";display:inline-block;width:46px;height:8px;margin-right:10px;background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px)}
-/* Cabecera: los iconos en su barra y debajo las placas de las colonias, la actual en el centro y encendida (piezas de `ui_example1`) */
+/* Cabecera: los iconos en su barra y debajo un marco fijo (`hd-frame`, pieza de `ui_example1`) tras el que se deslizan las colonias; la que queda en el centro es la actual */
 html.th .top{justify-content:flex-end;margin-bottom:2px}
 html.th .top h1{display:none}
-html.th .hd{display:flex;flex-direction:column}
-html.th .hd>.row{order:-1;margin:0!important;padding:4px 0 6px;border-bottom:2px solid #6b7c92;box-shadow:0 2px 0 #000}
-html.th .hd>.tabs{gap:0;align-items:flex-start;padding:0 0 2px;scrollbar-width:none}
+html.th .hd{display:grid;grid-template-columns:minmax(0,1fr)}
+html.th .hd>*{grid-column:1}
+html.th .hd>.row{grid-row:1;margin:0!important;padding:4px 0 6px;border-bottom:2px solid #6b7c92;box-shadow:0 2px 0 #000}
+html.th .hd>.res{grid-row:3}
+html.th .hd>#rbi{grid-row:4}
+html.th .hd>.tabs,html.th .hd::after{grid-column:1;grid-row:2;justify-self:center;width:100%;max-width:400px;height:64px}
+html.th .hd::after{content:"";z-index:1;pointer-events:none;background:url(../img/ui/hd-frame.webp) center/100% 100% no-repeat}
+html.th .hd>.tabs{gap:0;padding:0;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;background:url(../img/ui/hd-back.webp) center/100% 100% no-repeat}
 html.th .hd>.tabs::-webkit-scrollbar{display:none}
 html.th .hd>.tabs::before,html.th .hd>.tabs::after{content:"";flex:0 0 25%}
-html.th:not(#_) .hd>.tabs>.tab{flex:0 0 25%;min-width:0;height:54px;flex-direction:column;justify-content:center;gap:1px;padding:0 9px 9px;border-width:0;border-image:url(../img/ui/hd-side.webp) 0 96 18 96 fill/0 30px 11px stretch;border-image-width:0 30px 11px!important;color:var(--mu);font-size:11px;line-height:1.2}
-html.th:not(#_) .hd>.tabs>.tab.on{flex-basis:50%;height:62px;flex-direction:row;flex-wrap:wrap;align-content:center;column-gap:6px;padding:0 20px 12px;border-image:url(../img/ui/hd-mid.webp) 0 96 18 96 fill/0 44px 13px stretch;border-image-width:0 44px 13px!important;color:#fff;font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000}
+html.th:not(#_) .hd>.tabs>.tab{flex:0 0 25%;min-width:0;height:64px;scroll-snap-align:center;flex-direction:column;justify-content:center;gap:0;padding:0 13px 10px;background:none!important;border:0;border-image:none;color:var(--mu);font-size:11px;line-height:1.15}
+html.th:not(#_) .hd>.tabs>.tab.on{flex-basis:50%;flex-direction:row;flex-wrap:wrap;align-content:center;column-gap:6px;padding:0 24px 17px;color:#fff;font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000}
 html.th:not(#_) .hd>.tabs>.tab.warn{color:#ffb547}
+html.th .hd .tab>svg:first-child{width:14px;height:14px}
+html.th .hd .tab.on>svg:first-child{width:18px;height:18px}
 html.th .hd .tab{position:relative}
-html.th .hd .tab:not(.on)>.gi{position:absolute;right:14px;top:3px}
+html.th .hd .tab:not(.on)>.gi{position:absolute;right:12px;top:8px}
 html.th .hd .pnm{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.th .hd .tab.on .pnm{max-width:calc(100% - 30px)}
-html.th .hd .ind{margin:0;justify-content:center}
+html.th .hd .ind{margin:0;justify-content:center;font-size:11px}
+html.th .hd .ind i{font-size:11px}
+html.th .hd .ind .gi{width:11px;height:11px}
 html.th .hd .tab.on .ind{flex-basis:100%}
