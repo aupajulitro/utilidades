@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-29 · v665 · La línea de rebelión y defensas ocupa siempre dos líneas, y la cabecera no cambia de alto al pasar de colonia. `style.css`, `index.html`. Probar en móvil y en ambos temas: colonias con y sin preaviso, y con escudo y tormenta a la vez.
 - 2026-12-29 · v664 · Tema «Acero»: los pilotos van pegados a la izquierda de la placa, dos arriba y uno abajo, y el planeta y los indicadores vuelven a su sitio. `theme.css`, `index.html`. Probar en móvil: colonia central y laterales, y pantalla estrecha.
 - 2026-12-29 · v663 · Tema «Acero»: el Arca, la luna y la red pasan a ser pilotos en triángulo dentro de la placa de cada colonia, encendidos si los tiene. `render.js`, `theme.css`, `style.css`, `index.html`. Probar en móvil: deslizar colonias con y sin luna y red, pantalla estrecha y el tema Clásico.
 - 2026-12-29 · v662 · Las cantidades grandes de «Recibes» y «Pierdes» ya no se salen de su caja, y en Acero el título de los eventos sube a la cabecera. `evcard.js`, `style.css`, `theme.css`, `index.html`. Probar en móvil: refugiados con cifras de millones, un evento normal, un ataque de la IA y una decisión de anomalía.
