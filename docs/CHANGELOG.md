@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-28 · v645 · La línea de rebelión y defensas vuelve a ser una línea de texto; en Acero la capacidad de los recursos va en su propia línea y «Ver colonia» y el lápiz recuperan el marco de botón. `render.js`, `theme.css`, `style.css`, `index.html`. Probar en móvil y en ambos temas: Colonia con cifras largas.
 - 2026-12-28 · v644 · Tema «Acero»: todos los botones de cerrar de las modales son grises. `theme.css`, `index.html`. Probar: Objetivos, crónicas, guía, una ficha ⓘ y el aviso «Mientras no estabas».
 - 2026-12-28 · v643 · Archivo de artefactos: sin la frase de arriba y la tercera columna ya no queda pisada por el marco. `relics.js`, `index.html`. Probar en móvil y en ambos temas: la cuadrícula y una ficha.
 - 2026-12-28 · v642 · Tema «Acero»: se quita el hueco que quedaba bajo la cabecera de las modales (Políticas y gobernadores). `theme.css`, `index.html`. Probar: esa modal y alguna más.
