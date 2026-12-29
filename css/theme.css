@@ -191,3 +191,15 @@ html.th .hd .ind{margin:0;justify-content:center;font-size:11px}
 html.th .hd .ind i{font-size:11px}
 html.th .hd .ind .gi{width:11px;height:11px}
 html.th .hd .tab.on .ind{flex-basis:100%}
+/* Modales de evento: cajas de decisión y botones con la barra de flechas de `ui_example2` (verde, rojo, azul y ámbar) */
+html.th #md #evc :is(.rw,.rwm,.rwc){border-radius:3px}
+html.th:not(#_):not(#_) #md #evc button.go{--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
+html.th:not(#_):not(#_) #md #evc button#erg{--i:url(../img/ui/ch-ok.webp)}
+html.th:not(#_):not(#_) #md #evc button.go[style*="background:#ff8a8a"]{--i:url(../img/ui/ch-red.webp)}
+html.th:not(#_):not(#_) #md #evc :is(.erl,.row) button.go{padding:10px 18px;border-image-width:5px 24px!important}
+html.th:not(#_):not(#_) #md #evc button.go:disabled{color:var(--mu)!important;filter:grayscale(1) brightness(.75)}
+html.th:not(#_):not(#_) #md #evc .chb{--i:url(../img/ui/ch-ok.webp);--c:#6fcf9788}
+html.th:not(#_):not(#_) #md #evc .chb.chx{--i:url(../img/ui/ch-amb.webp);--c:#f2c94c88}
+html.th:not(#_):not(#_) #md #evc .chb.chn{--i:url(../img/ui/ch-red.webp);--c:#ff8a8a88}
+html.th:not(#_):not(#_) #md #evc .chb .rw{border:1px solid var(--c)}
+html.th:not(#_):not(#_) #md #evc .chb .rwt{background:none;border-image:var(--i) 12 152 fill/5px 52px stretch;color:#fff;padding:12px 40px;text-shadow:0 1px 3px #000}
