@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-29 · v655 · Tema «Acero»: en la cabecera, los iconos van arriba y las colonias son placas, con la actual en el centro y las demás a los lados. `render.js`, `theme.css`, `index.html`, `img/ui/hd-mid|hd-side.webp`. Probar en móvil: con una y varias colonias, rebelión alta, nombres largos y el tema Clásico.
 - 2026-12-29 · v654 · Tema «Acero»: en el Archivo de artefactos, cada familia va en su bloque con franja de título, como en Objetivos. `relics.js`, `theme.css`, `index.html`. Probar: la cuadrícula en el móvil, que entren las tres columnas.
 - 2026-12-29 · v653 · Tema «Acero»: en Objetivos, cada sección lleva la franja de título de Políticas y gobernadores. `objectives.js`, `theme.css`, `index.html`. Probar: esa ventana, con una sección completada si la tienes.
 - 2026-12-29 · v652 · Tema «Acero»: el marco de la ficha de una reliquia lleva las esquinas encendidas, como los paneles. `theme.css`, `index.html`. Probar: ficha de una pieza conseguida y de otra sin conseguir.
