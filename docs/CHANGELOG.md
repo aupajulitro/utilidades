@@ -1,5 +1,6 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+- 2026-12-29 · v650 · Tema «Acero»: en el Archivo, las piezas sin conseguir son huecos tachados con un aspa. `theme.css`, `index.html`. Probar: cuadrícula y ficha de una pieza que no tengas.
 - 2026-12-29 · v649 · Tema «Acero»: la cuadrícula de las modales llega hasta los raíles (el marco tenía el interior opaco). `theme.css`, `index.html`, `img/ui/modal-body.webp`. Probar: una modal corta y una con scroll.
 - 2026-12-29 · v648 · Tema «Acero»: la cabecera de la guía dice el tema abierto; las crónicas pierden la piedra y el marco de metal y sus flechas y los botones de la guía son de pantalla. `theme.css`, `index.html`. Probar: guía (índice y un tema) y crónicas.
 - 2026-12-29 · v647 · Tema «Acero»: el interior de las modales es una pantalla (cuadrícula, paneles con esquinas de luz, botones planos con brillo). `theme.css`, `index.html`; fuera `img/ui/mb-main|mb-gray.webp`. Probar en móvil: Guía, Objetivos, Archivo, Políticas y una confirmación.
