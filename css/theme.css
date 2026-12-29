@@ -97,16 +97,12 @@ html.th:not(#_) .card button.go[style*="border:1px solid #e8a86a"]{border-image-
 /* Archivo de artefactos y páginas de las crónicas */
 html.th [style*="aspect-ratio:1;background:#111c31"]{border:2px solid transparent!important;border-radius:0!important;border-image:url(../img/ui/sq-run.webp) 30/11px stretch}
 html.th [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-image-source:url(../img/ui/sq-off.webp)}
-html.th .crf{border:10px solid transparent;border-image:url(../img/ui/frame.webp) 46/10px stretch;border-radius:0;box-shadow:none;padding:0;width:120px;height:120px}
 /* La ✕ tiene su propia fila: no tapa lo que hay debajo */
 html.th #md>.card>.mxw{height:30px;top:0;margin:-2px 0 4px}
 html.th:not(#_) #md>.card>.mxw>.mx{width:30px;height:30px;top:0;right:0}
 /* El marco va por encima de la imagen (debajo quedaba tapado) */
-html.th [style*="aspect-ratio:1;background:#111c31"]::after,html.th .crp::after{content:"";position:absolute;inset:-2px;pointer-events:none;border:12px solid transparent;border-image:url(../img/ui/sq-run.webp) 30/12px stretch}
+html.th [style*="aspect-ratio:1;background:#111c31"]::after{content:"";position:absolute;inset:-2px;pointer-events:none;border:12px solid transparent;border-image:url(../img/ui/sq-run.webp) 30/12px stretch}
 html.th [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]::after{border-image-source:url(../img/ui/sq-off.webp)}
-/* Páginas de las crónicas: marco de metal alrededor de la piedra o el cristal */
-html.th .crp::after{inset:0;border-width:16px;border-image:url(../img/ui/frame.webp) 46/16px stretch}
-html.th .crp{border-color:transparent;border-radius:0;padding-left:22px;padding-right:22px;padding-top:max(22px,1em);padding-bottom:22px}
 /* Crear partida: semillas y opciones con el mismo estilo, sea cual sea su color (así no los pillan las reglas de botón por color) */
 html.th:not(#_):not(#_) .card button.sdb{border-image-source:url(../img/ui/b-gray.webp)!important;color:var(--tx)}
 html.th:not(#_):not(#_) .card button.sdb.on{border-image-source:url(../img/ui/b-sel.webp)!important}
@@ -161,5 +157,11 @@ html.th:not(#_):not(#_) #md .card button:is(.gfc.on,.sdb.on),html.th:not(#_):not
 html.th #md [style*="aspect-ratio:1;background:#111c31"]{border:1px solid #e8a86acc!important;border-image:none;border-radius:4px!important;box-shadow:0 0 10px #e8a86a59}
 html.th #md [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-color:var(--hl)!important;box-shadow:var(--glow)}
 html.th #md [style*="aspect-ratio:1;background:#111c31"]::after{content:none}
-html.th #md :is(.crf,.crp::after){border:1px solid var(--hl);border-image:none;border-radius:6px;box-shadow:var(--glow)}
-html.th #md .crp{border-radius:6px}
+/* Botones sin clase `go` (guía, crónicas): la misma pieza de luz */
+html.th:not(#_) #md .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],[onclick="closeM()"],[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,0 0 8px color-mix(in srgb,var(--b) 35%,transparent);color:#fff!important;text-shadow:0 1px 2px #000;padding:11px 10px}
+html.th:not(#_) #md .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],[onclick="closeM()"],[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):is([style*="26344f"]),html.th:not(#_) #md .card .crnv button{--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d}
+html.th:not(#_) #md .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],[onclick="closeM()"],[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):disabled{border-color:#47606f!important;background:#0e1a2599!important;box-shadow:none;color:var(--mu)!important}
+/* Crónicas: la página es parte de la pantalla, sin piedra ni marco, con las esquinas encendidas */
+html.th #md .crp{--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl)!important;border-radius:4px;box-shadow:var(--glow)!important;padding:22px 16px;background:var(--k) 0 0/22px 2px,var(--k) 0 0/2px 22px,var(--k) 100% 0/22px 2px,var(--k) 100% 0/2px 22px,var(--k) 0 100%/22px 2px,var(--k) 0 100%/2px 22px,var(--k) 100% 100%/22px 2px,var(--k) 100% 100%/2px 22px,linear-gradient(#1b344899,#10202fcc)!important;background-repeat:no-repeat!important}
+html.th #md .crp::before,html.th #md .crp::after{display:none}
+html.th #md .crf{width:120px;height:120px;padding:0;border:1px solid var(--hl);border-radius:4px;background:#06101a99;box-shadow:var(--glow)}
