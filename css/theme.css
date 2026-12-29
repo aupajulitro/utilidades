@@ -136,3 +136,29 @@ html.th #toast{background:none;color:#fff;border:solid transparent;border-width:
 html.th .rs strong i{display:block;font-size:11px;opacity:.75}
 /* «Ver colonia» y el lápiz: botón gris (su estilo en línea coincide con el de «Desbloquear») */
 html.th:not(#_):not(#_) button:is([onclick^="ciOpen"],[onclick^="rnOpen"]){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
+/* Dentro de la modal no hay más metal: líneas de luz tenues, como pintadas en la pantalla (el metal queda en el marco exterior, la cabecera y los botones) */
+html.th #md{--hl:#76d6f238;--glow:0 0 6px #76d6f21f,inset 0 0 10px #76d6f20f}
+html.th #md>.card .card:not([style*="border"]){border-color:var(--hl);box-shadow:var(--glow)}
+html.th #md :is(.rs,.ch){border-image:none;border-color:var(--hl);border-radius:6px;background:#ffffff08;box-shadow:var(--glow)}
+html.th #md .ch.lack{border-image:none;border-color:#ff8a8a80;background:#3a1d24;box-shadow:0 0 6px #ff8a8a33}
+html.th #md :is(.achp,.apb){border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow)}
+html.th #md [style*="height:22px;background:var(--bg);border-radius:6px"]{border:1px solid var(--hl)!important;border-image:none;border-radius:6px!important;box-shadow:var(--glow)}
+html.th #md [style*="height:6px;border-radius:3px;background:#26344f"]{border:1px solid var(--hl)}
+html.th #md input:not([type=range],[type=checkbox],[type=file]){border:1px solid var(--hl);box-shadow:var(--glow)}
+/* Políticas y gobernadores */
+html.th #md #plh>div[style*="margin-top:14px"]{border:1px solid var(--hl);border-image:none;border-radius:8px;box-shadow:var(--glow);padding:8px}
+html.th #md :is(#plh>div[style*="margin-top:14px"]>b,#gvm>.st[style]){border:0;border-bottom:1px solid var(--hl);border-image:none;padding:2px 2px 6px}
+/* Archivo de artefactos y crónicas */
+html.th #md [style*="aspect-ratio:1;background:#111c31"]{border:1px solid #e8a86a99!important;border-image:none;border-radius:8px!important;box-shadow:0 0 8px #e8a86a40}
+html.th #md [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-color:var(--hl)!important;box-shadow:var(--glow)}
+html.th #md [style*="aspect-ratio:1;background:#111c31"]::after{content:none}
+html.th #md .crf{border:1px solid var(--hl);border-image:none;border-radius:8px;box-shadow:var(--glow)}
+html.th #md .crp::after{border:1px solid var(--hl);border-image:none;border-radius:10px;box-shadow:var(--glow)}
+html.th #md .crp{border-radius:10px}
+/* Casillas de logro, botones de icono y escenarios */
+html.th:not(#_) #md :is(.gib,.achg button.ach,.scl){border:1px solid var(--hl)!important;border-image:none!important;border-radius:8px;background:#1a2532!important;box-shadow:var(--glow)}
+html.th:not(#_) #md .gib:is(.ok,.on){border-color:#6fcf9799!important}
+html.th:not(#_) #md .achg button.ach.on{border-color:#e8a86a99!important;box-shadow:0 0 8px #e8a86a40}
+/* Filtros, semillas y opciones de partida: apagado, línea fría; elegido, línea ámbar */
+html.th:not(#_):not(#_) #md .card button:is(.gfc,.sdb,[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:1px solid var(--hl)!important;border-image:none!important;border-radius:8px!important;background:#1a2532!important;box-shadow:var(--glow)}
+html.th:not(#_):not(#_) #md .card button:is(.gfc.on,.sdb.on),html.th:not(#_):not(#_) #md .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-color:#e8a86a!important;background:#33291a!important;box-shadow:0 0 8px #e8a86a40}
