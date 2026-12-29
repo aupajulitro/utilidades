@@ -94,15 +94,9 @@ html.th #plh>div[style*="margin-top:14px"]{border:solid transparent;border-width
 html.th :is(#plh>div[style*="margin-top:14px"]>b,#gvm>.st[style]){display:block;border:solid transparent;border-width:5px 12px;border-image:url(../img/ui/plate.webp) 16 90 fill/8px 34px stretch;color:var(--tx);text-shadow:0 1px 2px #000}
 html.th:not(#_) .card button.go:is([style*="background:#1d2b49"]){border:2px solid transparent!important;border-radius:0;padding:10px;border-image:url(../img/ui/sq-off.webp) 30/10px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) .card button.go[style*="border:1px solid #e8a86a"]{border-image-source:url(../img/ui/sq-run.webp)!important}
-/* Archivo de artefactos y páginas de las crónicas */
-html.th [style*="aspect-ratio:1;background:#111c31"]{border:2px solid transparent!important;border-radius:0!important;border-image:url(../img/ui/sq-run.webp) 30/11px stretch}
-html.th [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-image-source:url(../img/ui/sq-off.webp)}
 /* La ✕ tiene su propia fila: no tapa lo que hay debajo */
 html.th #md>.card>.mxw{height:30px;top:0;margin:-2px 0 4px}
 html.th:not(#_) #md>.card>.mxw>.mx{width:30px;height:30px;top:0;right:0}
-/* El marco va por encima de la imagen (debajo quedaba tapado) */
-html.th [style*="aspect-ratio:1;background:#111c31"]::after{content:"";position:absolute;inset:-2px;pointer-events:none;border:12px solid transparent;border-image:url(../img/ui/sq-run.webp) 30/12px stretch}
-html.th [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]::after{border-image-source:url(../img/ui/sq-off.webp)}
 /* Crear partida: semillas y opciones con el mismo estilo, sea cual sea su color (así no los pillan las reglas de botón por color) */
 html.th:not(#_):not(#_) .card button.sdb{border-image-source:url(../img/ui/b-gray.webp)!important;color:var(--tx)}
 html.th:not(#_):not(#_) .card button.sdb.on{border-image-source:url(../img/ui/b-sel.webp)!important}
@@ -153,10 +147,6 @@ html.th:not(#_) #md .gib:is(.ok,.on){border-color:#6fcf9799!important}
 html.th:not(#_) #md .achg button.ach.on{border-color:#e8a86a99!important;box-shadow:0 0 8px #e8a86a40}
 html.th:not(#_):not(#_) #md .card button:is(.gfc,.sdb,[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#152b3dcc!important;box-shadow:var(--glow)}
 html.th:not(#_):not(#_) #md .card button:is(.gfc.on,.sdb.on),html.th:not(#_):not(#_) #md .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-color:#e8a86a!important;background:#33291a!important;box-shadow:0 0 8px #e8a86a40}
-/* Archivo de artefactos y crónicas */
-html.th #md [style*="aspect-ratio:1;background:#111c31"]{border:1px solid #e8a86acc!important;border-image:none;border-radius:4px!important;box-shadow:0 0 10px #e8a86a59}
-html.th #md [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{border-color:var(--hl)!important;box-shadow:var(--glow)}
-html.th #md [style*="aspect-ratio:1;background:#111c31"]::after{content:none}
 /* Botones sin clase `go` (guía, crónicas): la misma pieza de luz */
 html.th:not(#_) #md .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],[onclick="closeM()"],[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,0 0 8px color-mix(in srgb,var(--b) 35%,transparent);color:#fff!important;text-shadow:0 1px 2px #000;padding:11px 10px}
 html.th:not(#_) #md .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],[onclick="closeM()"],[onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):is([style*="26344f"]),html.th:not(#_) #md .card .crnv button{--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d}
@@ -165,6 +155,7 @@ html.th:not(#_) #md .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,
 html.th #md .crp{--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl)!important;border-radius:4px;box-shadow:var(--glow)!important;padding:22px 16px;background:var(--k) 0 0/22px 2px,var(--k) 0 0/2px 22px,var(--k) 100% 0/22px 2px,var(--k) 100% 0/2px 22px,var(--k) 0 100%/22px 2px,var(--k) 0 100%/2px 22px,var(--k) 100% 100%/22px 2px,var(--k) 100% 100%/2px 22px,linear-gradient(#1b344899,#10202fcc)!important;background-repeat:no-repeat!important}
 html.th #md .crp::before,html.th #md .crp::after{display:none}
 html.th #md .crf{width:120px;height:120px;padding:0;border:1px solid var(--hl);border-radius:4px;background:#06101a99;box-shadow:var(--glow)}
-/* Archivo: las piezas sin conseguir son huecos vacíos tachados con un aspa (sin silueta ni «?») */
-html.th #md [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%235c9cc0' stroke-opacity='.4' stroke-width='1.5' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E") center/72% 72% no-repeat,#06101a99!important}
-html.th #md [style*="aspect-ratio:1;background:#111c31"][style*="solid var(--ln)"]>*{visibility:hidden}
+/* Archivo de artefactos (cuadrícula y ficha): línea de luz igual para todas; las piezas sin conseguir son huecos tachados, sin silueta ni «?» */
+html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"]){border:1px solid var(--hl)!important;border-radius:4px!important;box-shadow:var(--glow)}
+html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"])[style*="solid var(--ln)"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%235c9cc0' stroke-opacity='.4' stroke-width='1.5' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E") center/72% 72% no-repeat,#06101a99!important}
+html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"])[style*="solid var(--ln)"]>*{visibility:hidden}
