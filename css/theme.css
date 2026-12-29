@@ -121,6 +121,7 @@ html.th .mhx{position:absolute;left:94%;top:55%;width:36px;height:36px;transform
 html.th #md:has(.evx) .mhx{display:none}
 html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 19px 19px;border-image:url(../img/ui/modal-body.webp) 0 213 212/0 76px 76px stretch;border-radius:0;background:#16222e padding-box;padding:8px 6px 6px}
 html.th #md>.card>.mxw,html.th #md .mdt{display:none}
+html.th #md .mdt+*{margin-top:0!important}
 /* Dentro de la modal: paneles de línea fina y botones planos biselados */
 html.th #md>.card .card:not([style*="border"]){border:1px solid #3a4d60;border-image:none;border-radius:8px;background:#1a2532;padding:10px}
 html.th:not(#_) #md .card button.go:not([data-rc]){border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/mb-main.webp) 24 fill/10px stretch!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
