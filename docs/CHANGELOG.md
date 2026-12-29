@@ -1,5 +1,61 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Dominio por puesto de avanzada
+
+**Objetivo (palabras del usuario):** «lo primero q haga falta en una zona es dominarla con un puesto avanzado (o tomar el del q lo tenga) y entonces ya puedas civilizar, hacer vasallo, re civilizar, robar vasallo u ocupar. Si tienes el puesto se pone verde y está controlada y si la tiene el otro roja. Si no tienes la zona o la tiene otro jugador solo puedes comerciar o saquear. Así defiendes a los vasallos, que no se pueden reforzar, defendiendo el puesto de la zona».
+
+**Decisiones tomadas** (valen igual para ti y para la IA)
+- Zona Hogar (la central del jugador, `S.ai.z` la de la IA): no admite puesto. Su dueño actúa en ella sin puesto y el otro puede atacar lo que haya allí sin puesto.
+- El Hogar solo se puede atacar si es lo último que le queda a su dueño: sin otras colonias, vasallos ni puestos.
+- Fuera de las zonas Hogar, colonizar (también asimilar), civilizar y someter exigen puesto propio en la zona. No hay colonias ni vasallos en zonas sin puesto.
+- Perder el puesto no quita nada más: colonias y vasallos siguen siendo tuyos (producción y tributo), pero el otro puede atacarlos.
+- Tomar un puesto solo da el puesto y el acceso a la zona: cada colonia o vasallo se gana con su combate o misión, y lo libre se puede colonizar, civilizar o someter.
+- Someter todos los puestos rivales deja de dominar la zona.
+- Se puede construir un puesto en zonas con puestos rivales, y en zonas con colonias o vasallos del otro que no tengan puesto.
+- Cultura: solo la cuestan el puesto y civilizar nativos (a través del Misionero). Someter es gratis.
+- Saquear: solo puestos rivales libres (como hoy, no los vasallos ni colonias del otro). Comerciar, igual que hoy.
+- Misión en vuelo que al llegar ya no cumple el requisito de puesto: la flota vuelve y se devuelven los costes (recursos, colonizadores, misioneros, cultura).
+- Partidas en curso: se regala el puesto (sin guarnición ni módulos) en cada zona no Hogar sin puesto donde haya colonias o vasallos, tuyos o de la IA; si hay de los dos, para quien tenga más y en empate para ti. Los puestos regalados cuentan como zonas dominadas (suben el coste en cultura del siguiente).
+
+**Deducido de lo anterior (corregir si no es así)**
+- En la zona Hogar del otro solo se ataca lo suyo: lo libre no se puede colonizar, civilizar ni someter.
+- Reconquistar una colonia tuya ocupada también exige tu puesto en la zona (salvo en una zona Hogar).
+- La contigüidad para construir y para atacar sigue como hoy. El coste del puesto, su guarnición, sus módulos y las fórmulas de combate no cambian.
+
+### Fase 1 · Tus acciones, puestos, colores, partidas en curso y tutorial — PENDIENTE
+- `[regla]` Colonizar, civilizar y someter fuera de tu zona Hogar: sin puesto → exigen puesto propio.
+- `[regla]` Puesto en zonas con puestos rivales, o con cosas del otro sin puesto: no → sí.
+- `[regla]` Cultura al someter: `cuCo()` (en «La cultura del capital», sus materiales) → 0.
+- `[regla]` Zona dominada: todos los rivales sometidos o puesto → solo puesto (más la central).
+- Color de zona (mapa y fichas): verde con tu puesto (y tu zona Hogar), rojo con puesto de la IA (y su zona Hogar), sin color el resto.
+- Migración: `S.zp` (0 por defecto en `prep`, 1 tras el regalo; `newGame` lo crea a 1). Regalo único según las decisiones, escribiendo `S.av` / `S.ai.av`. Las misiones `sb` en vuelo con `cu` la siguen devolviendo si fallan o se cancelan.
+- Funciones: `dmZ`, `dmCand`, `dmOth`, `dmAvWhy`, `dmSbWhy`, `dmGo`, `dmArr`, `dmCivWhy`, `dmDone`, `send`, `done` (colonización), `openRaid(id,1)`, `cbAct`, `rbAct`, `mpSvg`, `mpZone`, `prep`, `newGame`, `tuMap`.
+- Tutorial (lecciones que colonizan o someten): el mapa de la lección arranca con el puesto ya puesto en la zona, sin objetivo nuevo.
+- Entre fase 1 y fase 2 la IA puede seguir colonizando y conquistando como hoy.
+- Archivos: `actions.js`, `ai.js`, `colbar.js`, `data.js`, `dominion.js`, `engine.js`, `index.html`, `map.js`, `raidbar.js`, `raids.js`, `rules.js`, `storage.js`, `tutorial.js`, `CHANGELOG-ARCHIVADO.md`.
+- Pruebas: partida real con vasallos y colonias fuera del Hogar (aparecen los puestos una sola vez, también tras recargar); zona con rivales sin puesto (solo explorar, saquear, comerciar); construir el puesto y someter sin cultura; cancelar y fallar misiones; partida nueva; escenarios «La cultura del capital» y «Un solo mundo»; lecciones del tutorial; `test/smoke.html`.
+
+### Fase 2 · Ataques, defensa, Hogar e IA — PENDIENTE
+- `[regla]` Atacar un puesto: solo sin planetas ni vasallos del dueño en la zona (`avPr`) → siempre (con frontera y, para ti, sondeo como hoy), y antes que lo demás.
+- `[regla]` Conquistar colonia o vasallo del otro fuera de las zonas Hogar: con frontera → además, puesto propio en la zona. En zonas Hogar, sin puesto.
+- `[regla]` Hogar atacable: sin otras colonias propias → sin otras colonias, vasallos ni puestos.
+- IA: primero el puesto y luego colonizar, civilizar, someter o atacar; puede levantar puestos en zonas con rivales.
+- Misiones `cq`, `at` y colonizaciones de la IA en vuelo que ya no cumplen: vuelven sin combate.
+- Regalo de nuevo (`S.zp` 1 → 2) para lo que la IA haya colonizado entre fases.
+- Funciones: `aiCqWhy`, `aiGo`, `aiArr`, `aiHg`, `avPr`, `avTake`, `aiTg`, `aiTz`, `aiAtk`, `aiAtkArr`, `aiLose`, `aiFz`, `aiCd`, `aiBot`, `aiTurn`, `cbAct`, `rbAct`, `zpAct`, `prep`.
+- Archivos (a revisar al abrir la fase): `ai.js`, `colbar.js`, `dominion.js`, `index.html`, `map.js`, `raidbar.js`, `raids.js`, `storage.js`.
+- Decisión abierta: si las colonias del otro que ocupa un jugador cuentan para proteger su Hogar. Propuesta: sí (no le queda «nada más» de ningún tipo).
+- Pruebas: con el modo dios, atacar puesto defendido y luego lo demás; perder tu puesto y conservar lo tuyo; la IA ataca puesto antes que vasallos; zona Hogar de ambos; fin de partida en los dos sentidos.
+
+### Fase 3 · Textos y guía — PENDIENTE
+- Motivos de botones, textos del puesto de avanzada y de las fichas, ayudas y guía (preguntar antes por la guía, según CONVENTIONS).
+- Revisar logros y crónicas que hablen de dominar zonas y las lecciones del tutorial.
+- Archivos (a revisar al abrir la fase): `chronicle.js`, `data.js`, `guide.js`, `index.html`, `info.js`, `map.js`, `tutorial.js`.
+
+**No se toca en ninguna fase:** combate de defensa y sus fórmulas, saqueo de puestos libres, comercio, lugares de interés, incursión alienígena, encargos, tema visual.
+
+## Historial
+
 - 2026-12-29 · v665 · La línea de rebelión y defensas ocupa siempre dos líneas, y la cabecera no cambia de alto al pasar de colonia. `style.css`, `index.html`. Probar en móvil y en ambos temas: colonias con y sin preaviso, y con escudo y tormenta a la vez.
 - 2026-12-29 · v664 · Tema «Acero»: los pilotos van pegados a la izquierda de la placa, dos arriba y uno abajo, y el planeta y los indicadores vuelven a su sitio. `theme.css`, `index.html`. Probar en móvil: colonia central y laterales, y pantalla estrecha.
 - 2026-12-29 · v663 · Tema «Acero»: el Arca, la luna y la red pasan a ser pilotos en triángulo dentro de la placa de cada colonia, encendidos si los tiene. `render.js`, `theme.css`, `style.css`, `index.html`. Probar en móvil: deslizar colonias con y sin luna y red, pantalla estrecha y el tema Clásico.
