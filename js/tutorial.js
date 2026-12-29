@@ -31,7 +31,9 @@ Object.assign(S.cs[0].b,x.b);Object.assign(S.cs[0].r,x.r);Object.assign(S.tech,x
 /* Lección 4: segunda colonia, flota con Cargueros, cultura y el puesto ya explorado */
 if(x.col){S.cs.push({id:1,b:{m:0,c:0,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0,...x.col.b},r:{...x.col.r}});S.known=[0,1];S.cs[0].fl={...x.fl};S.un={k:1};S.cu=x.cu;S.rk=[S.ru[0].id]}}
 /* Mapa de las lecciones 2 a 4: un solo destino (un planeta en la 2, un puesto rival en la 3 y la 4, que además tiene el planeta de la segunda colonia) en una zona contigua a la central y sin nebulosa (se busca el id cuya posición lo cumple; se vacían las cachés del mapa) */
-function tuMap(k){const r=k!=='b',h=S.u[0],col=k==='d'?[{id:1,name:'Vexla-4',dist:2,rich:[7,6,5]}]:[];S.ark={};S.gx={t:0,e:0,a:0};S.fg=[];for(let d=3;d<=4;d++)for(let id=r?100:1,n=id+99;id<n;id++){const o={id,name:r?'Skarnor-R1':'Vexla-4',dist:d,rich:r?[6,5,4]:[7,6,5]};S.u=r?[h,...col]:[h,o];S.ru=r?[o]:[];MPC=FGG=FGV=null;const i=fgGeo().of[id];if(i&&dmAdj()[0].has(i)&&!ztD(id))return}}
+function tuMap(k){const r=k!=='b',h=S.u[0],col=k==='d'?[{id:1,name:'Vexla-4',dist:2,rich:[7,6,5]}]:[];S.ark={};S.gx={t:0,e:0,a:0};S.fg=[];for(let d=3;d<=4;d++)for(let id=r?100:1,n=id+99;id<n;id++){const o={id,name:r?'Skarnor-R1':'Vexla-4',dist:d,rich:r?[6,5,4]:[7,6,5]};S.u=r?[h,...col]:[h,o];S.ru=r?[o]:[];MPC=FGG=FGV=null;const i=fgGeo().of[id];if(i&&dmAdj()[0].has(i)&&!ztD(id)){
+/* Lecciones 2 y 4: empiezan con el puesto puesto (sin él no se coloniza ni somete) */
+if(k!=='c')S.av=Object.fromEntries([i,...col.map(c=>fgGeo().of[c.id])].filter(j=>j).map(j=>['z'+j,Date.now()]));return}}}
 /* Pestañas visibles y motivo para no explorar otra zona (los usan tabVis y fgAdjWhy) */
 const tuTab=k=>(((TUT[S.tu]||{}).v)||['b','i']).includes(k),
 tuZn=id=>{const u=S&&S.tu&&(S.tu==='b'?S.u[1]:'cd'.includes(S.tu)?S.ru[0]:0);return u&&id>=1000&&id<2000&&id-1000!==fgGeo().of[u.id]&&!fgIs(id)?TUNO:''};

@@ -65,6 +65,9 @@ S.ch=(Array.isArray(S.ch)?S.ch:[]).filter(e=>e&&(e.k==='ano'?e.s>0&&e.s<=86400:(
 S.t0=+S.t0>0?+S.t0:0;
 {const x=S.phl,ok=x&&typeof x==='object'&&Array.isArray(x.a);S.phl={s:ok&&+x.s>=PHI?+x.s:PHI,a:ok?x.a.filter(q=>q&&['t','m','c','g'].every(k=>typeof q[k]==='number')).slice(-PHL):[]};if(!S.phl.a.length)S.ph.forEach(q=>phAdd({...q}))}
 {const x=S.fw;S.fw=x&&(x.x==='i'||x.x==='a')?{x:x.x,t:Math.max(0,+x.t||0)}:S.fin!==1?null:S.ai.dv>0&&!S.nw?{x:'i',t:S.ai.dv}:S.gx.a>=1&&!S.hist.some(e=>e&&e.e==='ail')?{x:'a',t:S.gx.e}:null}
+/* Regalo único (S.zp): puesto de avanzada, sin guarnición ni módulos, en cada zona no Hogar con colonias o vasallos; si hay de los dos jugadores, para quien tenga más (empate, para ti). Se vacían las cachés del mapa para no usar las zonas de otra partida */
+if(!(S.zp>=1)){MPC=FGG=FGV=null;const g=fgGeo(),ids=(cs,sm)=>[...cs.map(c=>c.id),...Object.keys(sm||{}).map(k=>+k.slice(1))],me=ids(S.cs,S.sm),ia=ids(S.ai.cs,S.ai.sm);
+g.z.forEach((z,i)=>{const k='z'+i,n=l=>l.filter(id=>g.of[id]===i).length,a=n(me),b=n(ia);if(!i||i===S.ai.z||!a&&!b||S.av[k]||(S.ai.av||{})[k])return;if(a>=b)S.av[k]=Date.now();else S.ai.av={...S.ai.av,[k]:Date.now()}});S.zp=1}
 crPrep()}
 async function load(c){const fresh=!S;code=c.trim();if(!code||!GAME)return;err='';st='Cargando…';S=null;render();
 try{let r;try{r=await authFetch(`${gaU()}/s.json`,{headers:{'X-Firebase-ETag':'true'}})}catch(e){r=await authFetch(`${gaU()}/s.json`)}
