@@ -1,5 +1,6 @@
 # CHANGELOG Archivado
 
+- 2026-12-28 · v628 · «Colonia viva» llega a la Luna: piloto de la mina que parpadea, ojos de buey que suben y bajan de luz y cristales de la señal lunar que laten y destellan. `city.js`, `cityfx.js`, `style.css`, `index.html`. Probar: vista Luna con señal (modo dios) y con la mina o el laboratorio dañados.
 - 2026-12-28 · v627 · «Colonia viva»: las ventanas se apagan con su forma real y más suave (se quita la del Centro de mando, que no existía), balizas más pequeñas y translúcidas y la de la grúa del puerto en su sitio. `cityfx.js`, `style.css`, `index.html`. Probar: «Ver colonia» un par de minutos.
 - 2026-12-28 · v626 · «Colonia viva»: chispas (astillero y Arca en obra), brillos, balizas, ventanas que se apagan, puertas del hangar y del almacén y estrella fugaz; solo en edificios sanos y sin obra, y nada con «reducir movimiento». `cityfx.js` (nuevo), `city.js`, `style.css`, `index.html`. Probar: «Ver colonia» un par de minutos, con un edificio dañado y en obra.
 - 2026-12-28 · v625 · La guía explica el acordeón de «¿Qué está parado?», la ventana del puesto de avanzada y cómo se ven los vasallos del Dominio Vorn en el mapa. `guide.js`. Probar: esas tres páginas.
