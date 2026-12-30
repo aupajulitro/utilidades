@@ -346,8 +346,8 @@ html.th nav::after{right:0;aspect-ratio:262/279;background-image:url(../img/ui/f
 }
 /* Móvil y tablet estrecha: placa inferior, botones e iconos de `Nuevo_Footer` y sus laterales a los dos lados */
 @media (max-width:899px){
-html.th{--fh:min(32.3vw,150px);--pad:13px}
-html.th .top{position:relative;min-height:18px}
+html.th{--fh:min(32.3vw,150px);--fw:13px;--pad:15px}
+html.th .top{position:relative;min-height:18px;padding-right:62px}
 html.th .top::before,html.th .top::after{content:"";position:absolute;left:0;top:var(--sat);width:56px;height:18px;background:url(../img/ui/hdr-l.webp) left top/105px 56px no-repeat;pointer-events:none}
 html.th .top::after{left:auto;right:0;background:url(../img/ui/hdr-r.webp) right top/105px 56px no-repeat}
 html.th .hd>.row>div:last-child{justify-content:space-between!important;padding:0 6px;border:solid transparent;border-width:5px 0;border-image:url(../img/ui/hdr-tray.webp) 10 40 fill/8px 24px stretch}
@@ -374,5 +374,6 @@ html.th nav button.on{color:#ffd58c}
 html.th nav button.on::after{content:"";position:absolute;bottom:calc(var(--fh)*.11);left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#ffd58c;box-shadow:0 0 6px #e8a86a}
 html.th #tt{bottom:calc(var(--fh) + 12px + var(--sab))}
 html.sc.th #app{padding-bottom:calc(var(--fh) + 16px + var(--sab))}
-html.sc.th body::before,html.sc.th body::after{width:12px;bottom:calc(var(--fh) - 4px + var(--sab));background-size:100% auto}
+html.sc.th body::before,html.sc.th body::after{width:var(--fw);bottom:calc(var(--fh) - 1px + var(--sab));background:url(../img/ui/fr-l.webp) left top/100% 100% no-repeat}
+html.sc.th body::after{background-image:url(../img/ui/fr-r.webp)}
 }
