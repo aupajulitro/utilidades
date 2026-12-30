@@ -251,23 +251,52 @@ html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizi
 html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#2a2410"]{--q:#f2c94c;--f:#2a2410}
 html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#2a1418"]{--q:#ff8a8a;--f:#2a1418}
 html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"]).ro{--q:var(--hl);--f:#26344f}
-/* Acordeones de Colonia y Laboratorio (`.acc` cabecera, `.acb` contenido): contador en su caja, flecha entre esquinas y, abierto, título en una línea con el contenido enmarcado */
-html.th #app .card.acc{box-sizing:border-box;min-height:66px}
+/* Acordeones de Colonia y Laboratorio (`.acc` cabecera, `.acb` contenido): marco achaflanado con doble línea y barra izquierda, contador en su caja, flecha entre esquinas; abierto, marco encendido, título en una línea y contenido enmarcado */
+html.th #app .card.card.acc[onclick]{position:relative;box-sizing:border-box;min-height:66px;padding:10px 12px;border:0 solid transparent;border-radius:0;background:none;box-shadow:none;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%23152a3c' stroke='%234f86a6' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%235c9cc033'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%236cc4e4'/%3E%3C/svg%3E") 14 fill/14px stretch}
+html.th #app .card.card.acc.op[onclick]{margin-bottom:0;border-image-source:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%231d415a' stroke='%238fdcf5' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%238fdcf559'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%238fdcf5'/%3E%3C/svg%3E");filter:drop-shadow(0 0 5px #5fd0f580)}
+html.th #app .acc::after{content:"";position:absolute;right:13px;bottom:4px;width:52px;height:4px;background:repeating-linear-gradient(115deg,#8fdcf5aa 0 5px,transparent 5px 9px);-webkit-mask-image:linear-gradient(90deg,#000 40%,#0003);mask-image:linear-gradient(90deg,#000 40%,#0003)}
+html.th #app .acc>span:first-child .gi{filter:drop-shadow(0 0 4px currentColor)}
 html.th #app .acc .act{min-width:0}
-html.th #app .acc .act b{font-size:16px}
-html.th #app .acc .acx{padding:3px 7px;border:1px solid var(--hl);border-radius:3px;background:#0b162299}
-html.th #app .acc .acv{--k:linear-gradient(var(--hi),var(--hi));flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--hi)!important;background:var(--k) 0 0/8px 2px,var(--k) 0 0/2px 8px,var(--k) 100% 0/8px 2px,var(--k) 100% 0/2px 8px,var(--k) 0 100%/8px 2px,var(--k) 0 100%/2px 8px,var(--k) 100% 100%/8px 2px,var(--k) 100% 100%/2px 8px;background-repeat:no-repeat}
-html.th #app .card.acc.op{margin-bottom:0}
+html.th #app .acc .act b{font-size:17px;line-height:1.2}
+html.th #app .acc .act .st{font-size:13px}
+html.th #app .acc .acx{padding:3px 8px;border:1px solid #6fb6d859;border-radius:4px;background:#3b7aa033;color:#b6cfe0;text-shadow:none}
+html.th #app .acc .acv{flex:none;width:28px;height:28px;display:grid;place-items:center;font-size:0!important;color:var(--hi)!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M1.5 13V7Q1.5 1.5 7 1.5H13M27 1.5H33Q38.5 1.5 38.5 7V13M38.5 27V33Q38.5 38.5 33 38.5H27M13 38.5H7Q1.5 38.5 1.5 33V27' fill='none' stroke='%238fdcf5' stroke-width='2.4'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html.th #app .acc .acv::after{content:"";width:12px;height:8px;background:var(--hi);clip-path:polygon(0 0,100% 0,50% 100%)}
+html.th #app .acc.op .acv::after{transform:rotate(180deg)}
 html.th #app .acc.op .act{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
 html.th #app .acc.op .act .st::before{content:"("}
 html.th #app .acc.op .act .st::after{content:")"}
-html.th #app .acb{margin-bottom:10px;padding:8px 2px 0;border:1px solid var(--hl);border-top:0;border-radius:0 0 4px 4px}
-/* Fichas con nivel (`.lvc`): imagen enmarcada, nivel con barra, casillas hechas en verde oscuro (la del máximo, encendida) y «Nivel máximo» a todo el ancho */
-html.th #app .acb .card.lvc{padding:11px 6px}
-html.th #app .lvc .pl>:first-child{outline:1px solid var(--hi);outline-offset:1px;border-radius:4px}
+html.th #app .acc.op .acx{display:none}
+html.th #app .acb{margin:0 0 10px;padding:8px 5px 0;border:1px solid var(--hl);border-top:0;border-radius:0 0 6px 6px;background:#0f202f66}
+/* Cola (`.qh`) y fichas con nivel (`.lvc`): línea tenue y esquinas redondeadas encendidas */
+html.th #app .card.card:is(.lvc,:has(>.qh)):not([style*="border"]){border:1px solid transparent;border-radius:7px;box-shadow:inset 0 0 18px #4fb8e014;background:linear-gradient(#152c3f,#0e1c2a) padding-box;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='5' fill='none' stroke='%235c9cc055'/%3E%3Cpath d='M1.5 14V6.5Q1.5 1.5 6.5 1.5H14M26 1.5H33.5Q38.5 1.5 38.5 6.5V14M38.5 26V33.5Q38.5 38.5 33.5 38.5H26M14 38.5H6.5Q1.5 38.5 1.5 33.5V26' stroke='%237fd0ee' stroke-width='2' fill='none'/%3E%3C/svg%3E") 16/16px stretch}
+html.th #app .card:has(>.qh){padding:11px 12px}
+html.th #app .qh b{display:flex;align-items:center;gap:9px}
+.qic,.qdot{display:none}
+html.th .qic{display:flex;color:var(--hi)}
+html.th .qic .gi{width:19px;height:19px;margin:0}
+html.th .qdot{display:block;align-self:center;width:9px;height:9px;margin-left:3px;border-radius:50%;background:#5f7f95}
+html.th #app .acb .card.lvc{padding:11px 9px}
+html.th #app .lvc .pl .ic{width:68px;height:68px}
+html.th #app .lvc .pl .ic{border:0 solid transparent;border-radius:4px;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='5' fill='none' stroke='%235c9cc0'/%3E%3Cpath d='M1.5 14V6.5Q1.5 1.5 6.5 1.5H14M26 1.5H33.5Q38.5 1.5 38.5 6.5V14M38.5 26V33.5Q38.5 38.5 33.5 38.5H26M14 38.5H6.5Q1.5 38.5 1.5 33.5V26' stroke='%238fdcf5' stroke-width='2' fill='none'/%3E%3C/svg%3E") 16/11px/3px stretch}
+html.th #app .lvc .pl{padding-left:3px}
+html.th:not(.inv) #app .lvc .info{border-color:#6fa9cc;color:#8fdcf5}
 html.th #app .lvc .lv{color:var(--hi);font-size:14px;font-weight:700;white-space:nowrap;text-align:right}
-html.th #app .lvc .lv::after{content:"";display:block;height:5px;margin-top:3px;border:1px solid var(--hl);background:repeating-linear-gradient(115deg,#8fdcf5 0 5px,#8fdcf566 5px 8px) 0 0/var(--p) 100% no-repeat,#06101a}
-html.th #app .lvc div[style*="flex-wrap:wrap;gap:4px"]{gap:3px!important}
-html.th:not(#_):not(#_) #app .card.lvc div[style*="width:30px;height:30px"][style*="background:#6fcf97"]{--q:#4fae7a;--f:#1d4a38;color:#a8f0c8!important}
-html.th:not(#_):not(#_) #app .card.lvc div[style*="width:30px;height:30px"][style*="background:#6fcf97"]:last-child{--q:#8fdcf5;--f:#14404f;color:#fff!important;box-shadow:0 0 8px #8fdcf588!important}
-html.th #app .lvc span[style*="height:44px"]{width:100%!important;border-radius:3px!important;background:#0f2a1f99}
+html.th #app .lvc .lv::after{content:"";display:block;height:5px;margin-top:3px;border:1px solid #5c9cc0;background:repeating-linear-gradient(115deg,#8fdcf5 0 5px,#8fdcf555 5px 8px) 0 0/var(--p) 100% no-repeat,#06101a}
+/* Casillas de nivel: llenan el ancho; las hechas, en verde oscuro con doble línea (la del máximo, encendida) */
+html.th #app .lvc div[style*="flex-wrap:wrap;gap:4px"]{gap:5px!important}
+html.th #app .lvc div[style*="flex-wrap:wrap;gap:4px"]>div{flex:1 1 0;min-width:25px;max-width:34px}
+html.th:not(#_):not(#_) #app .card.lvc div[style*="width:30px;height:30px"][style*="background:#6fcf97"]{--q:#4fae7a;--f:#1b4536;color:#8ff0bb!important;outline:1px solid #4fae7a40;outline-offset:1px}
+html.th:not(#_):not(#_) #app .card.lvc div[style*="width:30px;height:30px"][style*="background:#6fcf97"]:last-child{--q:#8fdcf5;--f:#14404f;color:#fff!important;outline-color:#8fdcf566;box-shadow:0 0 8px #8fdcf588!important}
+/* «Nivel máximo» a todo el ancho; en ese estado no quedan huecos reservados para costes ni para el tiempo de obra */
+html.th #app .lvc span[style*="height:44px"]{width:100%!important;height:36px!important;border-color:#4fae7a80!important;border-radius:4px!important;background:#1b453666}
+html.th #app .lvc div[style*="min-height:44px"]:has(>span[style*="height:44px"]){min-height:0!important}
+html.th #app .lvc:has(span[style*="height:44px"])>:is(.chs[style*="min-height:23px"],.st[style*="height:17px"]){display:none}
+/* «Desmantelar» con motivo: botón rayado y aviso ámbar, partidos */
+.dbw .gi{display:none}
+.dbs{font-style:normal}
+html.th:not(#_):not(#_):not(#_) #app .card button.go.dbn:disabled:has(.dbw){display:flex;align-items:stretch;height:40px;padding:0!important;overflow:hidden;border:1px solid #56707f!important;border-radius:5px!important;background:#0e1a25!important}
+html.th #app .dbn:disabled:has(.dbw) .dbt{flex:none;display:grid;place-items:center;padding:0 12px;border-right:1px solid #7b98a8;color:#dbe6ee;background:repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) left/14px 100% no-repeat,repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) right/14px 100% no-repeat,linear-gradient(#3c5262,#253845)}
+html.th #app .dbn:disabled:has(.dbw) .dbw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:38px;padding:0 8px;color:#f5b45c;background:#33261499;box-shadow:inset 0 0 0 1px #a8763a;font-size:13px}
+html.th #app .dbn .dbw .gi{display:inline;margin-right:5px}
+html.th #app .dbn:disabled .dbs{display:none}
