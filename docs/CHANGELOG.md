@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-30 · v671 · [regla] Las naves de un puesto de avanzada se pueden retirar (antes no → sí; vuelven a la colonia seleccionada). Arreglado: el punto de incursión quedaba tapado por las insignias de la zona y el mapa podía mostrar la tarjeta de un lugar que ya no existe. `invasion.js`, `map.js`, `transfer.js`, `index.html`. Probar: retirar parte y toda la guarnición, incursión en zona con puesto, y cerrar y reabrir el mapa tras caducar un lugar.
 - 2026-12-30 · v669 · Textos y guía del dominio por puesto (cierra el plan): guía, ficha del puesto, modal de construir y logro «Dominio en marcha». `achievements.js`, `dominion.js`, `guide.js`, `map.js`, `index.html`. Probar: guía (Dominio y Rival), ficha del puesto y Logros.
 - 2026-12-30 · v668 · [regla] Los dos Hogares se ven en el mapa con una estrella, también con niebla (antes el Vorn no se veía → sí); un planeta Vorn sondeado deja de salir como «?». `ai.js`, `colbar.js`, `map.js`, `index.html`. Probar: Hogar Vorn con niebla y tras sondearlo, en mapa y en Lugares.
 - 2026-12-30 · v667 · [regla] Dominio por puesto (fase 2): puesto atacable con planetas y vasallos en la zona (antes no → sí); conquistar fuera de las zonas Hogar exige puesto (antes solo frontera); el Hogar cae solo sin otras colonias, vasallos ni puestos (antes sin otras colonias propias); la IA coloniza con puesto. `actions.js`, `ai.js`, `engine.js`, `storage.js`, `index.html`. Probar: atacar puesto, colonias, vasallos y Hogar.
