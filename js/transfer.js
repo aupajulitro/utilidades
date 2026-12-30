@@ -1,5 +1,5 @@
 /* transfer.js — Traslado de flota entre colonias propias (v245) con carga e ida y vuelta (v246): la casilla «Enviar flota» de las fichas de colonia (`cbCard`, en Lugares y en el mapa) abre un modal para elegir cuántas naves de cada modelo salen de la colonia seleccionada, qué recursos llevan (hasta la capacidad de carga de esas naves, `xfCg` de rules) y si es ida y vuelta; tardan lo que marca `travT`, exigen la Propulsión de `need` y ocupan un hueco de misión; al llegar entregan la carga y se quedan en la colonia destino o, con «ida y vuelta», vuelven solas al origen. Se pueden cancelar la ida (recall.js) y vuelven al origen con la carga.
- * Lee/Escribe: S.mis (misión `{k:'t',to,o,end,n,f,res?,rr?}`), `p.fl` del origen (descuenta al salir) y del destino (suma en `xfDone`), recursos de origen (descuenta `res` al salir) y destino (suma en `xfDone`). Con `gr:1` (7b-3b) la misión es un refuerzo de guarnición y escribe `S.gr` (ver el bloque `gaWhy`…`gaDone` al final). Estado de sesión, no se guarda: XFM y GAM (modales abiertos).
+ * Lee/Escribe: S.mis (misión `{k:'t',to,o,end,n,f,res?,rr?}`), `p.fl` del origen (descuenta al salir) y del destino (suma en `xfDone`), recursos de origen (descuenta `res` al salir) y destino (suma en `xfDone`). Con `gr:1` (7b-3b) la misión es un refuerzo de guarnición y escribe `S.gr` (ver los bloques `gaWhy`…`gaDone` y `gaRetWhy`…`gaRet` al final; el segundo saca naves de `S.gr`). Estado de sesión, no se guarda: XFM, GAM y GAR (modales abiertos).
  * NO debe: tocar colas, Firebase ni fórmulas de rules (solo usa need, travT y xfCg). Acoplamientos (solo en ejecución): qtyOpen, closeM, toast, change, fmt, fmtT, R, capN; engine→xfDone y SVB (la vuelta); colbar→xfWhy, xfOpen; recall, ui-views, map→xfTx, xfTop; stats, map→xfN. */
 let XFM=null;
 const xfN=f=>Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0),0);
@@ -57,3 +57,19 @@ for(const t in r)s.fl[t]-=r[t];const T=travT(to,o);S.mis.push({k:'t',to,end:Date
 function gaDone(m){const i=m.to-1000,k='z'+i,nm=U(m.to).name,fl=m.f||{};
 if(dmHas(i)){S.gr=S.gr||{};const g=S.gr[k]=S.gr[k]||{};for(const t in fl)g[t]=(g[t]||0)+fl[t];toast(`Llega la flota a ${nm}: ${xfTx(m)} quedan de guarnición`,null,'f')}
 else{const o=mOr(m);SVB.push({k:'b',w:'t',to:m.to,o:o.id,n:m.n,f:fl,st:m.end,end:m.end+travT(m.to,o.id)*1000});toast(`${nm} ya no es tuyo: la flota da media vuelta`,null,'f')}}
+/* Retirar naves de la guarnición de un puesto propio: casilla «Retirar naves» de su panel del mapa; salen del puesto al momento (dejan de defenderlo) y vuelven a la colonia seleccionada con la misma misión de vuelta de un traslado (`k:'b'`, `w:'t'`, que resuelve `rcDone`); no se puede cancelar. Estado de sesión, no se guarda: GAR */
+let GAR=null;
+function gaRetWhy(i){const o=P(SP);if(!o||!dmHas(i))return'No disponible';const n=need(U(1000+i),SP);return rdN((S.gr||{})['z'+i]||{})<1?'No hay naves en el puesto':S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:''}
+/* Defensa que tendrá el puesto sin las naves `f`: se calcula con avDf sobre una guarnición provisional y se restaura al momento */
+function gaRetDf(i,f){const g=S.gr,k='z'+i,r={...g[k]};for(const t in f)r[t]=(r[t]||0)-f[t];S.gr={...g,[k]:r};const v=avDf(i);S.gr=g;return v}
+function gaRetUpd(){const e=$('#gar');if(!e||!GAR||!((S.gr||{})['z'+GAR.i]))return;const n=xfN(GAR.f);e.innerHTML=`Vuelve${n>1?'n':''} <b>${n}</b> nave${n>1?'s':''} · defensa del puesto <b>${fmt(Math.round(10*avDf(GAR.i))/10)}</b> → <b>${fmt(Math.round(10*gaRetDf(GAR.i,GAR.f))/10)}</b>`}
+function gaRetOpen(i){const w=gaRetWhy(i);if(w)return toast(w);const g=S.gr['z'+i],ty=rdTy().filter(t=>(g[t]||0)>0),f={};ty.forEach(t=>f[t]=g[t]);GAR={i,o:SP,f};
+qtyOpen({t:'Retirar naves de '+U(1000+i).name,i:`Vuelven a ${U(SP).name} en ${fmtT(travT(1000+i,SP))}. Dejan de defender el puesto en cuanto salen y el viaje no se puede cancelar.`,
+pre:`<div class=st id=gar style="margin:6px 0"></div>`,
+rows:ty.map(t=>({mn:0,mt:1,mx:()=>g[t],get:()=>f[t],set:v=>{f[t]=Math.max(0,Math.min(g[t],v|0));if(xfN(f)<1)f[t]=1},h:`<b>${SH[t].n}</b>`})),gt:'Retirar',go:'gaRetSend()',u:gaRetUpd})}
+function gaRetSend(){const x=GAR;GAR=null;closeM();if(x)gaRet(x.i,x.o,x.f)}
+/* Acción real: saca las naves de la guarnición y lanza la vuelta; no pregunta */
+function gaRet(i,o,f){const k='z'+i,g=(S.gr||{})[k],to=1000+i,r={};if(!P(o)||!g||!dmHas(i)||S.tech.p<need(U(to),o)||S.mis.length>=1+S.tech.m)return;
+rdTy().forEach(t=>{const c=Math.max(0,Math.min(g[t]||0,f[t]|0));if(c)r[t]=c});const n=xfN(r);if(n<1)return;
+for(const t in r){g[t]-=r[t];if(!g[t])delete g[t]}if(!xfN(g))delete S.gr[k];
+const T=travT(to,o),now=Date.now();S.mis.push({k:'b',w:'t',to,o,st:now,end:now+T*1000,n,f:r});toast(`Retirada de ${U(to).name} (${xfTx({f:r})}): llega en ${fmtT(T)}`);change()}
