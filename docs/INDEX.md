@@ -562,7 +562,7 @@ Imágenes en tiras (ver ARCHITECTURE). Solo de sesión; nada se guarda.
 - `SI.m` (SVG de respaldo del Misionero hasta que exista su casilla en la tira `ships`)
 
 ## ui-core.js
-- `goReq(kind,k)` · P(SP),V,CMA,LBA,TRB,TRS · lleva al edificio (`b`: Colonia, acordeón Planeta/Luna) o la tecnología (`t`: Laboratorio con su bloque abierto; con el árbol abierto, `trBl`/`trRef`) de un aviso amarillo y llama a `hlCard(e)` (centra y resalta 1,6 s con la clase `.hl`); avisa con `toast` si falta Laboratorio · → tgOf,tabAct,trBl,trRef,trClose
+- `goReq(kind,k)` · P(SP),V,CMA,LBA,TRB,TRS · lleva al edificio (`b`: Colonia, acordeón Planeta, Luna o Maravillas) o la tecnología (`t`: Laboratorio con su bloque abierto; con el árbol abierto, `trBl`/`trRef`) de un aviso amarillo y llama a `hlCard(e)` (centra y resalta 1,6 s con la clase `.hl`); avisa con `toast` si falta Laboratorio · → tgOf,tabAct,trBl,trRef,trClose
 - `tabVis(k)` · S.tech,S.sc · solo condiciona m (Propulsión), r (saqueos), k (Tácticas comerciales, y nunca en un escenario sin comercio) y q (laboratorio), que ahora son sub-pestañas; el resto, siempre visible
 - `tabAct(k,p)` · S.cs · p.b · i: la colonia tiene Laboratorio; f: tiene Astillero; p: alguna colonia tiene Astillero
 - `warn(p)` · p.rb,p.dm
@@ -836,7 +836,7 @@ Nombre propio de las colonias. Estado en `p.nm`.
 Maravillas. Sin estado propio.
 - `wdAt(k,p)` · S.cs · otra colonia que ya tiene la maravilla `k` construida, en obra o en cola
 - `wdDrop(c)` · p.b · pone a 0 las maravillas de la colonia y devuelve sus nombres
-- `wdAcc(p,bl)` · grupo «Maravillas» de Colonia (con luna, sin las `mo`) · → cmAcc
+- `wdAcc(p,bl)` · grupo «Maravillas» de Colonia (las `mo`, solo en colonias con luna) · → cmAcc
 
 ## terraform.js
 Terraformación. Estado en `p.tf`; cifras en `LVP.tf`. Textos a aprobar.
