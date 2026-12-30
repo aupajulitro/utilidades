@@ -97,6 +97,7 @@ let cx=false;try{cx=aiCtx(()=>cxRun(now,dt))}catch(e){console.warn('IA:',e)}if(c
 return!!(aiAtk(now,dt)|ar|cx)||k>=1}
 
 /* Sondeo: objetivo de la IA (colonia, o zona con colonias suyas, ya desveladas; id de misión `to`), frontera con tus zonas ancla (misma regla de contigüidad que el puesto de avanzada, `dmCan`) y foto real del último sondeo de cada colonia en S.ai.sd['p<id>'] */
+const aiSeen=id=>aiPl(id)&&!!S.ai.sd['p'+id];
 const aiKy=to=>to>=1000?'z'+(to-1000):'p'+to,aiAvO=i=>aiOn()&&!!(S.ai.av||{})['z'+i],aiSn=to=>aiOn()&&(to>=1000?to<2000&&aiAvO(to-1000)&&fgIs(to):aiPl(to)&&fgVis(to)),aiFr=i=>dmCan(i)==='',aiFt=to=>{const i=to>=1000?to-1000:fgGeo().of[to];return i!=null&&aiFr(i)},aiNv=f=>(f.r||0)+(f.f||0)+(f.a||0),aiAg=t=>{const s=Math.round((Date.now()-t)/1000);return s<60?'un momento':fmtT(s)};
 /* colonias de la IA que cubre un objetivo (la colonia, o las de la zona) y sus fotos de sondeo (solo las que existen) */
 const aiCo=to=>S.ai.cs.filter(c=>c.id===to),aiKs=to=>to>=1000?(aiAvO(to-1000)?['z'+(to-1000)]:[]):aiCo(to).map(c=>aiKy(c.id)),aiFo=to=>aiKs(to).map(k=>S.ai.sd[k]).filter(Boolean);
