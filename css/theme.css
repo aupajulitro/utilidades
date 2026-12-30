@@ -288,6 +288,7 @@ html.th #app .acc.sub .acx{display:block;padding:2px 6px}
 html.th #app .acc.sub .acv{width:22px;height:22px}
 html.th #app .acc.sub .acv::after{width:9px;height:6px}
 html.th #app .acb.sub{margin:0 0 8px 10px;padding:6px 4px 0}
+html.th .hvx{margin-left:10px}
 /* Cola (`.qh`), fichas con nivel (`.lvc`) y cajas de los acordeones de Puerto, Imperio y Mercado (`.acs`): línea tenue y esquinas redondeadas encendidas */
 html.th #app .card.card:is(.lvc,:has(>.qh)):not([style*="border"]),html.th #app .acb.acs .card:not([style*="border"]){border:1px solid transparent;border-radius:7px;box-shadow:inset 0 0 18px #4fb8e014;background:linear-gradient(#152c3f,#0e1c2a) padding-box;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='5' fill='none' stroke='%235c9cc055'/%3E%3Cpath d='M1.5 14V6.5Q1.5 1.5 6.5 1.5H14M26 1.5H33.5Q38.5 1.5 38.5 6.5V14M38.5 26V33.5Q38.5 38.5 33.5 38.5H26M14 38.5H6.5Q1.5 38.5 1.5 33.5V26' stroke='%237fd0ee' stroke-width='2' fill='none'/%3E%3C/svg%3E") 16/16px stretch}
 html.th #app .card:has(>.qh){padding:11px 12px}
