@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-30 · v685 · Tema «Acero»: en móvil, laterales continuos y visibles a los dos lados, y el estado de guardado ya no queda bajo la esquina. `theme.css`, `index.html`, `img/ui/fr-l|fr-r.webp`. Probar en móvil: desplazar las 5 secciones.
 - 2026-12-30 · v684 · Tema «Acero»: modales con el marco, el título y la ✕ de la composición; en móvil, menú inferior con la placa, los botones y los iconos de la composición, y laterales visibles a los dos lados. `theme.css`, `index.html`, `img/ui`. Probar en móvil: modales cortas, largas y de evento, las 5 secciones y pantalla estrecha.
 - 2026-12-30 · v683 · Tema «Acero»: arreglado el marco de las modales (las esquinas se estiraban por los lados); en móvil, bandeja de iconos, esquinas con franjas, placas de colonia y menú inferior más grandes. `theme.css`, `index.html`. Probar en móvil: modales cortas y largas, las 5 secciones, varias colonias y pantalla estrecha.
 - 2026-12-30 · v682 · Tema «Acero»: cabecera, menú inferior, laterales y marco de las modales nuevos; desde 900 px, alas y recursos junto a las colonias. `theme.css`, `index.html`, `img/ui`. Probar en móvil, tablet y PC: deslizar colonias, franja de rebelión, menú, modales cortas y largas y el tema Clásico.
