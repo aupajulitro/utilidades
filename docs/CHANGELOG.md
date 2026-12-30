@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-30 · v683 · Tema «Acero»: arreglado el marco de las modales (las esquinas se estiraban por los lados); en móvil, bandeja de iconos, esquinas con franjas, placas de colonia y menú inferior más grandes. `theme.css`, `index.html`. Probar en móvil: modales cortas y largas, las 5 secciones, varias colonias y pantalla estrecha.
 - 2026-12-30 · v682 · Tema «Acero»: cabecera, menú inferior, laterales y marco de las modales nuevos; desde 900 px, alas y recursos junto a las colonias. `theme.css`, `index.html`, `img/ui`. Probar en móvil, tablet y PC: deslizar colonias, franja de rebelión, menú, modales cortas y largas y el tema Clásico.
 - 2026-12-30 · v681 · En Imperio → Eventos, el Libro de crónicas y las demás tarjetas sueltas llevan el mismo sangrado que los grupos, y el informe de combate ocupa todo el ancho de su suceso. `history.js`, `style.css`, `theme.css`, `index.html`. Probar en móvil: la sección y un informe de combate desplegado.
 - 2026-12-30 · v680 · Tema «Acero»: los cuadros de recursos llevan el color de su material, icono, producción en la esquina, cantidad grande, barra de llenado y «CAP:». `icons.js`, `render.js`, `theme.css`, `index.html`. Probar en móvil estrecho: cifras largas, almacén lleno y el tema Clásico.
