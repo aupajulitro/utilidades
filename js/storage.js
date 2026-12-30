@@ -68,6 +68,8 @@ S.t0=+S.t0>0?+S.t0:0;
 /* Regalo único (S.zp): puesto de avanzada, sin guarnición ni módulos, en cada zona no Hogar con colonias o vasallos; si hay de los dos jugadores, para quien tenga más (empate, para ti). Se vacían las cachés del mapa para no usar las zonas de otra partida */
 if(!(S.zp>=1)){MPC=FGG=FGV=null;const g=fgGeo(),ids=(cs,sm)=>[...cs.map(c=>c.id),...Object.keys(sm||{}).map(k=>+k.slice(1))],me=ids(S.cs,S.sm),ia=ids(S.ai.cs,S.ai.sm);
 g.z.forEach((z,i)=>{const k='z'+i,n=l=>l.filter(id=>g.of[id]===i).length,a=n(me),b=n(ia);if(!i||i===S.ai.z||!a&&!b||S.av[k]||(S.ai.av||{})[k])return;if(a>=b)S.av[k]=Date.now();else S.ai.av={...S.ai.av,[k]:Date.now()}});S.zp=1}
+/* S.zp 1 → 2: solo para la IA, puesto en las zonas donde colonizó sin él (no la central, la suya ni las de tus puestos) */
+if(S.zp<2){MPC=FGG=FGV=null;const g=fgGeo();S.ai.cs.forEach(c=>{const i=g.of[c.id],k='z'+i;if(!c.oc&&i>0&&i!==S.ai.z&&!S.av[k]&&!(S.ai.av||{})[k])S.ai.av={...S.ai.av,[k]:Date.now()}});S.zp=2}
 crPrep()}
 async function load(c){const fresh=!S;code=c.trim();if(!code||!GAME)return;err='';st='Cargando…';S=null;render();
 try{let r;try{r=await authFetch(`${gaU()}/s.json`,{headers:{'X-Firebase-ETag':'true'}})}catch(e){r=await authFetch(`${gaU()}/s.json`)}
