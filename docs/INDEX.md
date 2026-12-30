@@ -566,6 +566,7 @@ Imágenes en tiras (ver ARCHITECTURE). Solo de sesión; nada se guarda.
 - `tabVis(k)` · S.tech,S.sc · solo condiciona m (Propulsión), r (saqueos), k (Tácticas comerciales, y nunca en un escenario sin comercio) y q (laboratorio), que ahora son sub-pestañas; el resto, siempre visible
 - `tabAct(k,p)` · S.cs · p.b · i: la colonia tiene Laboratorio; f: tiene Astillero; p: alguna colonia tiene Astillero
 - `warn(p)` · p.rb,p.dm
+- `lvP(lv)` · % de un texto «Nivel x/y» (null si no lo es); `card` pone con él la clase `lvc` y `--p`
 - `chips(c)` · → fmt
 - `chipsS(c)` · → fmt
 - `card()` · → fmtT · 13.º parámetro opcional `inf` (onclick de la ⓘ; si viene, abre el modal de info en vez de desplegar la descripción; lo pasan `view` con `infoB`/`infoT`/`infoS`) y 14.º `nb` (si es verdadero, no pinta el botón principal; `extra` sigue saliendo; lo usa `view` en los edificios) y 15.º `rv` (si es verdadero y no hay coste ni tiempo, reserva una fila de chips vacía de 23 px para que la ficha no encoja a nivel máximo; lo pasa `view` en edificios y en investigaciones)
