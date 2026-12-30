@@ -36,21 +36,13 @@
 - Archivos: `actions.js`, `ai.js`, `colbar.js`, `data.js`, `dominion.js`, `engine.js`, `index.html`, `map.js`, `raidbar.js`, `raids.js`, `rules.js`, `storage.js`, `tutorial.js`, `CHANGELOG-ARCHIVADO.md`.
 - Pruebas: partida real con vasallos y colonias fuera del Hogar (aparecen los puestos una sola vez, también tras recargar); zona con rivales sin puesto (solo explorar, saquear, comerciar); construir el puesto y someter sin cultura; cancelar y fallar misiones; partida nueva; escenarios «La cultura del capital» y «Un solo mundo»; lecciones del tutorial; `test/smoke.html`.
 
-### Fase 2 · Ataques, defensa, Hogar e IA — PENDIENTE
-- Ya hecho en la fase 1: puestos de la IA en zonas con rivales, y la IA necesita puesto para someter y civilizar.
-- `[regla]` Atacar un puesto: solo sin planetas ni vasallos del dueño en la zona (`avPr`) → siempre (con frontera y, para ti, sondeo como hoy), y antes que lo demás.
-- `[regla]` Conquistar colonia o vasallo del otro fuera de las zonas Hogar: con frontera → además, puesto propio en la zona. En zonas Hogar, sin puesto.
-- `[regla]` Hogar atacable: sin otras colonias propias → sin otras colonias, vasallos ni puestos.
-- IA: primero el puesto y luego colonizar o atacar; puede levantar puestos en zonas con colonias o vasallos tuyos sin puesto (`AIZB`, `aiBz`). `send` y `done` eximen hoy a la IA de la regla de colonizar (`!AIX`): quitarlo.
-- Misiones `cq`, `at` y colonizaciones de la IA en vuelo que ya no cumplen: vuelven sin combate.
-- Regalo de nuevo (`S.zp` 1 → 2) para lo que la IA haya colonizado entre fases.
-- Funciones: `aiCqWhy`, `aiGo`, `aiArr`, `aiHg`, `avPr`, `avTake`, `aiTg`, `aiTz`, `aiAtk`, `aiAtkArr`, `aiLose`, `aiFz`, `aiCd`, `aiBot`, `aiTurn`, `cbAct`, `rbAct`, `zpAct`, `prep`.
-- Archivos (a revisar al abrir la fase): `ai.js`, `colbar.js`, `dominion.js`, `index.html`, `map.js`, `raidbar.js`, `raids.js`, `storage.js`.
-- Decisión abierta: si las colonias del otro que ocupa un jugador cuentan para proteger su Hogar. Propuesta: sí (no le queda «nada más» de ningún tipo).
-- Pruebas: con el modo dios, atacar puesto defendido y luego lo demás; perder tu puesto y conservar lo tuyo; la IA ataca puesto antes que vasallos; zona Hogar de ambos; fin de partida en los dos sentidos.
+### Fase 2 · Ataques, defensa, Hogar e IA — HECHA (v667)
+- `[regla]` Los puestos se atacan siempre y antes que lo demás; fuera de las zonas Hogar, conquistar colonia o vasallo exige puesto propio; el Hogar solo cae si no quedan colonias (las ocupadas cuentan), vasallos ni puestos.
+- `[regla]` La IA coloniza solo con puesto y puede levantarlo donde tengas colonias o vasallos sin él. Regalo `S.zp` 2 solo para la IA.
 
 ### Fase 3 · Textos y guía — PENDIENTE
 - Motivos de botones, textos del puesto de avanzada y de las fichas, ayudas y guía (preguntar antes por la guía, según CONVENTIONS).
+- De la fase 2: textos que aún digan que un puesto solo se ataca sin planetas ni vasallos, o que el Hogar cae al ser la última colonia.
 - Revisar logros y crónicas que hablen de dominar zonas y las lecciones del tutorial.
 - Archivos (a revisar al abrir la fase): `chronicle.js`, `data.js`, `guide.js`, `index.html`, `info.js`, `map.js`, `tutorial.js`.
 
@@ -58,6 +50,7 @@
 
 ## Historial
 
+- 2026-12-30 · v667 · [regla] Dominio por puesto (fase 2): puesto atacable con planetas y vasallos en la zona (antes no → sí); conquistar fuera de las zonas Hogar exige puesto (antes solo frontera); el Hogar cae solo sin otras colonias, vasallos ni puestos (antes sin otras colonias propias); la IA coloniza con puesto. `actions.js`, `ai.js`, `engine.js`, `storage.js`, `index.html`. Probar: las pruebas de la fase 2.
 - 2026-12-29 · v666 · [regla] Dominio por puesto de avanzada (fase 1 del plan): fuera del Hogar, colonizar, civilizar y someter exigen puesto; puesto también en zonas con rivales; someter sin cultura (antes `cuCo()` → 0); primer puesto sin cultura (100 → 0); zona dominada = puesto o central; en partidas en curso se regalan los puestos. `actions.js`, `ai.js`, `colbar.js`, `dominion.js`, `engine.js`, `map.js`, `raids.js`, `storage.js`, `tutorial.js`, `index.html`. Probar: las pruebas de la fase 1.
 - 2026-12-29 · v665 · La línea de rebelión y defensas ocupa siempre dos líneas, y la cabecera no cambia de alto al pasar de colonia. `style.css`, `index.html`. Probar en móvil y en ambos temas: colonias con y sin preaviso, y con escudo y tormenta a la vez.
 - 2026-12-29 · v664 · Tema «Acero»: los pilotos van pegados a la izquierda de la placa, dos arriba y uno abajo, y el planeta y los indicadores vuelven a su sitio. `theme.css`, `index.html`. Probar en móvil: colonia central y laterales, y pantalla estrecha.
