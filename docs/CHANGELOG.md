@@ -50,6 +50,7 @@
 
 ## Historial
 
+- 2026-12-30 · v668 · [regla] Los dos Hogares se ven en el mapa con una estrella, también con niebla (antes el Vorn no se veía → sí); un planeta Vorn sondeado deja de salir como «?». `ai.js`, `colbar.js`, `map.js`, `index.html`. Probar: Hogar Vorn con niebla y tras sondearlo, en mapa y en Lugares.
 - 2026-12-30 · v667 · [regla] Dominio por puesto (fase 2): puesto atacable con planetas y vasallos en la zona (antes no → sí); conquistar fuera de las zonas Hogar exige puesto (antes solo frontera); el Hogar cae solo sin otras colonias, vasallos ni puestos (antes sin otras colonias propias); la IA coloniza con puesto. `actions.js`, `ai.js`, `engine.js`, `storage.js`, `index.html`. Probar: las pruebas de la fase 2.
 - 2026-12-29 · v666 · [regla] Dominio por puesto de avanzada (fase 1 del plan): fuera del Hogar, colonizar, civilizar y someter exigen puesto; puesto también en zonas con rivales; someter sin cultura (antes `cuCo()` → 0); primer puesto sin cultura (100 → 0); zona dominada = puesto o central; en partidas en curso se regalan los puestos. `actions.js`, `ai.js`, `colbar.js`, `dominion.js`, `engine.js`, `map.js`, `raids.js`, `storage.js`, `tutorial.js`, `index.html`. Probar: las pruebas de la fase 1.
 - 2026-12-29 · v665 · La línea de rebelión y defensas ocupa siempre dos líneas, y la cabecera no cambia de alto al pasar de colonia. `style.css`, `index.html`. Probar en móvil y en ambos temas: colonias con y sin preaviso, y con escudo y tormenta a la vez.
