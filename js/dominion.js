@@ -82,7 +82,7 @@ let DAM=null;
 function dmAvPc(){const pc=Math.round(100*exPc('c',1000+DAM.i,DAM.n));return`Éxito <b style="color:${semC(pc,70,40)}">${pc}%</b> · dificultad ${exDf(1000+DAM.i)}/5`}
 function dmAvUpd(){const e=$('#dap');if(DAM&&e)e.innerHTML=dmAvPc()}
 function dmAvOpen(i){const w=dmAvWhy(i);if(w){toast(w);return}const Z=fgGeo().z[i],to=1000+i;DAM={i,n:1};
-qtyOpen({t:'Construir puesto de avanzada',i:`Envías colonizadores a <b>${Z.name}</b> para levantar un puesto de avanzada: la zona pasa a estar dominada, podrás colonizar, civilizar y someter en ella y expandirte a las contiguas. Viaje ${fmtT(travT(to,SP))}. Cuantos más envíes, más probable es el éxito. Se gastan todos al llegar, salga bien o mal; el coste solo se gasta si sale bien (si falla, vuelve a ${U(SP).name}).`,
+qtyOpen({t:'Construir puesto de avanzada',i:`Envías colonizadores a <b>${Z.name}</b> para levantar un puesto de avanzada: la zona pasa a estar dominada, podrás colonizar, civilizar, someter y conquistar en ella y expandirte a las contiguas. Viaje ${fmtT(travT(to,SP))}. Cuantos más envíes, más probable es el éxito. Se gastan todos al llegar, salga bien o mal; el coste solo se gasta si sale bien (si falla, vuelve a ${U(SP).name}).`,
 pre:`<div class=st id=dap>${dmAvPc()}</div><div class=st>Coste (una sola vez): <span id=dmc>${dmCs(i)}</span>${cuM()?'':`<br>Cultura: <span class=dmcu>${cuLn()}</span>${avCu()?' (vuelve si falla)':''}`}</div>`,
 rows:[{mn:1,mt:1,h:'Colonizadores',mx:()=>selFl().c,get:()=>DAM.n,set:v=>{DAM.n=Math.max(1,Math.min(selFl().c,Math.floor(+v||1)))},fm:n=>String(n)}],
 gt:'Construir',go:'dmAvSend()',u:dmAvUpd});
@@ -196,10 +196,10 @@ return`<g pointer-events="none" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y=
 const dmIm=s=>stpOk('dominion','outpost')?stp('dominion','outpost',`width:${s}px;height:${s}px;border-radius:10px`):`<span style="display:flex;width:${s}px;height:${s}px;align-items:center;justify-content:center;background:#13233f;border-radius:10px">${gly('outpost',Math.round(s*.6))}</span>`;
 const DMK='#4da3ff';
 /* ficha de detalle del puesto de avanzada (casilla de la ficha de zona del mapa); ai = 1, el del rival (textos a aprobar) */
-function avInfo(ai){infoOpen(dmIm(128),'Puesto de avanzada',ai?LVP.ai.n:'Tu imperio','Unos módulos presurizados, una baliza y una bandera clavada en roca ajena. Desde aquí se vigilan las rutas de la zona y se prepara el salto a lo que hay más allá.','Sin él no se puede colonizar, civilizar ni someter en la zona.',
+function avInfo(ai){infoOpen(dmIm(128),'Puesto de avanzada',ai?LVP.ai.n:'Tu imperio','Unos módulos presurizados, una baliza y una bandera clavada en roca ajena. Desde aquí se vigilan las rutas de la zona y se prepara el salto a lo que hay más allá.','Fuera de las zonas Hogar, sin él no se puede colonizar, civilizar, someter ni conquistar en la zona.',
 infoBx('Efecto',[ai?`La zona queda bajo el control del ${LVP.ai.n} y le abre las zonas contiguas.`:'La zona queda dominada y te abre las zonas contiguas.'])
 +infoBx('Defensa',['La forman la base del puesto y las naves de su guarnición.',`Los módulos ${LVP.am.t.n} y ${LVP.am.e.n} la refuerzan.`])
-+(ai?infoBx('Conquista',['Antes no le pueden quedar planetas ni vasallos en la zona.']):''))}
++(ai?infoBx('Conquista',['Hay que tomarlo antes que sus planetas y vasallos de la zona.']):''))}
 function dmBd(z,i,zt){if(!dmHas(i))return'';const k=zt&&ztR(i);
 if(k){const t=ZT[k],h=(c,f)=>`<path d="M0 -14A14 14 0 0 ${f} 0 14Z" fill="#0d1523" fill-opacity=".9" stroke="${c}" stroke-width="1.8"/>`,ic=(c,x,g,id)=>`<clipPath id="dmc${id}${i}"><rect x="${x}" y="-12" width="12" height="24"/></clipPath><g clip-path="url(#dmc${id}${i})"><svg x="-11" y="-11" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${g}</svg></g>`;
 return`<g data-pid="${z.id}" data-t="1" data-x="${z.c[0].toFixed(1)}" data-y="${z.c[1].toFixed(1)}"><circle r="22" fill="transparent"/>${MPS===z.id?'<circle r="18" fill="none" stroke="#fff" stroke-width="1.5"/>':''}${h(t.c,0)}${h(DMK,1)}${ic(t.c,-12,GLY['zt'+k],'l')}${ic(DMK,0,GLY.outpost,'r')}</g>`}

@@ -49,7 +49,7 @@ ACHM=[['co3','Colono','planet','#5be3b0','co',4,5,'Llega a tener 4 colonias a la
 ['zv5','Zonas descubiertas','map','#76d6f2','zv',10,5,'Desvela 10 zonas del mapa en una partida.'],
 ['zv12','Cartógrafo de zonas','map','#76d6f2','zv',16,10,'Desvela 16 zonas del mapa en una partida.'],
 ['zv20','Dueño del mapa','map','#76d6f2','zv',21,25,'Desvela 21 zonas del mapa en una partida.'],
-['zm1','Dominio en marcha','outpost','#5be3b0','zm',3,10,'Domina 3 zonas a la vez (sometiendo sus puestos rivales o con un puesto de avanzada) en una partida.'],
+['zm1','Dominio en marcha','outpost','#5be3b0','zm',3,10,'Domina 3 zonas a la vez con puestos de avanzada (tu Hogar no cuenta) en una partida.'],
 ['zm4','Gobernador del sector','outpost','#5be3b0','zm',7,20,'Domina 7 zonas a la vez en una partida.'],
 ['zm8','Hegemón','outpost','#5be3b0','zm',12,35,'Domina 12 zonas a la vez en una partida.'],
 ['vs1','Vasallaje','puppet','#5be3b0','vs',4,10,'Ten 4 vasallos a la vez (puesto sometido o pueblo civilizado) en una partida.'],

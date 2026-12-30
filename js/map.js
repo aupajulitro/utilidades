@@ -117,7 +117,7 @@ return`<div class=card data-zp=${zid}${own?` style="border-color:#5be3b0"`:red?`
 +(k&&!own&&!aiAvO(i)?`<div class=st style="margin-top:8px">${ztMi(k,20)} <b style="color:${t.c}">${t.n}</b> · ${t.e()}</div>`:'')
 +(own?aiOw(i,1):'')
 +(aiAvO(i)?aiBx(zid):'')
-+(cd?`<div class=st style="margin-top:8px">Con un puesto de avanzada, ${u.name} queda dominada: podrás colonizar, civilizar y someter en ella, y te abre las zonas contiguas.</div><div class=st style="margin-top:6px">Cultura: <span class=dmcu>${cuLn()}</span></div>`:'')
++(cd?`<div class=st style="margin-top:8px">Con un puesto de avanzada, ${u.name} queda dominada: podrás colonizar, civilizar, someter y conquistar en ella, y te abre las zonas contiguas.</div><div class=st style="margin-top:6px">Cultura: <span class=dmcu>${cuLn()}</span></div>`:'')
 +`<div data-zpa data-h="${h.replace(/"/g,'&quot;')}">${h}</div></div>`}
 function mpPanel(){if(MPN==='gx'&&gxFly())return gxPn();if(MPS===5000&&gxVs())return gxPn();if(MPN!==null){const m=mpMis(MPN);if(m)return mpShip(m)}if(MPS!==null&&MPS>=4000&&MPS<5000)return mpZone(MPS-3000);const u=MPS!==null&&U(MPS);if(!u)return'';
 if(u.iv)return ivPn(u);if(u.mc)return mcPn();
