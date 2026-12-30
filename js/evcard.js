@@ -2,6 +2,8 @@
  * Lee: S.rf (refugiados pendientes), P, U. Estado propio (cola EVQ): nada se guarda. Los refugiados los resuelve refugee (actions) y se reabren solos al entrar si siguen pendientes.
  * NO debe: tocar S, colas, reglas, guardado ni localStorage. Los textos de EVT (t y l) son nuevos, a aprobar. Desde v208 evIm(k) pinta la miniatura de un tipo (la usa history.js) y EVK anota el último tipo que pasó por evRet (lo lee done de engine para el historial). */
 const EVT={
+cul:{g:'culture',t:'Hallazgo cultural',l:'En una cámara sellada aparecen cantos, mapas y relatos de quienes vivieron aquí antes. La colonia entera quiere oírlos.'},
+oro:{g:'culture',t:'Edad de oro',l:'Las plazas se llenan, los talleres no apagan las luces y cada colonia presume de sus artistas. Una época así no se olvida.'},
 storm:{g:'storm',t:'Tormenta solar',l:'Una marea de partículas barre el cielo y los sensores aúllan. Hasta que amaine, las minas trabajarán a ritmo lento.'},
 met:{g:'warn',t:'Meteorito',l:'Una roca errante cruza la órbita sin avisar. Los centinelas apenas tienen tiempo de mirar hacia arriba.'},
 find:{g:'reward',t:'Hallazgo',l:'Entre los escombros de un viejo convoy, tus prospectores dan con un alijo olvidado.'},

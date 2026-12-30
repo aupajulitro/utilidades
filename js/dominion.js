@@ -46,10 +46,10 @@ cuHas=(v,p)=>!v||(cuM()?afford(R(p||P(SP)),cuMat(v)):(S.cu||0)>=v),
 cuTake=(v,p)=>{if(!cuM()){S.cu-=v;return}const r=R(p||P(SP)),x=cuMat(v);for(const k in x)r[k]-=x[k]},
 cuCs=(c,p)=>Object.keys(c).filter(k=>c[k]>0).map(k=>dpLack(k,c[k],p)).join(' · ');
 function cuAdd(x,p){if(cuM()){const r=R(p||S.cs[0]),c=cuMat(x);for(const k in c)r[k]+=c[k];return}const v=S.cu||0;S.cu=Math.max(v,Math.min(cuCap(),v+x))}
-const cuPay=dt=>cuAdd(cuRate()*dt/3600);
+const cuPay=dt=>{const e=AIX?0:Math.max(0,Math.min(dt,((S.eo||0)-S.t)/1000+dt));cuAdd(cuBase()*(dt+e*(LVP.eo[1]-1))/3600)};
 /* Modal de cultura (icono de la cabecera): solo lectura, se repinta cada segundo */
 let CUT=0;
-function cuBody(){const v=S.cu||0,m=cuCap(),r=cuRate(),t=cuRateP(),w=cuWhy(),l=(a,b)=>`<div class=row style="margin-top:6px"><span>${a}</span><b>${b}</b></div>`;
+function cuBody(){const v=S.cu||0,m=cuCap(),r=cuRate(),t=cuRateP()*eoM(),w=cuWhy(),l=(a,b)=>`<div class=row style="margin-top:6px"><span>${a}</span><b>${b}</b></div>`;
 return l('Saldo / máximo',fmt(Math.floor(v))+' / '+fmt(m))+l('Producción por hora','+'+fmt(r))+l('De tus colonias','+'+fmt(r-t))+l('De tus títeres y pueblos','+'+fmt(t))+l('Hasta el máximo',v>=m?'Al máximo':r>0?fmtT(Math.ceil((m-v)/r*3600)):'Sin producción')+l('Zonas dominadas (sin la central)',cuN())+`<div class=st style="margin-top:10px">Siguiente puesto de avanzada: <b>${cuLn()}</b></div><div class=st style="margin-top:4px;min-height:18px;color:${semC(w?0:1,1,0)}">${w?dmZy(w):'Puedes lanzar una misión de cultura.'}</div>`}
 function cuOpen(){const m=$('#md');m.style.display='flex';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Cultura</b><div id=cub>${cuBody()}</div><button class=go style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;
