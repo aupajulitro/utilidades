@@ -15,16 +15,15 @@ html.th .tab{padding:7px 15px}
 html.th .tab.warn{color:#ffb547}
 html.th :is(.tab.on,.card button.tab.on,.lgt button.on,.gsn button.on){border-image-source:url(../img/ui/b-sel.webp)}
 html.th .hd .tab.on{color:#fff}
-/* Menú inferior: consola con un hexágono por sección; solo se ilumina la actual */
-html.th nav{background:var(--metal),#0a111d;border:0;padding-top:12px;filter:drop-shadow(0 -4px 6px #000a)}
-html.th nav::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url(../img/ui/rail-top.webp) center/100% 100% no-repeat;pointer-events:none}
+/* Menú inferior: consola de metal en repetición, con un hueco por sección; las alas salen desde 900 px */
+html.th nav{background:url(../img/ui/ft-tile.webp) left top/auto 100% repeat-x;border:0;padding-top:14px;filter:drop-shadow(0 -4px 6px #000a)}
 html.th nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:2px 0 6px;font-size:11px;color:#c3d0e0;text-shadow:0 1px 2px #000}
-html.th nav button .ni{display:grid;place-items:center;width:40px;height:42px;background:url(../img/ui/hex.webp) center/contain no-repeat}
+html.th nav button .ni{display:grid;place-items:center;width:52px;height:47px;background:url(../img/ui/ft-slot.webp) center/100% 100% no-repeat}
 html.th nav .ni .gi{width:20px;height:20px;margin:0}
 html.th nav button.on{color:#ffd9a8;font-weight:700}
-html.th nav button.on .ni{background-image:url(../img/ui/hex-on.webp);color:#fff;filter:drop-shadow(0 0 6px #e8a86acc)}
+html.th nav button.on .ni{background-image:url(../img/ui/ft-slot-on.webp);color:#fff;filter:drop-shadow(0 0 6px #e8a86acc)}
 html.th #tt{bottom:calc(88px + var(--sab))}
-html.sc.th #app{padding-bottom:calc(90px + var(--sab))}
+html.sc.th #app{padding-bottom:calc(100px + var(--sab))}
 /* Deslizadores */
 html.th input[type=range]{-webkit-appearance:none;appearance:none;height:28px!important;border:0 solid transparent!important;background:none!important;border-image:url(../img/ui/sl-track.webp) 0 56 fill/0 28px stretch!important}
 html.th input[type=range]::-webkit-slider-runnable-track{height:28px;background:none}
@@ -105,12 +104,12 @@ html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[o
 html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-image-source:url(../img/ui/sq-run.webp)!important;background:linear-gradient(#33291a,#33291a) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 /* Modales: cabecera `.mhd` (la crea index.html fuera de la zona con scroll, con el título y la ✕) y cuerpo con los raíles y esquinas debajo */
 html.th #md{padding:12px 8px!important;flex-direction:column}
-html.th .mhd{order:-1;position:relative;flex:none;width:100%;max-width:420px;aspect-ratio:1044/111;background:url(../img/ui/modal-head.webp) center/100% 100%}
-html.th .mht{position:absolute;left:22%;right:22%;top:30%;bottom:14%;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;text-align:center;font:700 13px/1.05 'Chakra Petch',system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+html.th .mhd{order:-1;position:relative;flex:none;width:100%;max-width:420px;height:46px;box-sizing:border-box;border:solid transparent;border-width:13px 14px 0;border-image:url(../img/ui/frame9.webp) 108 110 0/28px 28px 0 stretch;background:#16222e padding-box}
+html.th .mht{position:absolute;left:44px;right:44px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;text-align:center;font:700 13px/1.05 'Chakra Petch',system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
 html.th .mht .gi{margin:0}
-html.th .mhx{position:absolute;left:94%;top:55%;width:36px;height:36px;transform:translate(-50%,-50%);padding:0;border:0;background:url(../img/ui/modal-x.webp) center/24px 24px no-repeat}
+html.th .mhx{position:absolute;right:-4px;top:50%;width:36px;height:36px;transform:translateY(-50%);padding:0;border:0;background:url(../img/ui/modal-x.webp) center/24px 24px no-repeat}
 html.th #md:has(.evx) .mhx{display:none}
-html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 15px 15px;border-image:url(../img/ui/modal-body.webp) 0 213 212/0 76px 76px stretch;border-radius:0;background:#16222e padding-box;padding:8px 10px 10px}
+html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 14px 14px;border-image:url(../img/ui/frame9.webp) 0 110 108/0 28px 28px stretch;border-radius:0;background:#16222e padding-box;padding:8px 10px 10px}
 html.th #md>.card>.mxw,html.th #md .mdt{display:none}
 html.th #md .mdt+*{margin-top:0!important}
 html.th #md:has(#evc:is([data-k=aia],[data-k=ail])) .mht{color:#ff8a8a}
@@ -199,14 +198,14 @@ html.th .hd .rs .rbar u{display:block;height:100%;width:0;background:var(--k)}
 html.th:not(#_) #app .hd .rs{position:relative}
 html.th:not(#_) .hd>#rbi{grid-row:4;margin:4px 0 2px!important;padding:2px 8px;text-align:center;font-size:11px;border:1px solid #47606f;border-radius:4px;background:#06101acc}
 html.th .hd::before{content:"";grid-column:1;grid-row:5;height:14px;margin:0 calc(-1*var(--pad));background:url(../img/ui/rail-bot.webp) center/100% 100% no-repeat}
-/* colonias: un marco fijo (`hd-frame`, pieza de `ui_example1`) tras el que se deslizan; la del centro es la actual */
-html.th .hd>.tabs,html.th .hd::after{grid-column:1;grid-row:3;justify-self:center;width:100%;max-width:400px;height:48px}
-html.th .hd::after{content:"";z-index:1;pointer-events:none;background:url(../img/ui/hd-frame.webp) center/100% 100% no-repeat}
+/* colonias: un marco fijo (`hdr-frame`, de la lámina de cabecera) tras el que se deslizan; la del centro es la actual */
+html.th .hd>.tabs,html.th .hd::after{grid-column:1;grid-row:3;justify-self:center;width:100%;max-width:400px;height:56px}
+html.th .hd::after{content:"";z-index:1;pointer-events:none;background:url(../img/ui/hdr-frame.webp) center/100% 100% no-repeat}
 html.th .hd>.tabs{gap:0;padding:0;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;background:url(../img/ui/hd-back.webp) center/100% 100% no-repeat}
 html.th .hd>.tabs::-webkit-scrollbar{display:none}
 html.th .hd>.tabs::before,html.th .hd>.tabs::after{content:"";flex:0 0 31.25%}
 /* Todos los huecos miden lo mismo (los vecinos caen en el centro de las ventanas laterales): al cambiar de colonia nada se recoloca; la del centro solo se escala y aclara con `--k` (render.js) */
-html.th:not(#_) .hd>.tabs>.tab{position:relative;flex:0 0 37.5%;min-width:0;height:48px;scroll-snap-align:center;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:5px;row-gap:0;padding:0 19px 7px;background:none!important;border:0;border-image:none;color:color-mix(in srgb,#fff calc(var(--k,0)*100%),var(--mu));font:700 12px/1.15 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000;transform:scale(calc(.9 + .3*var(--k,0)))}
+html.th:not(#_) .hd>.tabs>.tab{position:relative;flex:0 0 37.5%;min-width:0;height:56px;box-sizing:border-box;padding-bottom:6px!important;scroll-snap-align:center;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:5px;row-gap:0;padding:0 19px 7px;background:none!important;border:0;border-image:none;color:color-mix(in srgb,#fff calc(var(--k,0)*100%),var(--mu));font:700 12px/1.15 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000;transform:scale(calc(.9 + .3*var(--k,0)))}
 html.th:not(#_) .hd>.tabs>.tab.warn{color:#ffb547}
 html.th .hd .tab>svg:first-child{grid-area:1/1;justify-self:end;width:20px;height:20px}
 html.th .hd .tab>.gi{position:absolute;right:8px;top:6px}
@@ -321,3 +320,27 @@ html.th #app .dbn:disabled:has(.dbw) .dbt{flex:none;display:grid;place-items:cen
 html.th #app .dbn:disabled:has(.dbw) .dbw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:38px;padding:0 8px;color:#f5b45c;background:#33261499;box-shadow:inset 0 0 0 1px #a8763a;font-size:13px}
 html.th #app .dbn .dbw .gi{display:inline;margin-right:5px}
 html.th #app .dbn:disabled .dbs{display:none}
+/* Chasis: franja de aviso, raíles laterales y, desde 900 px, alas y una sola fila de recursos y colonias */
+html.th:not(#_) .hd>#rbi{border:solid transparent!important;border-width:4px 18px!important;border-image:url(../img/ui/hdr-warn.webp) 12 34 fill/10px 28px stretch!important;border-radius:0;background:none!important;padding:0 2px}
+html.sc.th body::before,html.sc.th body::after{content:"";position:fixed;top:0;bottom:calc(84px + var(--sab));width:7px;z-index:5;pointer-events:none;background:url(../img/ui/side-l.webp) left top/100% auto repeat-y}
+html.sc.th body::before{left:0}
+html.sc.th body::after{right:0;background-image:url(../img/ui/side-r.webp)}
+@media (min-width:900px){
+html.th{--pad:max(70px,calc(50vw - 440px))}
+html.sc.th body::before,html.sc.th body::after{width:22px;bottom:calc(100px + var(--sab))}
+html.th .hd{grid-template-columns:minmax(0,1fr) minmax(0,380px);column-gap:14px;background:url(../img/ui/hdr-tile.webp) left top/auto 56px repeat-x,var(--metal),var(--bg)}
+html.th .hd>.row{grid-column:1/-1;justify-content:center}
+html.th .hd>.row>div:last-child{flex:0 1 auto!important;justify-content:center;padding:0 26px;border:solid transparent;border-width:5px 0;border-image:url(../img/ui/hdr-tray.webp) 10 40 fill/8px 30px stretch}
+html.th .hd>.res{grid-column:1;grid-row:2;margin:0 0 4px}
+html.th .hd>.tabs,html.th .hd::after{grid-column:2;grid-row:2;align-self:center}
+html.th:not(#_) .hd>#rbi,html.th .hd::before{grid-column:1/-1}
+html.th .hd::before{margin:0 calc(-1*var(--pad))}
+html.th .top{position:relative}
+html.th .hd{position:relative}
+html.th .hd>.row::before,html.th .hd>.row::after{content:"";position:absolute;top:0;width:105px;height:56px;background:url(../img/ui/hdr-l.webp) center/100% 100% no-repeat;pointer-events:none}
+html.th .hd>.row::before{left:0}
+html.th .hd>.row::after{right:0;background-image:url(../img/ui/hdr-r.webp)}
+html.th nav::before,html.th nav::after{content:"";position:absolute;bottom:0;height:122.4%;aspect-ratio:262/279;background:url(../img/ui/ft-l.webp) center/100% 100% no-repeat;pointer-events:none}
+html.th nav::before{left:0}
+html.th nav::after{right:0;aspect-ratio:262/279;background-image:url(../img/ui/ft-r.webp)}
+}
