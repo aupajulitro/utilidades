@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-30 · v674 · Tema «Acero»: acordeones, colas y fichas con nivel rehechos según el ejemplo (marcos, flecha, etiquetas, icono en las colas, casillas y «Desmantelar» partido con su aviso). `demolish.js`, `ui-core.js`, `ui-views.js`, `theme.css`, `index.html`. Probar en móvil: Colonia, Laboratorio y Puerto → Astillero, con un edificio al máximo y otro a medias, y el tema Clásico.
 - 2026-12-30 · v673 · Tema «Acero»: acordeones y fichas de Colonia y Laboratorio con nuevo estilo; Planeta muestra también los edificios construidos. `moon.js`, `techgroups.js`, `theme.css`, `ui-core.js`, `ui-views.js`, `index.html`. Probar en móvil: abrir y cerrar cada acordeón, casillas en una fila y el tema Clásico.
 - 2026-12-30 · v672 · El Bastión Orbital sale en Maravillas en vez de en Luna, y solo en colonias con luna. `ui-core.js`, `ui-views.js`, `wonders.js`, `index.html`. Probar: Colonia con y sin luna, con y sin expedición lunar.
 - 2026-12-30 · v671 · [regla] Las naves de un puesto de avanzada se pueden retirar (antes no → sí; vuelven a la colonia seleccionada). Arreglado: el punto de incursión quedaba tapado por las insignias de la zona y el mapa podía mostrar la tarjeta de un lugar que ya no existe. `invasion.js`, `map.js`, `transfer.js`, `index.html`. Probar: retirar parte y toda la guarnición, incursión en zona con puesto, y cerrar y reabrir el mapa tras caducar un lugar.

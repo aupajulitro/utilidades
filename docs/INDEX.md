@@ -148,7 +148,7 @@ Fórmulas puras: leen `S` y las tablas de data.js, no escriben nada. Dos funcion
 - `dbWhy(p,k)` · p.b,p.q,p.bq,p.nj · motivo por el que no se puede bajar un nivel ('' si se puede): obra o cola del propio edificio, Hangar con la colonia en red, o requisito de otro edificio (incluidos los encolados) · → vb,RQ
 - `dbRet(p,k)` · p.b · 50 % del coste del nivel que se quita · → cost
 - `dbTx(c)` · → fmt
-- `dbEx(p,k)` · p.b · (`view` no lo pinta en los edificios dañados, v205) botón «Desmantelar nivel N» de la tarjeta (deshabilitado: «Desmantelar nivel N · motivo»; nada si el nivel es 0) · → dbWhy
+- `dbEx(p,k)` · p.b · (`view` no lo pinta en los edificios dañados, v205) botón «Desmantelar nivel N» de la tarjeta (deshabilitado: «Desmantelar nivel N · motivo», con el texto en `.dbt` y el motivo en `.dbw`, que el tema Acero pinta como botón y aviso partidos; nada si el nivel es 0) · → dbWhy
 - `dbOpen(k)` · p.b · modal de confirmación (abierta desde la ficha de «Ver colonia», Cancelar y Desmantelar vuelven a ella); con el Almacén avisa si la capacidad nueva queda por debajo de lo almacenado (los % de cristal y gas del aviso salen de `CM` de rules) · → dbWhy,dbRet,dbTx,fmt,U,P,CM
 - `dbSend()` · → closeM,demolish
 - `demolish(k)` · p.b · R(p) · baja un nivel y suma el 50 % del coste a los recursos de la colonia · → dbWhy,dbRet,dbTx,toast,change
@@ -576,7 +576,7 @@ Imágenes en tiras (ver ARCHITECTURE). Solo de sesión; nada se guarda.
 - `qtyOpen(c)` · modal de cantidad común sobre `#md` (raids, dismantle, convoy, expedition): `c.t` título · `c.i` contexto · `c.pre`/`c.post` HTML · `c.rows` filas con el nombre (`h`) y N a la derecha y, debajo, −, range y + en una sola línea; con `mt:1` en la fila, N va seguida de « / máximo» (`mx()`), solo en las filas de naves (también explorar y colonizar) `{mn,mx(),get(),set(v),st,fm(n),h,x}` · `c.gt`/`c.go` texto y onclick de la acción (`c.gid`, `c.gm`, `c.sc`) · `c.u()` refresca líneas propias · el estado vive en el módulo que abre, nunca en S · → qtyUpd
 - `qtyUpd()` · repinta números y ranges y llama a `c.u()` · `qtyStep(i,d)` · `qtySl(i,v)` · → qtyUpd
 - `QO`
-- `qBlock(h,nm,end,inner)` · cabecera plegable de una cola, siempre en una línea: `h` título, `nm` nombre de lo que está en curso (o «vacía»; se recorta con «…» si no cabe), `end` ms de fin (0 = sin tiempo; el tiempo y el ▾ no se recortan) e `inner` lo que se despliega; clases `.qh`/`.qs`/`.qn` de style.css · con `inner` vacío (cola vacía) la cabecera no se despliega (sin ▾, sin clic, sin `#qb`) y pone `QO=false`, así que una cola que se vacía se pliega sola · `card` pinta su botón principal con la clase `nw` (una línea con «…»; también `dbEx` y «Encolar otro» de Astillero)
+- `qBlock(h,nm,end,inner,ic)` · (`ic` = icono de `GLY` delante del título; él y el punto de cola vacía solo se ven en el tema Acero) cabecera plegable de una cola, siempre en una línea: `h` título, `nm` nombre de lo que está en curso (o «vacía»; se recorta con «…» si no cabe), `end` ms de fin (0 = sin tiempo; el tiempo y el ▾ no se recortan) e `inner` lo que se despliega; clases `.qh`/`.qs`/`.qn` de style.css · con `inner` vacío (cola vacía) la cabecera no se despliega (sin ▾, sin clic, sin `#qb`) y pone `QO=false`, así que una cola que se vacía se pliega sola · `card` pinta su botón principal con la clase `nw` (una línea con «…»; también `dbEx` y «Encolar otro» de Astillero)
 - `qToggle()`
 - `bqList(p)` · p.bq · «En cola: Reparar X» para las entradas `rep` · → cancelQ
 - `sqList(p)` · p.sqq · → cancelSQ
