@@ -1,16 +1,13 @@
 /* barter.js — Comercio por misión (v337): destinos (puestos rivales explorados, títeres y pueblos civilizados al alcance), fichas con la tasa, modal con sliders enlazados y lanzamiento de la misión k:'q' (ida y vuelta con Cargueros); el Mercado negro (trade.js) no cambia.
- * Lee: S.ru, S.rk, S.u, S.sm, S.mis, S.tech, p.fl (Cargueros `k`), R(p). Escribe: al lanzar, R(origen), p.fl.k y S.mis; al llegar (bzDone), R(origen), p.fl.k, S.cnt.trd y S.cnt.itc. Estado propio de sesión, no se guarda: BZM, SUBK (sub-pestaña de Mercado) y BZS (recurso que das / recibes elegidos en Intercambios, -1 = cualquiera).
+ * Lee: S.ru, S.rk, S.u, S.sm, S.mis, S.tech, p.fl (Cargueros `k`), R(p). Escribe: al lanzar, R(origen), p.fl.k y S.mis; al llegar (bzDone), R(origen), p.fl.k, S.cnt.trd y S.cnt.itc. Estado propio de sesión, no se guarda: BZM, SUBK (acordeón abierto de Mercado) y BZS (recurso que das / recibes elegidos en Intercambios, -1 = cualquiera).
  * NO debe: definir fórmulas (están en rules: bzE, bzP, bzRel, bzR, bzBm, bzCap), tocar colas ni guardado. Acoplamientos: toast, change, closeM, qtyOpen. */
-let BZM=null,SUBK='c',BZS={a:-1,b:-1};
+let BZM=null,SUBK='',BZS={a:-1,b:-1};
 const bzK=['m','c','g'],bzF=x=>String(Math.round(x*100)/100).replace('.',','),
 bzTx=m=>{const n=(m.f||{}).k||m.n||1,g=Object.keys(m.res||{})[0],r=Object.keys(m.gt||{})[0];return`${n} carguero${n>1?'s':''}`+(m.mc?' · pago al mercader':g&&r?` · ${fmt(m.res[g])} de ${RN[g]} por ${fmt(m.gt[r])} de ${RN[r]}`:g?` · ${fmt(m.res[g])} de ${RN[g]} que vuelven`:'')},
 bzDs=()=>[...S.ru.filter(u=>S.rk.includes(u.id)&&fgVis(u.id)),...S.u.filter(u=>u.id&&!P(u.id)&&((S.sm||{})['p'+u.id]||{}).nt)].filter(u=>need(u,SP)<=S.tech.p).sort((a,b)=>a.dist-b.dist),
 bzBest=(u,a,c)=>{let b=null;for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===j||(a>=0&&i!==a)||(c>=0&&j!==c))continue;const r=bzR(u,i,j),q=r/bzBm(i,j);if(!b||q>b.q)b={i,j,r,q}}return b},
 bzSl=(f,c)=>`<button class="tab ${c<0?'on':''}" onclick="${f}(-1)">Cualquiera</button>`+bzCh(f,c),
 bzCh=(f,c)=>bzK.map((k,i)=>`<button class="tab ${i===c?'on':''}" onclick="${f}(${i})"><span class="${k}">${RN[k]}</span></button>`).join('');
-/* Sub-pestañas de Mercado (v338): Contrabando (c, trade.js) e Intercambios (i, este módulo); `SUBK` solo de sesión, `tabGo` la pone en c al entrar desde el menú */
-const bzTabs=()=>`<div class=tabs style="margin-bottom:8px">${[['c','Contrabando'],['i','Intercambios']].map(([k,n])=>`<button class="tab ${k===SUBK?'on':''}" onclick="bzTab('${k}')">${n}</button>`).join('')}</div>`;
-function bzTab(k){SUBK=k;render()}
 /* Filtros de Intercambios: recurso que das (a) y que recibes (b); -1 = cualquiera; elegir el mismo en los dos quita el otro */
 function bzSa(i){BZS.a=i;if(i>=0&&BZS.b===i)BZS.b=-1;render()}
 function bzSb(i){BZS.b=i;if(i>=0&&BZS.a===i)BZS.a=-1;render()}

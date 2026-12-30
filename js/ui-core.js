@@ -1,4 +1,4 @@
-/* ui-core.js — Componentes UI y navegación: card, chips, toast, showAway, modal de cantidad (qtyOpen, qtyStep, qtySl, qtyUpd), colas (qBlock, bqList…), tabVis/tabAct, go/tabGo/selPlanet/goTo, subTabs/subGo (sub-pestañas de Puerto e Imperio).
+/* ui-core.js — Componentes UI y navegación: card, chips, toast, showAway, modal de cantidad (qtyOpen, qtyStep, qtySl, qtyUpd), colas (qBlock, bqList…), tabVis/tabAct, go/tabGo/selPlanet/goTo, secAcc/subGo (acordeones de Puerto, Imperio y Mercado).
  * localStorage: escribe je_v (go) y je_sp (selPlanet, goTo, toast).
  * NO debe: definir fórmulas; las acciones reales están en actions.
  * Movido tal cual de juego-espacial.html original; ver ARCHITECTURE.md. */
@@ -40,10 +40,12 @@ return a}
 function strip(){const a=stripL();return a.length?`<div class=ms>${a.map(([t,e])=>`<span class=ch>${t} · <span data-end="${e}"></span></span>`).join('')}</div>`:''}
 function goTo(pid,v){if(pid!=null&&P(pid)){SP=pid;localStorage.setItem('je_sp',pid)}go(v)}
 function go(v){QO=false;const x=TABMAP[v];if(x){v=x[0];if(v==='p')SUBP=x[1];else SUBE=x[1]}V=v;localStorage.setItem('je_v',v);render();$('#app').scrollTop=0}
-function tabGo(v){if(v==='p')SUBP=tabAct('f',P(SP))?'f':tabVis('m')||tabVis('r')?'c':'m';else if(v==='e')SUBE='s';else if(v==='k')SUBK='c';go(v)}
+function tabGo(v){if(v==='p')SUBP='';else if(v==='e')SUBE='';else if(v==='k')SUBK='';go(v)}
 function selPlanet(id){QO=false;SP=id;localStorage.setItem('je_sp',id);render()}
-const subTabs=(g,l,c)=>`<div class=tabs style="margin-bottom:8px">${l.map(([k,n])=>`<button class="tab ${k===c?'on':''}" onclick="subGo('${g}','${k}')">${n}</button>`).join('')}</div>`;
-function subGo(g,k){QO=false;if(g==='p')SUBP=k;else SUBE=k;render()}
+/* Acordeones de Puerto ('p'), Imperio ('e') y Mercado ('k'), con el aspecto de los de Colonia y Laboratorio: solo uno abierto (`SUBP`, `SUBE`, `SUBK`; '' = todos cerrados). `l` = [clave, título, icono, color, subtítulo, texto de la derecha, función que pinta el contenido]; solo se pinta el abierto */
+const secAcc=(g,l,cur)=>l.map(([k,t,ic,c,d,x,inner])=>{const o=k===cur;return`<div class="card acc${o?' op':''}" id=sa${g}${k} onclick="subGo('${g}','${k}')" style="display:flex;align-items:center;gap:12px;cursor:pointer"><span style="display:flex;color:${c}">${gly(ic,28,c)}</span><div class=act style="flex:1"><b>${t}</b><div class=st>${d}</div></div>${x?`<div class="st acx" style="flex:none;white-space:nowrap;font-size:11px">${x}</div>`:''}<span class=acv style="color:var(--mu);font-size:14px">${o?'▴':'▾'}</span></div>${o?`<div class="acb acs">${inner()}</div>`:''}`}).join('');
+/* Abre uno (y cierra el otro) o cierra el abierto; si al cerrarse el de arriba la cabecera tocada queda tapada, la vuelve a la vista */
+function subGo(g,k){QO=false;if(g==='p')SUBP=SUBP===k?'':k;else if(g==='e')SUBE=SUBE===k?'':k;else SUBK=SUBK===k?'':k;render();const h=$('#sa'+g+k),hd=$('.hd');if(h&&hd){const d=h.getBoundingClientRect().top-hd.getBoundingClientRect().bottom;if(d<0)$('#app').scrollTop+=d-8}}
 /* v310: tocar un aviso amarillo «✗ X (tienes N)» lleva a la tarjeta de X. kind `b` edificio (Colonia, con el acordeón Planeta, Luna o Maravillas abierto) o `t` tecnología (Laboratorio con su bloque abierto; con el árbol abierto, selecciona su nodo). La tarjeta se centra y se resalta 1,6 s (`hlCard`). Sin estado ni reglas */
 function hlCard(e){if(!e)return;e.scrollIntoView({block:'center'});e.classList.remove('hl');void e.offsetWidth;e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),1600)}
 function goReq(kind,k){const p=P(SP),tr=!!$('#tro');
