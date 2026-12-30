@@ -440,7 +440,7 @@ Comercio por misión (Mercado → Intercambios). Estado del módulo solo de sesi
 - `hvRep(e)` enlace «Informe de combate» plegable de una entrada con `r` (abierto en `HVA`, con `hvTog`) · → bcFicha
 - `histAdd(k,pid,x,f,e,r)` · S.hist · (`r` opcional = informe de combate) guarda una entrada (`k` n/v/a/c/e/r/x/i/p, y `s` en entradas antiguas de suministros) y deja las 5 últimas de ese tipo (10 en los tipos `'i'`, incursión alienígena, y `'p'`, sondeos que te hace la IA, acertados o fallidos); `f` marca refugiados sin decidir; `e` (opcional) = subtipo = clave de imagen de `EVT` (storm, met, find, tech, vis, rf, reb, cx, pir, ano, rui, exp, col, rai, inv, ivp, ivw…); lo pasan `evento` (`kd`), `visitor`, `attack`, `cxHit` y `done` de engine (en una exploración con evento, `EVK`) · `HK` (imagen genérica por `k` para entradas antiguas sin `e`; `HK.i` = `inv`) y `hk(e)` (clave de imagen de una entrada; solo acepta claves propias de `EVT`)
 - `histRes(x)` · S.hist · pone el resultado en la última entrada con `f`
-- `histView()` · S.hist · HTML del acordeón Eventos de Imperio: `sumView()` (resumen de victoria, summary.js), `ivSt()` (sección especial de la incursión), `erEv()` (encargo pendiente) y `crView()` (Libro de crónicas, chronicle.js) al principio y un acordeón por tipo (cabecera con icono de `EVT`, nombre, nº de entradas y ▴/▾, cerrados al entrar; 5 últimas entradas por tipo, cada una con su miniatura `evIm(hk(e))`, clase `.hv` de style.css) · `HVA` (acordeones abiertos `{tipo:true}`; solo de sesión; `view` lo vacía al salir de Imperio → Eventos) · `hvTog(k)` abre o cierra en sitio · `histOpen()` · pone `SUBE='h'` y va a Imperio · → U,fmtT,evIm,EVT,go,ivSt
+- `histView()` · S.hist · HTML del acordeón Eventos de Imperio: `sumView()` (resumen de victoria, summary.js), `ivSt()` (sección especial de la incursión), `erEv()` (encargo pendiente) y `crView()` (Libro de crónicas, chronicle.js) al principio y un subacordeón por tipo (`subAcc`: icono de `EVT`, nombre y nº de entradas, cerrados al entrar y solo uno abierto; 5 últimas entradas por tipo, cada una con su miniatura `evIm(hk(e))`, clase `.hv` de style.css) · `HVA` (tipo abierto e informes de combate desplegados; solo de sesión; `view` lo vacía al salir de Imperio → Eventos) · `hgTog(k)` abre ese tipo (cerrando el otro) o lo cierra, en sitio · `hvTog(k)` despliega un informe de combate · → subAcc,accOne · `histOpen()` · pone `SUBE='h'` y va a Imperio · → U,fmtT,evIm,EVT,go,ivSt
 
 ## chronicle.js
 Libro de crónicas. Estado en `S.cr` y `S.crn` (ver STATE.md); nada más se guarda. Los textos épicos están a aprobar. Se abre como un libro de páginas (modal sobre `#md`: `#crc` con `#crb`) desde el icono `chron` de la cabecera y desde la tarjeta de Imperio → Eventos; en variables de módulo solo estado de sesión: `CRI` (página abierta), `CRT` (gesto).
@@ -588,7 +588,8 @@ Imágenes en tiras (ver ARCHITECTURE). Solo de sesión; nada se guarda.
 - `tabGo(v)` · entrada desde el menú de secciones: vacía `SUBP`, `SUBE` o `SUBK` (todos cerrados) y llama a `go`; las redirecciones usan `go` directamente (respetan su apartado) · → go
 - `go(v)` · localStorage setItem:je_v · traduce ids antiguos con `TABMAP` (fija `SUBP`/`SUBE`) · → render
 - `secAcc(g,l,cur)` · acordeones de Puerto, Imperio y Mercado (`g` p/e/k; `l` = `[clave,título,icono,color,subtítulo,derecha,función]`; clases `.acc`/`.acb.acs`; solo pinta el abierto) · `subGo(g,k)` · abre ese (cerrando el otro) o lo cierra, repinta y, si la cabecera queda tapada, la vuelve a la vista · → render,gly
-- `accSee(h)` vuelve a la vista la cabecera `h` si queda tapada · `accOne(pre,set,k)` deja abierto en Colonia (`cm`) o Laboratorio (`lb`) solo el acordeón de `set`, en sitio
+- `subAcc(pre,fn,k,t,ic,c,d,x,o,inner)` · cabecera y contenido de un subacordeón (`.acc.sub`, `.acb.sub`; ids `pre`c`k` y `pre`b`k`), lo usan `pgAcc` y `histView` · → gly
+- `accSee(h)` vuelve a la vista la cabecera `h` si queda tapada · `accOne(pre,set,k)` deja abierto en Colonia (`cm`), Laboratorio (`lb`) o los subacordeones (`pg`, `hg`) solo el de `set`, en sitio
 - `selPlanet(id)` · localStorage setItem:je_sp · → render
 - `stripL` dice «Trasladando a X» en los traslados, «Comerciando con» en el comercio y « ×N» en las naves en lote
 - `sqList` añade « ×N» a las naves en cola con lote
@@ -808,8 +809,8 @@ Cadenas de exploración. Estado en `S.po[].ch` y `S.ch`. Textos a aprobar.
 - `cnDone(p,u,m)` · S.po,S.ch,S.hist,S.af,R(Hogar) · la llama `poDone` al explorar con éxito una señal: la 2 deja una decisión `cad` (`LVP.ch.cad.mn` min de producción) y abre la 3; la 3 da un artefacto seguro o, con los 12, `fin` min de producción · → chAdd,afDrop,evShow
 
 ## places.js
-- `PGA` · grupos abiertos `{clave:true}`; no se guarda; `view` lo vacía fuera de Puerto → Lugares
-- `pgAcc(k,t,ic,c,n,w,inner,x)` cabecera tocable plegable (icono, nombre, nº, filas `x` a la derecha) · `pgTog(k)` abre o cierra en sitio
+- `PGA` · grupo abierto `{clave:true}` (solo uno); no se guarda; `view` lo vacía fuera de Puerto → Lugares
+- `pgAcc(k,t,ic,c,n,w,inner,x)` un grupo como subacordeón (`subAcc`: icono, nombre, nº, filas `x` a la derecha) · `pgTog(k)` abre ese (cerrando el otro) o lo cierra, en sitio · → subAcc,accOne
 - `pgView()` · S.u,S.ru,S.po,S.known,S.cs,S.mis,S.tech · grupos no vacíos, por este orden: i lugares de interés (señales lunares de todas las colonias, `lpPc`, y `poView`), u planetas sin explorar, s saqueos, m puestos sometidos, n pueblos civilizados, c planetas colonizados (con el Hogar), o planetas ocupados (tus colonias con `p.oc`, aparte de los colonizados) y k sin colonizar, más «Dominio Vorn» (a, planetas de la IA desvelados, antes de los sin explorar; no salen en u ni k); fichas `cbCard(u,1)`/`rbCard(u,1)` por distancia; cabeceras con alcance y misiones (n, c y k, también colonias) · → tabVis,fgVis,P,dmSm,lmB,cbCard,rbCard,poView
 
 ## relics.js

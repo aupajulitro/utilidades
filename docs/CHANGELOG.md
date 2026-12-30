@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-30 · v679 · Los grupos de Puerto → Lugares e Imperio → Eventos pasan a subacordeones (como su acordeón, más pequeños y sangrados) y solo se abre uno a la vez. `history.js`, `places.js`, `ui-core.js`, `style.css`, `theme.css`, `index.html`. Probar en móvil y en ambos temas: abrir y cerrar grupos en las dos secciones y un informe de combate dentro de su grupo.
 - 2026-12-30 · v678 · En Colonia y Laboratorio solo se abre un acordeón a la vez. `moon.js`, `techgroups.js`, `ui-core.js`, `index.html`. Probar en móvil: Planeta, Luna y Maravillas; los tres bloques; y tocar un aviso amarillo de requisito.
 - 2026-12-30 · v677 · La guía explica los desplegables de Puerto, Mercado e Imperio y ya no habla de deslizar. `guide.js`, `index.html`. Probar: guía, temas «Moverte por el juego» y «Astillero».
 - 2026-12-30 · v676 · En Puerto, Mercado e Imperio las píldoras pasan a ser acordeones (solo uno abierto, todos cerrados al entrar), con las cajas de dentro enmarcadas como en Laboratorio; se quita el deslizar (`swipe.js` se borra). `ui-core.js`, `ui-views.js`, `barter.js`, `state.js`, `theme.css`, `index.html`. Probar en móvil: abrir y cerrar en las tres secciones, avisos que llevan a Astillero o Eventos, y el tema Clásico.
