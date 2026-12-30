@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-30 · v681 · En Imperio → Eventos, el Libro de crónicas y las demás tarjetas sueltas llevan el mismo sangrado que los grupos, y el informe de combate ocupa todo el ancho de su suceso. `history.js`, `style.css`, `theme.css`, `index.html`. Probar en móvil: la sección y un informe de combate desplegado.
 - 2026-12-30 · v680 · Tema «Acero»: los cuadros de recursos llevan el color de su material, icono, producción en la esquina, cantidad grande, barra de llenado y «CAP:». `icons.js`, `render.js`, `theme.css`, `index.html`. Probar en móvil estrecho: cifras largas, almacén lleno y el tema Clásico.
 - 2026-12-30 · v679 · Los grupos de Puerto → Lugares e Imperio → Eventos pasan a subacordeones (como su acordeón, más pequeños y sangrados) y solo se abre uno a la vez. `history.js`, `places.js`, `ui-core.js`, `style.css`, `theme.css`, `index.html`. Probar en móvil y en ambos temas: abrir y cerrar grupos en las dos secciones y un informe de combate dentro de su grupo.
 - 2026-12-30 · v678 · En Colonia y Laboratorio solo se abre un acordeón a la vez. `moon.js`, `techgroups.js`, `ui-core.js`, `index.html`. Probar en móvil: Planeta, Luna y Maravillas; los tres bloques; y tocar un aviso amarillo de requisito.
