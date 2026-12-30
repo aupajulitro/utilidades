@@ -40,4 +40,4 @@ Versión sin amigos ni mensajes y sin firebase, full local y que pueda ser valid
 
 
 NOTA:
-Estoy en cor en imágenes de chronicles
+Estoy en gov en imágenes de chronicles
