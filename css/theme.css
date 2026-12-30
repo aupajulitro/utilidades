@@ -102,14 +102,14 @@ html.th:not(#_):not(#_) .card button.sdb{border-image-source:url(../img/ui/b-gra
 html.th:not(#_):not(#_) .card button.sdb.on{border-image-source:url(../img/ui/b-sel.webp)!important}
 html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]){border:2px solid transparent!important;border-radius:0!important;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;color:var(--tx)!important;padding:10px 12px!important}
 html.th:not(#_):not(#_) .card button:is([onclick="glIa()"],[onclick="glNw()"],[onclick="glCb()"]):not([style*="background:transparent"]){border-image-source:url(../img/ui/sq-run.webp)!important;background:linear-gradient(#33291a,#33291a) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-/* Modales: cabecera `.mhd` (la crea index.html fuera de la zona con scroll, con el título y la ✕) y cuerpo con los raíles y esquinas debajo */
+/* Modales: piezas recortadas de `Nuevo_Modal`; cabecera `.mhd` (la crea index.html fuera de la zona con scroll, con el título y la ✕) y cuerpo con los raíles y esquinas debajo */
 html.th #md{padding:12px 8px!important;flex-direction:column}
-html.th .mhd{order:-1;position:relative;flex:none;width:100%;max-width:420px;height:46px;box-sizing:border-box;border:solid transparent;border-width:13px 14px 0;border-image:url(../img/ui/frame9.webp) 108 110 110/28px 28px 0 stretch;background:#16222e padding-box}
-html.th .mht{position:absolute;left:44px;right:44px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;text-align:center;font:700 13px/1.05 'Chakra Petch',system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+html.th .mhd{order:-1;position:relative;flex:none;width:100%;max-width:420px;box-sizing:border-box;aspect-ratio:636/82;background:url(../img/ui/mfr-head.webp) center/100% 100% no-repeat;z-index:1}
+html.th .mht{position:absolute;left:21%;right:21%;top:27%;bottom:8%;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;text-align:center;font:700 clamp(11px,3.5vw,16px)/1.05 'Chakra Petch',system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;color:#aef1ff;text-transform:uppercase;letter-spacing:1px;text-shadow:0 0 8px #4fd8ffaa}
 html.th .mht .gi{margin:0}
-html.th .mhx{position:absolute;right:-4px;top:50%;width:36px;height:36px;transform:translateY(-50%);padding:0;border:0;background:url(../img/ui/modal-x.webp) center/24px 24px no-repeat}
+html.th .mhx{position:absolute;right:1.5%;top:22%;width:9%;aspect-ratio:58/57;padding:0;border:0;background:url(../img/ui/mfr-x.webp) center/100% 100% no-repeat}
 html.th #md:has(.evx) .mhx{display:none}
-html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 14px 14px;border-image:url(../img/ui/frame9.webp) 110 110 108/0 28px 28px stretch;border-radius:0;background:#16222e padding-box;padding:8px 10px 10px}
+html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 13px 13px;border-image:url(../img/ui/mfr-body.webp) 0 150 45/0 87px 26px stretch;border-radius:0;background:#0f1b27 padding-box;padding:8px 10px 10px}
 html.th #md>.card>.mxw,html.th #md .mdt{display:none}
 html.th #md .mdt+*{margin-top:0!important}
 html.th #md:has(#evc:is([data-k=aia],[data-k=ail])) .mht{color:#ff8a8a}
@@ -344,8 +344,9 @@ html.th nav::before,html.th nav::after{content:"";position:absolute;bottom:0;hei
 html.th nav::before{left:0}
 html.th nav::after{right:0;aspect-ratio:262/279;background-image:url(../img/ui/ft-r.webp)}
 }
-/* Móvil y tablet estrecha: consola de `Nuevo_Header` y `Nuevo_Footer` (esquinas con franjas, bandeja de iconos, placas más grandes y menú de placa lisa) */
+/* Móvil y tablet estrecha: placa inferior, botones e iconos de `Nuevo_Footer` y sus laterales a los dos lados */
 @media (max-width:899px){
+html.th{--fh:min(32.3vw,150px);--pad:13px}
 html.th .top{position:relative;min-height:18px}
 html.th .top::before,html.th .top::after{content:"";position:absolute;left:0;top:var(--sat);width:56px;height:18px;background:url(../img/ui/hdr-l.webp) left top/105px 56px no-repeat;pointer-events:none}
 html.th .top::after{left:auto;right:0;background:url(../img/ui/hdr-r.webp) right top/105px 56px no-repeat}
@@ -357,12 +358,21 @@ html.th .hd .lts{left:max(2px,calc(50% - 57px - 10px*var(--k,0)));grid-template-
 html.th .hd .lts .gi{width:11px;height:11px}
 html.th .hd .lts i{opacity:.5}
 html.th .hd .lts i.on{opacity:1}
-html.th nav{background:url(../img/ui/rail-bot.webp) center top/100% 12px no-repeat,var(--metal);padding-top:17px}
-html.th nav button{position:relative;padding:0 0 10px}
-html.th nav button .ni{width:min(64px,17vw);height:auto;aspect-ratio:141/127}
-html.th nav .ni .gi{width:28px;height:28px}
-html.th nav button.on::after{content:"";position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#ffc06a;box-shadow:0 0 6px #e8a86a}
-html.th #tt{bottom:calc(108px + var(--sab))}
-html.sc.th #app{padding-bottom:calc(120px + var(--sab))}
-html.sc.th body::before,html.sc.th body::after{bottom:calc(104px + var(--sab))}
+html.th:not(#_) nav{height:calc(var(--fh) + var(--sab));box-sizing:border-box;justify-content:center;align-items:flex-start;padding:0 0 var(--sab);border:0;background:url(../img/ui/ft-phone.webp) left top/100% var(--fh) no-repeat,linear-gradient(transparent 50%,#2b3440 50%);filter:none}
+html.th nav button{flex:0 0 18.17%;position:relative;height:var(--fh);justify-content:flex-start;gap:0;padding:calc(var(--fh)*.253) 0 0;font-size:clamp(9px,2.8vw,13px);font-weight:700;color:#9fd2ec}
+html.th nav button .ni,html.th nav button.on .ni{position:relative;width:90%;height:calc(var(--fh)*.415);aspect-ratio:auto;margin-bottom:calc(var(--fh)*.05);background:url(../img/ui/ft-btn.webp) center/100% 100% no-repeat;filter:none}
+html.th nav button.on .ni{background-image:url(../img/ui/ft-btn-on.webp);filter:drop-shadow(0 0 6px #e8a86a99)}
+html.th nav button .ni .gi{display:none}
+html.th nav button .ni::after{content:"";width:58%;height:76%;background:#a8dcf5;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html.th nav button.on .ni::after{background:#ffd58c}
+html.th nav button[onclick*="'b'"]{--ic:url(../img/ui/ft-ic-b.webp)}
+html.th nav button[onclick*="'i'"]{--ic:url(../img/ui/ft-ic-i.webp)}
+html.th nav button[onclick*="'p'"]{--ic:url(../img/ui/ft-ic-p.webp)}
+html.th nav button[onclick*="'k'"]{--ic:url(../img/ui/ft-ic-k.webp)}
+html.th nav button[onclick*="'e'"]{--ic:url(../img/ui/ft-ic-e.webp)}
+html.th nav button.on{color:#ffd58c}
+html.th nav button.on::after{content:"";position:absolute;bottom:calc(var(--fh)*.11);left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#ffd58c;box-shadow:0 0 6px #e8a86a}
+html.th #tt{bottom:calc(var(--fh) + 12px + var(--sab))}
+html.sc.th #app{padding-bottom:calc(var(--fh) + 16px + var(--sab))}
+html.sc.th body::before,html.sc.th body::after{width:12px;bottom:calc(var(--fh) - 4px + var(--sab));background-size:100% auto}
 }
