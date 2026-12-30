@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-30 · v677 · La guía explica los desplegables de Puerto, Mercado e Imperio y ya no habla de deslizar. `guide.js`, `index.html`. Probar: guía, temas «Moverte por el juego» y «Astillero».
 - 2026-12-30 · v676 · En Puerto, Mercado e Imperio las píldoras pasan a ser acordeones (solo uno abierto, todos cerrados al entrar), con las cajas de dentro enmarcadas como en Laboratorio; se quita el deslizar (`swipe.js` se borra). `ui-core.js`, `ui-views.js`, `barter.js`, `state.js`, `theme.css`, `index.html`. Probar en móvil: abrir y cerrar en las tres secciones, avisos que llevan a Astillero o Eventos, y el tema Clásico.
 - 2026-12-30 · v675 · Tema «Acero»: la flecha de los acordeones queda centrada en su cuadro. `theme.css`, `index.html`. Probar en móvil: acordeón cerrado y abierto en Colonia y Laboratorio.
 - 2026-12-30 · v674 · Tema «Acero»: acordeones, colas y fichas con nivel rehechos según el ejemplo (marcos, flecha, etiquetas, icono en las colas, casillas y «Desmantelar» partido con su aviso). `demolish.js`, `ui-core.js`, `ui-views.js`, `theme.css`, `index.html`. Probar en móvil: Colonia, Laboratorio y Puerto → Astillero, con un edificio al máximo y otro a medias, y el tema Clásico.
