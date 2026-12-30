@@ -1,8 +1,8 @@
 /* techgroups.js — Bloques de tecnología en Laboratorio: tres acordeones (Militar, Economía y Expansión; `TGR` de data.js), cerrados al entrar y con «Al máximo: x/y» a la derecha de la cabecera (cuántas tecnologías del bloque están en su nivel máximo, `T[k].max`; v232). Mientras el bloque está bloqueado, su tecnología de acceso se ve como una tarjeta grande con el detalle dentro (`tgBig`: imagen, texto de ambientación de `INLT`, costes, requisitos y botón «Desbloquear»; sin casillas de nivel y sin ⓘ), dentro del acordeón del bloque como el resto; la usa también tree.js.
- * Lee: TGR, T, tgOn (rules.js), gly, P(SP), S.tech, S.cs (rq, rqq), rsWhy y rsReq (levels.js), rqL, tT, cost, chips, prg, tic, fmtT, INLT (info.js). Escribe: LBA (acordeones abiertos; no se guarda).
+ * Lee: TGR, T, tgOn (rules.js), gly, P(SP), S.tech, S.cs (rq, rqq), rsWhy y rsReq (levels.js), rqL, tT, cost, chips, prg, tic, fmtT, INLT (info.js). Escribe: LBA (acordeón abierto; no se guarda).
  * NO debe: mutar S, tocar colas, guardado ni fórmulas (el botón solo llama a `rsTap` de levels.js, que investiga, encola o pide confirmar la cancelación).
  */
-/* Acordeones abiertos de Laboratorio ({clave del bloque:true}); `view` lo vacía al pintar cualquier otra pestaña, así siempre se entra con todos cerrados */
+/* Acordeón abierto de Laboratorio ({clave del bloque:true}, solo uno); `view` lo vacía al pintar cualquier otra pestaña, así siempre se entra con todos cerrados */
 let LBA={};
 /* Estado de la tecnología de acceso k en la colonia p: 'cur' en curso aquí, 'qd' en cola, 'go' se puede investigar (mismas condiciones que las casillas, `rsWhy`), 'no' no se puede */
 function tgSt(k,p){return p.rq&&p.rq.k===k?'cur':(p.rqq||[]).some(i=>i.k===k)?'qd':rsWhy(p,k)?'no':'go'}
@@ -17,5 +17,5 @@ function lbCs(k,p){return`<div class=chs style="margin-top:8px">${chips(cost(T[k
 /* Un bloque: cabecera tocable (icono, nombre y nº de tecnologías) y debajo, plegable y cerrado al entrar, su contenido; `tc(k)` pinta la tarjeta de una tecnología. Bloqueado: la tarjeta grande de su tecnología de acceso (`tgBig`); desbloqueado: las del bloque (la de acceso ya no sale). */
 function lbAcc(g,tc){const on=tgOn(g),o=!!LBA[g.k],p=P(SP),mx=g.t.filter(k=>S.tech[k]>=T[k].max).length;
 return`<div class="card acc${o?' op':''}" onclick="lbTog('${g.k}')" style="display:flex;align-items:center;gap:12px;cursor:pointer"><span style="display:flex;color:${g.c}">${gly('tg'+g.k,28,g.c)}</span><div class=act style="flex:1"><b>${g.n}</b><div class=st>${g.t.length} tecnologías${on?'':' · bloqueado'}</div></div><div class="st acx" style="flex:none;white-space:nowrap;font-size:11px">Al máximo: ${mx}/${g.t.length}</div><span class=acv id=lbc${g.k} style="color:var(--mu);font-size:14px">${o?'▴':'▾'}</span></div><div class=acb id=lbb${g.k} style="display:${o?'block':'none'}">${on?g.t.map(tc).join(''):p?`<div class=card>${tgBig(g.k,p,`rsTap('${g.k}',1)`,()=>lbCs(g.k,p))}</div>`:''}</div>`}
-/* Abrir o cerrar un acordeón en sitio, sin repintar la vista */
-function lbTog(k){LBA[k]=!LBA[k];const b=$('#lbb'+k),c=$('#lbc'+k);if(b){b.style.display=LBA[k]?'block':'none';b.previousElementSibling.classList.toggle('op',LBA[k])}if(c)c.textContent=LBA[k]?'▴':'▾'}
+/* Abrir un acordeón (cierra el otro) o cerrar el abierto, en sitio y sin repintar la vista */
+function lbTog(k){LBA=LBA[k]?{}:{[k]:true};accOne('lb',LBA,k)}
