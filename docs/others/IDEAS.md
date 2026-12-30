@@ -1,15 +1,15 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 12:20
+Apple (cnhprjhmvt@privaterelay.appleid.com): 17:20
 
 
 Julitro: límite semanal viernes a las 6:00
 
 
-Julio: 11:30
+Julio: 16:30
 
 
-OrtilujZGZ: 11:50
+OrtilujZGZ: 16:50
 
 
 PREGUNTAS: 
