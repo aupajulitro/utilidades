@@ -6,7 +6,7 @@ Apple (cnhprjhmvt@privaterelay.appleid.com): 17:20
 Julitro: límite semanal viernes a las 6:00
 
 
-Julio: 16:30
+Julio: 13:00
 
 
 OrtilujZGZ: 16:50
@@ -24,13 +24,9 @@ Un evento que sea un gran impacto en el planeta que deja todos los edificios da�
 
 
 UI:
--Querría los iconos de arriba como los de img-src/Nueva_header pero centrados y sin ese florero
--Me gustarían los modales como los de Nuevo_modales pero sin cambiar el tema de botones y acepta rechazar que me gusta como están…
--tienes el Nuevo_overal para ver cómo sería el footer header y laterales, en el footer sobra el florero igual q en la header
+Permitir alejarse cuando se está en la vista de colonia
 
-2.- Tal vez sería interesante bloquear q se gire la ventana a horizontal?
-
-3.- Permitir alejarse cuando se está en la vista de colonia
+LIMPIAR CSS y JS
 
 
 ARQUITECTURA:
