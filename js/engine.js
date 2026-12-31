@@ -16,6 +16,9 @@ if(ru){hm=hmPick(u,ru,mpLay([...u,...ru]),r);if(hm)break}else if(uvOk(u,0))break
 return{zp:2,sd,ia:ia===1?1:0,cb:cb===1?1:0,nw:ia===1&&nw===1?1:0,t:Date.now(),t0:Date.now(),net:{m:0,c:0,g:0},u,tech:{p:0,c:0,e:0},fleet:{e:1,c:0},known:[0],mis:[],
 cs:[{id:0,b:{m:1,c:1,g:0,a:0,s:0,l:0,u:0,d:0,h:0,o:0,k:0,w:0,t:0},r:{m:400,c:200,g:0}}],...(ia===1?{ru,...(hm?{hm}:{})}:{})}}
 
+/* apunta un ataque con éxito que no es un saqueo (cuenta para los requisitos, ver atkN/atkR en rules.js); `c` = contadores del atacante */
+function atkAdd(id,c=S.cnt){c.atk=(c.atk||0)+1;const a=c.atkT=c.atkT||[];if(a.length<50&&!a.includes(id))a.push(id)}
+
 function done(m){if(m.k==='b')return rcDone(m);S.cnt.mis=(S.cnt.mis||0)+1;if(m.mc)return mcDone(m);const u=U(m.to);if(m.to>=3000)return poDone(m);if(m.cq)return aiDone(m);if(m.sb||m.av||m.nt)return dmDone(m);
 if(m.k==='x'&&m.ia)aiSnd(m);else if(m.k==='x'){const ok=m.n==null||Math.random()<m.pr;if(ok){if(!AIX){S.cnt.exp=(S.cnt.exp||0)+1;if(m.to>=100&&m.to<1000)S.cnt.snd=(S.cnt.snd||0)+1}if(m.to>=1000){if(!S.fg.includes(m.to))S.fg.push(m.to)}else{const kl=m.to>=100?S.rk:S.known;if(!kl.includes(m.to))kl.push(m.to)}}if(m.n==null)mOr(m).fl.e++;EVK='';const ev=ok&&m.n!=null&&!S.tu?exEvt(m.to,m.end):'',tx=(ok?(m.to>=1000?fgTx(m.to):'Exploración de '+u.name+' completada'):'Exploración fallida en '+u.name+': se pierde '+(m.n>1?m.n+' exploradores':'el explorador'))+(ev?'. '+ev:'');histAdd('x',m.to,tx,0,ev?EVK:'exp');toast(tx,null,m.to>=100&&m.to<1000?'r':'m')}
 else if(m.k==='r'&&m.to>=2000)ivDone(m);

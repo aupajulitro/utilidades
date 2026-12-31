@@ -92,7 +92,9 @@ const trM=(k,n)=>trDe(k,n-1).filter(([j,x])=>(S.tech[j]||0)<x).map(([j,x])=>`${T
 /* Requisitos propios de una tecnología para su nivel L+1, sin las dependencias de TDEP (array de textos sin «Requiere»): saqueos (f, r) y niveles de edificios (h); además, la tecnología de acceso de su bloque (TGR de data.js) mientras siga sin investigar. */
 /* Bloques de tecnología: tgOf(k) = bloque de k (null si k es una tecnología de acceso), tgOn(g) = ¿está investigada la tecnología de acceso del bloque g? */
 const tgOf=k=>TGR.find(g=>g.t.includes(k))||null,tgOn=g=>(S.tech[g.k]||0)>=1;
-const trS=(k,L)=>{const o=[];{const g=tgOf(k);if(g&&!tgOn(g))o.push(T[g.k].n)}if(k==='f'&&S.cnt.sac<3*(L+1))o.push(`${3*(L+1)} saqueos exitosos (llevas ${S.cnt.sac})`);if(k==='r'&&S.cnt.sacT.length<L+2)o.push(`haber saqueado con éxito ${L+2} planetas rivales distintos (llevas ${S.cnt.sacT.length})`);if(k==='h'&&mtL()<[30,60,90,110][L])o.push(`${[30,60,90,110][L]} niveles de edificios en una colonia, sin contar las minas (llevas ${mtL()})`);return o};
+/* ataques con éxito para los requisitos: saqueos más el resto de ataques (cnt.atk), y rivales distintos entre los dos */
+const atkN=()=>(S.cnt.sac||0)+(S.cnt.atk||0),atkR=()=>new Set([...(S.cnt.sacT||[]),...(S.cnt.atkT||[])]).size;
+const trS=(k,L)=>{const o=[];{const g=tgOf(k);if(g&&!tgOn(g))o.push(T[g.k].n)}if(k==='f'&&atkN()<3*(L+1))o.push(`${3*(L+1)} ataques con éxito (llevas ${atkN()})`);if(k==='r'&&atkR()<L+2)o.push(`haber atacado con éxito ${L+2} rivales distintos (llevas ${atkR()})`);if(k==='h'&&mtL()<[30,60,90,110][L])o.push(`${[30,60,90,110][L]} niveles de edificios en una colonia, sin contar las minas (llevas ${mtL()})`);return o};
 const trq=(k,L)=>{const o=trS(k,L),m=trM(k,L+1),g=tgOf(k);if(m&&!(g&&!tgOn(g)))o.push(m);return o.length?'Requiere '+o.join(', '):''};
 const trN=()=>trM('v',1);
 const rdTy=()=>Object.keys(SH).filter(t=>SH[t].pw),rdN=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0),0),rdPw=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].pw,0),rdCg=fl=>rdTy().reduce((a,t)=>a+(fl[t]||0)*SH[t].cg,0);
@@ -107,8 +109,8 @@ const avDf=(i,x,q)=>{q=q||{};return(LVP.av[0]+LVP.am.t.p*(amL(i,'t')+(q.t||0))+(
 /* Capacidad de carga de una flota de traslado `f` {modelo:n} (v246): suma de `cg` de cada nave (las que no llevan, como el explorador o el colonizador, 0) por (1 + LVP.bc × Bodegas), como en los saqueos; la usa transfer.js */
 const xfCg=f=>Math.round(Object.keys(SH).reduce((a,t)=>a+((f||{})[t]||0)*(SH[t].cg||0),0)*(1+LVP.bc*(S.tech.b||0)));
 const mFl=m=>m.f||{r:m.n},mTx=m=>m.f&&Object.keys(m.f).some(t=>t!=='r')?m.n+' naves':m.n+' corsarios';
-const shUn=t=>t==='f'?S.cnt.sac>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:t==='m'?(S.tech.c||0)>=2:true;
-const shUnT=t=>t==='f'?`Se desbloquea con 10 saqueos exitosos (llevas ${S.cnt.sac})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':t==='m'?`Se desbloquea con Colonización 2 (tienes ${S.tech.c||0})`:'';
+const shUn=t=>t==='f'?atkN()>=10:t==='k'?!!(S.un&&S.un.k):t==='a'?(S.tech.v||0)>=1:t==='m'?(S.tech.c||0)>=2:true;
+const shUnT=t=>t==='f'?`Se desbloquea con 10 ataques con éxito (llevas ${atkN()})`:t==='k'?'Se consigue como recompensa al saquear con éxito':t==='a'?'Se desbloquea investigando Ingeniería naval':t==='m'?`Se desbloquea con Colonización 2 (tienes ${S.tech.c||0})`:'';
 const trC=L=>trM('i',L+1),cvAt=L=>LVP.cv[L]||0,cvMax=()=>cvAt(S.tech.i||0);
 const exDf=id=>1+(id*7)%5,exPc=(k,id,n)=>{if(S.tu)return 1;const p=Math.max(.1,Math.min(.9,(k==='x'?LVP.xb+LVP.xs*(S.tech.s||0):LVP.cb+LVP.xs*(S.tech.c||0))-LVP.xd*(exDf(id)-1)));return Math.min(.95,1-Math.pow(1-p,n))},exTx=m=>m.n>1&&'xc'.includes(m.k)?' ('+m.n+')':'';
 const exEvP=()=>S.tu?0:LVP.ev[0]+LVP.ev[1]*(S.tech.s||0);
