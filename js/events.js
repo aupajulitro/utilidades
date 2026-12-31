@@ -1,8 +1,15 @@
-/* events.js — Eventos aleatorios (tormenta solar, meteorito, hallazgo de recursos, tecnología gratis y, con producción de cultura, hallazgo cultural y edad de oro), preaviso de la Estación de vigilancia y eventos de exploración (anomalía, ruinas, piratas).
- * Lee/Escribe: S.ne, S.ta (acelerador temporal, hallazgo de recursos), S.eo (edad de oro), S.cu (vía cuAdd), S.ev, S.hist (vía histAdd), S.tech, S.bo, S.sh (lee), p.st, p.dm y recursos de la colonia afectada. Lo llama advance (engine); exEvt la llama done (engine). Desde v207 los eventos se muestran con evShow (evcard.js) en vez de toast.
+/* events.js — Eventos aleatorios (tormenta solar, meteorito, gran impacto, hallazgo de recursos, tecnología gratis y, con producción de cultura, hallazgo cultural y edad de oro), preaviso de la Estación de vigilancia y eventos de exploración (anomalía, ruinas, piratas).
+ * Lee/Escribe: S.ne, S.ta (acelerador temporal, hallazgo de recursos), S.eo (edad de oro), S.cu (vía cuAdd), S.ev, S.hist (vía histAdd), S.tech, S.bo, S.sh (lee), p.st, p.dm, p.mn, p.mr y recursos de la colonia afectada. Lo llama advance (engine); exEvt la llama done (engine). Desde v207 los eventos se muestran con evShow (evcard.js) en vez de toast.
  * NO debe: construir HTML, leer localStorage ni guardar. */
 const warnP=p=>Math.min(LVP.vg[1],LVP.vg[0]*lv(p,'v')+(lv(p,'i')?LVP.lu[3]:0)),dmTx=(p,k)=>{const c={a:'un ataque rebelde',m:'un meteorito',c:'un contraataque rival'}[(p.dc||{})[k]];return c?'Dañado por '+c:'Dañado'};
+/* Gran impacto: daña todos los edificios de una colonia sin luna y le forma una; la Estación de vigilancia puede evitarlo y entonces no hay ni daños ni luna */
+function bigHit(p){if(p.mn||p.oc)return false;const n=U(p.id).name;let rw;
+if(Math.random()<warnP(p)){S.ev=`Un cuerpo gigante se dirige a ${n}: la estación de vigilancia lo detectó a tiempo y lograste desviarlo. Sin daños.`;rw={t:'Resultado',s:'+',ch:[['shield','Impacto desviado','#6fcf97']]}}
+else{const ks=Object.keys(p.b).filter(k=>p.b[k]>0&&!p.dm.includes(k)&&!B[k].lu),dc=p.dc=p.dc||{};ks.forEach(k=>{p.dm.push(k);dc[k]='m'});p.mn=1;p.mr=moonMine(Math.random);
+S.ev=`Gran impacto en ${n}: todos sus edificios quedan dañados y los restos lanzados a la órbita forman una luna.`;rw=[{t:'Recibes',s:'+',ch:[['moon','Una luna','#8fa3c8']]}];if(ks.length)rw.push({t:'Pierdes',s:'−',ch:[['warn',ks.length>1?ks.length+' edificios dañados':'1 edificio dañado','#ff8a8a']]})}
+histAdd('n',p.id,S.ev,0,'imp');evShow('imp',p.id,S.ev,0,rw);return true}
 function evento(now,dt,fk){const k=sdV('et',1),sm=x=>String(Math.round(x*k/6)/10).replace('.',',');if(!fk){if(S.ne>now)return false;S.ne=now+(LVP.ei[0]+Math.random()*LVP.ei[1])*1000*k;if(dt>120)return false}
+{const el=S.cs.filter(q=>!q.mn&&!q.oc);if(fk==='imp'||!fk&&el.length&&Math.random()<LVP.gi)return bigHit(fk?P(SP):el[Math.floor(Math.random()*el.length)])}
 const p=fk?P(SP):S.cs[Math.floor(Math.random()*S.cs.length)],n=U(p.id).name,w=Math.random()<warnP(p);let t=null,kd,rw,r,cu=fk==='cul'||fk==='oro'?fk:'';
 if(fk)r={storm:0,met:LVP.ea[0],find:LVP.ea[1],tech:1}[fk];else{r=Math.random();if(cuRate()>0){const a=LVP.hc[0],b=a+LVP.eo[0];if(r<b)cu=r<a?'cul':'oro';else r=(r-b)/(1-b)}}
 if(!cu&&r>=LVP.ea[2]){const c=Object.keys(T).filter(k=>T[k].max>1&&S.tech[k]<T[k].max&&(!tgOf(k)||tgOn(tgOf(k)))&&!S.cs.some(q=>q.rq&&q.rq.k===k));if(c.length)t=c[Math.floor(Math.random()*c.length)]}

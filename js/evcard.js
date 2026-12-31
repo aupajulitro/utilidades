@@ -6,6 +6,7 @@ cul:{g:'culture',t:'Hallazgo cultural',l:'En una cámara sellada aparecen cantos
 oro:{g:'culture',t:'Edad de oro',l:'Las plazas se llenan, los talleres no apagan las luces y cada colonia presume de sus artistas. Una época así no se olvida.'},
 storm:{g:'storm',t:'Tormenta solar',l:'Una marea de partículas barre el cielo y los sensores aúllan. Hasta que amaine, las minas trabajarán a ritmo lento.'},
 met:{g:'warn',t:'Meteorito',l:'Una roca errante cruza la órbita sin avisar. Los centinelas apenas tienen tiempo de mirar hacia arriba.'},
+imp:{g:'moon',t:'Gran impacto',l:'El cielo se parte en dos. Cuando el polvo se asienta, la colonia está en ruinas y un nuevo astro gira sobre ella.'},
 find:{g:'reward',t:'Hallazgo',l:'Entre los escombros de un viejo convoy, tus prospectores dan con un alijo olvidado.'},
 tech:{g:'research',t:'Hallazgo de tecnología',l:'Bajo el polvo de unos restos antiguos, tus ingenieros descubren planos que nadie había leído en siglos.'},
 vis:{g:'cargo',t:'Visita',l:'Una luz aparece en la órbita y pide permiso para aterrizar. Vienen de lejos y no llegan con las manos vacías.'},
