@@ -79,14 +79,19 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
 #mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
-/* Vista de colonia a pantalla completa (city.js): capa propia #cio bajo #md (z 20); ilustración y, en la vista Luna, `#cit` (cuadrado centrado sin toques propios) para el resumen de la expedición; arriba, las pastillas `.cip` */
-#cio{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden;overscroll-behavior:contain;touch-action:none}
-#cio #cit{position:absolute;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);transform:translate(-50%,-50%);pointer-events:none}#cio #cit>*{pointer-events:auto}
-#cio .cix{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
-#cio .cip{position:absolute;top:calc(var(--sat) + 8px);left:10px;right:58px;display:flex;gap:6px;z-index:2;pointer-events:none}
-#cio .cip button{pointer-events:auto;flex:none;width:auto;min-width:0;margin:0;height:40px;display:flex;align-items:center;gap:5px;padding:0 9px;border-radius:20px;border:2px solid #2c3a58;background:#0f1626e6;color:#8fa3c8;font:700 13px system-ui,sans-serif;cursor:pointer}
-#cio .cip button.on{background:#1d2b49;color:var(--tx);border-color:#8fa3c8}
-#cio .cip button.cin{flex:0 1 auto}#cio .cip .cin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Vista de colonia (city.js): capa propia #cio bajo #md (z 20), entre los recursos de la cabecera y el menú (`ciFit` pone top y bottom); barra `.cib` con las pastillas y la ✕ y, debajo, la ilustración dentro del marco `.cifr` (`ci-frame.webp`; --s = su escala) */
+#cio{--s:min(calc(100vw/756),.62px);--bar:54px;--sw:calc(37*var(--s));--sb:calc(20*var(--s));position:fixed;inset:0;z-index:12;background:#26323f;overflow:hidden;overscroll-behavior:contain;touch-action:none;container-type:size}
+#cio :is(.cisc,.cisky,.cfx){position:absolute;top:var(--bar);left:var(--sw);right:var(--sw);bottom:var(--sb)}
+#cio .cifr{position:absolute;top:calc(var(--bar) - 14*var(--s));left:0;right:0;bottom:0;box-sizing:border-box;border:solid transparent;border-width:calc(60*var(--s)) calc(60*var(--s)) calc(40*var(--s));border-image:url(../img/ui/ci-frame.webp) 60 60 40 stretch;pointer-events:none;z-index:1}
+#cio #cit{position:absolute;left:50%;top:calc(50% + var(--bar)/2);width:min(100cqw,100cqh);height:min(100cqw,100cqh);transform:translate(-50%,-50%);pointer-events:none}#cio #cit>*{pointer-events:auto}
+#cio .cib{position:absolute;top:0;left:var(--sw);right:var(--sw);height:var(--bar);display:flex;align-items:center;justify-content:center;gap:8px;z-index:2}
+#cio .cip{display:flex;gap:8px;flex:1;min-width:0;max-width:520px}
+#cio .cib button{width:auto;min-width:0;margin:0;height:40px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:7px;border:2px solid #56687f;background:linear-gradient(#1b2734,#111a25);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,inset 0 0 8px #000a;color:#c3d0e0;font:700 14px 'Chakra Petch',system-ui,sans-serif;cursor:pointer}
+#cio .cip button{flex:1 1 0}
+#cio .cip button.on{border-color:#e8a86a;color:#ffd58c;background:linear-gradient(#4a3620,#2a1f14);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,0 0 9px #e8a86a99,inset 0 0 9px #e8a86a55}
+#cio .cip button.nvb.on{border-color:#76d6f2;color:#cdf2ff;background:linear-gradient(#1d4a62,#122c3d);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,0 0 9px #76d6f299,inset 0 0 9px #76d6f255}
+#cio .cib button.cix{flex:none;width:40px;font-size:18px;border-color:#c0555c;color:#ffd9d9;background:linear-gradient(#7a2a32,#47171d)}
+#cio .cip .cin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cio.nolv .nv{display:none}
 /* «Colonia viva» (cityfx.js): adornos sin toques sobre la ilustración */
 #cio .cie{position:absolute;pointer-events:none;animation-iteration-count:infinite;animation-timing-function:linear;font-style:normal}
@@ -170,7 +175,7 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 html.inv{--bg:#1b0e15;--pn:#291621;--ln:#4b2a3b}
 html.inv nav{background:#12080d}
 /* Botones en burdeos apagado durante la incursión (v219): sustituyen al azul acero #26344f; los de color en línea (Cancelar, etc.) necesitan !important; los del mapa usan el panel rojizo */
-html.inv .card button.mx,html.inv #mpo .mpx,html.inv #cio .cix,html.inv #tro .trx{background:#4a2231e6}
+html.inv .card button.mx,html.inv #mpo .mpx,html.inv #tro .trx{background:#4a2231e6}
 html.inv .card button:disabled,html.inv .go:disabled{background:#3a1d2b!important}
 html.inv [style*="26344f"],html.inv [style*="1d2b49"]{background:#4a2231!important}
 html.inv [style*="1a2336"]{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important}
@@ -355,21 +360,21 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 .tup span{display:block;font-size:10px;margin-top:4px}
 .tug{border:1px solid #e8a86a;border-radius:8px;padding:10px;background:#e8a86a14}
 /* Ambiente de la vista de colonia (ciFx de city.js): tormenta solar, escudo y Arca; solo adorno */
-#cio .cisky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#cio .cisky{overflow:hidden;pointer-events:none;background:#070c16}
 #cio .cisky i{position:absolute;border-radius:50%;background:#dbe7ff}
 #cio .cisky i.tw{animation:citw var(--d) ease-in-out infinite alternate}
 #cio .cisky b{position:absolute;width:58px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,#e4f1ff00,#e4f1ff);opacity:0;animation:cicom var(--d) linear infinite}
 @keyframes citw{to{opacity:.08}}
 @keyframes cicom{0%{opacity:0;transform:rotate(27deg) translateX(0)}1%{opacity:.85}5%,100%{opacity:0;transform:rotate(27deg) translateX(200px)}}
 @media (prefers-reduced-motion:reduce){#cio .cisky i{animation:none}#cio .cisky b{display:none}}
-#cio .cfx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#cio .cfx{overflow:hidden;pointer-events:none}
 #cio .cfx div,#cio .cfx u{position:absolute;inset:0}
 #cio .cfiv u{box-shadow:inset 0 0 70px 14px #ff3b4f66;animation:cfbreath ease-in-out infinite}
 @keyframes cfbreath{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){#cio .cfx *{animation:none}}
 /* Ilustración de la colonia (city.js): fondo, capas por edificio, siluetas tocables y etiquetas */
-#cio .cisc{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x}
-#cio .csw{position:relative;flex:none;margin:auto;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9}
+#cio .cisc{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;container-type:size}
+#cio .csw{position:relative;flex:none;margin:auto;width:min(100cqw,177.78cqh);aspect-ratio:16/9}
 @media (orientation:portrait){#cio .csw{width:auto;height:100%}}
 #cio .csbg,#cio .csw>svg{position:absolute;inset:0;width:100%;height:100%}
 #cio .csw{isolation:isolate}#cio .cstn{position:absolute;inset:0;mix-blend-mode:color;opacity:.3;pointer-events:none}
@@ -449,14 +454,14 @@ html.th :is(.gtt,.tpc),html.th .card.card[onclick*="Tog("]{border:solid transpar
 html.th .gtt{padding:2px 4px}
 html.th .tpc{display:inline-block;padding:2px 6px}
 /* Botones de icono y casillas de logro: marco de metal sin cambiar su tamaño */
-html.th:not(#_) :is(.gib,.mpx,.cix,.mpz button,.trzb,.msh button){border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
+html.th:not(#_) :is(.gib,.mpx,.mpz button,.trzb,.msh button){border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
 html.th:not(#_) .gib:is(.ok,.on){background-image:url(../img/ui/sq-ok.webp);color:#6fcf97}
 html.th:not(#_) .achg button.ach{padding:8px 2px 6px;color:var(--mu);border-color:transparent;border-radius:0;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) .achg button.ach.on{color:var(--tx);border-image-source:url(../img/ui/sq-run.webp)!important}
 html.th:not(#_) .achg button.ach.sel{outline:2px solid var(--tx);outline-offset:-5px}
-/* Pastillas del mapa y de «Ver colonia» */
-html.th:not(#_) :is(.mpr button,.mpf>button,.cip button){background:none;border:0 solid transparent;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/10px 14px stretch;color:var(--tx)}
-html.th:not(#_) :is(.mpr button[aria-pressed=true],.mpf>button.on,.cip button.on){border-image-source:url(../img/ui/b-sel.webp)}
+/* Pastillas del mapa */
+html.th:not(#_) :is(.mpr button,.mpf>button){background:none;border:0 solid transparent;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/10px 14px stretch;color:var(--tx)}
+html.th:not(#_) :is(.mpr button[aria-pressed=true],.mpf>button.on){border-image-source:url(../img/ui/b-sel.webp)}
 /* Árbol: aro de metal detrás de cada nodo; el aro de estado queda encima */
 html.th #tro .tn::before{content:"";position:absolute;inset:-5px;background:url(../img/ui/ring.webp) center/contain no-repeat;pointer-events:none}
 /* Barras que faltaban: logro, almacén (Imperio) y Arca */
@@ -636,8 +641,8 @@ html.th #app .card:not(.fm,.msrr,[style*="border"]){--k:linear-gradient(var(--hi
 html.th #app .card.card[onclick*="Tog("],html.th #app .gtt{border:1px solid var(--hl);border-left:3px solid var(--hi);border-image:none;border-radius:3px;box-shadow:var(--glow);padding:11px 12px;background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px bottom 3px/46px 4px no-repeat,linear-gradient(90deg,#2a5572,#14293a)}
 html.th #app .gtt{padding:6px 10px}
 /* Pestañas, filtros y pastillas */
-html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb):not([data-rc],.hd .tab),html.th:not(#_):not(#_) :is(.mpr button,.mpf>button,.cip button){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#12263799!important;box-shadow:inset 0 0 12px #4fb8e01a!important;color:var(--tx)}
-html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb).on:not(.hd .tab),html.th:not(#_):not(#_) :is(.mpr button[aria-pressed=true],.mpf>button.on,.cip button.on){border-color:var(--hi)!important;background:linear-gradient(#2c6284,#183a52)!important;box-shadow:inset 0 -3px 0 var(--hi),0 0 8px #4fb8e040!important;color:#fff}
+html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb):not([data-rc],.hd .tab),html.th:not(#_):not(#_) :is(.mpr button,.mpf>button){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#12263799!important;box-shadow:inset 0 0 12px #4fb8e01a!important;color:var(--tx)}
+html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb).on:not(.hd .tab),html.th:not(#_):not(#_) :is(.mpr button[aria-pressed=true],.mpf>button.on){border-color:var(--hi)!important;background:linear-gradient(#2c6284,#183a52)!important;box-shadow:inset 0 -3px 0 var(--hi),0 0 8px #4fb8e040!important;color:#fff}
 html.th:not(#_):not(#_) #app .tab.warn:not(.hd .tab){border-color:#ffb547!important;color:#ffb547}
 html.th:not(#_):not(#_) #app button:is([onclick^="ciOpen"],[onclick^="rnOpen"]){border:1px solid #6fa9cc!important;border-image:none!important;border-radius:5px;background:linear-gradient(#284e6b,#152b3d)!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033}
 html.th:not(#_) :is(.tpl,.mpcl){border:1px solid var(--hi);border-image:none;border-radius:4px;background:#0e1c2a}
