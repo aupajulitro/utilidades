@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-31 · v691 · Tema «Acero»: la placa al pie llega al Arca, la luna, la expedición lunar y el resumen de victoria. `ark.js`, `moon.js`, `summary.js`, `index.html`. Probar en móvil y en ambos temas: esas ventanas, y que el detalle de una parte del Arca siga sin «Cerrar».
 - 2026-12-31 · v690 · Tema «Acero»: la placa al pie llega también a «Mientras no estabas», crónicas, reliquias, objetivos, cultura, guía y políticas. `chronicle.js`, `dominion.js`, `guide.js`, `objectives.js`, `policy.js`, `relics.js`, `ui-core.js`, `theme.css`, `index.html`. Probar en móvil y en ambos temas: esas siete modales, cortas y con scroll.
 - 2026-12-31 · v689 · Tema «Acero»: el resultado de las decisiones lleva también «Entendido» al pie. `choices.js`, `index.html`. Probar en móvil y en ambos temas: una decisión ganada y una fallada.
 - 2026-12-31 · v688 · Tema «Acero»: en las fichas de detalle y en los eventos, «Cerrar» y «Entendido» van en una placa dentro de una banda al pie; los eventos con «Recibes» o «Pierdes» ganan ese botón. `evcard.js`, `info.js`, `style.css`, `theme.css`, `index.html`. Probar en móvil y en ambos temas: ficha de edificio y de una parte del Arca, evento con y sin recompensa y ataque de la IA.
