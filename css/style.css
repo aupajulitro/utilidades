@@ -82,7 +82,9 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 /* Vista de colonia (city.js): capa propia #cio bajo #md (z 20), entre los recursos de la cabecera y el menú (`ciFit` pone top y bottom); barra `.cib` con las pastillas y la ✕ y, debajo, la ilustración dentro del marco `.cifr` (`ci-frame.webp`; --s = su escala) */
 #cio{--s:min(calc(100vw/756),.62px);--bar:54px;--sw:calc(37*var(--s));--sb:calc(20*var(--s));position:fixed;inset:0;z-index:12;background:#26323f;overflow:hidden;overscroll-behavior:contain;touch-action:none;container-type:size}
 #cio :is(.cisc,.cisky,.cfx){position:absolute;top:var(--bar);left:var(--sw);right:var(--sw);bottom:var(--sb)}
-#cio .cifr{position:absolute;top:calc(var(--bar) - 14*var(--s));left:0;right:0;bottom:0;box-sizing:border-box;border:solid transparent;border-width:calc(60*var(--s)) calc(60*var(--s)) calc(40*var(--s));border-image:url(../img/ui/ci-frame.webp) 60 60 40 stretch;pointer-events:none;z-index:1}
+#cio .cifr{position:absolute;top:calc(var(--bar) - 14*var(--s));left:0;right:0;bottom:0;background:url(../img/ui/ci-frame.webp) 0 0/100% 100% no-repeat;pointer-events:none;z-index:1}
+/* Móvil (arriba): marco como fondo, porque en iPhone `border-image` no se pintaba. Desde 469px --s deja de crecer: 9 trozos para no ensanchar los laterales */
+@media (min-width:469px){#cio .cifr{box-sizing:border-box;background:none;border:solid transparent;border-width:calc(60*var(--s)) calc(60*var(--s)) calc(40*var(--s));border-image:url(../img/ui/ci-frame.webp) 60 60 40 stretch}}
 #cio #cit{position:absolute;left:50%;top:calc(50% + var(--bar)/2);width:min(100cqw,100cqh);height:min(100cqw,100cqh);transform:translate(-50%,-50%);pointer-events:none}#cio #cit>*{pointer-events:auto}
 #cio .cib{position:absolute;top:0;left:var(--sw);right:var(--sw);height:var(--bar);display:flex;align-items:center;justify-content:center;gap:8px;z-index:2}
 #cio .cip{display:flex;gap:8px;flex:1;min-width:0;max-width:520px}
