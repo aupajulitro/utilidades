@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-31 · v689 · Tema «Acero»: el resultado de las decisiones lleva también «Entendido» al pie. `choices.js`, `index.html`. Probar en móvil y en ambos temas: una decisión ganada y una fallada.
 - 2026-12-31 · v688 · Tema «Acero»: en las fichas de detalle y en los eventos, «Cerrar» y «Entendido» van en una placa dentro de una banda al pie; los eventos con «Recibes» o «Pierdes» ganan ese botón. `evcard.js`, `info.js`, `style.css`, `theme.css`, `index.html`. Probar en móvil y en ambos temas: ficha de edificio y de una parte del Arca, evento con y sin recompensa y ataque de la IA.
 - 2026-12-31 · v687 · Tema «Acero»: los laterales empiezan bajo la cabecera y enlazan con la placa inferior (ahora de la misma composición), y las fichas de detalle enseñan el título en la cabecera de la modal. `theme.css`, `index.html`, `img/ui/ft-phone.webp`. Probar en móvil: scroll en las 5 secciones y la ficha de una nave, una tecnología y un edificio.
 - 2026-12-31 · v686 · Tema «Acero»: cabecera recortada de las composiciones de teléfono y de tablet/PC con los datos en sus huecos, laterales con un tramo de pared repetido y, en pantallas anchas, placa inferior nueva. `theme.css`, `index.html`, `img/ui`. Probar en móvil, tablet y PC: deslizar colonias, nombres largos, franja con tormenta y escudo, y el tema Clásico.

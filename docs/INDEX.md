@@ -793,7 +793,7 @@ Sucesos con decisión. Estado en `S.ch`; nada más. Textos a aprobar.
 - `chP(q)` colonia que cobra (en `cad`, el Hogar)
 - `chAdd(q)` · S.ch · la llaman `poDone`, `cnDone` y `lpPay` · `chNext()` · S.ch,S.cs,S.fin · primera decisión pendiente (null con `S.fin`); borra las señales de colonias que ya no son tuyas · `chStale(c)` ¿la modal abierta ya no corresponde?
 - `chGain(q,m,t)` bloque de `evRw` de una opción · `chFull(q)` ¿el doble no cabe en el almacén? · `chOpen()` modal sobre `#md` (`#evc`, `data-k=ch`, sin ✕): cada opción es un botón `.chb` con su caja de `evRw` (la arriesgada, `.chx`)
-- al fallar, `chPick` pinta el nombre del suceso y una caja roja «Sin premio» (`.chko`); las cajas del resultado son botones que cierran (`evBx`; sin ninguna, «Entendido») · `chPick(risk)` · S.ch,S.bo,R(p),S.af,S.hist · acción real: `advance`, tirada con `LVP.ch.p` si arriesga, entrega, `histAdd`, `change`, `save` y modal de resultado (`data-k=chr`; al fallar, sin el texto del historial) · → afDrop,afCh,evRw,evOk
+- al fallar, `chPick` pinta el nombre del suceso y una caja roja «Sin premio» (`.chko`); las cajas del resultado son botones que cierran (`evBx`) y «Entendido» (clase `mbt`, la placa al pie en Acero; con cajas o al fallar lleva además `mbo` y en Clásico no se ve) · `chPick(risk)` · S.ch,S.bo,R(p),S.af,S.hist · acción real: `advance`, tirada con `LVP.ch.p` si arriesga, entrega, `histAdd`, `change`, `save` y modal de resultado (`data-k=chr`; al fallar, sin el texto del historial) · → afDrop,afCh,evRw,evOk
 
 ## stories.js
 Mundo con historia. Estado en `S.sy` y `S.ch` (`k` `sto`). Textos a aprobar.
