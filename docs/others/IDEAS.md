@@ -19,6 +19,7 @@ En pc no se puede cambiar de planeta
 
 
 MEJORAS:
+Modo dios que se abra en lugar de manteniendo en home mantientiendo por ejemplo en el boton de colonia de la consola de abajo
 
 
 UI:
@@ -28,12 +29,12 @@ Reintegrar arbol tecnologico
 
 Reintegrar vista de colonia + permitir alejarse y acercarse
 
-
-
 LIMPIAR CSS y JS
+
+revisar imagenes que sobran
 
 
 ARQUITECTURA:
-Responsive Versión tablet y PC
+Responsive Versión tablet y PC (sobretodo revisar el content)
 
 Versión sin amigos ni mensajes y sin firebase, full local y que pueda ser validada por Apple Store y App Store
