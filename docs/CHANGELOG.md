@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-31 · v687 · Tema «Acero»: los laterales empiezan bajo la cabecera y enlazan con la placa inferior (ahora de la misma composición), y las fichas de detalle enseñan el título en la cabecera de la modal. `theme.css`, `index.html`, `img/ui/ft-phone.webp`. Probar en móvil: scroll en las 5 secciones y la ficha de una nave, una tecnología y un edificio.
 - 2026-12-31 · v686 · Tema «Acero»: cabecera recortada de las composiciones de teléfono y de tablet/PC con los datos en sus huecos, laterales con un tramo de pared repetido y, en pantallas anchas, placa inferior nueva. `theme.css`, `index.html`, `img/ui`. Probar en móvil, tablet y PC: deslizar colonias, nombres largos, franja con tormenta y escudo, y el tema Clásico.
 - 2026-12-30 · v685 · Tema «Acero»: en móvil, laterales continuos y visibles a los dos lados, y el estado de guardado ya no queda bajo la esquina. `theme.css`, `index.html`, `img/ui/fr-l|fr-r.webp`. Probar en móvil: desplazar las 5 secciones.
 - 2026-12-30 · v684 · Tema «Acero»: modales con el marco, el título y la ✕ de la composición; en móvil, menú inferior con la placa, los botones y los iconos de la composición, y laterales visibles a los dos lados. `theme.css`, `index.html`, `img/ui`. Probar en móvil: modales cortas, largas y de evento, las 5 secciones y pantalla estrecha.
