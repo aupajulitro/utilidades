@@ -1,5 +1,35 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Acero único tema
+
+**Objetivo** (usuario): «Quiero q acero sea el único theme del juego y el antiguo desaparezca».
+
+**Decisiones**
+- Dos fases: Acero está montado encima de los estilos del Clásico y borrarlos de golpe puede romper pantallas.
+- No se toca: `S`, guardado, Firebase, reglas, fórmulas, textos de juego (salvo menciones al tema en guía o ajustes) ni las piezas de `img/ui`. Sin `[regla]`.
+
+**Fase 1 · El Clásico desaparece para el jugador — PENDIENTE**
+- `index.html`: `<html class="th">` fijo, quitar `theme` de `MODS`, subir `BUILD`.
+- `js/theme.js`: se borra (`thGet`, `thSet`). La clave `je_th` deja de leerse, sin migración.
+- `js/friends.js`: quitar el selector de tema de «Editar cuenta» (`frEdit`, `frPk`, `frPick`, `frEdSave`, según dónde esté).
+- `js/guide.js`: quitar las menciones a temas, si las hay.
+- `style.css` y `theme.css` no se tocan.
+- Docs: STATE (`je_th`), ARCHITECTURE (módulo `theme` y «Tema Acero»), INDEX (`theme.js`, `friends.js`), CONVENTIONS (menciones a temas).
+- CHANGELOG pasa de 25 entradas: con `CHANGELOG-ARCHIVADO.md`, dejar las 5 más recientes y archivar el resto.
+- Pedir: `CHANGELOG-ARCHIVADO.md`, `friends.js`, `guide.js`, `theme.js`, `index.html`.
+- Comprobar en los subidos que nada más llama a `thGet`/`thSet` ni usa `je_th`.
+- Probar en móvil y PC, con `je_th` vacío (antes Clásico): acceso, menú de la cuenta, «Editar cuenta», las 5 secciones, modales, mapa, árbol y «Ver colonia»; consola sin errores y `test/smoke.html`.
+
+**Fase 2 · Limpieza del Clásico — PENDIENTE**
+- Fusionar `theme.css` en `style.css` y borrar las reglas que solo servían al Clásico.
+- Revisar lo que existe solo para distinguir temas (p. ej. elementos ocultos en Clásico: `.ni`, `.ric`, `.rbar`, pilotos `hdL`, `.mbo`).
+- Borrar las imágenes que queden sin uso, si las hay.
+- Docs: ARCHITECTURE, INDEX y CONVENTIONS («CSS y temas»).
+- Pedir: `style.css`, `theme.css`, `index.html` y los JS que salgan al revisar.
+- Riesgos: cambios de cascada y especificidad, `!important` y selectores `[style*=…]`. Puede partirse en varias entregas.
+- Decisión abierta: quitar el prefijo `html.th` o conservarlo (propuesta: conservarlo si quitarlo cambia la especificidad).
+- Probar: comparar antes y después todas las pantallas de la fase 1, en móvil, tablet y PC.
+
 ## Historial
 
 - 2026-12-31 · v692 · Con el teléfono en horizontal, un aviso tapa el juego y pide girarlo. `style.css`, `index.html`. Probar en móvil: girar con una modal abierta y escribir en un campo de texto en vertical.
