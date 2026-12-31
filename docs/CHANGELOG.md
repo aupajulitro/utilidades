@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2026-12-31 · v692 · Con el teléfono en horizontal, un aviso tapa el juego y pide girarlo. `style.css`, `index.html`. Probar en móvil: girar con una modal abierta y escribir en un campo de texto en vertical.
 - 2026-12-31 · v691 · Tema «Acero»: la placa al pie llega al Arca, la luna, la expedición lunar y el resumen de victoria. `ark.js`, `moon.js`, `summary.js`, `index.html`. Probar en móvil y en ambos temas: esas ventanas, y que el detalle de una parte del Arca siga sin «Cerrar».
 - 2026-12-31 · v690 · Tema «Acero»: la placa al pie llega también a «Mientras no estabas», crónicas, reliquias, objetivos, cultura, guía y políticas. `chronicle.js`, `dominion.js`, `guide.js`, `objectives.js`, `policy.js`, `relics.js`, `ui-core.js`, `theme.css`, `index.html`. Probar en móvil y en ambos temas: esas siete modales, cortas y con scroll.
 - 2026-12-31 · v689 · Tema «Acero»: el resultado de las decisiones lleva también «Entendido» al pie. `choices.js`, `index.html`. Probar en móvil y en ambos temas: una decisión ganada y una fallada.
