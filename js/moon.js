@@ -24,7 +24,7 @@ ${ln('Escombros','Tras un ataque, los escombros devuelven el '+mnPc(LVP.de[3])+'
 ${ln('Defensa','La defensa de la colonia aumenta un '+mnPc(LVP.de[4])+'.')}
 ${ln('Mina lunar','Aumenta la producción de esta colonia: '+mi+'.')}
 ${ln('Viajes','Las misiones que salen de esta colonia recorren '+lmB(p.id)+' anillos menos de distancia: viajes más cortos, menos Propulsión necesaria y más alcance.')}
-<button class=go style="margin-top:14px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`}
+<button class="go mbt" style="margin-top:14px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`}
 /* Expedición lunar (v331): `p.lx` = {n pasos hechos, t fin (ms) del paso en curso, 0 si no hay}; rules.js (`lxN`, `lxDone`) la usa para bloquear los edificios lunares */
 const lxC=n=>({m:LVP.lx[n][1],c:LVP.lx[n][2],g:LVP.lx[n][3]});
 function lxWhy(p){if(lxDone(p))return'Completa';if(p.lx.t>0)return'Expedición en curso';if(!(p.fl.e>0))return'Requiere un explorador en casa';if(!afford(R(p),lxC(lxN(p))))return'Faltan recursos';return''}
@@ -39,7 +39,7 @@ function lxCity(p){const n=lxN(p),L=LVP.lx.length;return`<div onclick="lxOpen()"
 let LXT=0,LXQ='';
 const lxSg=p=>JSON.stringify([p.id,p.lx,p.lp,p.fl.e]);
 function lxOpen(){const p=P(SP),m=$('#md');if(!S||!p||!p.mn||m.style.display==='flex')return;m.style.display='flex';
-m.innerHTML=`<div class=card style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div id=lxb>${lxIn(p,1)}</div><button class=go style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;LXQ=lxSg(p);if(!LXT)LXT=setInterval(lxLive,1000)}
+m.innerHTML=`<div class=card style="width:100%;max-width:420px;max-height:85vh;overflow:auto"><div id=lxb>${lxIn(p,1)}</div><button class="go mbt" style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;LXQ=lxSg(p);if(!LXT)LXT=setInterval(lxLive,1000)}
 /* mientras la modal está abierta, la repinta cada segundo solo si cambia algo; se para sola al cerrarla */
 function lxLive(){const b=$('#lxb'),w=$('#md'),p=S&&P(SP);if(!b||!p||!w||w.style.display==='none'){clearInterval(LXT);LXT=0;return}if(lxSg(p)!==LXQ){LXQ=lxSg(p);b.innerHTML=lxIn(p,1)}}
 /* Acción real: paga el paso, gasta el explorador y fija el fin (sin pantalla: la usan `lxGo` y la IA) */
