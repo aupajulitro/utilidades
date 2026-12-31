@@ -325,6 +325,7 @@ html.th{--x:calc(100vw/756);--y:min(var(--x),.62px);--rw:calc(42*var(--x));--hh:
 html.th:not(#_):not(#_) .top{position:relative;height:calc(40*var(--y) + var(--sat));box-sizing:border-box;margin:0 calc(50% - 50vw);padding:var(--sat) 12px 0;justify-content:flex-end;background:url(../img/ui/top-m.webp) left bottom/100% calc(40*var(--y)) no-repeat,#111b27}
 html.th:not(#_):not(#_) .hd{display:block;height:var(--hh);margin:0 calc(50% - 50vw) 8px;padding:0;border:0;filter:none;background:url(../img/ui/hd-m.webp) center/100% 100% no-repeat}
 html.th:not(#_):not(#_) .hd::before,html.th:not(#_):not(#_) .hd>.row::before,html.th:not(#_):not(#_) .hd>.row::after{display:none}
+html.th:not(#_):not(#_) .hd::before{content:"";display:block;position:absolute;left:0;right:0;top:100%;margin:0;height:calc(100vh - var(--hh) - var(--fh) + 52*var(--x) - var(--sat) - var(--sab));height:calc(100dvh - var(--hh) - var(--fh) + 52*var(--x) - var(--sat) - var(--sab));pointer-events:none;background:url(../img/ui/rail-ml.webp) left top/var(--rw) auto repeat-y,url(../img/ui/rail-mr.webp) right top/var(--rw) auto repeat-y}
 html.th:not(#_):not(#_) .hd>.row{position:absolute;left:calc(87*var(--x));top:calc(7*var(--y));width:calc(647*var(--x));height:calc(55*var(--y));min-height:0!important;margin:0!important;padding:0}
 html.th:not(#_):not(#_) .hd>.row>.st{position:absolute;left:calc(-80*var(--x));top:0;font-size:9px}
 html.th:not(#_):not(#_) .hd>.row>div:last-child{width:100%;height:100%;display:flex;justify-content:space-between!important;align-items:stretch;gap:0!important;padding:0;border:0}
@@ -352,9 +353,7 @@ html.th:not(#_):not(#_) .hd .lts .gi{width:calc(20*var(--x));height:calc(20*var(
 html.th:not(#_):not(#_) .hd .lts i{opacity:.55}
 html.th:not(#_):not(#_) .hd .lts i.on{opacity:1}
 html.th:not(#_):not(#_) .hd>#rbi{position:absolute;left:calc(40*var(--x));top:calc(290*var(--y));width:calc(676*var(--x));height:calc(62*var(--y));margin:0!important;padding:0;box-sizing:border-box;display:block;align-content:center;overflow:hidden;border:0;background:none;text-align:center;font-size:clamp(9px,2.8vw,14px);line-height:1.2}
-html.sc.th body::before,html.sc.th body::after{content:"";position:fixed;left:0;top:calc(var(--sat) + var(--hh));bottom:calc(var(--fh) - 2px + var(--sab));height:auto;width:var(--rw);z-index:5;pointer-events:none;background:url(../img/ui/rail-ml.webp) left top/100% auto repeat-y}
 @media (max-width:899px){html.sc.th:not(#_) #app{padding-left:var(--rw);padding-right:var(--rw)}}
-html.sc.th body::after{left:auto;right:0;background-image:url(../img/ui/rail-mr.webp)}
 html.sc.th #app{padding-bottom:calc(var(--fh) + 16px + var(--sab))}
 html.th #tt{bottom:calc(var(--fh) + 12px + var(--sab))}
 html.th:not(#_):not(#_) nav{height:calc(var(--fh) + var(--sab));box-sizing:border-box;justify-content:center;align-items:flex-start;padding:0 0 var(--sab);border:0;filter:none;background:url(../img/ui/ft-phone.webp) left top/100% var(--fh) no-repeat,linear-gradient(transparent 50%,#2b3440 50%)}
@@ -392,10 +391,15 @@ html.th:not(#_):not(#_) .hd>.tabs>.tab{flex-basis:37%;padding:calc(6*var(--y)) 0
 html.th:not(#_):not(#_) .hd .pnm{font-size:calc(19*var(--y))}
 html.th:not(#_):not(#_) .hd .lts{left:calc((48 - 62*var(--k,0))*var(--x))}
 html.th:not(#_):not(#_) .hd>#rbi{left:calc(100*var(--x));top:calc(159*var(--y));width:calc(1144*var(--x));height:calc(40*var(--y));font-size:calc(15*var(--y))}
-html.sc.th body::before,html.sc.th body::after{background-image:url(../img/ui/rail-tl.webp)}
-html.sc.th body::after{background-image:url(../img/ui/rail-tr.webp)}
 html.th:not(#_):not(#_) nav{background-image:url(../img/ui/ft-t.webp),linear-gradient(transparent 50%,#2b3440 50%);justify-content:flex-start;padding-left:calc(265*var(--x))}
 html.th:not(#_):not(#_) nav button{flex-basis:calc(166*var(--x));padding-top:calc(20*var(--y));font-size:calc(16*var(--y))}
 html.th:not(#_):not(#_) nav button .ni{width:calc(150*var(--x));height:calc(62*var(--y));margin-bottom:calc(6*var(--y))}
 html.th:not(#_):not(#_) nav button.on::after{bottom:calc(16*var(--y))}
+html.th:not(#_):not(#_) .hd::before{height:calc(100dvh - var(--hh) - var(--fh) - var(--sat) - var(--sab));background-image:url(../img/ui/rail-tl.webp),url(../img/ui/rail-tr.webp)}
+}
+@media (max-width:899px){
+html.th{--fh:calc(284*var(--x))}
+html.th:not(#_):not(#_) nav button{padding-top:calc(104*var(--x));font-size:3vw}
+html.th:not(#_):not(#_) nav button .ni{width:89%;height:calc(98*var(--x));margin-bottom:calc(5*var(--x))}
+html.th:not(#_):not(#_) nav button.on::after{bottom:calc(38*var(--x))}
 }
