@@ -11,20 +11,19 @@
 **Fase 1 · El Clásico desaparece para el jugador — HECHA (v693)**
 - La guía no mencionaba temas y no se ha tocado. El archivado del CHANGELOG pasa a la fase 2.
 
-**Fase 2 · Limpieza del Clásico — PENDIENTE**
-- Fusionar `theme.css` en `style.css` y borrar las reglas que solo servían al Clásico.
-- Revisar lo que existe solo para distinguir temas (p. ej. elementos ocultos en Clásico: `.ni`, `.ric`, `.rbar`, pilotos `hdL`, `.mbo`).
-- Borrar las imágenes que queden sin uso, si las hay.
-- Revisar el comentario de cabecera de `theme.css` (puede citar `theme.js`).
-- CHANGELOG pasa de 25 entradas: con `CHANGELOG-ARCHIVADO.md`, dejar las 5 más recientes y archivar el resto.
-- Docs: ARCHITECTURE, INDEX y CONVENTIONS («CSS»).
-- Pedir: `CHANGELOG-ARCHIVADO.md`, `style.css`, `theme.css`, `index.html` y los JS que salgan al revisar.
-- Riesgos: cambios de cascada y especificidad, `!important` y selectores `[style*=…]`. Puede partirse en varias entregas.
-- Decisión abierta: quitar el prefijo `html.th` o conservarlo (propuesta: conservarlo si quitarlo cambia la especificidad).
-- Probar: comparar antes y después acceso, menú de la cuenta, «Editar cuenta», las 5 secciones, modales, mapa, árbol y «Ver colonia», en móvil, tablet y PC.
+**Fase 2 · Fusión de los CSS — HECHA (v694)**
+- Todo está en `css/style.css` (el Acero, al final) y se conserva el prefijo `html.th`. Solo se ha quitado lo que nunca se aplicaba.
+
+**Fase 3 · Restos — PENDIENTE**
+- `js/evcard.js` y `js/choices.js`: quitar la clase `mbo`, que ya no tiene ninguna regla. Actualizar INDEX.
+- CHANGELOG pasa de 25 entradas: con `CHANGELOG-ARCHIVADO.md`, dejar las 5 más recientes y archivar el resto. Al terminar, borrar este bloque.
+- Pedir: `CHANGELOG-ARCHIVADO.md`, `evcard.js`, `choices.js`, `index.html`.
+- No se toca: `style.css`, `S`, guardado ni reglas.
+- Probar: un evento con recompensa y el resultado de una decisión, ganada y fallada.
 
 ## Historial
 
+- 2026-12-31 · v694 · `theme.css` se une a `style.css` y se quita lo que solo servía al Clásico, sin cambios de aspecto. `style.css`, `index.html`, fuera `theme.css`. Probar en móvil y PC: las 5 secciones, menú de la cuenta, modales, mapa, árbol y «Ver colonia».
 - 2026-12-31 · v693 · Acero es el único aspecto del juego y desaparece el selector de tema. `friends.js`, `index.html`, fuera `theme.js`. Probar en móvil y PC: un dispositivo que usaba el Clásico, el acceso y «Editar cuenta» (nombre, título y marco).
 - 2026-12-31 · v692 · Con el teléfono en horizontal, un aviso tapa el juego y pide girarlo. `style.css`, `index.html`. Probar en móvil: girar con una modal abierta y escribir en un campo de texto en vertical.
 - 2026-12-31 · v691 · Tema «Acero»: la placa al pie llega al Arca, la luna, la expedición lunar y el resumen de victoria. `ark.js`, `moon.js`, `summary.js`, `index.html`. Probar en móvil y en ambos temas: esas ventanas, y que el detalle de una parte del Arca siga sin «Cerrar».
