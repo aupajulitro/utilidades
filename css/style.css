@@ -391,3 +391,5 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 #rbi{box-sizing:content-box;height:32px;line-height:16px;overflow:hidden;align-content:center}
 /* Botón al pie de fichas y eventos: en los eventos con cajas, que ya cierran al tocarlas, solo sale en Acero */
 html:not(.th) .card button.mbo{display:none}
+/* Teléfono en horizontal: aviso que tapa el juego (pantalla táctil, baja y claramente apaisada, para que no salte al abrir el teclado) */
+@media (pointer:coarse) and (max-height:500px) and (min-aspect-ratio:13/10){html::after{content:"Gira el teléfono para seguir jugando";position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--tx);font:600 18px/1.4 system-ui,sans-serif;text-align:center;touch-action:none}}
