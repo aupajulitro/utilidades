@@ -2,6 +2,8 @@
 
 ## Historial
 
+- 2026-12-31 · v700 · La guía explica el Gran impacto. `guide.js`, `index.html`. Probar: Guía → La luna, Sucesos, Maravillas y Daños.
+- 2026-12-31 · v699 · [regla] Evento nuevo «Gran impacto» (1 % de los sucesos aleatorios, solo colonias sin luna y no ocupadas): daña todos los edificios y forma una luna; la Estación de vigilancia puede evitarlo. También en el modo dios. `data.js`, `events.js`, `evcard.js`, `godmode.js`, `strips.js` (subir junto con la tira `events.webp` regenerada con `imp`), `index.html`. Probar: modo dios → Gran impacto en una colonia sin luna y reparar un edificio.
 - 2026-12-31 · v698 · La guía explica que la Fragata y algunas tecnologías se consiguen con cualquier ataque con éxito a rivales. `guide.js`, `index.html`. Probar: Guía → temas de naves y Saqueos.
 - 2026-12-31 · v697 · [regla] Blindaje de campaña, Rutas de saqueo y la Fragata cuentan cualquier ataque con éxito a rivales, no solo saqueos (antes «3 por nivel saqueos», «nivel+2 planetas saqueados» y «10 saqueos»; ahora ataques), también para la IA. `ai.js`, `dominion.js`, `engine.js`, `invasion.js`, `poi.js`, `rules.js`, `storage.js`, `index.html`. Probar: cargar una partida real y mirar esos requisitos; someter un puesto o derrotar un pirata y ver que suma.
 - 2026-12-31 · v696 · El reborde exterior de las ventanas vuelve a estrecharse en diagonal bajo la cabecera y sobre el pie, en vez de cortarse en recto. `mfr-body.webp` (en `img/ui`), `style.css`, `index.html`. Probar en móvil: una ventana corta (confirmación), una alta con scroll (Archivo) y un evento.
