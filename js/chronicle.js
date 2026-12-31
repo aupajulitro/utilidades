@@ -163,7 +163,7 @@ return `<div class=crp><div class=crda>${crDt(e.t)}</div><div class=crt>${crD(k)
 function crDraw(d){const m=$('#crb');if(!m)return;const a=crPgs(),n=a.length;CRI=Math.max(0,Math.min(n-1,CRI));const g=a[CRI];
 if(g.e&&(S.crn||[]).includes(g.e.k)){S.crn=S.crn.filter(k=>k!==g.e.k);dirty=true;if(!S.crn.length){const x=$('#crd');if(x)x.remove()}}
 const un=S.crn||[];
-m.innerHTML=`<div class="crw${d?' cr'+d:''}" ontouchstart="crTs(event)" ontouchend="crTe(event)">${crPg(g)}</div><div class=crdt>${a.map((x,i)=>`<i class="${x.e&&un.includes(x.e.k)?'un ':''}${i===CRI?'on':''}"></i>`).join('')}</div><div class=crnv><button onclick="crGo(-1)" ${CRI?'':'disabled'} aria-label="Página anterior">‹</button><span>${CRI+1} / ${n}</span><button onclick="crGo(1)" ${CRI<n-1?'':'disabled'} aria-label="Página siguiente">›</button></div><button class=crcl onclick="closeM()">Cerrar</button>`}
+m.innerHTML=`<div class="crw${d?' cr'+d:''}" ontouchstart="crTs(event)" ontouchend="crTe(event)">${crPg(g)}</div><div class=crdt>${a.map((x,i)=>`<i class="${x.e&&un.includes(x.e.k)?'un ':''}${i===CRI?'on':''}"></i>`).join('')}</div><div class=crnv><button onclick="crGo(-1)" ${CRI?'':'disabled'} aria-label="Página anterior">‹</button><span>${CRI+1} / ${n}</span><button onclick="crGo(1)" ${CRI<n-1?'':'disabled'} aria-label="Página siguiente">›</button></div><button class="crcl mbt" onclick="closeM()">Cerrar</button>`}
 function crGo(d){const i=CRI+d;if(i<0||i>=crPgs().length)return;CRI=i;crDraw(d>0?'l':'r')}
 /* Desliz horizontal sobre la página (≥ 50 px, claramente más horizontal que vertical, ≤ 800 ms); swipe.js no actúa con una modal abierta */
 function crTs(e){const t=e.changedTouches[0];CRT={x:t.clientX,y:t.clientY,t:Date.now()}}
