@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2027-01-01 · v701 · «Ver colonia» lleva marco metálico y botones nuevos y deja a la vista los iconos, los recursos y el menú. `city.js`, `style.css`, `ci-frame.webp` (nuevo, en `img/ui`), `index.html`. Probar en móvil y PC: Colonia y Luna, arrastrar la ilustración, abrir un edificio y salir con la ✕ y desde el menú.
 - 2026-12-31 · v700 · La guía explica el Gran impacto. `guide.js`, `index.html`. Probar: Guía → La luna, Sucesos, Maravillas y Daños.
 - 2026-12-31 · v699 · [regla] Evento nuevo «Gran impacto» (1 % de los sucesos aleatorios, solo colonias sin luna y no ocupadas): daña todos los edificios y forma una luna; la Estación de vigilancia puede evitarlo. También en el modo dios. `data.js`, `events.js`, `evcard.js`, `godmode.js`, `strips.js` (subir junto con la tira `events.webp` regenerada con `imp`), `index.html`. Probar: modo dios → Gran impacto en una colonia sin luna y reparar un edificio.
 - 2026-12-31 · v698 · La guía explica que la Fragata y algunas tecnologías se consiguen con cualquier ataque con éxito a rivales. `guide.js`, `index.html`. Probar: Guía → temas de naves y Saqueos.
