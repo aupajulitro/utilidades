@@ -189,6 +189,7 @@ Copia el bloque correspondiente a la categoría y **añade al final el texto de 
 | `aiw` | El Dominio Vorn ha caído | `a torn red alien banner falling over a dark horizon, fading red alien fleet silhouettes dispersing into space, a hint of amber dawn light` | 
 | `ail` | Tu último mundo ha caído | `a lone planet under a huge red alien emblem looming over it, red glow on the surface, ruined amber city lights going dark` | 
 | `spy` | Sondeo | `a small scout probe drone emitting a scanning beam, with a radar arc behind it` | 
+| `imp` | El gran impacto | `a huge asteroid smashing into a planet, a bust of amber debris forming a small new moon` |
 
 ### Luna
 
