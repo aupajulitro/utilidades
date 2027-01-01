@@ -2,8 +2,10 @@
  * Lee: P(SP), p.b, p.q, p.bq, p.dm, dmTx, B, T, S.tech, RQ, vb, maxL, used, slots, cost, afford, R. Escribe: nada directo; construye con `build(k)` y cancela con `cancelB()` / `cancelQ(i)`; investiga con `research(k)` y cancela con `cancelR()` / `cancelRQ(i)` (actions.js) tras confirmar.
  * NO debe: mutar S, tocar colas por su cuenta, guardado ni fórmulas. Sin estado propio.
  */
-/* v306: atributos de una casilla o botón «verde» que depende de los materiales: coste en `data-rc` (y cultura en `data-rcu`), estilo verde en `data-rg` y gris en `data-rn`; sale verde solo si se paga con `R(p)` (y hay cultura) y `tick` (render.js) lo cambia cada segundo sin repintar la vista */
-function rcSt(p,c,g,n,cu){if(cu&&cuM()){c=cuPlus(c,cu);cu=0}const ok=afford(R(p),c)&&(!cu||(S.cu||0)>=cu);return` data-rc='${JSON.stringify(c)}'${cu?` data-rcu=${cu}`:''} data-rg='${g}' data-rn='${n}' style="${ok?g:n}"`}
+/* Atributos de una casilla (`div.cas`, o el botón «Desbloquear», `button.cas.tgb`): `z` = tamaño (30 o 44, '' en el botón), `s` = estado (`data-state`; se omite si lo pone `rcSt`), `c` = clases extra (`is-ro` sin toque, `is-full` solo falta hueco en la cola, `is-rv` rojo del rival). El aspecto está en style.css */
+const casA=(z,s,c)=>` class="cas${z?' cas'+z:''}${c?' '+c:''}"${s?` data-state="${s}"`:''}`;
+/* Casilla o botón «verde» que depende de los materiales: coste en `data-rc` (y cultura en `data-rcu`) y `data-state` ok solo si se paga con `R(p)` (y hay cultura); `tick` (render.js) lo cambia cada segundo sin repintar la vista */
+function rcSt(p,c,cu){if(cu&&cuM()){c=cuPlus(c,cu);cu=0}const ok=afford(R(p),c)&&(!cu||(S.cu||0)>=cu);return` data-rc='${JSON.stringify(c)}'${cu?` data-rcu=${cu}`:''} data-state="${ok?'ok':'off'}"`}
 /* Por qué no se puede subir el siguiente nivel de k ('' si se puede): mismas condiciones que `build`, menos los recursos */
 function lvWhy(p,k){const b=vb(p),L=b[k];if(L>=maxL(p,k))return'Nivel máximo';if(p.oc)return'Colonia ocupada';const q=RQ(p,k,L+1,b);if(q.length)return'Requiere '+q.join(', ');if(used(p)>=slots())return`Cola llena (${used(p)}/${slots()})`;return''}
 /* v312: ¿se cumple todo (nivel, requisitos) y solo falta hueco en la cola? (las casillas lo pintan en verde con borde discontinuo; mismas condiciones y orden que `lvWhy`) */
@@ -11,25 +13,24 @@ function lvQf(p,k){const b=vb(p),L=b[k];return !p.oc&&L<maxL(p,k)&&!RQ(p,k,L+1,b
 /* v310: `g` = [tipo,clave] opcional (`b` edificio, `t` tecnología): el aviso se puede tocar y `goReq` (ui-core.js) lleva a su tarjeta */
 const lvCp=(t,h,g)=>`<span${g?` onclick="goReq('${g[0]}','${g[1]}')"`:''} style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c${g?';cursor:pointer':''}">✗ ${t}${h==null?'':` (tienes ${h})`}</span>`;
 /* Hueco del bloque «Nivel N exige:» (v179): con `rs` se reserva siempre una altura fija (título + una línea de chips) para que la ficha no crezca al cambiar los requisitos; sin `rs`, solo se pinta si hay algo. `LVMX` = etiqueta verde «✓ Nivel máximo alcanzado» de la altura de las dos filas del hueco (44 px) en nivel máximo; `LVOK(n)` = mismo título y una etiqueta verde con ✓ (como `lvCp`, pero en verde) cuando no falta nada */
-const lvSl=(h,rs)=>rs?`<div style="margin-top:8px;min-height:44px">${h}</div>`:h?`<div style="margin-top:8px">${h}</div>`:'';
-const LVMX='<span style="display:flex;align-items:center;width:fit-content;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #6fcf97;border-radius:10px;font-size:12px;color:#6fcf97">✓ Nivel máximo alcanzado</span>';
+const lvSl=(h,rs)=>rs?`<div class="lvsl is-fix">${h}</div>`:h?`<div class=lvsl>${h}</div>`:'';
+const LVMX='<span class=lvmx>✓ Nivel máximo alcanzado</span>';
 const LVOK=n=>`<div class=st>Nivel ${n} exige:</div><span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #6fcf97;border-radius:10px;font-size:12px;color:#6fcf97">✓ Cumple todos los requisitos</span>`;
 /* Requisitos que faltan para el siguiente nivel; `RQ` da «Almacén 5», y el «(tienes N)» se saca de los niveles (edificios, con lo encolado) o de las tecnologías */
 function lvReq(p,k,rs){if(p.dm.includes(k))return lvSl(`<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid #f2c94c;border-radius:10px;font-size:12px;color:#f2c94c">${gly('warn')} ${dmTx(p,k)}</span>`,rs);const b=vb(p),L=b[k];if(L>=maxL(p,k))return lvSl(rs?LVMX:'',rs);const q=RQ(p,k,L+1,b);if(!q.length)return lvSl(rs?LVOK(L+1):'',rs);
 return lvSl(`<div class=st>Nivel ${L+1} exige:</div>${q.map(x=>{const m=/^(?:Rama [^:]+: )?(.*) (\d+)$/.exec(x);let h=null,g=null;if(m){const e=Object.keys(B).find(j=>B[j].n===m[1]);if(e){h=b[e]||0;g=['b',e]}else{const j=Object.keys(T).find(j=>T[j].n===m[1]);if(j){h=S.tech[j]||0;g=['t',j]}}}return lvCp(x,h,g)}).join('')}`,rs)}
 /* Casillas, tiempo de la obra en curso y requisitos que faltan (HTML para el parámetro `extra` de `card`) */
 function lvBar(p,k){const L=p.b[k],Lq=vb(p)[k],mx=maxL(p,k),w=lvWhy(p,k),cur=p.q&&p.q.k===k,dm=p.dm.includes(k),qi={},
-bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
 oc=n=>` onclick="lvTap('${k}',${n})"`;(p.bq||[]).forEach(it=>{if(it.k===k)qi[it.L+1]=1});let s='';
 for(let n=1;n<=mx;n++){
-if(dm)s+=`<div style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58">${n}</div>`;
-else if(n<=L)s+=`<div style="${bs}background:#6fcf97;color:#0b1220;border:2px solid #6fcf97">${n}</div>`;
-else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
-else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
-else if(n===Lq+1&&!w)s+=`<div${oc(n)}${rcSt(p,cost(B[k].b,B[k].f,Lq),bs+'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer',bs+'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58;cursor:pointer')}>${n}</div>`;
-else if(n===Lq+1&&lvQf(p,k))s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px dashed #6fcf97;cursor:pointer">${n}</div>`;
-else s+=`<div${n===Lq+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lq+1?';cursor:pointer':''}">${n}</div>`}
-return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div><div class=st style="margin-top:6px;height:17px;overflow:hidden;white-space:nowrap">${dm?(p.q&&p.q.rep&&p.q.k===k?`Reparándose · <span data-end="${p.q.end}"></span>`:(p.bq||[]).some(it=>it.rep&&it.k===k)?'En cola de reparación':''):cur?`Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span>`:''}</div>${lvReq(p,k,1)}`}
+if(dm)s+=`<div${casA(30,'off','is-ro')}>${n}</div>`;
+else if(n<=L)s+=`<div${casA(30,'done','is-ro')}>${n}</div>`;
+else if(cur&&n===L+1)s+=`<div${oc(n)}${casA(30,'run')}>${n}</div>`;
+else if(qi[n])s+=`<div${oc(n)}${casA(30,'queue')}>${n}</div>`;
+else if(n===Lq+1&&!w)s+=`<div${oc(n)}${casA(30)}${rcSt(p,cost(B[k].b,B[k].f,Lq))}>${n}</div>`;
+else if(n===Lq+1&&lvQf(p,k))s+=`<div${oc(n)}${casA(30,'ok','is-full')}>${n}</div>`;
+else s+=`<div${n===Lq+1?oc(n):''}${casA(30,'off',n===Lq+1?'':'is-ro')}>${n}</div>`}
+return`<div class=casr>${s}</div><div class="st casl is-fix">${dm?(p.q&&p.q.rep&&p.q.k===k?`Reparándose · <span data-end="${p.q.end}"></span>`:(p.bq||[]).some(it=>it.rep&&it.k===k)?'En cola de reparación':''):cur?`Construyendo nivel ${L+1} · <span data-end="${p.q.end}"></span>`:''}</div>${lvReq(p,k,1)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → construir (o motivo / falta de recursos) */
 function lvTap(k,n){const p=P(SP),b=vb(p),cur=p.q&&p.q.k===k&&n===p.b[k]+1;
 if(cur||(p.bq||[]).some(it=>it.k===k&&it.L+1===n)){lvAsk(k,n);return}
@@ -55,16 +56,15 @@ if(rqOt(p,k))c.push(lvCp('Ya se investiga en otro planeta'));
 return c.length?lvSl(`<div class=st>Nivel ${L+1} exige:</div>${c.join('')}`,rs):lvSl(rs?LVOK(L+1):'',rs)}
 /* Casillas, tiempo de la investigación en curso y requisitos que faltan (parámetro `extra` de `card`); con `rs` verdadero (solo Laboratorio) la línea del tiempo se reserva siempre, con altura fija; el panel del árbol no lo pasa */
 function rsBar(p,k,rs){const L=S.tech[k]||0,Lr=rqL(p,k),mx=T[k].max,w=rsWhy(p,k),cur=p.rq&&p.rq.k===k,qi={},
-bs='width:30px;height:30px;box-sizing:border-box;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;',
 oc=n=>` onclick="rsTap('${k}',${n})"`;(p.rqq||[]).forEach(it=>{if(it.k===k)qi[it.L+1]=1});let s='';
 for(let n=1;n<=mx;n++){
-if(n<=L)s+=`<div style="${bs}background:#6fcf97;color:#0b1220;border:2px solid #6fcf97">${n}</div>`;
-else if(cur&&n===L+1)s+=`<div${oc(n)} style="${bs}background:#f2c94c;color:#0b1220;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
-else if(qi[n])s+=`<div${oc(n)} style="${bs}background:#2a2410;color:#f2c94c;border:2px solid #f2c94c;cursor:pointer">${n}</div>`;
-else if(n===Lr+1&&!w)s+=`<div${oc(n)}${rcSt(p,cost(T[k].b,T[k].f,Lr),bs+'background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788;cursor:pointer',bs+'background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58;cursor:pointer')}>${n}</div>`;
-else if(n===Lr+1&&rsQf(p,k))s+=`<div${oc(n)} style="${bs}background:#0f2a1f;color:#6fcf97;border:2px dashed #6fcf97;cursor:pointer">${n}</div>`;
-else s+=`<div${n===Lr+1?oc(n):''} style="${bs}background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58${n===Lr+1?';cursor:pointer':''}">${n}</div>`}
-return`<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">${s}</div>${cur||rs?`<div class=st style="margin-top:6px${rs?';height:17px;overflow:hidden;white-space:nowrap':''}">${cur?`Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span>`:''}</div>`:''}${rsReq(p,k,rs)}`}
+if(n<=L)s+=`<div${casA(30,'done','is-ro')}>${n}</div>`;
+else if(cur&&n===L+1)s+=`<div${oc(n)}${casA(30,'run')}>${n}</div>`;
+else if(qi[n])s+=`<div${oc(n)}${casA(30,'queue')}>${n}</div>`;
+else if(n===Lr+1&&!w)s+=`<div${oc(n)}${casA(30)}${rcSt(p,cost(T[k].b,T[k].f,Lr))}>${n}</div>`;
+else if(n===Lr+1&&rsQf(p,k))s+=`<div${oc(n)}${casA(30,'ok','is-full')}>${n}</div>`;
+else s+=`<div${n===Lr+1?oc(n):''}${casA(30,'off',n===Lr+1?'':'is-ro')}>${n}</div>`}
+return`<div class=casr>${s}</div>${cur||rs?`<div class="st casl${rs?' is-fix':''}">${cur?`Investigando nivel ${L+1} · <span data-end="${p.rq.end}"></span>`:''}</div>`:''}${rsReq(p,k,rs)}`}
 /* Tocar una casilla: amarilla → confirmar cancelación; la siguiente → investigar o encolar (o motivo / falta de recursos) */
 function rsTap(k,n){const p=P(SP),cur=p.rq&&p.rq.k===k&&n===(S.tech[k]||0)+1;
 if(cur||(p.rqq||[]).some(it=>it.k===k&&it.L+1===n)){rsAsk(k,n);return}

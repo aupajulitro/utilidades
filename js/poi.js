@@ -48,7 +48,7 @@ const poHas=id=>(S.po||[]).some(p=>p.id===id),PIK={ano:['anomaly','#b9a2ff'],rui
 function poBd(u,sel){const q=poXY(u.id);if(!q)return'';const[ic,c]=PIK[u.pir?'pir':u.k],mi=S.mis.some(m=>m.to===u.id&&mpSm(m));
 return`<g data-pid="${u.id}" data-t="1" data-x="${q[0]}" data-y="${q[1]}" transform="translate(${q[0]} ${q[1]})"><circle r="20" fill="transparent"/>${sel?'<circle r="17" fill="none" stroke="#fff" stroke-width="1.5"/>':''}${mi?'<circle r="16" class="mpb"/>':''}<circle r="11" fill="#0d1523" fill-opacity=".8" stroke="${c}" stroke-width="1.5"${u.pir?' stroke-dasharray="3 2"':''}/><svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLY[ic]}</svg></g>`}
 function poPn(u){return poCard(u,1)}
-/* Fichas de Puerto → Colonización (debajo de los planetas): casillas de 44 px con los estilos RBS de raidbar.js */
+/* Fichas de Puerto → Colonización (debajo de los planetas): casillas de 44 px (`rbSq` de raidbar.js) */
 const poM=id=>S.mis.find(m=>m.to===id);
 function poAct(id,k){const u=poU(id),bm=poM(id);
 if(k==='r'){if(bm)return['run','Misión en curso'];const n=need(u,SP),o=S.mis.length>=1+S.tech.m?'Sin misiones libres (Flotas coordinadas)':S.tech.p<n?`Fuera de alcance: Propulsión ${n}`:u.pir?(rdN(selFl())<1?'Necesitas corsarios':''):(selFl().e<1?'Necesitas un explorador':'');return o?['off',o]:['ok','']}

@@ -62,7 +62,7 @@ function lpGo(id){const p=P(id===undefined?SP:id);if(!S||!p||!p.mn)return;const 
 /* Señales de todas las colonias, fuera de la luna: fichas de Puerto → Lugares (`lpPc`) y de Misiones en curso (`lpMs`, solo las que se exploran) */
 const lpAll=()=>S.cs.filter(p=>p.mn&&p.lp&&p.lp.k),
 lpIm=p=>{const x=LP[p.lp.k],im=`<div class=ic>${gly(x.g,30,x.c)}</div>`;return`<span class=qi>${p.lp.e>0?prg(im,p.lp.e,LVP.lp.ex):im}</span>`},
-lpSq=(st,f,lb,ic)=>`<div role=button aria-label="${lb}" onclick="${f}" style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;${RBS[st]}">${gly(ic,22)}</div>`;
+lpSq=(st,f,lb,ic)=>`<div role=button aria-label="${lb}" onclick="${f}" ${casA(44,st,'casfn')}>${gly(ic,22)}</div>`;
 function lpPc(p){const q=p.lp,w=lpWhy(p),run=q.e>0;
 return`<div class=card><div class=row><div class=pl>${lpIm(p)}<div><b>Señal lunar: ${LP[q.k].n}</b><div class=st>Luna de ${U(p.id).name}</div></div></div>${lpSq(run?'run':w?'off':'ok',w?`toast('${w}')`:`lpGo(${p.id})`,'Explorar señal','scout')}</div><div class=st style="margin-top:6px">${run?'Explorando':'Desaparece en'} <span data-end="${run?q.e:q.t+LVP.lp.cd*36e5}"></span></div></div>`}
 function lpMs(p){return`<div class=card><div class=row><div class=pl>${lpIm(p)}<div><b>Explorando señal lunar: ${LP[p.lp.k].n}</b><div class=st>Luna de ${U(p.id).name}</div></div></div><div style="display:flex;align-items:center;gap:8px"><span class=lv data-end="${p.lp.e}"></span>${lpSq('off',"toast('Esta exploración no se puede cancelar')",'Cancelar misión','recall')}</div></div></div>`}
