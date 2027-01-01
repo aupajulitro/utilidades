@@ -6,12 +6,15 @@ const hdB=(ok,ic,f,w,lb)=>`<div onclick="${ok?f:`toast('${w}')`}" style="cursor:
 // pilotos de la placa en Acero (Arca, luna y red): encendidos si la colonia los tiene
 const hdL=c=>`<span class=lts>${[['ark',arkBn(c)],['moon',c.mn],['net',c.nj]].map(([k,on])=>`<i class="${k}${on?' on':''}">${gly(k,10)}</i>`).join('')}</span>`;
 // centra la colonia actual; en Acero desliza desde donde estaba y, al soltar un arrastre, elige la que queda en el centro
-function hdSl(tb,ta,px){const x=ta.offsetLeft-tb.offsetLeft-tb.clientWidth/2+ta.offsetWidth/2;if(!document.documentElement.classList.contains('th')){tb.scrollLeft=x;return}
+let HDP;
+function hdSl(tb,ta,px){const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2},x=tb.scrollLeft+mid(ta)-mid(tb),same=HDP===SP;HDP=SP;if(!document.documentElement.classList.contains('th')){tb.scrollLeft=x;return}
 // --k: 1 en el centro y 0 a una colonia de distancia; el tamaño sigue al dedo sin mover los huecos
 const paint=()=>{const c=tb.getBoundingClientRect(),m=c.left+c.width/2;for(const e of tb.children){const r=e.getBoundingClientRect();e.style.setProperty('--k',Math.max(0,1-Math.abs(r.left+r.width/2-m)/e.offsetWidth).toFixed(3))}};
-if(px===undefined)tb.scrollLeft=x;else{tb.scrollLeft=px;tb.scrollTo({left:x,behavior:'smooth'})}paint();
+if(px===undefined||same)tb.scrollLeft=x;else{tb.scrollLeft=px;tb.scrollTo({left:x,behavior:'smooth'})}paint();
 let u=0,d=0,t;const end=()=>{clearTimeout(t);t=setTimeout(()=>{if(!u||d||!tb.isConnected)return;u=0;const c=tb.getBoundingClientRect(),m=c.left+c.width/2,far=e=>{const r=e.getBoundingClientRect();return Math.abs(r.left+r.width/2-m)},b=[...tb.children].sort((i,j)=>far(i)-far(j))[0];if(b&&+b.dataset.pid!==SP)selPlanet(+b.dataset.pid)},180)};
-tb.ontouchstart=()=>{u=d=1};tb.ontouchend=tb.ontouchcancel=()=>{d=0;end()};tb.onwheel=()=>{u=1};tb.onscroll=()=>{paint();end()}}
+tb.ontouchstart=()=>{u=d=1};tb.ontouchend=tb.ontouchcancel=()=>{d=0;end()};tb.onwheel=()=>{u=1};tb.onscroll=()=>{paint();end()};
+// si el navegador deja el deslizamiento a medias, se recoloca
+setTimeout(()=>{if(tb.isConnected&&!u&&Math.abs(tb.scrollLeft-x)>1){tb.scrollLeft=x;paint()}},700)}
 function render(){const a=$('#app');document.documentElement.classList.toggle('inv',ivOn());document.documentElement.classList.toggle('tu',!!(S&&S.tu));
 if(!S){a.innerHTML=code&&GIDX?glView():glLogView();return}
 const h0=S.cs.find(c=>!c.oc);if(h0&&P(SP)&&P(SP).oc)SP=h0.id;if(S.tu&&!tabVis(V))V='b';const p=P(SP),y=a.scrollTop,px=(document.querySelector('.hd>.tabs')||{}).scrollLeft;
