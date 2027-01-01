@@ -783,11 +783,11 @@ html.th:not(#_):not(#_) nav button .ni .gi{display:none}
 html.th:not(#_):not(#_) nav button .ni::after{content:"";width:58%;height:76%;background:#a8dcf5;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 html.th:not(#_):not(#_) nav button.on .ni::after{background:#ffd58c}
 html.th:not(#_):not(#_) nav button.on::after{content:"";position:absolute;bottom:calc(var(--fh)*.11);left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#ffd58c;box-shadow:0 0 6px #e8a86a}
-html.th nav button[onclick*="'b'"]{--ic:url(../img/ui/ft-ic-b.webp)}
-html.th nav button[onclick*="'i'"]{--ic:url(../img/ui/ft-ic-i.webp)}
-html.th nav button[onclick*="'p'"]{--ic:url(../img/ui/ft-ic-p.webp)}
-html.th nav button[onclick*="'k'"]{--ic:url(../img/ui/ft-ic-k.webp)}
-html.th nav button[onclick*="'e'"]{--ic:url(../img/ui/ft-ic-e.webp)}
+html.th nav button[data-tab="b"]{--ic:url(../img/ui/ft-ic-b.webp)}
+html.th nav button[data-tab="i"]{--ic:url(../img/ui/ft-ic-i.webp)}
+html.th nav button[data-tab="p"]{--ic:url(../img/ui/ft-ic-p.webp)}
+html.th nav button[data-tab="k"]{--ic:url(../img/ui/ft-ic-k.webp)}
+html.th nav button[data-tab="e"]{--ic:url(../img/ui/ft-ic-e.webp)}
 @media (min-width:900px){
 html.th{--x:calc(100vw/1344);--y:min(var(--x),calc(100vh/756));--rw:calc(45*var(--x));--hh:calc(206*var(--y));--fh:calc(130*var(--y))}
 html.th:not(#_):not(#_) .top{background-image:url(../img/ui/top-t.webp);height:calc(36*var(--y) + var(--sat));background-size:100% 100%}
