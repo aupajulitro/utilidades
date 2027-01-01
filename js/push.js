@@ -9,7 +9,7 @@ psBin=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCo
 /* Al cargar, si este dispositivo ya estaba suscrito, anota su clave (psOff la necesita sin esperas) */
 async function psInit(){try{if(!psSup())return;const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){PSR=r;PSK=await psHash(s.endpoint)}}catch(e){}}
 psInit();
-function psOpen(){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Avisos de mensajes</b><p class=st>Recibe un aviso en este dispositivo cuando un amigo te escriba y el juego esté cerrado. Puede tardar media hora o más.</p><div id=psm><p class=st>Cargando…</p></div><button class=go style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;psDraw()}
+function psOpen(){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Avisos de mensajes</b><p class=st>Recibe un aviso en este dispositivo cuando un amigo te escriba y el juego esté cerrado. Puede tardar media hora o más.</p><div id=psm><p class=st>Cargando…</p></div><button class="go mcl" style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;psDraw()}
 /* Estado del dispositivo; la clave pública y sw.js se preparan aquí para que Activar pida el permiso sin esperas */
 async function psDraw(){const p=t=>{const b=$('#psm');if(b)b.innerHTML=t},st=t=>p(`<p class=st>${t}</p>`);
 if(!psSup()){st('Este navegador no admite avisos. En iPhone o iPad, añade el juego a la pantalla de inicio y ábrelo desde ahí.');return}

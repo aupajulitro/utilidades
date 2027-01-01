@@ -13,7 +13,7 @@ const gmB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),gmUn=s=>Uint8Arra
 async function gmDer(pw,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return gmB64(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,256))}
 const gmBody=h=>{const b=$('#gmb');if(b)b.innerHTML=h;const c=$('#gmc');if(c)c.style.height=''};
 const gmMsg=t=>{const e=$('#gme');if(e)e.textContent=t},gmNote=t=>{const e=$('#gmn');if(e)e.textContent=t};
-const gmBt=(a,b)=>`<div class=btr><button style="${GMG}" onclick="closeM()">Cancelar</button><button class=go style="background:#e8a86a" onclick="${a}">${b}</button></div>`;
+const gmBt=(a,b)=>`<div class=btr><button class=mcl style="${GMG}" onclick="closeM()">Cancelar</button><button class=go style="background:#e8a86a" onclick="${a}">${b}</button></div>`;
 /* Ventana: tarjeta #gmc con #gmb dentro (se repinta solo #gmb, para no borrar la ✕ común) */
 function gmOpen(){if(!S||$('#md').style.display==='flex')return;GMA={};gmShow()}
 function gmShow(){const m=$('#md');m.style.display='flex';m.innerHTML='<div class=card id=gmc style="width:100%;max-width:420px;max-height:calc(100vh - 24px - var(--sab));max-height:calc(100dvh - 24px - var(--sab));overflow:hidden"><div id=gmb style="height:100%"></div></div>';GMU?gmDraw():gmAuth()}
@@ -24,7 +24,7 @@ async function gmAuth(){gmBody('<b>Modo dios</b><p class=st>Comprobando…</p>')
 try{if(!(window.crypto&&crypto.subtle))throw 'c';const r=await authFetch(`${DB}/juego_espacial_modo.json`);if(!r.ok)throw r.status;const j=await r.json();if(j==null)return gmNew();
 const d=san(j),ok=/^[A-Za-z0-9+\/]{20,100}={0,2}$/;
 if(!d||typeof d!=='object'||!ok.test(d.s)||!ok.test(d.h)||!Number.isInteger(d.i)||d.i<1e5||d.i>2e6)throw 'v';GMH=d;gmAsk()}
-catch(e){gmBody(`<b>Modo dios</b><p class=st style="color:#ff8a8a">${e==='c'?'Este navegador no permite el cifrado (hace falta https).':e==='v'?'La contraseña guardada no es válida.':e===401||e===403?'Firebase no deja acceder al nodo juego_espacial_modo: hay que añadir su regla (Realtime Database, Reglas), igual que la de juego_espacial_sesion.':'No se pudo leer la contraseña ('+(typeof e==='number'?'error '+e:'sin conexión o bloqueado')+').'}</p><button class=go style="${GMG}" onclick="closeM()">Cerrar</button>`)}}
+catch(e){gmBody(`<b>Modo dios</b><p class=st style="color:#ff8a8a">${e==='c'?'Este navegador no permite el cifrado (hace falta https).':e==='v'?'La contraseña guardada no es válida.':e===401||e===403?'Firebase no deja acceder al nodo juego_espacial_modo: hay que añadir su regla (Realtime Database, Reglas), igual que la de juego_espacial_sesion.':'No se pudo leer la contraseña ('+(typeof e==='number'?'error '+e:'sin conexión o bloqueado')+').'}</p><button class="go mcl" style="${GMG}" onclick="closeM()">Cerrar</button>`)}}
 function gmNew(){gmBody(`<b>Crear la contraseña del modo dios</b><p class=st>Aún no hay ninguna. Será la misma para todas las partidas. Mínimo 8 caracteres.</p><input id=gmp1 type=password placeholder="Contraseña" autocomplete=off><input id=gmp2 type=password placeholder="Repite la contraseña" autocomplete=off onkeydown="if(event.key==='Enter')gmMake()"><p class=st id=gme style="color:#ff8a8a;min-height:16px"></p>${gmBt('gmMake()','Crear')}`)}
 async function gmMake(){const a=$('#gmp1'),b=$('#gmp2');if(!a||!b)return;if(a.value.length<8)return gmMsg('Mínimo 8 caracteres');if(a.value!==b.value)return gmMsg('Las contraseñas no coinciden');
 try{const s=crypto.getRandomValues(new Uint8Array(16)),h=await gmDer(a.value,s,GMI);
@@ -46,7 +46,7 @@ gmBody(`<div style="display:flex;flex-direction:column;height:100%;gap:8px"><div
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${GMO.map(([k,n])=>`<button class="tab${GMS[k]?' on':''}" style="justify-content:center;text-align:center;font-size:12px;line-height:1.2;min-height:48px;border-radius:12px;padding:6px;margin:0;${GMS[k]?'background:#1d4d41':''}" onclick="gmTog('${k}')">${n}</button>`).join('')}</div>
 <button style="${GMG};width:100%;padding:6px;margin:6px 0 0;font-size:13px" onclick="gmOff()">Apagar todo</button></div>
 <div id=gml style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">${rec}${sec.join('')}${map}</div>
-<div><p class=st id=gmn style="min-height:16px;margin:0 0 6px;color:#6fcf97"></p><button class=go style="background:#e8a86a;margin:0" onclick="closeM()">Cerrar</button></div></div>`);
+<div><p class=st id=gmn style="min-height:16px;margin:0 0 6px;color:#6fcf97"></p><button class="go mcl" style="background:#e8a86a;margin:0" onclick="closeM()">Cerrar</button></div></div>`);
 const c=$('#gmc');if(c){c.style.height='calc(100vh - 24px - var(--sab))';c.style.height='calc(100dvh - 24px - var(--sab))'}const l=$('#gml');if(l)l.scrollTop=y}
 /* Acordeón: abre o cierra en sitio, sin repintar la ventana */
 function gmTg(k){if(!GMU)return;GMA[k]=!GMA[k];const b=$('#gmq_'+k),v=$('#gmv_'+k);if(b)b.style.display=GMA[k]?'block':'none';if(v)v.textContent=GMA[k]?'▴':'▾'}

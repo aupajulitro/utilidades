@@ -14,7 +14,7 @@ const tuOk=k=>!!(TUT[k]&&TUT[k].o),
 tuG=k=>Object.entries(GIDX.g).find(([,x])=>x.tu===k),
 tuDone=k=>{const x=tuG(k);if(x&&x[1].f)return true;return!!(ACC&&ACD===key()&&Object.values(ACC.pg||{}).some(o=>o[TUT[k].m]))},
 tuMd=h=>{const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px">${h}</div>`},
-tuB=(t,f,sec)=>`<button class=go style="flex:1${sec?';background:#26344f;color:var(--tx)':''}" onclick="${f}">${t}</button>`;
+tuB=(t,f,sec)=>`<button class="go${f==='closeM()'?' mcl':''}" style="flex:1${sec?';background:#26344f;color:var(--tx)':''}" onclick="${f}">${t}</button>`;
 function tuOpen(){tuMd(`<b>Tutorial</b><p class=st>Lecciones cortas para aprender a jugar. No cambian tus partidas.</p>${Object.entries(TUT).map(([k,x])=>`<button type=button class=scl${x.o?` onclick="tuPick('${k}')"`:' style="opacity:.5"'}>${gly(x.g,26,'#76d6f2')}<span><b>${x.n}</b> <span class="glf ${x.o&&tuDone(k)?'en':'fi'}">${!x.o?'Próximamente':tuDone(k)?'Hecha':'Pendiente'}</span><span class=st>${x.d}</span></span></button>`).join('')}<div style="display:flex;margin-top:12px">${tuB('Cerrar','closeM()',1)}</div>`)}
 function tuPick(k){if(!tuOk(k))return;const x=TUT[k],g=tuG(k),go=g&&!g[1].f;
 tuMd(`<b>${gly(x.g,18,'#76d6f2')} ${x.n}</b><p class=st>${x.d}</p>${x.o.map(o=>`<p class=st>${tuDone(k)?'✓':'•'} ${o[0]}</p>`).join('')}<div style="display:flex;gap:8px;margin-top:12px">${tuB('Volver','tuOpen()',1)}${go?tuB('Repetir',`tuStart('${k}')`,1)+tuB('Continuar',`closeM();glGo('${g[0]}')`):tuB(tuDone(k)?'Repetir':'Empezar',`tuStart('${k}')`)}</div>`)}

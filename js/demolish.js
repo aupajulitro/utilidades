@@ -12,7 +12,7 @@ function dbOpen(k){const p=P(SP);if(!p||!(p.b[k]>0)||dbWhy(p,k))return;DBM={k,v:
 const wa=k==='a'&&!p.nj&&Object.keys(CM).some(x=>R(p)[x]+(c[x]||0)>Math.round(CM[x]*Math.round(1000*Math.pow(1.7,L-1))))?`<p class=st style="color:#ff8a8a">La capacidad de metal baja a ${fmt(Math.round(1000*Math.pow(1.7,L-1)))} (cristal ${Math.round(100*CM.c)}%, gas ${Math.round(100*CM.g)}%): lo que tengas por encima puede perderse.</p>`:'';
 m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Desmantelar un nivel de ${B[k].n.toLowerCase()}</b><p class=st>Nivel ${L} → ${L-1} · recuperas el ${Math.round(DBP*100)}% del coste de ese nivel en ${U(p.id).name}, al instante. No se puede deshacer.</p>
 <div class=st>Recibirás: <b>${dbTx(c)}</b></div>${wa}
-<div class=row style="gap:8px;margin-top:6px"><button class=go style="background:#26344f;color:var(--tx)" onclick="${DBM.v?`infoB('${k}',1)`:'closeM()'}">Cancelar</button><button class=go style="background:#e8a86a" onclick="dbSend()">Desmantelar</button></div></div>`}
+<div class=row style="gap:8px;margin-top:6px"><button class="go${DBM.v?'':' mcl'}" style="background:#26344f;color:var(--tx)" onclick="${DBM.v?`infoB('${k}',1)`:'closeM()'}">Cancelar</button><button class=go style="background:#e8a86a" onclick="dbSend()">Desmantelar</button></div></div>`}
 function dbSend(){const{k,v}=DBM;DBM=null;closeM();demolish(k);if(v)infoB(k,1)}
 function demolish(k){const p=P(SP);if(!p||!(p.b[k]>0)||dbWhy(p,k))return;const L=p.b[k],c=dbRet(p,k);p.b[k]--;for(const x in c)R(p)[x]+=c[x];
 toast(`Desmantelado un nivel de ${B[k].n} (${L} → ${L-1}): +${dbTx(c)} en ${U(p.id).name}`);const y=$('#app').scrollTop;change();$('#app').scrollTop=y}
