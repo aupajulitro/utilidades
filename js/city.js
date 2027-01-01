@@ -79,7 +79,7 @@ const ciBox=(v,bg,im,hit,lb)=>`<div class=cisc data-v=${v}><div class=csw><img c
 /* Ilustración de la colonia: cielo, Arca, edificios y ambiente */
 function ciScene(p){const am=ciAm(p);/* la tormenta es el cielo, detrás de todo; con incursión no sale */
 let im=am.t&&!am.i?ciLy('stsky',420,0,924,236,' cst'):'';im+=cfStar();im+=p.mn?ciLy('moon',228,56,121,121):'';let hit=p.mn?'<circle cx="288" cy="116" r="61" onclick="moonOpen()"><title>Luna</title></circle>':'';
-const ak=ciArk(p);if(ak){const[x,y,w,h,pts]=CKS[ak];im+=ciLy(ak,x,y,w,h)+(ak==='arkwip'?cfHtml('ark'):'');hit+=`<polygon points="${pts}" onclick="arkOpen()"><title>El Arca</title></polygon>`}
+const ak=ciArk(p);if(ak){const[x,y,w,h,pts]=CKS[ak];im+=ciLy(ak,x,y,w,h)+(ak==='arkwip'?cfHtml('ark'):'');hit+=`<polygon class=bark points="${pts}" onclick="arkOpen()"><title>El Arca</title></polygon>`}
 const[bi,bh,lb]=ciBld(p,SC);im+=bi;hit+=bh;
 if(S.sh>0)im+=ciLy('shield',236,32,916,400,' csh');
 const tn=p.id?`<i class=cstn style="background:hsl(${plHue(p.id)} 60% 50%)"></i>`:'';

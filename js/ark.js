@@ -20,7 +20,7 @@ const arkSvg=()=>{const o=k=>(.12+.88*arkLv(k)/5).toFixed(2);return`<svg viewBox
 /* con imagen: arkwip.webp hasta que el Arca está completa (`arkDone`) y entonces arkfull.webp; si falta la que toca, el dibujo */
 const arkImg=()=>{const k=arkDone()?'full':'wip';return ARKIMG[k]?`<img src="img/ark/ark${k}.webp" alt="" style="display:block;width:100%;max-width:328px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:0 auto">`:arkSvg()};
 const arkIc=p=>arkBn(p)?'<span style="margin-right:6px;color:#e8a86a">'+gly('ark',18)+'</span>':'';
-const arkBtn=()=>gxOn()?gxBtn():`<button class=go style="margin-bottom:8px;background:#26344f;color:var(--tx)" onclick="arkOpen()">${gly('ark')}El Arca · ${arkPct()} %</button>`;
+const arkBtn=()=>gxOn()?gxBtn():`<button class="go bark" style="margin-bottom:8px;background:#26344f;color:var(--tx)" onclick="arkOpen()">${gly('ark')}El Arca · ${arkPct()} %</button>`;
 /* texto del chip como el de tick (render.js: «en tiempo» / «sin producción» / «mejora el almacén») pero contra R(Hogar), que es de donde se paga. Los chips usan data-ak/data-an (no data-k/data-n) para que tick no los toque; arkLive los repinta */
 const arkTx=(k,n)=>{const h=S.cs[0],miss=n-R(h)[k];let t=`${fmt(n)} ${RN[k]}`;if(miss>0){if(n>capN(h,k))t+=' · mejora el almacén';else{const pr=prodN(h,IDX[k]);t+=pr>0?` · en ${fmtT(Math.ceil(miss/pr))}`:' · sin producción'}}return t};
 /* iconos SVG de las partes (tarjeta y detalle), paleta del juego: navy #16314a, acero #8aa4d6 / #4a5f86, ámbar #e8a86a, cian #7fd6e8. El campo `i` (emoji) de AK ya no se pinta */
@@ -50,7 +50,7 @@ return`<div class=card onclick="arkPart('${x.k}')" style="margin-bottom:10px;cur
 function arkPart(k){const i=AK.findIndex(x=>x.k===k);if(i<0)return;const x=AK[i],L=arkLv(k),c=L<5?AKC[L]:null,w=arkWhy(i),r=R(S.cs[0]);
 const rows=x.l.map((n,j)=>{const d=j<L,nx=j===L;return`<div style="display:flex;align-items:center;gap:8px;padding:3px 0;opacity:${d||nx?1:.45}"><span style="width:18px;text-align:center;color:${d?'var(--ok)':nx?'#e8a86a':'var(--tx)'}">${d?'✓':nx?'▶':'○'}</span><span class=st style="margin:0;${nx?'color:#e8a86a;font-weight:700':''}">${j+1}. ${n}</span></div>`});
 const nx=c?infoBx(`Nivel siguiente (${L+1}): ${x.l[L]}`,[`<div class=chs>${Object.entries(c).map(([q,v])=>`<i class="ch ${q}${r[q]<v?' lack':''}" data-ak="${q}" data-an="${v}">${arkTx(q,v)}</i>`).join('')}</div>`,`<div style="margin-top:8px"><button class=go data-ai="${i}" ${w?'disabled':''} onclick="arkBuy('${k}')">${w?`Construir nivel ${L+1} · ${w}`:`Construir nivel ${L+1}`}</button></div>`]):'<p class=st style="margin-top:10px">Parte completa.</p>';
-infoOpen(arkIco(k,1),x.n,`Nivel ${L}/5 · El Arca`,AKL[k]||'',x.d,infoBx('Niveles',rows)+nx+'<div style="margin-top:12px"><button class=go style="background:#26344f;color:var(--tx)" onclick="arkOpen()">← Volver al Arca</button></div>');
+infoOpen(arkIco(k,1),x.n,`Nivel ${L}/5 · El Arca`,AKL[k]||'',x.d,infoBx('Niveles',rows)+nx+'<div style="margin-top:12px"><button class="go bark" style="background:#26344f;color:var(--tx)" onclick="arkOpen()">← Volver al Arca</button></div>');
 /* infoOpen añade su «Cerrar»; aquí sobra (queda «Volver al Arca» y la ✕ común) */
 {const f=$('#md').firstElementChild;if(f)f.querySelectorAll(':scope>button').forEach(b=>{if(b.textContent==='Cerrar')b.remove()})}
 if(!AKT)AKT=setInterval(arkLive,1000)}
