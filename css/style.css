@@ -79,23 +79,26 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #mpo .mpz button{width:40px;height:40px;border-radius:50%;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);font-size:18px;padding:0}
 #mpo #mpan{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom));touch-action:pan-y;z-index:3}#mpo #mpan:empty{display:none}#mpo #mpan .card{margin:0;box-shadow:0 -4px 16px #0008}
-/* Vista de colonia (city.js): capa propia #cio bajo #md (z 20), entre los recursos de la cabecera y el menú (`ciFit` pone top y bottom); barra `.cib` con las pastillas y la ✕ y, debajo, la ilustración dentro del marco `.cifr` (`ci-frame.webp`; --s = su escala) */
-#cio{--s:min(calc(100vw/756),.62px);--bar:54px;--sw:calc(37*var(--s));--sb:calc(20*var(--s));position:fixed;inset:0;z-index:12;background:#26323f;overflow:hidden;overscroll-behavior:contain;touch-action:none;container-type:size}
+/* Vista de colonia (city.js, `#cio`) y árbol (tree.js, `#tro`): capa propia bajo #md (z 20), entre los recursos de la cabecera y el menú (`ciFit` pone top y bottom); barra `.cib` con las pastillas y la ✕ y, debajo, la ilustración dentro del marco `.cifr` (`ci-frame.webp`; --s = su escala) */
+:is(#cio,#tro){--s:min(calc(100vw/756),.62px);--bar:54px;--sw:calc(37*var(--s));--sb:calc(20*var(--s));--pb:var(--sb);position:fixed;inset:0;z-index:12;background:#26323f;overflow:hidden}
+#cio{overscroll-behavior:contain;touch-action:none;container-type:size}
 #cio :is(.cisc,.cisky,.cfx){position:absolute;top:var(--bar);left:var(--sw);right:var(--sw);bottom:var(--sb)}
-#cio .cifr{position:absolute;top:calc(var(--bar) - 14*var(--s));left:0;right:0;bottom:0;background:url(../img/ui/ci-frame.webp) 0 0/100% 100% no-repeat;pointer-events:none;z-index:1}
+:is(#cio,#tro) .cifr{position:absolute;top:calc(var(--bar) - 14*var(--s));left:0;right:0;bottom:0;background:url(../img/ui/ci-frame.webp) 0 0/100% 100% no-repeat;pointer-events:none;z-index:1}
 /* Móvil (arriba): marco como fondo, porque en iPhone `border-image` no se pintaba. Desde 469px --s deja de crecer: 9 trozos para no ensanchar los laterales */
-@media (min-width:469px){#cio .cifr{box-sizing:border-box;background:none;border:solid transparent;border-width:calc(60*var(--s)) calc(60*var(--s)) calc(40*var(--s));border-image:url(../img/ui/ci-frame.webp) 60 60 40 stretch}}
-/* Teléfono: la ilustración baja hasta la consola del menú y `#cio::after` repinta encima la parte alta de la consola (ft-phone), que hace de borde inferior. No vale z-index: nav está dentro de #app y no puede quedar sobre #cio */
-@media (max-width:899px){html.th #cio{margin-bottom:calc(-68*var(--x));--sb:0px}html.th #cio::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(68*var(--x));background:url(../img/ui/ft-phone.webp) left top/100% var(--fh) no-repeat;pointer-events:none;z-index:1}#cio .cifr{background-size:100% calc(100% + 40*var(--s))}html.th #cio .cifr{border-bottom-width:0}}
+@media (min-width:469px){:is(#cio,#tro) .cifr{box-sizing:border-box;background:none;border:solid transparent;border-width:calc(60*var(--s)) calc(60*var(--s)) calc(40*var(--s));border-image:url(../img/ui/ci-frame.webp) 60 60 40 stretch}}
+/* Teléfono: la ilustración baja hasta la consola del menú y `:is(#cio,#tro)::after` repinta encima la parte alta de la consola (ft-phone), que hace de borde inferior. No vale z-index: nav está dentro de #app y no puede quedar sobre #cio */
+@media (max-width:899px){html.th :is(#cio,#tro){margin-bottom:calc(-68*var(--x));--sb:0px;--pb:calc(68*var(--x))}html.th :is(#cio,#tro)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(68*var(--x));background:url(../img/ui/ft-phone.webp) left top/100% var(--fh) no-repeat;pointer-events:none;z-index:1}:is(#cio,#tro) .cifr{background-size:100% calc(100% + 40*var(--s))}html.th :is(#cio,#tro) .cifr{border-bottom-width:0}}
 #cio #cit{position:absolute;left:50%;top:calc(50% + var(--bar)/2);width:min(100cqw,100cqh);height:min(100cqw,100cqh);transform:translate(-50%,-50%);pointer-events:none}#cio #cit>*{pointer-events:auto}
-#cio .cib{position:absolute;top:0;left:var(--sw);right:var(--sw);height:var(--bar);display:flex;align-items:center;justify-content:center;gap:8px;z-index:2}
-#cio .cip{display:flex;gap:8px;flex:1;min-width:0;max-width:520px}
-#cio .cib button{width:auto;min-width:0;margin:0;height:40px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:7px;border:2px solid #56687f;background:linear-gradient(#1b2734,#111a25);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,inset 0 0 8px #000a;color:#c3d0e0;font:700 14px 'Chakra Petch',system-ui,sans-serif;cursor:pointer}
-#cio .cip button{flex:1 1 0}
-#cio .cip button.on{border-color:#e8a86a;color:#ffd58c;background:linear-gradient(#4a3620,#2a1f14);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,0 0 9px #e8a86a99,inset 0 0 9px #e8a86a55}
-#cio .cip button.nvb.on{border-color:#76d6f2;color:#cdf2ff;background:linear-gradient(#1d4a62,#122c3d);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,0 0 9px #76d6f299,inset 0 0 9px #76d6f255}
-#cio .cib button.cix{flex:none;width:40px;font-size:18px;border-color:#c0555c;color:#ffd9d9;background:linear-gradient(#7a2a32,#47171d)}
-#cio .cip .cin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#cio,#tro) .cib{position:absolute;top:0;left:var(--sw);right:var(--sw);height:var(--bar);display:flex;align-items:center;justify-content:center;gap:8px;z-index:2}
+:is(#cio,#tro) .cip{display:flex;gap:8px;flex:1;min-width:0;max-width:520px}
+:is(#cio,#tro) .cib button{width:auto;min-width:0;margin:0;height:40px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border-radius:7px;border:2px solid #56687f;background:linear-gradient(#1b2734,#111a25);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,inset 0 0 8px #000a;color:#c3d0e0;font:700 14px 'Chakra Petch',system-ui,sans-serif;cursor:pointer}
+:is(#cio,#tro) .cip button{flex:1 1 0}
+:is(#cio,#tro) .cip button.on{border-color:#e8a86a;color:#ffd58c;background:linear-gradient(#4a3620,#2a1f14);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,0 0 9px #e8a86a99,inset 0 0 9px #e8a86a55}
+:is(#cio,#tro) .cip button.nvb.on{border-color:#76d6f2;color:#cdf2ff;background:linear-gradient(#1d4a62,#122c3d);box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,0 0 9px #76d6f299,inset 0 0 9px #76d6f255}
+:is(#cio,#tro) .cib button.cix{flex:none;width:40px;font-size:18px;border-color:#c0555c;color:#ffd9d9;background:linear-gradient(#7a2a32,#47171d)}
+:is(#cio,#tro) .cip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Pastillas de bloque del árbol: la elegida, con el color del bloque (--c) */
+#tro .cip{gap:5px}#tro .cip button{font-size:13px;gap:4px;padding:0 2px}@media (max-width:420px){#tro .cip button{font-size:12px}}#tro .cip button.on{border-color:var(--c);color:#fff;box-shadow:0 0 0 2px #3d4d5d,0 0 0 3px #0b1119,0 0 9px var(--c)}
 #cio.nolv .nv{display:none}
 /* «Colonia viva» (cityfx.js): adornos sin toques sobre la ilustración */
 #cio .cie{position:absolute;pointer-events:none;animation-iteration-count:infinite;animation-timing-function:linear;font-style:normal}
@@ -118,9 +121,7 @@ html:has(#md[style*="display: flex"]),body:has(#md[style*="display: flex"]){over
 #cio .cft{mix-blend-mode:screen;opacity:0;animation-name:cft;animation-timing-function:ease-in-out}#cio .cft path{fill:#e6fffb}@keyframes cft{0%,70%,100%{opacity:0;transform:scale(.3)}82%{opacity:1;transform:scale(1) rotate(20deg)}}
 @media (prefers-reduced-motion:reduce){#cio .cie{display:none}}
 /* Árbol de tecnologías a pantalla completa (tree.js): capa propia #tro bajo #md (z 20); lista con scroll, tecnologías en HTML por píxeles y líneas en SVG */
-#tro{position:fixed;inset:0;z-index:12;background:#070c16;overflow:hidden}
-#tro #trs{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 0 24px}
-#tro .trx{position:absolute;top:calc(var(--sat) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:#26344fe6;color:var(--tx);border:1px solid var(--ln);font-size:16px;z-index:2}
+#tro #trs{position:absolute;top:var(--bar);left:var(--sw);right:var(--sw);bottom:var(--sb);background:#070c16;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 0 24px}
 /* Guía (guide.js): puntito de «nueva» junto al 📖 (hasta que se abre una vez) y negrita clara en el texto */
 .gdd{position:absolute;top:-1px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:1px solid var(--bg);animation:pl 1.4s ease-in-out infinite}
 .gd b{color:var(--tx)}
@@ -179,7 +180,7 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 html.inv{--bg:#1b0e15;--pn:#291621;--ln:#4b2a3b}
 html.inv nav{background:#12080d}
 /* Botones en burdeos apagado durante la incursión (v219): sustituyen al azul acero #26344f; los de color en línea (Cancelar, etc.) necesitan !important; los del mapa usan el panel rojizo */
-html.inv .card button.mx,html.inv #mpo .mpx,html.inv #tro .trx{background:#4a2231e6}
+html.inv .card button.mx,html.inv #mpo .mpx{background:#4a2231e6}
 html.inv .card button:disabled,html.inv .go:disabled{background:#3a1d2b!important}
 html.inv [style*="26344f"],html.inv [style*="1d2b49"]{background:#4a2231!important}
 html.inv [style*="1a2336"]{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important}
