@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2027-01-01 · v712 · Los pilotos de luna, red y Arca de la cabecera pasan junto al planeta, dentro del recuadro de la colonia. `style.css`, `index.html`. Probar en móvil y PC: una colonia con y sin luna, un nombre largo y deslizar entre colonias.
 - 2027-01-01 · v711 · Las placas, botones y la pantalla del mapa salen recortados de la composición en lugar de estar dibujados por código. `style.css`, `mp-top.webp`, `mp-foot.webp`, `mp-btn.webp`, `mp-btn-on.webp`, `mp-screen.webp` (nuevos, en `img/ui`), `index.html`. Probar en móvil y PC: los tres botones, la ✕, Centrar y cambiar de colonia abajo.
 - 2027-01-01 · v710 · Corrige la colonia actual descentrada en la cabecera, que dejaba el nombre y los iconos fuera del recuadro. `render.js`, `index.html`. Probar en iPhone y PC: cambiar de colonia tocando y deslizando, y esperar unos segundos.
 - 2027-01-01 · v709 · La guía describe las placas nuevas del mapa y el botón Rasgos. `guide.js`, `index.html`. Probar: Guía → El mapa y Rasgos de zona.
