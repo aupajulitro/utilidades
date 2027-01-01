@@ -14,17 +14,44 @@
 
 **Punto de partida** (`style.css` anterior a v713): 891 reglas; `:not(#_)` 308 veces en 158 reglas; `!important` 216 en 98; `[style` 177 en 61; `[onclick` 44 en 21; `.card.card` 8; 13 declaraciones sombreadas candidatas (algunas son respaldos intencionados, como `vh` y `dvh`). `#cio`, `#tro` y `#mpo` no tienen `:not(#_)` ni `[style`. Solo 37 de las 158 reglas con `:not(#_)` usan `style` u `onclick`.
 
+**Comprobación visual (fases 4 a 7, en cada tanda):** `test/smoke.html` no detecta cambios de aspecto. Antes de subir la tanda se capturan las vistas de referencia con la versión publicada, y después se repiten con la nueva, en la misma partida de pruebas y en móvil (menos de 900 px) y PC.
+- Incursión (`html.inv`, forzada con el modo dios): cabecera, menú inferior, Colonia y una modal.
+- Modales con scroll: una alta (guía y Archivo) arriba del todo y al final, una corta (confirmación) y un evento.
+- Colas activas: obra, investigación y nave en curso y en cola, y una misión, en Colonia, Laboratorio, Astillero e Imperio → Colas.
+- `prefers-reduced-motion` activado (DevTools → Rendering, o «Reducir movimiento» en el teléfono): mapa, «Ver colonia» y una cola; las animaciones siguen paradas o reducidas como antes.
+- Además, las vistas propias de la tanda.
+- Vale si solo cambian cifras y cuentas atrás; cualquier otra diferencia se corrige antes de marcar la fase HECHA.
+
 **Fases:**
 1. **Menú inferior** · HECHA (v714). `style.css`: las cinco reglas `html.th nav button[onclick*="'b'"]` (y `i`, `p`, `k`, `e`) pasan a `[data-tab="…"]`, que `render.js` ya pone desde v713. Pedir: `style.css`, `index.html`. Probar: los cinco iconos, activos e inactivos, en móvil, tablet y PC, y con incursión.
 2. **Crear partida** · HECHA (v715). Las reglas de `closeM()` son las de los botones de cualquier modal: pasan a la fase 6. Casillas Rival IA, victoria y cultura: selectores `[onclick*="glIa()"]`, `glNw()` y `glCb()`. Pedir: `games.js`, `style.css`, `index.html`. Comprobar si las reglas de `closeM()` cercanas son de la misma modal. Probar: crear partida y marcar y desmarcar las tres.
 3. **Casillas de nivel, cola y 44 px, y «Desbloquear»** · HECHA (v716). Salen de `casA` y `casSq` con `data-state`; con ellas pasaron a clases la fila de casillas (`.casr`), la línea de tiempo (`.casl`), el hueco de requisitos (`.lvsl`) y «Nivel máximo» (`.lvmx`). Las etiquetas de requisitos (`lvCp`, `LVOK`) siguen en línea (fase 7). Probar: Colonia, Laboratorio, `#tro`, Astillero con cola activa, Lugares, paneles de `#mpo`, viaje del Arca y partida finalizada.
-4. **Botones y acordeones por `onclick`** · PENDIENTE. `arkOpen`, `rnOpen`, `dbOpen`, `ciOpen` y `Tog(`. Pedir: `ark.js`, `demolish.js`, `ui-core.js`, `ui-views.js`, `style.css`, `index.html` (y quien emita los `Tog(`). Probar: Colonia, ficha de edificio en `#cio` y acordeones de todas las secciones. Ojo: las reglas de `ciOpen` y `rnOpen` fuerzan el aspecto de botón sobre las genéricas; comprobarlo al migrarlas.
-5. **Colores, barras e imágenes sueltas** · PENDIENTE. El resto de `[style…]`. Localizar antes quién los emite: pedir la salida de `Select-String -Path js\*.js -Pattern 'style='` y después solo esos archivos. Probar: la pantalla de cada archivo tocado.
-6. **`:not(#_)`, `!important`, `.card.card` y sombreadas** · PENDIENTE. Solo tras las fases 1 a 5, bloque a bloque (`#md`, después `#app`), revisando el orden de la cascada. Pedir: `style.css`, `index.html`. Probar: todas las modales de `#md`, Colonia, colas e incursión, comparando con capturas hechas antes (`test/smoke.html` no detecta cambios de aspecto).
+4. **Botones y acordeones por `onclick`** · PENDIENTE. `arkOpen`, `rnOpen`, `dbOpen`, `ciOpen` y `Tog(`. Incluye `html.tu [onclick^="arkOpen"]`: pasa a una clase común en todos los controles que abren el Arca (botón de `arkBtn` y capa de `ciScene`), sin cambiar qué se ve en el tutorial. Los `onclick` no se quitan ni cambian (`readonly.js` los reconoce): solo se añaden clases o `data-*`. Pedir: `ark.js`, `city.js`, `demolish.js`, `godmode.js`, `history.js`, `index.html`, `moon.js`, `places.js`, `style.css`, `techgroups.js`, `ui-core.js`, `ui-views.js` (confirmar antes los emisores con `Select-String -Path js\*.js,index.html -Pattern 'arkOpen|rnOpen|dbOpen|ciOpen|Tog\('`). Probar: Colonia, ficha de edificio en `#cio`, tutorial (botón y capa del Arca) y acordeones de todas las secciones y del modo dios. Ojo: las reglas de `ciOpen` y `rnOpen` fuerzan el aspecto de botón sobre las genéricas; comprobarlo al migrarlas.
+4b. **Ganchos residuales: `closeM()` y `:has([style*])`** · PENDIENTE. Cierra lo que la fase 2 dejó aplazado; no espera a la fase 6.
+   - `[onclick*="closeM()"]` pasa a una clase (`mcl`) en los botones que hoy casan con el selector, incluidos los de `onclick` compuesto (`closeM();…`), revisando uno a uno. Los que hoy no casan (p. ej. el Cancelar propio `x` de `cfOpen`) no la reciben.
+   - `:has(#md[style*="display: flex"])` pasa a `:has(#md.is-open)`. La clase la pone y la quita el observador de `#md` de `index.html` según `display`, sin tocar cada módulo que abre modales (a confirmar al ver `index.html`).
+   - Pedir: `index.html`, `style.css` y los archivos que salgan en `Select-String -Path js\*.js,index.html -Pattern 'closeM\('`.
+   - Salida: `grep -nE "\[onclick|:has\([^)]*\[style" css/style.css` no devuelve nada; si queda algo, se migra en esta fase.
+   - Probar: abrir y cerrar cada tipo de modal, con su botón y con la ✕, y lo que cambia detrás mientras está abierta.
+5. **Colores, barras e imágenes sueltas** · PENDIENTE. El resto de `[style…]`, migrando a la vez el JS que lo emite y el CSS. Entran expresamente (nombres a confirmar con `style.css`):
+   - `[style*="26344f"]` (botón Cancelar; reutiliza `mcl` de la fase 4b donde coincidan), `[style*="1d2b49"]` y `[style*="1a2336"]`.
+   - La regla de `[data-state="off"]` con `!important`: se quita el estilo en línea que obliga a forzarla y después el `!important`; si alguno sigue siendo necesario, lleva comentario con el motivo.
+   - Las reglas del Archivo de artefactos que reconocen `aspect-ratio:1;background:#111c31`: pasan a clases en `relics.js`.
+   - Pedir: primero la salida de `Select-String -Path js\*.js -Pattern 'style=|26344f|1d2b49|1a2336|111c31'`; después solo esos archivos, `index.html`, `relics.js` y `style.css`.
+   - Al cerrar: actualizar «Aspecto Acero» (ARCHITECTURE, la nota de botones reconocidos por color) y «Elegir una cantidad» (CONVENTIONS, color de Cancelar).
+   - Salida: `grep -n "\[style" css/style.css` no devuelve nada, o cada resto queda anotado aquí con su motivo.
+   - Probar: la pantalla de cada archivo tocado, el Archivo (cuadrícula y ficha) y los botones apagados, también con incursión.
+6. **`:not(#_)`, `!important`, `.card.card` y sombreadas** · PENDIENTE. Solo tras las fases 1 a 5 (4b incluida). Quitar especificidad cambia quién gana en la cascada, así que va por tandas, cada una con su comprobación visual:
+   - 6a: bloque `#md`. 6b: bloque `#app`. Aquí se retiran las unas 121 reglas con `:not(#_)` que no dependen de `style` ni `onclick` (158 − 37), con sus `!important` y `.card.card` sobrantes. Las que no cuelguen de `#md` ni de `#app` van en una tanda aparte al final de 6b.
+   - 6c, lo último: clasificar las 13 declaraciones sombreadas candidatas. Respaldo intencionado (p. ej. `vh` antes de `dvh`): se queda, con un comentario corto. Duplicado real: se borra la que pierde.
+   - Las cifras son anteriores a v713: recontar al empezar.
+   - Pedir: `index.html`, `style.css`.
+   - Probar: todas las modales de `#md`, Colonia, colas e incursión.
 7. **Estilos en línea que el CSS no detecta** · PENDIENTE. Archivo a archivo, con la misma búsqueda de la fase 5. Probar: la pantalla de cada archivo tocado.
 
 ## Historial
 
+- 2027-01-01 · sin versión (solo docs) · «PLAN EN CURSO · Limpieza de la UI»: nueva fase 4b, alcance cerrado de las fases 4 a 6 y comprobación visual por tanda. `CHANGELOG.md`.
 - 2027-01-01 · v716 · Fase 3 de «PLAN EN CURSO · Limpieza de la UI»: las casillas de nivel, cola y 44 px y «Desbloquear» usan clases y `data-state` en lugar de estilos en línea, sin cambios de aspecto. `colbar.js`, `galaxy.js`, `levels.js`, `map.js`, `moon.js`, `poi.js`, `raidbar.js`, `render.js`, `shipq.js`, `style.css`, `techgroups.js`, `ui-views.js`, `index.html`. Probar en móvil y PC: Colonia, Laboratorio, árbol, Astillero con cola, Lugares, mapa, incursión y partida finalizada.
 - 2027-01-01 · v715 · Fase 2 de «PLAN EN CURSO · Limpieza de la UI»: las casillas de Rival IA, victoria y cultura al crear partida usan las clases `gsw` e `is-on` en lugar de estilos en línea, sin cambios de aspecto. `games.js`, `style.css`, `index.html`. Probar: Crear partida y marcar y desmarcar las tres, en móvil y PC.
 - 2027-01-01 · v714 · Fase 1 de «PLAN EN CURSO · Limpieza de la UI»: los iconos del menú inferior se enganchan por `data-tab`, sin cambios de aspecto. `style.css`, `index.html`. Probar: los cinco iconos, activos e inactivos, en móvil, tablet y PC, y con incursión.
