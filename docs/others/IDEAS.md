@@ -1,12 +1,14 @@
 Juego colonias
 
-Apple (cnhprjhmvt@privaterelay.appleid.com): 17:00
+Apple (cnhprjhmvt@privaterelay.appleid.com): 14:10
 
-Julitro: límite semanal viernes a las 6:00
+Julitro: 13:00
 
-Julio: 19:00
+Julio: 19:20
 
-OrtilujZGZ: 17:50
+OrtilujZGZ: 17:30
+
+ANTES DE SEGUIR!!!!!! REVISIÓN PLAN CSS
 
 
 PREGUNTAS: 
@@ -19,17 +21,10 @@ En pc no se puede cambiar de planeta
 
 
 MEJORAS:
-Modo dios que se abra en lugar de manteniendo en home mantientiendo por ejemplo en el boton de colonia de la consola de abajo
 
 
 UI:
-Reintegrar mapa
-
-Reintegrar arbol tecnologico
-
-Reintegrar vista de colonia + permitir alejarse y acercarse
-
-LIMPIAR CSS y JS
+vista de colonia: permitir alejarse y acercarse
 
 revisar imagenes que sobran
 
