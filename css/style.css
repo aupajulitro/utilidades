@@ -447,7 +447,7 @@ html.tu [aria-label="Mapa"],html.tu [aria-label="Objetivos"],html.tu [aria-label
 /* Tema «Acero»: todo cuelga de html.th (clase fija en index.html). Piezas de img/ui/, recortadas de las láminas de img-src/ui/ */
 html.th:not(.inv){--bg:#0a1016;--pn:#161e27;--ln:#45556a;--mu:#9badc0}
 /* Tarjetas y modales: marco de metal; el panel va metido bajo el marco */
-html.th .card:not(.fm,.msrr,[style*="border"]){border:9px solid transparent;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:5px 6px;border-radius:0;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
+html.th .card:not(.fm,.msrr,.cbd){border:9px solid transparent;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:5px 6px;border-radius:0;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box}
 /* Botones */
 html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab),.gmh button.gso,.tab,.card button.tab,.lgt button,.gsn button):not([data-rc]){background:none!important;border:0 solid transparent;border-radius:0;box-shadow:none;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch}
 html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab)):not([data-rc]){border-image-source:url(../img/ui/b-main.webp);color:#2b1800;padding:11px 14px}
@@ -516,8 +516,10 @@ html.th:not(#_) :is(.mpr:not(.mpbar) button[aria-pressed=true]){border-image-sou
 html.th #tro .tn::before{content:"";position:absolute;inset:-5px;background:url(../img/ui/ring.webp) center/contain no-repeat;pointer-events:none}
 /* Barras que faltaban: logro, almacén (Imperio) y Arca */
 html.th .apb{height:7px;border:1px solid #6b7c92;background:#0c1117}
-html.th [style*="height:6px;border-radius:3px;background:#26344f"]{box-sizing:content-box;border:2px solid #56687f;background:#0c1117!important}
-html.th [style*="height:22px;background:var(--bg);border-radius:6px"]{border:solid transparent;border-width:5px 9px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0!important}
+.bar6{height:6px;border-radius:3px;background:#26344f;margin:4px 0}.bar6>div{height:6px;border-radius:3px;background:#4a6fa5}
+.bar22{position:relative;height:22px;background:var(--bg);border-radius:6px;overflow:hidden}.bar22>div{height:100%;background:var(--ok)}
+html.th .bar6{box-sizing:content-box;border:2px solid #56687f;background:#0c1117}
+html.th .bar22{border:solid transparent;border-width:5px 9px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0}
 /* ✕ de modales y botones sin relleno («Cerrar» de las copias) */
 html.th:not(#_) .mx{width:34px;height:34px;border:0;border-radius:0;color:#fff;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat}
 html.th:not(#_) .card button.go[style*="background:none;color:var(--mu)"]{border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
@@ -535,8 +537,9 @@ html.th:not(#_) .gfbt.on{background-image:url(../img/ui/sq-ok.webp)}
 /* Escenarios y tutorial */
 html.th:not(#_) .scl{border:solid transparent;border-width:2px;border-radius:0;border-image:url(../img/ui/sq-off.webp) 30/10px stretch;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box}
 /* Políticas y gobernadores: un bloque por colonia o gobernador, con su placa */
-html.th #plh>div[style*="margin-top:14px"]{border:solid transparent;border-width:9px;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:2px 3px 6px}
-html.th :is(#plh>div[style*="margin-top:14px"]>b,#gvm>.st[style]){display:block;border:solid transparent;border-width:5px 12px;border-image:url(../img/ui/plate.webp) 16 90 fill/8px 34px stretch;color:var(--tx);text-shadow:0 1px 2px #000}
+.plc{margin-top:14px}.gvh{margin-top:12px}
+html.th #plh>div.plc{border:solid transparent;border-width:9px;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:2px 3px 6px}
+html.th :is(#plh>div.plc>b,#gvm>.st.gvh){display:block;border:solid transparent;border-width:5px 12px;border-image:url(../img/ui/plate.webp) 16 90 fill/8px 34px stretch;color:var(--tx);text-shadow:0 1px 2px #000}
 html.th:not(#_) .card button.go:is([style*="background:#1d2b49"]){border:2px solid transparent!important;border-radius:0;padding:10px;border-image:url(../img/ui/sq-off.webp) 30/10px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) .card button.go[style*="border:1px solid #e8a86a"]{border-image-source:url(../img/ui/sq-run.webp)!important}
 /* La ✕ tiene su propia fila: no tapa lo que hay debajo */
@@ -553,7 +556,7 @@ html.th .mht{position:absolute;left:21%;right:21%;top:27%;bottom:8%;display:flex
 html.th .mht .gi{margin:0}
 html.th .mhx{position:absolute;right:1.5%;top:22%;width:9%;aspect-ratio:58/57;padding:0;border:0;background:url(../img/ui/mfr-x.webp) center/100% 100% no-repeat}
 html.th #md:has(.evx) .mhx{display:none}
-html.th #md>.card:not([style*="border"]){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 13px 13px;border-image:url(../img/ui/mfr-body.webp?v=2) 40 150 123/23.2px 87px 71.34px stretch;border-radius:0;background:#0f1b27 padding-box;padding:8px 10px 10px}
+html.th #md>.card:not(.cbd){flex:0 1 auto;min-height:0;max-width:420px!important;margin:0;border:solid transparent;border-width:0 13px 13px;border-image:url(../img/ui/mfr-body.webp?v=2) 40 150 123/23.2px 87px 71.34px stretch;border-radius:0;background:#0f1b27 padding-box;padding:8px 10px 10px}
 html.th #md>.card>.mxw,html.th #md .mdt{display:none}
 html.th #md .mdt+*{margin-top:0!important}
 html.th #md:has(#evc:is([data-k=aia],[data-k=ail])) .mht{color:#ff8a8a}
@@ -565,12 +568,12 @@ html.th .rs strong i{display:block;font-size:11px;opacity:.75}
 html.th:not(#_):not(#_) button:is(.bcv,.bren){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
 /* Dentro de la modal: una pantalla. Fondo con cuadrícula, paneles de luz con esquinas marcadas y botones planos con brillo; el metal queda en el marco exterior y la cabecera */
 html.th #md{--hl:#5c9cc04d;--hi:#8fdcf5;--glow:0 0 8px #4fb8e026,inset 0 0 18px #4fb8e014}
-html.th #md>.card:not([style*="border"]){background-color:#0b1622;background-image:radial-gradient(120% 55% at 50% 0,#2b628433,transparent 70%),linear-gradient(#76c8f21f 1px,transparent 1px),linear-gradient(90deg,#76c8f21f 1px,transparent 1px),linear-gradient(#76c8f20d 1px,transparent 1px),linear-gradient(90deg,#76c8f20d 1px,transparent 1px);background-size:100% 100%,32px 32px,32px 32px,8px 8px,8px 8px;background-position:center top;background-clip:padding-box}
+html.th #md>.card:not(.cbd){background-color:#0b1622;background-image:radial-gradient(120% 55% at 50% 0,#2b628433,transparent 70%),linear-gradient(#76c8f21f 1px,transparent 1px),linear-gradient(90deg,#76c8f21f 1px,transparent 1px),linear-gradient(#76c8f20d 1px,transparent 1px),linear-gradient(90deg,#76c8f20d 1px,transparent 1px);background-size:100% 100%,32px 32px,32px 32px,8px 8px,8px 8px;background-position:center top;background-clip:padding-box}
 /* Paneles: cuatro esquinas encendidas sobre una línea tenue */
-html.th #md>.card .card:not([style*="border"]),html.th #md .afs,html.th #md #plh>div[style*="margin-top:14px"]{--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow);padding:10px;background:var(--k) 0 0/14px 2px,var(--k) 0 0/2px 14px,var(--k) 100% 0/14px 2px,var(--k) 100% 0/2px 14px,var(--k) 0 100%/14px 2px,var(--k) 0 100%/2px 14px,var(--k) 100% 100%/14px 2px,var(--k) 100% 100%/2px 14px,linear-gradient(#1b344899,#10202f99);background-repeat:no-repeat}
+html.th #md>.card .card:not(.cbd),html.th #md .afs,html.th #md #plh>div.plc{--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow);padding:10px;background:var(--k) 0 0/14px 2px,var(--k) 0 0/2px 14px,var(--k) 100% 0/14px 2px,var(--k) 100% 0/2px 14px,var(--k) 0 100%/14px 2px,var(--k) 0 100%/2px 14px,var(--k) 100% 100%/14px 2px,var(--k) 100% 100%/2px 14px,linear-gradient(#1b344899,#10202f99);background-repeat:no-repeat}
 /* Franja de título con rayas inclinadas */
-html.th #md :is(#plh>div[style*="margin-top:14px"]>b,#gvm>.st[style]){display:block;margin:-10px -10px 8px;padding:8px 10px;border:0;border-bottom:1px solid var(--hl);border-image:none;color:var(--tx);background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px center/46px 8px no-repeat,linear-gradient(90deg,#2a5572cc,#1a354a66)}
-html.th #md #gvm>.st[style]{margin:10px 0 6px}
+html.th #md :is(#plh>div.plc>b,#gvm>.st.gvh){display:block;margin:-10px -10px 8px;padding:8px 10px;border:0;border-bottom:1px solid var(--hl);border-image:none;color:var(--tx);background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px center/46px 8px no-repeat,linear-gradient(90deg,#2a5572cc,#1a354a66)}
+html.th #md #gvm>.st.gvh{margin:12px 0 6px}
 /* Botones: piezas de luz, con filo claro arriba */
 html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 10px #ffffff14,0 0 8px color-mix(in srgb,var(--b) 35%,transparent)!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
 html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]):is([style*="26344f"],[style*="1d2b49"],[style*="1a2336"],[style*="background:none"]),html.th:not(#_):not(#_) :is(#md,#app) button.mcl:not(.mhx,.mx){--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px!important;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
@@ -583,8 +586,8 @@ html.th :is(#md,#app) :is(.rs,.ch){border-image:none;border-color:var(--hl);bord
 html.th :is(#md,#app) .ch.lack{border-image:none;border-color:#ff8a8a99;background:#3a1d24;box-shadow:0 0 6px #ff8a8a40}
 html.th :is(#md,#app) :is(.achp,.apb){border:1px solid var(--hl);border-image:none;border-radius:2px;background:#06101a}
 html.th :is(#md,#app) .apb i,html.th :is(#md,#app) .achp i{box-shadow:0 0 8px #8fdcf5aa}
-html.th :is(#md,#app) [style*="height:22px;background:var(--bg);border-radius:6px"]{border:1px solid var(--hl)!important;border-image:none;border-radius:3px!important;box-shadow:var(--glow)}
-html.th :is(#md,#app) [style*="height:6px;border-radius:3px;background:#26344f"]{border:1px solid var(--hl)}
+html.th :is(#md,#app) .bar22{border:1px solid var(--hl);border-image:none;border-radius:3px;box-shadow:var(--glow)}
+html.th :is(#md,#app) .bar6{border:1px solid var(--hl)}
 html.th :is(#md,#app) input:not([type=range],[type=checkbox],[type=file]){border:1px solid var(--hl);border-radius:3px;background:#06101acc;box-shadow:inset 0 0 14px #4fb8e026}
 html.th:not(#_) :is(#md,#app) :is(.gdt,.gib,.achg button.ach,.scl){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px;background:linear-gradient(#1f3d5599,#0f1f2e99)!important;box-shadow:var(--glow)}
 html.th :is(#md,#app) .gdt .gi{filter:drop-shadow(0 0 5px #76d6f2aa)}
@@ -601,11 +604,13 @@ html.th #md .crp{--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(-
 html.th #md .crp::before,html.th #md .crp::after{display:none}
 html.th #md .crf{width:120px;height:120px;padding:0;border:1px solid var(--hl);border-radius:4px;background:#06101a99;box-shadow:var(--glow)}
 /* Archivo de artefactos (cuadrícula y ficha): línea de luz igual para todas; las piezas sin conseguir son huecos tachados, sin silueta ni «?» */
-html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"]){border:1px solid var(--hl)!important;border-radius:4px!important;box-shadow:var(--glow)}
-html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"])[style*="solid var(--ln)"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%235c9cc0' stroke-opacity='.4' stroke-width='1.5' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E") center/72% 72% no-repeat,#06101a99!important}
-html.th #md :is([style*="aspect-ratio:1;background:#111c31"],[style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"])[style*="solid var(--ln)"]>*{visibility:hidden}
+.afc,.afp{position:relative;aspect-ratio:1;background:#111c31;display:flex;align-items:center;justify-content:center}
+.afc{min-width:0;cursor:pointer}.afp{width:100%;max-width:240px;margin:4px auto 12px}
+html.th #md :is(.afc,.afp){border:1px solid var(--hl);border-radius:4px;box-shadow:var(--glow)}
+html.th #md :is(.afc,.afp):not(.is-on){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%235c9cc0' stroke-opacity='.4' stroke-width='1.5' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E") center/72% 72% no-repeat,#06101a99!important}
+html.th #md :is(.afc,.afp):not(.is-on)>*{visibility:hidden}
 /* Ficha de una reliquia: las esquinas del marco, encendidas como en los paneles */
-html.th #md [style*="aspect-ratio:1;margin:4px auto 12px;background:#111c31"]::after{--k:linear-gradient(var(--hi),var(--hi));content:"";position:absolute;inset:-1px;pointer-events:none;background:var(--k) 0 0/22px 2px,var(--k) 0 0/2px 22px,var(--k) 100% 0/22px 2px,var(--k) 100% 0/2px 22px,var(--k) 0 100%/22px 2px,var(--k) 0 100%/2px 22px,var(--k) 100% 100%/22px 2px,var(--k) 100% 100%/2px 22px;background-repeat:no-repeat}
+html.th #md .afp::after{--k:linear-gradient(var(--hi),var(--hi));content:"";position:absolute;inset:-1px;pointer-events:none;background:var(--k) 0 0/22px 2px,var(--k) 0 0/2px 22px,var(--k) 100% 0/22px 2px,var(--k) 100% 0/2px 22px,var(--k) 0 100%/22px 2px,var(--k) 0 100%/2px 22px,var(--k) 100% 100%/22px 2px,var(--k) 100% 100%/2px 22px;background-repeat:no-repeat}
 /* Objetivos y Archivo: cada sección con la franja de título de Políticas y gobernadores; las rayas van junto al contador para no taparlo */
 html.th #md :is(.card,.afs)>.obs{margin:-10px -10px 8px;padding:8px 10px;border-bottom:1px solid var(--hl);background:linear-gradient(90deg,#2a5572cc,#1a354a66)}
 html.th #md .card>.obs:last-child{margin-bottom:-10px;border-bottom:0}
@@ -683,7 +688,7 @@ html.th:not(#_):not(#_) #md #evc .chb .rwt{background:none;border-image:var(--i)
 /* Pestañas y secciones: el mismo estilo de pantalla que dentro de las modales; el metal queda en la cabecera, el menú inferior y el marco de las modales */
 html.th{--hl:#5c9cc04d;--hi:#8fdcf5;--glow:0 0 8px #4fb8e026,inset 0 0 18px #4fb8e014}
 html.th #app{background-color:#0b1622;background-image:linear-gradient(#76c8f21f 1px,transparent 1px),linear-gradient(90deg,#76c8f21f 1px,transparent 1px),linear-gradient(#76c8f20d 1px,transparent 1px),linear-gradient(90deg,#76c8f20d 1px,transparent 1px);background-size:32px 32px,32px 32px,8px 8px,8px 8px}
-html.th #app .card:not(.fm,.msrr,[style*="border"]){--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow);padding:11px;background:var(--k) 0 0/14px 2px,var(--k) 0 0/2px 14px,var(--k) 100% 0/14px 2px,var(--k) 100% 0/2px 14px,var(--k) 0 100%/14px 2px,var(--k) 0 100%/2px 14px,var(--k) 100% 100%/14px 2px,var(--k) 100% 100%/2px 14px,linear-gradient(#152c3f,#0e1c2a);background-repeat:no-repeat}
+html.th #app .card:not(.fm,.msrr,.cbd){--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow);padding:11px;background:var(--k) 0 0/14px 2px,var(--k) 0 0/2px 14px,var(--k) 100% 0/14px 2px,var(--k) 100% 0/2px 14px,var(--k) 0 100%/14px 2px,var(--k) 0 100%/2px 14px,var(--k) 100% 100%/14px 2px,var(--k) 100% 100%/2px 14px,linear-gradient(#152c3f,#0e1c2a);background-repeat:no-repeat}
 /* Cabeceras de sección (acordeones y títulos del menú de la cuenta): la franja de Objetivos */
 html.th #app .card.card[data-tog],html.th #app .gtt{border:1px solid var(--hl);border-left:3px solid var(--hi);border-image:none;border-radius:3px;box-shadow:var(--glow);padding:11px 12px;background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px bottom 3px/46px 4px no-repeat,linear-gradient(90deg,#2a5572,#14293a)}
 html.th #app .gtt{padding:6px 10px}
@@ -729,7 +734,7 @@ html.th #app .acc.sub .acv::after{width:9px;height:6px}
 html.th #app .acb.sub{margin:0 0 8px 10px;padding:6px 4px 0}
 html.th .hvx{margin-left:10px}
 /* Cola (`.qh`), fichas con nivel (`.lvc`) y cajas de los acordeones de Puerto, Imperio y Mercado (`.acs`): línea tenue y esquinas redondeadas encendidas */
-html.th #app .card.card:is(.lvc,:has(>.qh)):not([style*="border"]),html.th #app .acb.acs .card:not([style*="border"]){border:1px solid transparent;border-radius:7px;box-shadow:inset 0 0 18px #4fb8e014;background:linear-gradient(#152c3f,#0e1c2a) padding-box;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='5' fill='none' stroke='%235c9cc055'/%3E%3Cpath d='M1.5 14V6.5Q1.5 1.5 6.5 1.5H14M26 1.5H33.5Q38.5 1.5 38.5 6.5V14M38.5 26V33.5Q38.5 38.5 33.5 38.5H26M14 38.5H6.5Q1.5 38.5 1.5 33.5V26' stroke='%237fd0ee' stroke-width='2' fill='none'/%3E%3C/svg%3E") 16/16px stretch}
+html.th #app .card.card:is(.lvc,:has(>.qh)):not(.cbd),html.th #app .acb.acs .card:not(.cbd){border:1px solid transparent;border-radius:7px;box-shadow:inset 0 0 18px #4fb8e014;background:linear-gradient(#152c3f,#0e1c2a) padding-box;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='5' fill='none' stroke='%235c9cc055'/%3E%3Cpath d='M1.5 14V6.5Q1.5 1.5 6.5 1.5H14M26 1.5H33.5Q38.5 1.5 38.5 6.5V14M38.5 26V33.5Q38.5 38.5 33.5 38.5H26M14 38.5H6.5Q1.5 38.5 1.5 33.5V26' stroke='%237fd0ee' stroke-width='2' fill='none'/%3E%3C/svg%3E") 16/16px stretch}
 html.th #app .card:has(>.qh){padding:11px 12px}
 html.th #app .qh b{display:flex;align-items:center;gap:9px}
 .qic,.qdot{display:none}
@@ -752,7 +757,8 @@ html.th:not(#_):not(#_) #app .card.lvc div.cas30[data-state="done"]:last-child{-
 /* «Nivel máximo» a todo el ancho; en ese estado no quedan huecos reservados para costes ni para el tiempo de obra */
 html.th #app .lvc span.lvmx{width:100%;height:36px;border-color:#4fae7a80;border-radius:4px;background:#1b453666}
 html.th #app .lvc div.lvsl:has(>span.lvmx){min-height:0}
-html.th #app .lvc:has(span.lvmx)>:is(.chs[style*="min-height:23px"],.casl.is-fix){display:none}
+.chmx{min-height:23px}
+html.th #app .lvc:has(span.lvmx)>:is(.chs.chmx,.casl.is-fix){display:none}
 /* «Desmantelar» con motivo: botón rayado y aviso ámbar, partidos */
 .dbw .gi{display:none}
 .dbs{font-style:normal}
