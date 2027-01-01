@@ -205,7 +205,7 @@ html.inv .card button:disabled,html.inv .go:disabled{background:#3a1d2b!importan
 html.inv [style*="26344f"],html.inv [style*="1d2b49"]{background:#4a2231!important}
 html.inv [style*="1a2336"]{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important}
 html.inv #mpo .mpr:not(.mpbar) button,html.inv #mpo .mpz button{background:#291621e6}
-.tab[data-pid="0"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+nav button[data-tab="b"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hl{animation:hl 1.6s ease-out}@keyframes hl{0%,60%{box-shadow:0 0 0 3px #f2c94c,0 0 14px #f2c94c}100%{box-shadow:0 0 0 0 #f2c94c00}}
 /* Botón flotante para subir (totop.js) */
 #tt{position:fixed;right:14px;z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#0a111dee;color:var(--tx);font-size:18px;display:none;align-items:center;justify-content:center;padding:0}
