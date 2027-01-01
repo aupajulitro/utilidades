@@ -120,7 +120,7 @@ function zpUpd(){const e=document.querySelector('#mpan [data-zp]');if(!e||!S)ret
 function mpZone(zid){const i=zid-1000,u=U(zid),k=ztZ(zid),t=k&&ZT[k],own=dmHas(i),ai=aiZ(i),red=aiOn()&&(i===S.ai.z||aiAvO(i)),cd=dmCand(i);if(!fgIs(zid)||!(k||own||ai||cd))return'';
 const ic=own||cd||aiAvO(i)?dmIm(44):k?ztIm(k,44):gly('alien',34,LVP.ai.c),
 sb=['Distancia '+u.dist,own?'Puesto de avanzada · <b style="color:#5be3b0">Zona dominada</b>':ai?`<b style="color:${LVP.ai.c}">${LVP.ai.n}</b>${aiAvO(i)?' · Puesto de avanzada':''}${aiAvO(i)?` · Dificultad ${exDf(zid)}/5`:''}`:cd?'Sin puesto de avanzada':''].filter(Boolean).join(' · '),h=zpBt(zid);
-return`<div class=card data-zp=${zid}${own?` style="border-color:#5be3b0"`:red?` style="border-color:${LVP.ai.c}"`:''}><div class=pl><span style="display:flex;flex:none;width:44px;justify-content:center">${ic}</span><div style="flex:1;min-width:0"><b>${u.name}</b><div class=st>${sb}</div></div></div>`
+return`<div class="card${own||red?' cbd':''}" data-zp=${zid}${own?` style="border-color:#5be3b0"`:red?` style="border-color:${LVP.ai.c}"`:''}><div class=pl><span style="display:flex;flex:none;width:44px;justify-content:center">${ic}</span><div style="flex:1;min-width:0"><b>${u.name}</b><div class=st>${sb}</div></div></div>`
 +(k&&!own&&!aiAvO(i)?`<div class=st style="margin-top:8px">${ztMi(k,20)} <b style="color:${t.c}">${t.n}</b> · ${t.e()}</div>`:'')
 +(own?aiOw(i,1):'')
 +(aiAvO(i)?aiBx(zid):'')
