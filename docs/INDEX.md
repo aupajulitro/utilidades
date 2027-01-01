@@ -853,6 +853,7 @@ Terraformación. Estado en `p.tf`; cifras en `LVP.tf`. Textos a aprobar.
 ## idle.js
 Panel «¿Qué está parado?». Sin estado.
 - `idleList(p)` · p.q,p.rq,p.sq,p.dm · lo parado de la colonia `p` como `[pestaña,icono,texto]`: obra (si hay un edificio dañado o alguno que subir), investigación (con Laboratorio y algo investigable) y nave (con Astillero y algún modelo encargable); no mira recursos · → lvWhy,rsWhy,sqWhy,tabAct
+- `idleTog()` · abre o cierra el panel en sitio (`IDA`)
 - `idleView()` · S.cs · título y una ficha por colonia no ocupada con algo parado, con un botón por cada cosa (`goTo`) · → idleList,U,gly
 
 ## ui-views.js
