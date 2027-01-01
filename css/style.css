@@ -196,6 +196,31 @@ html.sc:has(#md[style*="display: flex"]) #app{overflow:hidden}
 .hv{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.hv>div:last-child{min-width:0}.hvr{flex:0 0 100%;overflow-x:auto;margin-top:-10px}
 /* Fichas de puesto rival (raidbar.js): el progreso del planeta es redondo */
 .rbp .pgs{border-radius:50%}
+/* Casillas (`casA`, levels.js): 30 px (nivel y cola), 44 px (acciones) y «Desbloquear» (`.tgb`); el color sale de `data-state` */
+div.cas{box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer}
+div.cas30{width:30px;height:30px;border-radius:6px;font:700 12px system-ui,sans-serif}
+div.cas44{width:44px;height:44px;border-radius:8px}
+div.casq{width:auto;min-width:30px;padding:0 3px;font-size:18px}
+div.casq.is-lot{font-size:12px}
+div.casq.is-long{font-size:10px}
+div.casfn{flex:none}
+div.cas.is-ro{cursor:auto}
+button.tgb{width:100%;margin-top:10px;padding:10px!important;border-radius:8px;font:700 14px system-ui,sans-serif;cursor:pointer} /* !important: gana al relleno de las reglas genéricas de .card button */
+.cas[data-state="off"]{background:#1a2336;color:#7d8fb5;border:1px solid #2c3a58}
+.cas[data-state="ok"]{background:#0f2a1f;color:#6fcf97;border:2px solid #6fcf97;box-shadow:0 0 6px #6fcf9788}
+.cas[data-state="ok"].is-full{border-style:dashed;box-shadow:none}
+.cas[data-state="done"]{background:#6fcf97;color:#0b1220;border:2px solid #6fcf97}
+.cas[data-state="run"]{background:#f2c94c;color:#0b1220;border:2px solid #f2c94c}
+.cas[data-state="queue"]{background:#2a2410;color:#f2c94c;border:2px solid #f2c94c}
+.cas[data-state="err"]{background:#2a1418;color:#ff8a8a;border:2px solid #ff8a8a}
+.cas[data-state="ok"].is-rv{background:#2a1418;color:var(--fc);border-color:var(--fc);box-shadow:0 0 6px -1px var(--fc)}
+div.casn{background:#1d2b49;color:#8fa3c8;border:1px solid #2c3a58}
+.casr{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px}
+.st.casl{margin-top:6px}
+.st.casl.is-fix{height:17px;overflow:hidden;white-space:nowrap}
+.lvsl{margin-top:8px}
+.lvsl.is-fix{min-height:44px}
+.lvmx{display:flex;align-items:center;width:fit-content;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #6fcf97;border-radius:10px;font-size:12px;color:#6fcf97}
 /* Incursión alienígena (invasion.js, v210): con ella activa, render pone la clase `inv` en <html> y el fondo y los paneles se tiñen de un rojizo suave */
 html.inv{--bg:#1b0e15;--pn:#291621;--ln:#4b2a3b}
 html.inv nav{background:#12080d}
@@ -204,6 +229,7 @@ html.inv .card button.mx{background:#4a2231e6}
 html.inv .card button:disabled,html.inv .go:disabled{background:#3a1d2b!important}
 html.inv [style*="26344f"],html.inv [style*="1d2b49"]{background:#4a2231!important}
 html.inv [style*="1a2336"]{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important}
+html.inv [data-state="off"]{color:#b08a9c!important} /* !important: gana al color de la casilla; .ro gana a esta regla */
 html.inv #mpo .mpr:not(.mpbar) button,html.inv #mpo .mpz button{background:#291621e6}
 nav button[data-tab="b"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hl{animation:hl 1.6s ease-out}@keyframes hl{0%,60%{box-shadow:0 0 0 3px #f2c94c,0 0 14px #f2c94c}100%{box-shadow:0 0 0 0 #f2c94c00}}
@@ -450,21 +476,21 @@ html.th input[type=range]::-webkit-slider-runnable-track{height:28px;background:
 html.th input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:28px;border:0;background:url(../img/ui/sl-thumb.webp) center/contain no-repeat}
 html.th input[type=range]::-moz-range-track{background:none}
 html.th input[type=range]::-moz-range-thumb{width:30px;height:28px;border:0;border-radius:0;background:url(../img/ui/sl-thumb.webp) center/contain no-repeat}
-/* Casillas (nivel, cola, fichas y «Desbloquear»): marco de metal encima y el color del estado dentro; no cambian de tamaño. El estado se reconoce por el estilo que ponen los JS */
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"]){border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#1a2336,#1a2336) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#0f2a1f"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#6fcf97"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#6fcf97,#6fcf97) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#f2c94c"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#2a2410"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a2410,#2a2410) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#2a1418"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a1418,#2a1418) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="dashed"]{outline:1px dashed #6fcf97;outline-offset:-6px}
-html.th:not(#_) :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"]).ro{background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#26344f,#26344f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;outline:0}
+/* Casillas (nivel, cola, fichas y «Desbloquear»): marco de metal encima y el color del estado dentro; no cambian de tamaño. El estado es `data-state` (`casA`, levels.js) */
+html.th:not(#_) :is(div.cas,button.cas.tgb){border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#1a2336,#1a2336) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="ok"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="done"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#6fcf97,#6fcf97) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="run"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="queue"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a2410,#2a2410) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) :is(div.cas,button.cas.tgb):is([data-state="err"],.is-rv){border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a1418,#2a1418) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) :is(div.cas,button.cas.tgb).is-full{outline:1px dashed #6fcf97;outline-offset:-6px}
+html.th:not(#_) :is(div.cas,button.cas.tgb).ro{background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#26344f,#26344f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;outline:0}
 /* «Desbloquear» es ancho: las esquinas no se estiran (el marco sale del borde sin cambiar su grosor) */
-html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"]{background:linear-gradient(#1a2336,#1a2336) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image:url(../img/ui/sq-off.webp) 30/13px stretch!important}
-html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"][style*="background:#0f2a1f"]{background:linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-ok.webp)!important}
-html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"][style*="background:#f2c94c"]{background:linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-run.webp)!important}
-html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"][style*="background:#2a2410"]{background:linear-gradient(#2a2410,#2a2410) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-run.webp)!important}
-html.th:not(#_) button[style*="font:700 14px"][style*="margin-top:10px"].ro{background:linear-gradient(#26344f,#26344f) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-off.webp)!important}
+html.th:not(#_) button.cas.tgb{background:linear-gradient(#1a2336,#1a2336) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image:url(../img/ui/sq-off.webp) 30/13px stretch!important}
+html.th:not(#_) button.cas.tgb[data-state="ok"]{background:linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-ok.webp)!important}
+html.th:not(#_) button.cas.tgb[data-state="run"]{background:linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-run.webp)!important}
+html.th:not(#_) button.cas.tgb[data-state="queue"]{background:linear-gradient(#2a2410,#2a2410) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-run.webp)!important}
+html.th:not(#_) button.cas.tgb.ro{background:linear-gradient(#26344f,#26344f) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-off.webp)!important}
 /* Recuadros de recursos y chips de coste: el marco de las casillas, dibujado hacia dentro (no cambian de tamaño) */
 html.th :is(.rs,.ch){border-color:transparent;border-image:url(../img/ui/sq-off.webp) 30/9px stretch;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box}
 html.th .rs{padding:8px 6px;border-image-width:7px;background-size:calc(100% - 4px) calc(100% - 4px)}
@@ -535,7 +561,7 @@ html.th #md:has(#evc:is([data-k=aia],[data-k=ail])) .mht{color:#ff8a8a}
 html.th #toast{background:none;color:#fff;border:solid transparent;border-width:0 34px;border-image:url(../img/ui/info.webp) 0 150 fill/0 56px stretch;border-radius:0;min-height:48px;text-shadow:0 1px 3px #000}
 /* Recuadros de recursos: la capacidad va en su propia línea para que no se salga */
 html.th .rs strong i{display:block;font-size:11px;opacity:.75}
-/* «Ver colonia» y el lápiz: botón gris (su estilo en línea coincide con el de «Desbloquear») */
+/* «Ver colonia» y el lápiz: botón gris */
 html.th:not(#_):not(#_) button:is([onclick^="ciOpen"],[onclick^="rnOpen"]){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
 /* Dentro de la modal: una pantalla. Fondo con cuadrícula, paneles de luz con esquinas marcadas y botones planos con brillo; el metal queda en el marco exterior y la cabecera */
 html.th #md{--hl:#5c9cc04d;--hi:#8fdcf5;--glow:0 0 8px #4fb8e026,inset 0 0 18px #4fb8e014}
@@ -668,13 +694,13 @@ html.th:not(#_):not(#_) #app .tab.warn:not(.hd .tab){border-color:#ffb547!import
 html.th:not(#_):not(#_) #app button:is([onclick^="ciOpen"],[onclick^="rnOpen"]){border:1px solid #6fa9cc!important;border-image:none!important;border-radius:5px;background:linear-gradient(#284e6b,#152b3d)!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033}
 html.th:not(#_) :is(.tpl,.mpcl){border:1px solid var(--hi);border-image:none;border-radius:4px;background:#0e1c2a}
 /* Casillas de nivel, cola y fichas: el color del estado en la línea, sin metal */
-html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"]){--q:var(--hl);--f:#12263799;border-color:var(--q)!important;border-radius:4px!important;background:var(--f)!important;box-shadow:inset 0 0 10px color-mix(in srgb,var(--q) 30%,transparent)!important}
-html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#0f2a1f"]{--q:#6fcf97;--f:#0f2a1f}
-html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#6fcf97"]{--q:#a8f0c8;--f:#6fcf97}
-html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#f2c94c"]{--q:#ffe08a;--f:#f2c94c}
-html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#2a2410"]{--q:#f2c94c;--f:#2a2410}
-html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"])[style*="background:#2a1418"]{--q:#ff8a8a;--f:#2a1418}
-html.th:not(#_):not(#_) #app :is(div:is([style*="width:30px;height:30px;box-sizing:border-box;border-radius:6px"],[style*="width:30px;height:30px;padding:0 3px;box-sizing"],[style*="width:44px;height:44px;box-sizing:border-box;border-radius:8px"],[style*="width:44px;height:44px;flex:none;box-sizing"]),button[style*="font:700 14px"][style*="margin-top:10px"]).ro{--q:var(--hl);--f:#26344f}
+html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb){--q:var(--hl);--f:#12263799;border-color:var(--q)!important;border-radius:4px!important;background:var(--f)!important;box-shadow:inset 0 0 10px color-mix(in srgb,var(--q) 30%,transparent)!important}
+html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="ok"]{--q:#6fcf97;--f:#0f2a1f}
+html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="done"]{--q:#a8f0c8;--f:#6fcf97}
+html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="run"]{--q:#ffe08a;--f:#f2c94c}
+html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="queue"]{--q:#f2c94c;--f:#2a2410}
+html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb):is([data-state="err"],.is-rv){--q:#ff8a8a;--f:#2a1418}
+html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb).ro{--q:var(--hl);--f:#26344f}
 /* Acordeones de Colonia, Laboratorio, Puerto, Imperio y Mercado (`.acc` cabecera, `.acb` contenido): marco achaflanado con doble línea y barra izquierda, contador en su caja, flecha entre esquinas; abierto, marco encendido, título en una línea y contenido enmarcado */
 html.th #app .card.card.acc[onclick],html.th #app .card.card.acc.sub[onclick]{position:relative;box-sizing:border-box;min-height:66px;padding:10px 12px;border:0 solid transparent;border-radius:0;background:none;box-shadow:none;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%23152a3c' stroke='%234f86a6' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%235c9cc033'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%236cc4e4'/%3E%3C/svg%3E") 14 fill/14px stretch}
 html.th #app .card.card.acc.op[onclick],html.th #app .card.card.acc.sub.op[onclick]{margin-bottom:0;border-image-source:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%231d415a' stroke='%238fdcf5' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%238fdcf559'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%238fdcf5'/%3E%3C/svg%3E");filter:drop-shadow(0 0 5px #5fd0f580)}
@@ -718,14 +744,15 @@ html.th:not(.inv) #app .lvc .info{border-color:#6fa9cc;color:#8fdcf5}
 html.th #app .lvc .lv{color:var(--hi);font-size:14px;font-weight:700;white-space:nowrap;text-align:right}
 html.th #app .lvc .lv::after{content:"";display:block;height:5px;margin-top:3px;border:1px solid #5c9cc0;background:repeating-linear-gradient(115deg,#8fdcf5 0 5px,#8fdcf555 5px 8px) 0 0/var(--p) 100% no-repeat,#06101a}
 /* Casillas de nivel: llenan el ancho; las hechas, en verde oscuro con doble línea (la del máximo, encendida) */
-html.th #app .lvc div[style*="flex-wrap:wrap;gap:4px"]{gap:5px!important}
-html.th #app .lvc div[style*="flex-wrap:wrap;gap:4px"]>div{flex:1 1 0;min-width:25px;max-width:34px}
-html.th:not(#_):not(#_) #app .card.lvc div[style*="width:30px;height:30px"][style*="background:#6fcf97"]{--q:#4fae7a;--f:#1b4536;color:#8ff0bb!important;outline:1px solid #4fae7a40;outline-offset:1px}
-html.th:not(#_):not(#_) #app .card.lvc div[style*="width:30px;height:30px"][style*="background:#6fcf97"]:last-child{--q:#8fdcf5;--f:#14404f;color:#fff!important;outline-color:#8fdcf566;box-shadow:0 0 8px #8fdcf588!important}
+html.th #app .lvc div.casr{gap:5px}
+html.th #app .lvc div.casr>div{flex:1 1 0;min-width:25px;max-width:34px}
+html.th #app .lvc div.casr>div.casq{min-width:30px}
+html.th:not(#_):not(#_) #app .card.lvc div.cas30[data-state="done"]{--q:#4fae7a;--f:#1b4536;color:#8ff0bb;outline:1px solid #4fae7a40;outline-offset:1px}
+html.th:not(#_):not(#_) #app .card.lvc div.cas30[data-state="done"]:last-child{--q:#8fdcf5;--f:#14404f;color:#fff;outline-color:#8fdcf566;box-shadow:0 0 8px #8fdcf588!important} /* !important: gana a la sombra !important de las casillas */
 /* «Nivel máximo» a todo el ancho; en ese estado no quedan huecos reservados para costes ni para el tiempo de obra */
-html.th #app .lvc span[style*="height:44px"]{width:100%!important;height:36px!important;border-color:#4fae7a80!important;border-radius:4px!important;background:#1b453666}
-html.th #app .lvc div[style*="min-height:44px"]:has(>span[style*="height:44px"]){min-height:0!important}
-html.th #app .lvc:has(span[style*="height:44px"])>:is(.chs[style*="min-height:23px"],.st[style*="height:17px"]){display:none}
+html.th #app .lvc span.lvmx{width:100%;height:36px;border-color:#4fae7a80;border-radius:4px;background:#1b453666}
+html.th #app .lvc div.lvsl:has(>span.lvmx){min-height:0}
+html.th #app .lvc:has(span.lvmx)>:is(.chs[style*="min-height:23px"],.casl.is-fix){display:none}
 /* «Desmantelar» con motivo: botón rayado y aviso ámbar, partidos */
 .dbw .gi{display:none}
 .dbs{font-style:normal}
