@@ -2,6 +2,7 @@
 
 ## Historial
 
+- 2027-01-01 · v707 · El árbol estrena selector de colonia, contador de investigaciones y fondo de pantalla con cantoneras. `tree.js`, `style.css`, `index.html`. Probar: cambiar de colonia, abrir un nodo, un bloque cerrado y arrastrar y hacer zoom.
 - 2027-01-01 · v706 · El árbol de tecnologías lleva el marco y los botones de «Ver colonia» y deja a la vista los iconos, los recursos y el menú. `city.js`, `tree.js`, `style.css`, `index.html`. Probar en móvil y PC: los tres bloques, tocar un nodo, investigar, un bloque cerrado, salir con la ✕ y desde el menú, y volver a abrir «Ver colonia».
 - 2027-01-01 · v705 · Corrige la v704: la consola del menú queda encima de «Ver colonia» y ya no sale cortada. `style.css`, `index.html`. Probar en el teléfono: borde superior de la consola entero, edificios de abajo y las cinco secciones.
 - 2027-01-01 · v704 · En el teléfono, «Ver colonia» llega hasta la consola del menú, que hace de borde inferior. `style.css`, `index.html`. Probar: Colonia y Luna, abrir los edificios de abajo, tocar las cinco secciones y la ✕.
