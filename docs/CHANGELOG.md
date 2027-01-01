@@ -28,14 +28,16 @@
 3. **Casillas de nivel, cola y 44 px, y «Desbloquear»** · HECHA (v716). Salen de `casA` y `casSq` con `data-state`; con ellas pasaron a clases la fila de casillas (`.casr`), la línea de tiempo (`.casl`), el hueco de requisitos (`.lvsl`) y «Nivel máximo» (`.lvmx`). Las etiquetas de requisitos (`lvCp`, `LVOK`) siguen en línea (fase 7). Probar: Colonia, Laboratorio, `#tro`, Astillero con cola activa, Lugares, paneles de `#mpo`, viaje del Arca y partida finalizada.
 4. **Botones y acordeones por `onclick`** · HECHA (v717). Las cabeceras llevan `data-acc` y `data-tog`, y los botones `bcv`, `bren`, `bark` y `dbn` (`bark` es la clase común de los controles que abren el Arca). Los `onclick` siguen igual.
 4b. **Ganchos residuales: `closeM()` y `:has([style*])`** · HECHA (v718). Los botones con `onclick="closeM()"` llevan la clase `mcl` (también los que lo ponen solo a veces: `confirm.js`, `demolish.js`, `guide.js`, `tutorial.js`), y el observador de `#md` de `index.html` le pone `is-open`. El CSS ya no tiene selectores `[onclick` ni `:has([style*])`.
-5. **Colores, barras e imágenes sueltas** · PENDIENTE. El resto de `[style…]`, migrando a la vez el JS que lo emite y el CSS. Entran expresamente (nombres a confirmar con `style.css`):
-   - `[style*="26344f"]` (botón Cancelar; reutiliza `mcl` de la fase 4b donde coincidan), `[style*="1d2b49"]` y `[style*="1a2336"]`.
-   - La regla de `[data-state="off"]` con `!important`: se quita el estilo en línea que obliga a forzarla y después el `!important`; si alguno sigue siendo necesario, lleva comentario con el motivo.
-   - Las reglas del Archivo de artefactos que reconocen `aspect-ratio:1;background:#111c31`: pasan a clases en `relics.js`.
-   - Pedir: primero la salida de `Select-String -Path js\*.js -Pattern 'style=|26344f|1d2b49|1a2336|111c31'`; después solo esos archivos, `index.html`, `relics.js` y `style.css`.
-   - Al cerrar: actualizar «Aspecto Acero» (ARCHITECTURE, la nota de botones reconocidos por color) y «Elegir una cantidad» (CONVENTIONS, color de Cancelar).
-   - Salida: `grep -n "\[style" css/style.css` no devuelve nada, o cada resto queda anotado aquí con su motivo.
-   - Probar: la pantalla de cada archivo tocado, el Archivo (cuadrícula y ficha) y los botones apagados, también con incursión.
+5. **Colores, barras e imágenes sueltas** (en dos tandas)
+   - 5a · HECHA (v719). Archivo de artefactos (`afc`, `afp`), barras (`bar6`, `bar22`), marcos con color propio (`cbd`), políticas y gobernadores (`plc`, `gvh`) y fichas al máximo (`chmx`). Estilos calculados comparados antes y después, sin diferencias; falta verlo en el juego.
+   - 5b · PENDIENTE. Los 10 selectores `[style…]` que quedan (26 usos), todos por color, migrando a la vez el JS que lo emite y el CSS:
+     - `[style*="26344f"]` (botón Cancelar; reutiliza `mcl` de la fase 4b donde coincidan), `[style*="1d2b49"]`, `[style*="1a2336"]`, ámbar `e8a86a`, rojo `background:#ff8a8a` y `background:none`.
+     - La regla de `[data-state="off"]` con `!important`: se quita el estilo en línea que obliga a forzarla y después el `!important`; si alguno sigue siendo necesario, lleva comentario con el motivo.
+     - Los colores fijos de marco que siguen en línea junto a `cbd` (`#e8a86a`, `#ff8a8a`, `#5be3b0`). Los que salen de `MKC`, `LVP.ai.c` o `PIK` se quedan.
+     - Pedir: nada si se puede leer el repo de GitHub; si no, la salida de `Select-String -Path js\*.js -Pattern 'style=|26344f|1d2b49|1a2336'` y después esos archivos, `index.html` y `style.css`.
+     - Al cerrar: actualizar «Aspecto Acero» (ARCHITECTURE, la nota de botones reconocidos por color) y «Elegir una cantidad» (CONVENTIONS, color de Cancelar).
+     - Salida: `grep -n "\[style" css/style.css` no devuelve nada, o cada resto queda anotado aquí con su motivo.
+     - Probar: la pantalla de cada archivo tocado y los botones apagados, también con incursión.
 6. **`:not(#_)`, `!important`, `.card.card` y sombreadas** · PENDIENTE. Solo tras las fases 1 a 5 (4b incluida). Quitar especificidad cambia quién gana en la cascada, así que va por tandas, cada una con su comprobación visual:
    - 6a: bloque `#md`. 6b: bloque `#app`. Aquí se retiran las unas 121 reglas con `:not(#_)` que no dependen de `style` ni `onclick` (158 − 37), con sus `!important` y `.card.card` sobrantes. Las que no cuelguen de `#md` ni de `#app` van en una tanda aparte al final de 6b.
    - 6c, lo último: clasificar las 13 declaraciones sombreadas candidatas. Respaldo intencionado (p. ej. `vh` antes de `dvh`): se queda, con un comentario corto. Duplicado real: se borra la que pierde.
@@ -46,6 +48,7 @@
 
 ## Historial
 
+- 2027-01-01 · v719 · Fase 5a de «PLAN EN CURSO · Limpieza de la UI»: el Archivo de artefactos, las barras, los marcos con color, las políticas y gobernadores y las fichas al máximo usan clases, sin cambios de aspecto. `ark.js`, `chronicle.js`, `colbar.js`, `evcard.js`, `galaxy.js`, `invasion.js`, `map.js`, `merchant.js`, `poi.js`, `policy.js`, `raidbar.js`, `relics.js`, `staff.js`, `stats.js`, `ui-core.js`, `style.css`, `index.html`. Probar: Archivo (cuadrícula y ficha), El Arca, Imperio → Producciones, Políticas y gobernadores, y las fichas con marco de color.
 - 2027-01-01 · v718 · Fase 4b de «PLAN EN CURSO · Limpieza de la UI»: los botones de cerrar y la modal abierta se reconocen por las clases `mcl` e `is-open`, sin cambios de aspecto. `ark.js`, `auth.js`, `chronicle.js`, `confirm.js`, `demolish.js`, `dominion.js`, `friends.js`, `galaxy.js`, `games.js`, `godmode.js`, `guide.js`, `info.js`, `merchant.js`, `migrate.js`, `moon.js`, `objectives.js`, `policy.js`, `probe.js`, `push.js`, `recall.js`, `relics.js`, `rename.js`, `scenarios.js`, `storage.js`, `summary.js`, `tutorial.js`, `ui-core.js`, `style.css`, `index.html`. Probar en móvil y PC: abrir y cerrar cada tipo de modal con su botón y con la ✕, y que lo de detrás no se desplace mientras está abierta.
 - 2027-01-01 · sin versión (solo docs) · «PLAN EN CURSO · Limpieza de la UI»: nueva fase 4b, alcance cerrado de las fases 4 a 6 y comprobación visual por tanda. `CHANGELOG.md`.
 - 2027-01-01 · v717 · Fase 4 de «PLAN EN CURSO · Limpieza de la UI»: los acordeones y los botones Ver colonia, renombrar, abrir el Arca y desmantelar nivel se reconocen por clases y `data-*` en lugar de `onclick`, sin cambios de aspecto. `ark.js`, `city.js`, `idle.js`, `moon.js`, `techgroups.js`, `ui-core.js`, `ui-views.js`, `style.css`, `index.html`. Probar en móvil y PC: Colonia, ficha de edificio, botón y capa del Arca (también en el tutorial) y los acordeones.
