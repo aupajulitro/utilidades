@@ -622,17 +622,17 @@ html.th .hd>.tabs{gap:0;padding:0;overflow-y:hidden;scrollbar-width:none;scroll-
 html.th .hd>.tabs::-webkit-scrollbar{display:none}
 html.th .hd>.tabs::before,html.th .hd>.tabs::after{content:"";flex:0 0 31.25%}
 /* Todos los huecos miden lo mismo (los vecinos caen en el centro de las ventanas laterales): al cambiar de colonia nada se recoloca; la del centro solo se escala y aclara con `--k` (render.js) */
-html.th:not(#_) .hd>.tabs>.tab{position:relative;flex:0 0 37.5%;min-width:0;height:56px;box-sizing:border-box;padding-bottom:6px!important;scroll-snap-align:center;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:5px;row-gap:0;padding:0 19px 7px;background:none!important;border:0;border-image:none;color:color-mix(in srgb,#fff calc(var(--k,0)*100%),var(--mu));font:700 12px/1.15 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000;transform:scale(calc(.9 + .3*var(--k,0)))}
+html.th:not(#_) .hd>.tabs>.tab{position:relative;flex:0 0 37.5%;min-width:0;height:56px;box-sizing:border-box;padding-bottom:6px!important;scroll-snap-align:center;display:grid;grid-template-columns:auto auto auto;justify-content:center;align-content:center;align-items:center;column-gap:5px;row-gap:0;padding:0 19px 7px;background:none!important;border:0;border-image:none;color:color-mix(in srgb,#fff calc(var(--k,0)*100%),var(--mu));font:700 12px/1.15 'Chakra Petch',system-ui,sans-serif;text-shadow:0 1px 2px #000;transform:scale(calc(.9 + .3*var(--k,0)))}
 html.th:not(#_) .hd>.tabs>.tab.warn{color:#ffb547}
-html.th .hd .tab>svg:first-child{grid-area:1/1;justify-self:end;width:20px;height:20px}
+html.th .hd .tab>svg:first-child{grid-area:1/2;justify-self:end;width:20px;height:20px}
 html.th .hd .tab>.gi{position:absolute;right:8px;top:6px}
-html.th .hd .pnm{grid-area:2/1/3/3;justify-self:center;line-height:1.25;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.th .hd .ind{grid-area:1/2;margin:0;font-size:11px}
+html.th .hd .pnm{grid-area:2/1/3/4;justify-self:center;line-height:1.25;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.th .hd .ind{grid-area:1/3;margin:0;font-size:11px}
 html.th .hd .ind i{font-size:11px}
 html.th .hd .ind .gi{width:11px;height:11px}
-/* Pilotos de Arca, luna y red en triángulo; en la fila de iconos van ocultos */
+/* Pilotos de Arca, luna y red en triángulo, a la izquierda del planeta; en la fila de iconos van ocultos */
 html.th .hd .idl{display:none}
-html.th .hd .lts{position:absolute;left:max(4px,calc(50% - 49px - 16px*var(--k,0)));top:5px;display:grid;grid-template-columns:repeat(4,5px);grid-template-rows:9px 9px}
+html.th .hd .lts{grid-area:1/1;display:grid;grid-template-columns:repeat(4,5px);grid-template-rows:9px 9px}
 html.th .hd .lts i{grid-column:span 2;display:flex;align-items:center;justify-content:center;color:#8fa9c2;opacity:.35;filter:grayscale(1)}
 /* dos arriba (luna y red) y el Arca abajo, en el centro */
 html.th .hd .lts i.moon{grid-area:1/1/2/3}
@@ -643,8 +643,6 @@ html.th .hd .lts i.on{opacity:1;filter:drop-shadow(0 0 3px currentColor)}
 html.th .hd .lts i.ark.on{color:#ffc06a}
 html.th .hd .lts i.moon.on{color:#e4ecff}
 html.th .hd .lts i.net.on{color:#8fe9ff}
-/* en pantallas muy estrechas no caben en las ventanas laterales: solo se ven en la del centro */
-@media (max-width:359px){html.th .hd .lts{opacity:var(--k,0)}}
 /* Modales de evento: cajas de decisión y botones con la barra de flechas de `ui_example2` (verde, rojo, azul y ámbar) */
 html.th #md #evc :is(.rw,.rwm,.rwc){border-radius:3px}
 html.th:not(#_):not(#_) #md #evc button.go{--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
@@ -763,12 +761,12 @@ html.th:not(#_):not(#_) .hd>.tabs,html.th:not(#_):not(#_) .hd::after{position:ab
 html.th:not(#_):not(#_) .hd::after{content:"";z-index:1;pointer-events:none;background:url(../img/ui/hd-mf.webp) center/100% 100% no-repeat}
 html.th:not(#_):not(#_) .hd>.tabs{background:none}
 html.th:not(#_):not(#_) .hd>.tabs::before,html.th:not(#_):not(#_) .hd>.tabs::after{flex:0 0 33%}
-html.th:not(#_):not(#_) .hd>.tabs>.tab{flex:0 0 34%;height:100%;padding:calc(5*var(--y)) 0 calc(13*var(--y))!important;align-content:center;column-gap:3px;overflow:visible}
+html.th:not(#_):not(#_) .hd>.tabs>.tab{flex:0 0 34%;height:100%;padding:calc(5*var(--y)) 0 calc(13*var(--y))!important;align-content:center;column-gap:1px;overflow:visible}
 html.th:not(#_):not(#_) .hd .tab>svg:first-child{width:calc(34*var(--y));height:calc(34*var(--y))}
 html.th:not(#_):not(#_) .hd .ind .gi{width:calc(21*var(--y));height:calc(21*var(--y))}
 html.th:not(#_):not(#_) .hd .pnm{font-size:clamp(9px,3.2vw,15px);line-height:1.15}
-html.th:not(#_):not(#_) .hd .lts{left:calc((60 - 74*var(--k,0))*var(--x));top:calc(16*var(--y));grid-template-columns:repeat(4,calc(10*var(--x)));grid-template-rows:repeat(2,calc(24*var(--y)))}
-html.th:not(#_):not(#_) .hd .lts .gi{width:calc(20*var(--x));height:calc(20*var(--x))}
+html.th:not(#_):not(#_) .hd .lts{grid-template-columns:repeat(4,calc(6.5*var(--y)));grid-template-rows:repeat(2,calc(14*var(--y)))}
+html.th:not(#_):not(#_) .hd .lts .gi{width:calc(14*var(--y));height:calc(14*var(--y))}
 html.th:not(#_):not(#_) .hd .lts i{opacity:.55}
 html.th:not(#_):not(#_) .hd .lts i.on{opacity:1}
 html.th:not(#_):not(#_) .hd>#rbi{position:absolute;left:calc(40*var(--x));top:calc(290*var(--y));width:calc(676*var(--x));height:calc(62*var(--y));margin:0!important;padding:0;box-sizing:border-box;display:block;align-content:center;overflow:hidden;border:0;background:none;text-align:center;font-size:clamp(9px,2.8vw,14px);line-height:1.2}
@@ -808,7 +806,6 @@ html.th:not(#_):not(#_) .hd::after{left:0;width:100%;background-image:url(../img
 html.th:not(#_):not(#_) .hd>.tabs::before,html.th:not(#_):not(#_) .hd>.tabs::after{flex-basis:31.5%}
 html.th:not(#_):not(#_) .hd>.tabs>.tab{flex-basis:37%;padding:calc(6*var(--y)) 0 calc(14*var(--y))!important}
 html.th:not(#_):not(#_) .hd .pnm{font-size:calc(19*var(--y))}
-html.th:not(#_):not(#_) .hd .lts{left:calc((48 - 62*var(--k,0))*var(--x))}
 html.th:not(#_):not(#_) .hd>#rbi{left:calc(100*var(--x));top:calc(159*var(--y));width:calc(1144*var(--x));height:calc(40*var(--y));font-size:calc(15*var(--y))}
 html.th:not(#_):not(#_) nav{background-image:url(../img/ui/ft-t.webp),linear-gradient(transparent 50%,#2b3440 50%);justify-content:flex-start;padding-left:calc(265*var(--x))}
 html.th:not(#_):not(#_) nav button{flex-basis:calc(166*var(--x));padding-top:calc(20*var(--y));font-size:calc(16*var(--y))}
