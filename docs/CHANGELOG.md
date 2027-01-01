@@ -1,5 +1,28 @@
 # CHANGELOG (1 línea por cambio, lo más nuevo arriba) Historial anterior en CHANGELOG-ARCHIVADO.md (solo en el repo); si hace falta algo de ahí, pídeselo al usuario
 
+## PLAN EN CURSO · Limpieza de la UI
+
+**Objetivo (palabras del usuario):** «audites y limpies la UI de mi juego web (tema único «Acero») y dejes documentadas las convenciones del proyecto para no volver a meter deuda visual»: eliminar CSS defensivo o acoplado (`:not(#_)`, `.card.card`, `[style*=…]`, `[onclick*=…]`, `!important` innecesarios) y reglas duplicadas o sombreadas, y sacar de `js/*.js` los estilos en línea de color, estado, borde, fondo o tamaño fijo. Por fases, sin reescritura total.
+
+**Decisiones tomadas:**
+- Reglas de edición: sección de CSS y estilos de CONVENTIONS.md (ya escrita).
+- `data-state` = `done`, `ok`, `run`, `queue`, `err`, `off`; marcas `is-on`, `is-max`, `is-ro`, `is-open`.
+- En línea solo quedan valores calculados por instancia (`--p`, `--tn`, `--k`, posiciones, tamaños y zoom en runtime) y el color de `semC`.
+- No se tocan mecánicas, textos, nombres de funciones, IDs de capas, rutas de `img/ui/` ni la geometría del chasis (`--x`/`--y`, `rail-*`, `ft-phone.webp`, `#mpo`, `#cio`, `#tro`).
+- Un selector acoplado solo se borra cuando todos los JS que lo alimentan están migrados.
+- Cada fase pide los archivos al día, sube `BUILD` y, si cambia cómo se reconoce algo, actualiza ARCHITECTURE («Aspecto Acero») e INDEX.
+
+**Punto de partida** (`style.css` anterior a v713): 891 reglas; `:not(#_)` 308 veces en 158 reglas; `!important` 216 en 98; `[style` 177 en 61; `[onclick` 44 en 21; `.card.card` 8; 13 declaraciones sombreadas candidatas (algunas son respaldos intencionados, como `vh` y `dvh`). `#cio`, `#tro` y `#mpo` no tienen `:not(#_)` ni `[style`. Solo 37 de las 158 reglas con `:not(#_)` usan `style` u `onclick`.
+
+**Fases:**
+1. **Menú inferior** · PENDIENTE. `style.css`: las cinco reglas `html.th nav button[onclick*="'b'"]` (y `i`, `p`, `k`, `e`) pasan a `[data-tab="…"]`, que `render.js` ya pone desde v713. Pedir: `style.css`, `index.html`. Probar: los cinco iconos, activos e inactivos, en móvil, tablet y PC, y con incursión.
+2. **Crear partida** · PENDIENTE. Casillas Rival IA, victoria y cultura: selectores `[onclick*="glIa()"]`, `glNw()` y `glCb()`. Pedir: `games.js`, `style.css`, `index.html`. Comprobar si las reglas de `closeM()` cercanas son de la misma modal. Probar: crear partida y marcar y desmarcar las tres.
+3. **Casillas de nivel, cola y 44 px, y «Desbloquear»** · PENDIENTE. Sustituir los `[style…]` de medidas y colores de fondo por clases y `data-state`, con un helper de render común. Pedir: `levels.js`, `shipq.js`, `raidbar.js`, `colbar.js`, `techgroups.js`, `moon.js`, `render.js`, `style.css`, `index.html`; ver si hacen falta `map.js`, `ui-views.js`, `poi.js` y `readonly.js`. Ojo: `tick` reescribe el `style` de las casillas `data-rc` cada segundo (`rcSt`). Riesgo alto: se puede partir en varias entregas. Probar: Colonia, Laboratorio, `#tro`, Astillero con cola activa, Lugares, paneles de `#mpo` y partida finalizada, en todos los estados.
+4. **Botones y acordeones por `onclick`** · PENDIENTE. `arkOpen`, `rnOpen`, `dbOpen`, `ciOpen` y `Tog(`. Pedir: `ark.js`, `demolish.js`, `ui-core.js`, `ui-views.js`, `style.css`, `index.html` (y quien emita los `Tog(`). Probar: Colonia, ficha de edificio en `#cio` y acordeones de todas las secciones.
+5. **Colores, barras e imágenes sueltas** · PENDIENTE. El resto de `[style…]`. Localizar antes quién los emite: pedir la salida de `Select-String -Path js\*.js -Pattern 'style='` y después solo esos archivos. Probar: la pantalla de cada archivo tocado.
+6. **`:not(#_)`, `!important`, `.card.card` y sombreadas** · PENDIENTE. Solo tras las fases 1 a 5, bloque a bloque (`#md`, después `#app`), revisando el orden de la cascada. Pedir: `style.css`, `index.html`. Probar: todas las modales de `#md`, Colonia, colas e incursión, comparando con capturas hechas antes (`test/smoke.html` no detecta cambios de aspecto).
+7. **Estilos en línea que el CSS no detecta** · PENDIENTE. Archivo a archivo, con la misma búsqueda de la fase 5. Probar: la pantalla de cada archivo tocado.
+
 ## Historial
 
 - 2027-01-01 · v713 · El modo dios se abre manteniendo pulsado el botón Colonia del menú inferior, no la pastilla del Hogar. `godmode.js`, `render.js`, `style.css`, `index.html`. Probar en iPhone y PC: toque corto en Colonia, mantener 1,5 s y mantener la pastilla del Hogar (ya no abre nada).

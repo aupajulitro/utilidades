@@ -39,8 +39,18 @@
 - **Tareas por fases**: cuando un plan se reparte en varias fases (cada una puede hacerse en un chat distinto), al acordarlo se escribe el plan entero en un bloque «PLAN EN CURSO · nombre» al principio de CHANGELOG.md, justo bajo el título, y se entrega con esa primera fase. El bloque contiene: objetivo del usuario con sus palabras; decisiones ya tomadas; y una entrada por fase (todas, no solo la siguiente), con estado (HECHA con su versión, o PENDIENTE), alcance, si es `[regla]` el valor antes → después y la fórmula propuesta, funciones y archivos que se tocan, archivos que hay que pedir, qué no se toca, decisiones abiertas y pruebas. Una fase PENDIENTE debe poder hacerse leyendo solo las docs. Al abrir una fase se revisa su entrada y, si cambia algo, se corrige; al cerrarla se marca HECHA (versión) y se ajustan las siguientes con lo aprendido; al cerrar la última, se borra el bloque. La línea normal de CHANGELOG de cada fase (una por cambio) enlaza al bloque y no repite el plan. Antes de dar una fase por entregada se comprueba que el bloque basta para la siguiente. Un nuevo plan con fases sigue el mismo formato; con varios planes a la vez, un bloque por plan.
 - **Comprobación mínima** antes de darlo por bueno: carga partida real, recorrer las 5 pestañas y sus acordeones y sub-pestañas, sin errores en consola, el cambio pedido visible, nada más distinto. Las partes automáticas (pestañas, errores de consola) las cubre `test/smoke.html`; que el cambio pedido se ve y que nada más ha cambiado sigue siendo a ojo.
 - **CSS (`style.css`)**:
-  - Prohibido colgar reglas nuevas de selectores por `[style*="..."]` o `[onclick^="..."]`; los estados van por clases o `data-*` desde JS.
-  - No apilar dos pasadas de sobreescritura sobre el mismo componente ni repetir cadenas `:not(#_)`.
+  - Prohibido colgar reglas nuevas de selectores por `[style*="..."]` o `[onclick*="..."]` (con cualquier operador). Estados: `data-state` o clases `is-*`. Ganchos de estructura: clases o `data-*` (`data-role`, `data-tab`).
+  - `data-state` es el estado de una casilla o botón: `done` hecho, `ok` se puede, `run` en curso, `queue` en cola, `err` cancelar o destruir, `off` no se puede. Clases `is-on`, `is-max`, `is-ro`, `is-open` para marcas que se suman a un estado.
+  - Especificidad: ningún `:not(#_)` nuevo ni clases repetidas (`.card.card`). No apilar dos pasadas de sobreescritura sobre el mismo componente: se edita la regla vigente.
   - Todo `!important` nuevo lleva un comentario corto con el motivo exacto (p. ej. estilo en línea heredado).
-  - Dejar `style="..."` solo para valores dinámicos (`--p`, posiciones o colores calculados en runtime).
-  - Si un cambio de CSS deja un parche temporal en una pantalla, anotar el pendiente en el cierre para limpiarlo en el siguiente toque de esa vista.
+  - Un selector acoplado solo se borra cuando todos los JS que emiten ese `style` u `onclick` están migrados; si no, se anota como pendiente.
+  - No se toca la geometría del chasis (`--x`/`--y`, `rail-*`, `ft-phone.webp`, `#mpo`, `#cio`, `#tro`) al limpiar estilos.
+- **Estilos desde JS**:
+  - En `style="..."` solo van valores calculados por instancia: progreso (`--p`), tinte (`--tn`), posiciones, tamaños y zoom en runtime, y el color que devuelve `semC`. Color, borde, fondo, estado y tamaños fijos van en CSS.
+  - Casillas, botones y cabeceras que se repiten salen de un helper de render que emite sus clases y `data-*`; antes de escribir HTML nuevo se busca el que ya existe.
+  - Dato que lee o cambia el JS (p. ej. en `tick`): atributo `data-*`. Número que consume el CSS: propiedad `--x`.
+- **Lista antes de entregar un cambio de interfaz**:
+  - El diff no añade `[style`, `[onclick`, `:not(#_)` ni `!important` sin motivo.
+  - Visto en móvil (por debajo de 900 px) y en PC.
+  - Visto cada estado del componente (se puede, no se puede, en curso, en cola, cancelar, nivel máximo), en partida finalizada y con incursión.
+  - Si el componente sale también en `#md`, `#mpo`, `#cio` o `#tro`, visto allí.
