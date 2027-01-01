@@ -2,6 +2,8 @@
 
 ## Historial
 
+- 2027-01-01 · v709 · La guía describe las placas nuevas del mapa y el botón Rasgos. `guide.js`, `index.html`. Probar: Guía → El mapa y Rasgos de zona.
+- 2027-01-01 · v708 · El mapa estrena placas metálicas arriba y abajo y una retícula alrededor de la galaxia; «Rasgos» es un interruptor sin contador y la colonia actual, las misiones y Centrar van abajo. `map.js`, `style.css`, `index.html`. Probar en móvil y PC: los tres botones, la ✕, cambiar de colonia abajo, tocar un planeta, una zona y una nave, y Centrar.
 - 2027-01-01 · v707 · El árbol estrena selector de colonia, contador de investigaciones y fondo de pantalla con cantoneras. `tree.js`, `style.css`, `index.html`. Probar: cambiar de colonia, abrir un nodo, un bloque cerrado y arrastrar y hacer zoom.
 - 2027-01-01 · v706 · El árbol de tecnologías lleva el marco y los botones de «Ver colonia» y deja a la vista los iconos, los recursos y el menú. `city.js`, `tree.js`, `style.css`, `index.html`. Probar en móvil y PC: los tres bloques, tocar un nodo, investigar, un bloque cerrado, salir con la ✕ y desde el menú, y volver a abrir «Ver colonia».
 - 2027-01-01 · v705 · Corrige la v704: la consola del menú queda encima de «Ver colonia» y ya no sale cortada. `style.css`, `index.html`. Probar en el teléfono: borde superior de la consola entero, edificios de abajo y las cinco secciones.
