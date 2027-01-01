@@ -99,8 +99,8 @@ function ciRef(){const o=$('#cio'),p=P(SP);if(!o||!p)return;const c=o.querySelec
 function ciOpen(){if(!S||!P(SP))return;CIV=0;let o=$('#cio');if(!o){o=document.createElement('div');o.id='cio';document.body.appendChild(o)}ciFit();ciRef();if(!CIL)CIL=setInterval(ciLive,1000)}
 /* Ocultar o mostrar los niveles (Colonia y Luna); se recuerda en este dispositivo */
 function ciLvl(){CIN=CIN?0:1;try{localStorage.setItem('je_lv',CIN)}catch(e){}ciRef()}
-/* La capa va de debajo de los recursos al borde de arriba del menú, que siguen a la vista y se pueden tocar */
-function ciFit(){const o=$('#cio'),r=$('#app .hd>.res'),n=$('nav');if(!o)return;o.style.top=(r?Math.round(r.getBoundingClientRect().bottom)+6:0)+'px';o.style.bottom=(n?Math.round(innerHeight-n.getBoundingClientRect().top):0)+'px'}
+/* La capa (y la del árbol, `#tro`) va de debajo de los recursos al borde de arriba del menú, que siguen a la vista y se pueden tocar */
+function ciFit(){const r=$('#app .hd>.res'),n=$('nav');for(const o of[$('#cio'),$('#tro')])if(o){o.style.top=(r?Math.round(r.getBoundingClientRect().bottom)+6:0)+'px';o.style.bottom=(n?Math.round(innerHeight-n.getBoundingClientRect().top):0)+'px'}}
 addEventListener('resize',ciFit);
 document.addEventListener('click',e=>{if($('#cio')&&e.target.closest('nav'))ciClose()},true);
 function ciClose(){const o=$('#cio');if(o)o.remove()}
