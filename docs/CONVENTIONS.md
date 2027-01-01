@@ -40,13 +40,13 @@
 - **Comprobación mínima** antes de darlo por bueno: carga partida real, recorrer las 5 pestañas y sus acordeones y sub-pestañas, sin errores en consola, el cambio pedido visible, nada más distinto. Las partes automáticas (pestañas, errores de consola) las cubre `test/smoke.html`; que el cambio pedido se ve y que nada más ha cambiado sigue siendo a ojo.
 - **CSS (`style.css`)**:
   - Prohibido colgar reglas nuevas de selectores por `[style*="..."]` o `[onclick*="..."]` (con cualquier operador). Estados: `data-state` o clases `is-*`. Ganchos de estructura: clases o `data-*` (`data-role`, `data-tab`).
-  - `data-state` es el estado de una casilla o botón: `done` hecho, `ok` se puede, `run` en curso, `queue` en cola, `err` cancelar o destruir, `off` no se puede. Clases `is-on`, `is-max`, `is-ro`, `is-open` para marcas que se suman a un estado.
+  - `data-state` es el estado de una casilla o botón: `done` hecho, `ok` se puede, `run` en curso, `queue` en cola, `err` cancelar o destruir, `off` no se puede. Clases `is-on`, `is-max`, `is-ro` (sin toque), `is-open`, `is-full` (cumple todo y solo falta hueco en la cola) e `is-rv` (color del rival) para marcas que se suman a un estado. Casillas y «Desbloquear» usan `casA` (levels.js) o `casSq` (raidbar.js).
   - Especificidad: ningún `:not(#_)` nuevo ni clases repetidas (`.card.card`). No apilar dos pasadas de sobreescritura sobre el mismo componente: se edita la regla vigente.
   - Todo `!important` nuevo lleva un comentario corto con el motivo exacto (p. ej. estilo en línea heredado).
   - Un selector acoplado solo se borra cuando todos los JS que emiten ese `style` u `onclick` están migrados; si no, se anota como pendiente.
   - No se toca la geometría del chasis (`--x`/`--y`, `rail-*`, `ft-phone.webp`, `#mpo`, `#cio`, `#tro`) al limpiar estilos.
 - **Estilos desde JS**:
-  - En `style="..."` solo van valores calculados por instancia: progreso (`--p`), tinte (`--tn`), posiciones, tamaños y zoom en runtime, y el color que devuelve `semC`. Color, borde, fondo, estado y tamaños fijos van en CSS.
+  - En `style="..."` solo van valores calculados por instancia: progreso (`--p`), tinte (`--tn`), posiciones, tamaños y zoom en runtime, el color que devuelve `semC` y el del rival (`--fc`). Color, borde, fondo, estado y tamaños fijos van en CSS.
   - Casillas, botones y cabeceras que se repiten salen de un helper de render que emite sus clases y `data-*`; antes de escribir HTML nuevo se busca el que ya existe.
   - Dato que lee o cambia el JS (p. ej. en `tick`): atributo `data-*`. Número que consume el CSS: propiedad `--x`.
 - **Lista antes de entregar un cambio de interfaz**:
