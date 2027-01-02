@@ -239,7 +239,6 @@ div.casn{background:#1d2b49;color:#8fa3c8;border:1px solid #2c3a58}
 html.inv{--bg:#1b0e15;--pn:#291621;--ln:#4b2a3b}
 html.inv nav{background:#12080d}
 /* Botones en burdeos apagado durante la incursión (v219): sustituyen al azul acero #26344f; los de color en línea (Cancelar, etc.) necesitan !important; los del mapa usan el panel rojizo */
-html.inv .card button.mx{background:#4a2231e6}
 html.inv .card button:disabled,html.inv .go:disabled{background:#3a1d2b!important}
 html.inv :is(.bsec,.bcd,.ivt){background:#4a2231!important} /* !important: gana al estilo en línea de .ivt y a los colores de los botones */
 html.inv .boff{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important} /* !important: gana a las reglas de botón de Acero */
@@ -472,7 +471,7 @@ html.th :is(.go,.card button):not([data-rc]).trd{color:#ff8a8a}
 html.th button.boff:is(.go,.card button):not([data-rc]){color:#7d8fb5}
 html.th button.bcd:is(.go,.card button):not([data-rc]){border:1px solid var(--ln)}
 html.th button.bcd.is-on:is(.go,.card button):not([data-rc]){border-color:#e8a86a}
-html.th :is(.go,.card button:not(.gib,.mx)):not([data-rc]):is(:disabled,.ro){border-image-source:url(../img/ui/b-off.webp)!important}
+html.th :is(.go,.card button:not(.gib,.mx)):not([data-rc],.bln):is(:disabled,.ro){border-image-source:url(../img/ui/b-off.webp)!important}
 /* Pestañas */
 html.th :is(.tab,.card button.tab,.lgt button,.gsn button){border-image-width:9px 13px!important;color:var(--tx)}
 html.th .tab{padding:7px 15px}
@@ -525,7 +524,7 @@ html.th .gtt{padding:2px 4px}
 html.th :is(.gib,.mpz button,.trzb button,.msh button){border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
 html.th .gib:is(.ok,.on){color:#6fcf97}
 html.th .achg button.ach{padding:8px 2px 6px;color:var(--mu);border-color:transparent;border-radius:0;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) .achg button.ach.on{color:var(--tx);border-image-source:url(../img/ui/sq-run.webp)!important}
+html.th .achg button.ach.on{color:var(--tx);border-image-source:url(../img/ui/sq-run.webp)!important}
 html.th .achg button.ach.sel{outline:2px solid var(--tx);outline-offset:-5px}
 /* Pastillas del mapa */
 html.th:not(#_) :is(.mpr:not(.mpbar) button){background:none;border:0 solid transparent;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/10px 14px stretch;color:var(--tx)}
@@ -539,8 +538,8 @@ html.th .apb{height:7px;border:1px solid #6b7c92;background:#0c1117}
 html.th .bar6{box-sizing:content-box;border:2px solid #56687f;background:#0c1117}
 html.th .bar22{border:solid transparent;border-width:5px 9px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0}
 /* ✕ de modales y botones sin relleno («Cerrar» de las copias) */
-html.th:not(#_) .mx{width:34px;height:34px;border:0;border-radius:0;color:#fff;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat}
-html.th:not(#_) .card button.go.bln{border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
+html.th .mx{width:34px;height:34px;border:0;border-radius:0;color:#fff;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat}
+html.th .card button.go.bln{border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
 /* Campos de texto y listas desplegables de colonia */
 html.th input:not([type=range],[type=checkbox],[type=file]){border:2px solid #56687f;border-radius:4px;background:#0c1117}
 html.th :is(.tpl,.mpcl) button{border-bottom:1px solid var(--ln);border-radius:0}
@@ -609,7 +608,7 @@ html.th :is(#md,#app) input:not([type=range],[type=checkbox],[type=file]){border
 html.th :is(#md,#app) :is(.gdt,.gib,.achg button.ach,.scl){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px;background:linear-gradient(#1f3d5599,#0f1f2e99)!important;box-shadow:var(--glow)}
 html.th :is(#md,#app) .gdt .gi{filter:drop-shadow(0 0 5px #76d6f2aa)}
 html.th :is(#md,#app) .gib:is(.ok,.on){border-color:#6fcf9799!important}
-html.th:not(#_) :is(#md,#app) .achg button.ach.on{border-color:#e8a86a99!important;box-shadow:0 0 8px #e8a86a40}
+html.th :is(#md,#app) .achg button.ach.on{border-color:#e8a86a99!important;box-shadow:0 0 8px #e8a86a40}
 html.th :is(#md,#app) .card button:is(.gfc,.sdb,.gsw){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#152b3dcc!important;box-shadow:var(--glow)}
 html.th :is(#md,#app) .card button:is(.gfc.on,.sdb.on,.gsw.is-on){border-color:#e8a86a!important;background:#33291a!important;box-shadow:0 0 8px #e8a86a40}
 /* Botones sin clase `go` (guía, crónicas): la misma pieza de luz */
