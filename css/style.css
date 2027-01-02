@@ -825,16 +825,16 @@ html.th:not(#_):not(#_) .hd>#rbi{position:absolute;left:calc(40*var(--x));top:ca
 @media (max-width:899px){html.sc.th:not(#_) #app{padding-left:var(--rw);padding-right:var(--rw)}}
 html.sc.th #app{padding-bottom:calc(var(--fh) + 16px + var(--sab))}
 html.th #tt{bottom:calc(var(--fh) + 12px + var(--sab))}
-html.th:not(#_):not(#_) nav{height:calc(var(--fh) + var(--sab));box-sizing:border-box;justify-content:center;align-items:flex-start;padding:0 0 var(--sab);border:0;filter:none;background:url(../img/ui/ft-phone.webp) left top/100% var(--fh) no-repeat,linear-gradient(transparent 50%,#2b3440 50%)}
-html.th:not(#_):not(#_) nav::before,html.th:not(#_):not(#_) nav::after{display:none}
-html.th:not(#_):not(#_) nav button{flex:0 0 18.17%;position:relative;height:var(--fh);justify-content:flex-start;gap:0;padding:calc(var(--fh)*.253) 0 0;font-size:clamp(9px,2.8vw,13px);font-weight:700;color:#9fd2ec}
-html.th:not(#_):not(#_) nav button .ni{position:relative;display:grid;place-items:center;width:90%;height:calc(var(--fh)*.415);margin-bottom:calc(var(--fh)*.05);background:url(../img/ui/ft-btn.webp) center/100% 100% no-repeat;filter:none}
-html.th:not(#_):not(#_) nav button.on{color:#ffd58c}
-html.th:not(#_):not(#_) nav button.on .ni{background-image:url(../img/ui/ft-btn-on.webp);filter:drop-shadow(0 0 6px #e8a86a99)}
-html.th:not(#_):not(#_) nav button .ni .gi{display:none}
-html.th:not(#_):not(#_) nav button .ni::after{content:"";width:58%;height:76%;background:#a8dcf5;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-html.th:not(#_):not(#_) nav button.on .ni::after{background:#ffd58c}
-html.th:not(#_):not(#_) nav button.on::after{content:"";position:absolute;bottom:calc(var(--fh)*.11);left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#ffd58c;box-shadow:0 0 6px #e8a86a}
+html.th nav{height:calc(var(--fh) + var(--sab));box-sizing:border-box;justify-content:center;align-items:flex-start;padding:0 0 var(--sab);border:0;filter:none;background:url(../img/ui/ft-phone.webp) left top/100% var(--fh) no-repeat,linear-gradient(transparent 50%,#2b3440 50%)}
+html.th nav::before,html.th nav::after{display:none}
+html.th nav button{flex:0 0 18.17%;position:relative;height:var(--fh);justify-content:flex-start;gap:0;padding:calc(var(--fh)*.253) 0 0;font-size:clamp(9px,2.8vw,13px);font-weight:700;color:#9fd2ec}
+html.th nav button .ni{position:relative;display:grid;place-items:center;width:90%;height:calc(var(--fh)*.415);margin-bottom:calc(var(--fh)*.05);background:url(../img/ui/ft-btn.webp) center/100% 100% no-repeat;filter:none}
+html.th nav button.on{color:#ffd58c}
+html.th nav button.on .ni{background-image:url(../img/ui/ft-btn-on.webp);filter:drop-shadow(0 0 6px #e8a86a99)}
+html.th nav button .ni .gi{display:none}
+html.th nav button .ni::after{content:"";width:58%;height:76%;background:#a8dcf5;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html.th nav button.on .ni::after{background:#ffd58c}
+html.th nav button.on::after{content:"";position:absolute;bottom:calc(var(--fh)*.11);left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#ffd58c;box-shadow:0 0 6px #e8a86a}
 html.th nav button[data-tab="b"]{--ic:url(../img/ui/ft-ic-b.webp)}
 html.th nav button[data-tab="i"]{--ic:url(../img/ui/ft-ic-i.webp)}
 html.th nav button[data-tab="p"]{--ic:url(../img/ui/ft-ic-p.webp)}
@@ -859,17 +859,17 @@ html.th:not(#_):not(#_) .hd>.tabs::before,html.th:not(#_):not(#_) .hd>.tabs::aft
 html.th:not(#_):not(#_) .hd>.tabs>.tab{flex-basis:37%;padding:calc(6*var(--y)) 0 calc(14*var(--y))!important}
 html.th:not(#_):not(#_) .hd .pnm{font-size:calc(19*var(--y))}
 html.th:not(#_):not(#_) .hd>#rbi{left:calc(100*var(--x));top:calc(159*var(--y));width:calc(1144*var(--x));height:calc(40*var(--y));font-size:calc(15*var(--y))}
-html.th:not(#_):not(#_) nav{background-image:url(../img/ui/ft-t.webp),linear-gradient(transparent 50%,#2b3440 50%);justify-content:flex-start;padding-left:calc(265*var(--x))}
-html.th:not(#_):not(#_) nav button{flex-basis:calc(166*var(--x));padding-top:calc(20*var(--y));font-size:calc(16*var(--y))}
-html.th:not(#_):not(#_) nav button .ni{width:calc(150*var(--x));height:calc(62*var(--y));margin-bottom:calc(6*var(--y))}
-html.th:not(#_):not(#_) nav button.on::after{bottom:calc(16*var(--y))}
+html.th nav{background-image:url(../img/ui/ft-t.webp),linear-gradient(transparent 50%,#2b3440 50%);justify-content:flex-start;padding-left:calc(265*var(--x))}
+html.th nav button{flex-basis:calc(166*var(--x));padding-top:calc(20*var(--y));font-size:calc(16*var(--y))}
+html.th nav button .ni{width:calc(150*var(--x));height:calc(62*var(--y));margin-bottom:calc(6*var(--y))}
+html.th nav button.on::after{bottom:calc(16*var(--y))}
 html.th:not(#_):not(#_) .hd::before{height:calc(100dvh - var(--hh) - var(--fh) - var(--sat) - var(--sab));background-image:url(../img/ui/rail-tl.webp),url(../img/ui/rail-tr.webp)}
 }
 @media (max-width:899px){
 html.th{--fh:calc(284*var(--x))}
-html.th:not(#_):not(#_) nav button{padding-top:calc(104*var(--x));font-size:3vw}
-html.th:not(#_):not(#_) nav button .ni{width:89%;height:calc(98*var(--x));margin-bottom:calc(5*var(--x))}
-html.th:not(#_):not(#_) nav button.on::after{bottom:calc(38*var(--x))}
+html.th nav button{padding-top:calc(104*var(--x));font-size:3vw}
+html.th nav button .ni{width:89%;height:calc(98*var(--x));margin-bottom:calc(5*var(--x))}
+html.th nav button.on::after{bottom:calc(38*var(--x))}
 }
 /* Botón de cerrar o aceptar al pie de las modales (.mbt): banda pegada al pie y placa metálica con pantalla verde. Los !important ganan a los de .go de más arriba y al margen en línea del botón */
 html.th:not(#_):not(#_):not(#_) #md .card button.mbt{position:sticky;bottom:-10px;z-index:1;display:block;width:calc(100% + 20px);min-height:62px;margin:12px -10px -10px!important;padding:12px 18%!important;border:0!important;border-top:1px solid #5d7a8f!important;border-radius:0!important;border-image:none!important;background:linear-gradient(#2d3e50,#202d3b)!important;box-shadow:0 -6px 12px #0006!important;color:#a9f5d5!important;font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 8px #4fe0a866}
