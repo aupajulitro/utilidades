@@ -49,6 +49,8 @@
      - Comprobación usada: el juego cargado sin red con una partida nueva, sus vistas y modales, estilos calculados antes y después a 390 y 1200 px, con y sin incursión. Lo que no aparece en ellas o depende de `:active` no se ha tocado.
    - 6b: las de solo `#app` y, después, las que no cuelgan de `#md` ni de `#app`, en tandas por zona (cabecera, menú inferior, resto), con sus `!important` y `.card.card` sobrantes.
      - Menú inferior HECHO (v723): sus 17 reglas quedan sin `:not(#_)`; quedan 218 usos en 118 reglas. Comprobado con una página de prueba (marcado del menú, seis tamaños, con y sin incursión y estados forzados).
+     - Cabecera HECHA (v724): de sus 53 reglas se quitan 95 de 101 niveles de `:not(#_)`; quedan 109 usos en 70 reglas. Comprobado con la cabecera generada por el juego (tres estados, cinco tamaños, con y sin incursión).
+     - Resto, primera pasada (v725): quedan 82 usos en 55 reglas. Pendientes las 31 reglas de fuera de `#md` que no aparecían en las vistas generadas (Desbloquear, logros, pastillas, filtros, botones del mapa y del árbol) y las 16 de `#md`.
    - 6c, lo último: clasificar las declaraciones sombreadas. Con selector y contexto idénticos hay 8 candidatas: `height` en `.gmw` y en `.hd::before`; `color` y `text-shadow` en `.mht`; `flex` en `.gmb button`; `--pad` en `html.th`; `padding-bottom` en `html.sc.th #app`; `bottom` en `#tt`. Respaldo intencionado (p. ej. `vh` antes de `dvh`): se queda, con un comentario corto. Duplicado real: se borra la que pierde.
    - Pedir: nada si se puede leer el repo; si no, `index.html`, `style.css`.
    - Probar: todas las modales de `#md`, Colonia, colas, cabecera, menú inferior, incursión y partida finalizada; `#mpo`, `#cio` y `#tro` no deben cambiar.
@@ -70,6 +72,8 @@
 
 ## Historial
 
+- 2027-01-02 · v725 · Fase 6b (resto, primera pasada) de «PLAN EN CURSO · Limpieza de la UI»: menos especificidad sobrante en las reglas de las pestañas del juego, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar: Colonia, Laboratorio, Puerto, Mercado e Imperio, sin incursión y con ella, y una partida finalizada.
+- 2027-01-02 · v724 · Fase 6b (cabecera) de «PLAN EN CURSO · Limpieza de la UI»: se quita casi toda la especificidad sobrante de la cabecera, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar: la cabecera en móvil, tablet y PC, con varias colonias, avisos y con incursión.
 - 2027-01-02 · v723 · Fase 6b (menú inferior) de «PLAN EN CURSO · Limpieza de la UI»: las reglas del menú dejan de usar `:not(#_)`, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar: el menú en móvil (vertical), tablet y PC, activo, apagado y con incursión.
 - 2027-01-02 · v722 · Fase 6a (parcial) de «PLAN EN CURSO · Limpieza de la UI»: se quita especificidad sobrante en dos reglas de los botones de pie, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar: pulsar un botón de pie y mirar una modal con dos, sin incursión y con ella.
 - 2027-01-02 · v721 · Fase 6a (parcial) de «PLAN EN CURSO · Limpieza de la UI»: se quita especificidad sobrante en las reglas de `#md`, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar en PC y móvil, sin incursión y con ella: modales, Colonia, Mercado y mapa.
