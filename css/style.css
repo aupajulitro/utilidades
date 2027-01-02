@@ -503,8 +503,8 @@ html.th :is(div.cas,button.cas.tgb)[data-state="done"]{border-color:transparent!
 html.th :is(div.cas,button.cas.tgb)[data-state="run"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="queue"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a2410,#2a2410) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) :is(div.cas,button.cas.tgb):is([data-state="err"],.is-rv){border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a1418,#2a1418) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div.cas,button.cas.tgb).is-full{outline:1px dashed #6fcf97;outline-offset:-6px}
 html.th :is(div.cas,button.cas.tgb).ro{background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#26344f,#26344f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;outline:0}
+html.th :is(div.cas,button.cas.tgb).is-full{outline:1px dashed #6fcf97;outline-offset:-6px}
 /* «Desbloquear» es ancho: las esquinas no se estiran (el marco sale del borde sin cambiar su grosor) */
 html.th:not(#_) button.cas.tgb{background:linear-gradient(#1a2336,#1a2336) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image:url(../img/ui/sq-off.webp) 30/13px stretch!important}
 html.th:not(#_) button.cas.tgb[data-state="ok"]{background:linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-ok.webp)!important}
@@ -723,8 +723,6 @@ html.th #app :is(div.cas,button.cas.tgb){--q:var(--hl);--f:#12263799;border-colo
 html.th #app :is(div.cas,button.cas.tgb)[data-state="ok"]{--q:#6fcf97;--f:#0f2a1f}
 html.th #app :is(div.cas,button.cas.tgb)[data-state="done"]{--q:#a8f0c8;--f:#6fcf97}
 html.th #app :is(div.cas,button.cas.tgb)[data-state="run"]{--q:#ffe08a;--f:#f2c94c}
-html.th:not(#_) #app :is(div.cas,button.cas.tgb)[data-state="queue"]{--q:#f2c94c;--f:#2a2410}
-html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb):is([data-state="err"],.is-rv){--q:#ff8a8a;--f:#2a1418}
 html.th #app :is(div.cas,button.cas.tgb).ro{--q:var(--hl);--f:#26344f}
 /* Acordeones de Colonia, Laboratorio, Puerto, Imperio y Mercado (`.acc` cabecera, `.acb` contenido): marco achaflanado con doble línea y barra izquierda, contador en su caja, flecha entre esquinas; abierto, marco encendido, título en una línea y contenido enmarcado */
 html.th #app .card.card.acc[data-acc],html.th #app .card.card.acc.sub[data-acc]{position:relative;box-sizing:border-box;min-height:66px;padding:10px 12px;border:0 solid transparent;border-radius:0;background:none;box-shadow:none;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%23152a3c' stroke='%234f86a6' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%235c9cc033'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%236cc4e4'/%3E%3C/svg%3E") 14 fill/14px stretch}
