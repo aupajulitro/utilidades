@@ -95,7 +95,7 @@ html:has(#md.is-open),body:has(#md.is-open){overflow:hidden}
 #mpo .mpi b{color:#e8a86a}#mpo .mpw{position:relative}#mpo .mpc{cursor:pointer;line-height:36px}#mpo .mpcl{position:absolute;left:-12px;bottom:100%;margin-bottom:8px;min-width:190px;max-height:40vh;overflow:auto;padding:4px}:where(#mpo) .mpcl button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:9px 10px;font-size:15px;font-weight:400}:where(#mpo) .mpcl button.on{color:var(--ok)}
 #mpo .mpf{display:flex;flex-direction:column;align-items:stretch}#mpo .mpf .mpr{display:flex;flex-wrap:wrap;gap:6px}#mpo .mpf .mpr:not(.mpbar){padding:8px 8px 0;justify-content:center}#mpo .mpf .mpbar{flex-wrap:nowrap}
 #mpo .mpbar button{flex:1 1 auto;min-width:0;max-width:180px;white-space:nowrap}#mpo .mpbar button:not(.on).mpzt{color:#6d7d95}@media (max-width:389px){#mpo .mpbar button svg{display:none}}
-#mpo .mpr:not(.mpbar) button{flex:none;display:flex;align-items:center;gap:6px;width:auto;background:#16213ae6;color:var(--tx);border:1px solid var(--ln);border-radius:16px;padding:6px 11px;font-size:12px;line-height:1.2;pointer-events:auto}
+#mpo .mpr:not(.mpbar) button{flex:none;display:flex;align-items:center;gap:6px;width:auto;background:#16213ae6;border:1px solid var(--ln);border-radius:16px;padding:6px 11px;font-size:12px;line-height:1.2;pointer-events:auto}
 #mpo .mpf button i{width:9px;height:9px;border-radius:50%;border:1.5px solid;box-sizing:border-box}
 #mpo .mpf button.off{color:var(--mu);border-style:dashed;opacity:.7}#mpo .mpf button.off i{background:transparent!important}
 #mpo .mpz{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
@@ -526,9 +526,6 @@ html.th .gib:is(.ok,.on){color:#6fcf97}
 html.th .achg button.ach{padding:8px 2px 6px;color:var(--mu);border-color:transparent;border-radius:0;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th .achg button.ach.on{color:var(--tx);border-image-source:url(../img/ui/sq-run.webp)!important}
 html.th .achg button.ach.sel{outline:2px solid var(--tx);outline-offset:-5px}
-/* Pastillas del mapa */
-html.th:not(#_) :is(.mpr:not(.mpbar) button){background:none;border:0 solid transparent;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/10px 14px stretch;color:var(--tx)}
-html.th :is(.mpr:not(.mpbar) button[aria-pressed=true]){border-image-source:url(../img/ui/b-sel.webp)}
 /* Árbol: aro de metal detrás de cada nodo; el aro de estado queda encima */
 html.th #tro .tn::before{content:"";position:absolute;inset:-5px;background:url(../img/ui/ring.webp) center/contain no-repeat;pointer-events:none}
 /* Barras que faltaban: logro, almacén (Imperio) y Arca */
@@ -591,12 +588,12 @@ html.th #md>.card .card:not(.cbd),html.th #md .afs,html.th #md #plh>div.plc{--k:
 html.th #md :is(#plh>div.plc>b,#gvm>.st.gvh){display:block;margin:-10px -10px 8px;padding:8px 10px;border:0;border-bottom:1px solid var(--hl);border-image:none;color:var(--tx);background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px center/46px 8px no-repeat,linear-gradient(90deg,#2a5572cc,#1a354a66)}
 html.th #md #gvm>.st.gvh{margin:12px 0 6px}
 /* Botones: piezas de luz, con filo claro arriba */
-html.th :is(#md,#app) .card button.go:not([data-rc]){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 10px #ffffff14,0 0 8px color-mix(in srgb,var(--b) 35%,transparent)!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
-html.th :is(#md,#app) .card button.go:not([data-rc]):is(.bsec,.bcd,.boff,.bln),html.th:not(#_) :is(#md,#app) button.mcl:not(.mhx,.mx){--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px!important;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
-html.th :is(#md,#app) .card button.go:not([data-rc]).brd{--b:#ff8a8a;--f1:#8e2f36;--f2:#4c171d}
-html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]):is(:disabled,.ro){border:1px solid #47606f!important;background:#0e1a2599!important;box-shadow:none!important;color:var(--mu)!important;text-shadow:none}
+html.th :is(#md,#app) .card button.go:not([data-rc],:where(#md .card .mbt)){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 10px #ffffff14,0 0 8px color-mix(in srgb,var(--b) 35%,transparent)!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
+html.th :is(#md,#app) .card button.go:not([data-rc]):not(:where(#md .card .mbt)):is(.bsec,.bcd,.boff,.bln,.mcl),html.th :is(#md,#app) button.mcl:not(.mhx,.mx):not(:where(#md .card .go.mbt)){--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px!important;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
+html.th :is(#md,#app) .card button.go:not([data-rc],:where(#md .card .mbt)).brd{--b:#ff8a8a;--f1:#8e2f36;--f2:#4c171d}
+html.th :is(#md,#app) .card button.go:not([data-rc],:where(#md .card .mbt)):is(:disabled,.ro){border:1px solid #47606f!important;background:#0e1a2599!important;box-shadow:none!important;color:var(--mu)!important;text-shadow:none}
 /* Opciones de Políticas y gobernadores: filas de pantalla con barra de luz a la izquierda */
-html.th :is(#md,#app) #plh .card button.go,html.th :is(#md,#app) #plh button.go:not([data-rc]){border-width:1px 1px 1px 3px!important;border-color:var(--hl) var(--hl) var(--hl) var(--hi)!important;background:linear-gradient(90deg,#24506e99,#12263766)!important;box-shadow:inset 0 0 14px #4fb8e01a!important}
+html.th :is(#md,#app) #plh .card button.go:not(:where(#md .card .mbt,.card :disabled,.card .ro)),html.th :is(#md,#app) #plh button.go:not([data-rc],:where(#md .card .mbt,.card :disabled,.card .ro)){border-width:1px 1px 1px 3px!important;border-color:var(--hl) var(--hl) var(--hl) var(--hi)!important;background:linear-gradient(90deg,#24506e99,#12263766)!important;box-shadow:inset 0 0 14px #4fb8e01a!important}
 /* Cajas, barras, campos, casillas y fichas */
 html.th :is(#md,#app) :is(.rs,.ch){border-image:none;border-color:var(--hl);border-radius:3px;background:#1b344880;box-shadow:var(--glow)}
 html.th :is(#md,#app) .ch.lack{border-image:none;border-color:#ff8a8a99;background:#3a1d24;box-shadow:0 0 6px #ff8a8a40}
@@ -691,11 +688,11 @@ html.th .hd .lts i.moon.on{color:#e4ecff}
 html.th .hd .lts i.net.on{color:#8fe9ff}
 /* Modales de evento: cajas de decisión y botones con la barra de flechas de `ui_example2` (verde, rojo, azul y ámbar) */
 html.th #md #evc :is(.rw,.rwm,.rwc){border-radius:3px}
-html.th:not(#_) #md #evc button.go{--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
-html.th:not(#_) #md #evc button#erg{--i:url(../img/ui/ch-ok.webp)}
-html.th:not(#_) #md #evc button.go.brd{--i:url(../img/ui/ch-red.webp)}
-html.th:not(#_) #md #evc :is(.erl,.row) button.go{padding:10px 18px;border-image-width:5px 24px!important}
-html.th:not(#_) #md #evc button.go:disabled{color:var(--mu)!important;filter:grayscale(1) brightness(.75)}
+html.th #md #evc button.go:not(:where(#md .card .mbt)){--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
+html.th #md #evc button#erg:not(:where(#md .card .mbt)){--i:url(../img/ui/ch-ok.webp)}
+html.th #md #evc button.go.brd:not(:where(#md .card .mbt)){--i:url(../img/ui/ch-red.webp)}
+html.th #md #evc :is(.erl,.row) button.go:not(:where(#md .card .mbt)){padding:10px 18px;border-image-width:5px 24px!important}
+html.th #md #evc button.go:not(:where(#md .card .mbt)):disabled{color:var(--mu)!important;filter:grayscale(1) brightness(.75)}
 html.th #md #evc .chb{--i:url(../img/ui/ch-ok.webp);--c:#6fcf9788}
 html.th #md #evc .chb.chx{--i:url(../img/ui/ch-amb.webp);--c:#f2c94c88}
 html.th #md #evc .chb.chn{--i:url(../img/ui/ch-red.webp);--c:#ff8a8a88}
@@ -709,9 +706,9 @@ html.th #app .card:not(.fm,.msrr,.cbd){--k:linear-gradient(var(--hi),var(--hi));
 html.th #app .card.card[data-tog],html.th #app .gtt{border:1px solid var(--hl);border-left:3px solid var(--hi);border-image:none;border-radius:3px;box-shadow:var(--glow);padding:11px 12px;background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px bottom 3px/46px 4px no-repeat,linear-gradient(90deg,#2a5572,#14293a)}
 html.th #app .gtt{padding:6px 10px}
 /* Pestañas, filtros y pastillas */
-html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb):not([data-rc],.hd .tab),html.th:not(#_):not(#_) :is(.mpr:not(.mpbar) button){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#12263799!important;box-shadow:inset 0 0 12px #4fb8e01a!important;color:var(--tx)}
-html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb).on:not(.hd .tab),html.th:not(#_):not(#_) :is(.mpr:not(.mpbar) button[aria-pressed=true]){border-color:var(--hi)!important;background:linear-gradient(#2c6284,#183a52)!important;box-shadow:inset 0 -3px 0 var(--hi),0 0 8px #4fb8e040!important;color:#fff}
-html.th:not(#_):not(#_) #app .tab.warn:not(.hd .tab){border-color:#ffb547!important;color:#ffb547}
+html.th :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb):not([data-rc],.hd .tab),html.th :is(.mpr:not(.mpbar) button){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#12263799!important;box-shadow:inset 0 0 12px #4fb8e01a!important;color:var(--tx)}
+html.th :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb).on:not(.hd .tab),html.th :is(.mpr:not(.mpbar) button[aria-pressed=true]){border-color:var(--hi)!important;background:linear-gradient(#2c6284,#183a52)!important;box-shadow:inset 0 -3px 0 var(--hi),0 0 8px #4fb8e040!important;color:#fff}
+html.th #app .tab.warn:not(.hd .tab){border-color:#ffb547!important;color:#ffb547}
 html.th #app button:is(.bcv,.bren){border:1px solid #6fa9cc!important;border-image:none!important;border-radius:5px;background:linear-gradient(#284e6b,#152b3d)!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033}
 html.th :is(.tpl,.mpcl){border:1px solid var(--hi);border-image:none;border-radius:4px;background:#0e1c2a}
 /* Casillas de nivel, cola, fichas y «Desbloquear»: el color del estado en la línea, sin metal */
@@ -778,7 +775,7 @@ html.th #app .lvc:has(span.lvmx)>:is(.chs.chmx,.casl.is-fix){display:none}
 /* «Desmantelar» con motivo: botón rayado y aviso ámbar, partidos */
 .dbw .gi{display:none}
 .dbs{font-style:normal}
-html.th:not(#_) #app .card button.go.dbn:disabled:has(.dbw){display:flex;align-items:stretch;height:40px;padding:0!important;overflow:hidden;border:1px solid #56707f!important;border-radius:5px!important;background:#0e1a25!important}
+html.th #app .card button.go.dbn:disabled:has(.dbw){display:flex;align-items:stretch;height:40px;padding:0!important;overflow:hidden;border:1px solid #56707f!important;border-radius:5px!important;background:#0e1a25!important}
 html.th #app .dbn:disabled:has(.dbw) .dbt{flex:none;display:grid;place-items:center;padding:0 12px;border-right:1px solid #7b98a8;color:#dbe6ee;background:repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) left/14px 100% no-repeat,repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) right/14px 100% no-repeat,linear-gradient(#3c5262,#253845)}
 html.th #app .dbn:disabled:has(.dbw) .dbw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:38px;padding:0 8px;color:#f5b45c;background:#33261499;box-shadow:inset 0 0 0 1px #a8763a;font-size:13px}
 html.th #app .dbn .dbw .gi{display:inline;margin-right:5px}
@@ -868,16 +865,16 @@ html.th nav button .ni{width:89%;height:calc(98*var(--x));margin-bottom:calc(5*v
 html.th nav button.on::after{bottom:calc(38*var(--x))}
 }
 /* Botón de cerrar o aceptar al pie de las modales (.mbt): banda pegada al pie y placa metálica con pantalla verde. Los !important ganan a los de .go de más arriba y al margen en línea del botón */
-html.th:not(#_):not(#_) #md .card button.mbt{position:sticky;bottom:-10px;z-index:1;display:block;width:calc(100% + 20px);min-height:62px;margin:12px -10px -10px!important;padding:12px 18%!important;border:0!important;border-top:1px solid #5d7a8f!important;border-radius:0!important;border-image:none!important;background:linear-gradient(#2d3e50,#202d3b)!important;box-shadow:0 -6px 12px #0006!important;color:#a9f5d5!important;font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 8px #4fe0a866}
+html.th #md .card button.mbt{position:sticky;bottom:-10px;z-index:1;display:block;width:calc(100% + 20px);min-height:62px;margin:12px -10px -10px!important;padding:12px 18%!important;border:0!important;border-top:1px solid #5d7a8f!important;border-radius:0!important;border-image:none!important;background:linear-gradient(#2d3e50,#202d3b)!important;box-shadow:0 -6px 12px #0006!important;color:#a9f5d5!important;font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 8px #4fe0a866}
 html.th #md .card button.mbt::before,html.th #md .card button.mbt::after{content:"";position:absolute;z-index:-1;pointer-events:none}
 html.th #md .card button.mbt::before{inset:8px 15%;background:linear-gradient(#8ea4b5,#4a5d6e 45%,#2f3f4d);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 html.th #md .card button.mbt::after{inset:13px calc(15% + 5px);border:1px solid var(--mb,#6fe3b4);border-radius:4px;background:linear-gradient(var(--m1,#2b6a5c),var(--m2,#143a34));box-shadow:inset 0 0 12px #6fe3b433}
 html.th #md .card button.mbt:active{filter:brightness(1.2)}
 /* aia y ail llevan borde propio y el relleno de .card (12 px) en vez del marco */
-html.th:not(#_):not(#_) #md .card:is([data-k=aia],[data-k=ail]) >button.go.mbt{bottom:-12px;width:calc(100% + 24px);margin:12px -12px -12px!important}
+html.th #md .card:is([data-k=aia],[data-k=ail]) >button.go.mbt{bottom:-12px;width:calc(100% + 24px);margin:12px -12px -12px!important}
 html.th #md .card .mbr{position:sticky;bottom:-12px;z-index:1;margin:12px -12px -12px;background:linear-gradient(#2d3e50,#202d3b);border-top:1px solid #5d7a8f;gap:0}
-html.th:not(#_):not(#_) #md .card .mbr>button.go.mbt{position:relative;bottom:0;flex:1;width:auto;margin:0!important;padding:12px 14px!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px}
+html.th #md .card .mbr>button.go.mbt{position:relative;bottom:0;flex:1;width:auto;margin:0!important;padding:12px 14px!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px}
 html.th #md .card .mbr>button.mbt::before{inset:8px 6px}
 html.th #md .card .mbr>button.mbt::after{inset:13px 11px}
-html.th #md .card .mbr>button.mbt:first-child{--mb:#ff9a9a;--m1:#8e2f36;--m2:#4c171d;color:#fff!important}
+html.th #md .card .mbr>button.mbt:first-child{--mb:#ff9a9a;--m1:#8e2f36;--m2:#4c171d}
 
