@@ -31,7 +31,7 @@
 5. **Colores, barras e imágenes sueltas** (en dos tandas)
    - 5a · HECHA (v719). Archivo de artefactos (`afc`, `afp`), barras (`bar6`, `bar22`), marcos con color propio (`cbd`), políticas y gobernadores (`plc`, `gvh`) y fichas al máximo (`chmx`). Estilos calculados comparados antes y después, sin diferencias; falta verlo en el juego.
    - 5b · HECHA (v720). No queda ningún selector `[style…]`: los botones usan `bsec`, `bcd` (`is-on`), `bac`, `brd`, `bln`, `boff` y `trd`, y los marcos fijos `cba`, `cbr`, `cbg` y `cbch`. El tinte de incursión en bloques y campos que no son botón se conserva con `ivt`. Los `!important` de `html.inv` (incluido el de `[data-state="off"]`) siguen porque sin ellos cambia el aspecto; cada uno lleva su motivo. Estilos calculados comparados antes y después: solo difiere `bln` fuera de una ficha, donde no se usa. Falta verlo en el juego.
-6. **Cascada y especificidad** (`:not(#_)`, `!important`, `.card.card`, sombreadas) · PENDIENTE. Solo tras las fases 1 a 5 (4b incluida).
+6. **Cascada y especificidad** (`:not(#_)`, `!important`, `.card.card`, sombreadas) · EN CURSO. Solo tras las fases 1 a 5 (4b incluida).
    - **Al empezar, recontar** sobre `style.css` sin comentarios y anotar aquí las cifras. Referencia (v719):
      - `:not(#_)`: 302 usos en 156 reglas, todas colgadas de `html…th`. Por selector: 51 con uno, 106 con dos (`:not(#_):not(#_)`) y 13 con tres (`:not(#_):not(#_):not(#_)`).
      - Reparto de esas reglas: 22 solo de `#md`, 18 solo de `#app`, 15 de los dos y 101 de ninguno.
@@ -44,7 +44,9 @@
    - Nunca se apilan más `:not(#_)`, clases repetidas, ids ni `!important` nuevos, y no se usa `@layer` (invierte la prioridad de los `!important`).
    - **Por familias**: todas las reglas que compiten por el mismo componente y propiedad van en la misma tanda, y también todas las partes de un selector con comas; quitar peso a una sola cambia quién gana. Antes de cada tanda se listan las competidoras y después se comparan los estilos calculados, como en la 5a, sin incursión y con ella.
    - **`!important`**, uno a uno: si gana a especificidad, se quita aquí; si gana a un estilo en línea, se queda con comentario hasta la fase 7; si hace falta por otra causa, se queda con el motivo.
-   - 6a: `#md`, incluidas las reglas `:is(#md,#app)`, que se comprueban en los dos sitios.
+   - 6a: `#md`, incluidas las reglas `:is(#md,#app)`, que se comprueban en los dos sitios. PARCIAL (v721): quitadas las partes que no cambian ningún estilo calculado; quedan 260 usos en 137 reglas (de 302 en 156).
+     - Quedan en `#md`: dos grupos que compiten entre sí, los botones de pie y de eventos (`.mbt`, `#evc`, `.mcl`, `#plh`) y las pestañas y pastillas (`.tab`, `.mpr`, con `#app`). Quitarlos de uno en uno cambia quién gana: hay que bajar las competidoras con `:where()` o reordenar el grupo entero.
+     - Comprobación usada: el juego cargado sin red con una partida nueva, sus vistas y modales, estilos calculados antes y después a 390 y 1200 px, con y sin incursión. Lo que no aparece en ellas o depende de `:active` no se ha tocado.
    - 6b: las de solo `#app` y, después, las que no cuelgan de `#md` ni de `#app`, en tandas por zona (cabecera, menú inferior, resto), con sus `!important` y `.card.card` sobrantes.
    - 6c, lo último: clasificar las declaraciones sombreadas. Con selector y contexto idénticos hay 8 candidatas: `height` en `.gmw` y en `.hd::before`; `color` y `text-shadow` en `.mht`; `flex` en `.gmb button`; `--pad` en `html.th`; `padding-bottom` en `html.sc.th #app`; `bottom` en `#tt`. Respaldo intencionado (p. ej. `vh` antes de `dvh`): se queda, con un comentario corto. Duplicado real: se borra la que pierde.
    - Pedir: nada si se puede leer el repo; si no, `index.html`, `style.css`.
@@ -67,6 +69,7 @@
 
 ## Historial
 
+- 2027-01-02 · v721 · Fase 6a (parcial) de «PLAN EN CURSO · Limpieza de la UI»: se quita especificidad sobrante en las reglas de `#md`, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar en PC y móvil, sin incursión y con ella: modales, Colonia, Mercado y mapa.
 - 2027-01-02 · v720 · Fase 5b de «PLAN EN CURSO · Limpieza de la UI»: los colores de botón y los marcos fijos pasan a clases y `style.css` queda sin selectores `[style…]`, sin cambios de aspecto. Los `.js` de botones y marcos, `style.css`, `index.html` y las docs. Probar en PC y móvil, sin incursión y con ella: modales (Cancelar y acción), Ver colonia, doctrina y gobernador elegidos, «Acelerar» usado, Imperio → Producciones, mapa y partida finalizada.
 - 2027-01-01 · sin versión (solo docs) · «PLAN EN CURSO · Limpieza de la UI»: fases 5b, 6 y 7 rehechas con el recuento de v719, las dependencias de incursión y el criterio de cierre; la estabilidad del JS queda en BACKLOG. `BACKLOG.md`, `CHANGELOG.md`.
 - 2027-01-01 · v719 · Fase 5a de «PLAN EN CURSO · Limpieza de la UI»: el Archivo de artefactos, las barras, los marcos con color, las políticas y gobernadores y las fichas al máximo usan clases, sin cambios de aspecto. `ark.js`, `chronicle.js`, `colbar.js`, `evcard.js`, `galaxy.js`, `invasion.js`, `map.js`, `merchant.js`, `poi.js`, `policy.js`, `raidbar.js`, `relics.js`, `staff.js`, `stats.js`, `ui-core.js`, `style.css`, `index.html`. Probar: Archivo (cuadrícula y ficha), El Arca, Imperio → Producciones, Políticas y gobernadores, y las fichas con marco de color.
