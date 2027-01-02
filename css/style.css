@@ -518,7 +518,7 @@ html.th .ch.lack{border-image-source:url(../img/ui/sq-red.webp);background:linea
 html.th .achp{height:18px;border:solid transparent;border-width:5px 8px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0;background:#0c1117 padding-box}
 html.th .achp i{border-radius:2px}
 /* Cabeceras (acordeones, títulos del menú de la cuenta y colonia del árbol): placa de `_6` */
-html.th .gtt,html.th .card.card[data-tog]{border:solid transparent;border-width:6px 14px;border-image:url(../img/ui/plate.webp) 16 90 fill/9px 40px stretch;background:none;border-radius:0;color:var(--tx);text-shadow:0 1px 2px #000}
+html.th .gtt,html.th .card[data-tog]{border:solid transparent;border-width:6px 14px;border-image:url(../img/ui/plate.webp) 16 90 fill/9px 40px stretch;background:none;border-radius:0;color:var(--tx);text-shadow:0 1px 2px #000}
 html.th .gtt{padding:2px 4px}
 /* Botones de icono y casillas de logro: marco de metal sin cambiar su tamaño */
 html.th :is(.gib,.mpz button,.trzb button,.msh button){border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
@@ -703,7 +703,7 @@ html.th{--hl:#5c9cc04d;--hi:#8fdcf5;--glow:0 0 8px #4fb8e026,inset 0 0 18px #4fb
 html.th #app{background-color:#0b1622;background-image:linear-gradient(#76c8f21f 1px,transparent 1px),linear-gradient(90deg,#76c8f21f 1px,transparent 1px),linear-gradient(#76c8f20d 1px,transparent 1px),linear-gradient(90deg,#76c8f20d 1px,transparent 1px);background-size:32px 32px,32px 32px,8px 8px,8px 8px}
 html.th #app .card:not(.fm,.msrr,.cbd){--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl);border-image:none;border-radius:4px;box-shadow:var(--glow);padding:11px;background:var(--k) 0 0/14px 2px,var(--k) 0 0/2px 14px,var(--k) 100% 0/14px 2px,var(--k) 100% 0/2px 14px,var(--k) 0 100%/14px 2px,var(--k) 0 100%/2px 14px,var(--k) 100% 100%/14px 2px,var(--k) 100% 100%/2px 14px,linear-gradient(#152c3f,#0e1c2a);background-repeat:no-repeat}
 /* Cabeceras de sección (acordeones y títulos del menú de la cuenta): la franja de Objetivos */
-html.th #app .card.card[data-tog],html.th #app .gtt{border:1px solid var(--hl);border-left:3px solid var(--hi);border-image:none;border-radius:3px;box-shadow:var(--glow);padding:11px 12px;background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px bottom 3px/46px 4px no-repeat,linear-gradient(90deg,#2a5572,#14293a)}
+html.th #app .card[data-tog],html.th #app .gtt{border:1px solid var(--hl);border-left:3px solid var(--hi);border-image:none;border-radius:3px;box-shadow:var(--glow);padding:11px 12px;background:repeating-linear-gradient(115deg,#8fdcf566 0 5px,transparent 5px 10px) right 10px bottom 3px/46px 4px no-repeat,linear-gradient(90deg,#2a5572,#14293a)}
 html.th #app .gtt{padding:6px 10px}
 /* Pestañas, filtros y pastillas */
 html.th :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb):not([data-rc],.hd .tab),html.th :is(.mpr:not(.mpbar) button){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#12263799!important;box-shadow:inset 0 0 12px #4fb8e01a!important;color:var(--tx)}
@@ -720,8 +720,8 @@ html.th #app :is(div.cas,button.cas.tgb).ro{--q:var(--hl);--f:#26344f}
 html.th #app :is(div.cas,button.cas.tgb)[data-state="queue"]{--q:#f2c94c;--f:#2a2410}
 html.th #app :is(div.cas,button.cas.tgb):is([data-state="err"],.is-rv){--q:#ff8a8a;--f:#2a1418}
 /* Acordeones de Colonia, Laboratorio, Puerto, Imperio y Mercado (`.acc` cabecera, `.acb` contenido): marco achaflanado con doble línea y barra izquierda, contador en su caja, flecha entre esquinas; abierto, marco encendido, título en una línea y contenido enmarcado */
-html.th #app .card.card.acc[data-acc],html.th #app .card.card.acc.sub[data-acc]{position:relative;box-sizing:border-box;min-height:66px;padding:10px 12px;border:0 solid transparent;border-radius:0;background:none;box-shadow:none;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%23152a3c' stroke='%234f86a6' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%235c9cc033'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%236cc4e4'/%3E%3C/svg%3E") 14 fill/14px stretch}
-html.th #app .card.card.acc.op[data-acc],html.th #app .card.card.acc.sub.op[data-acc]{margin-bottom:0;border-image-source:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%231d415a' stroke='%238fdcf5' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%238fdcf559'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%238fdcf5'/%3E%3C/svg%3E");filter:drop-shadow(0 0 5px #5fd0f580)}
+html.th #app .card.acc[data-acc],html.th #app .card.acc.sub[data-acc]{position:relative;box-sizing:border-box;min-height:66px;padding:10px 12px;border:0 solid transparent;border-radius:0;background:none;box-shadow:none;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%23152a3c' stroke='%234f86a6' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%235c9cc033'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%236cc4e4'/%3E%3C/svg%3E") 14 fill/14px stretch}
+html.th #app .card.acc.op[data-acc],html.th #app .card.acc.sub.op[data-acc]{margin-bottom:0;border-image-source:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%231d415a' stroke='%238fdcf5' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%238fdcf559'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%238fdcf5'/%3E%3C/svg%3E");filter:drop-shadow(0 0 5px #5fd0f580)}
 html.th #app .acc::after{content:"";position:absolute;right:13px;bottom:4px;width:52px;height:4px;background:repeating-linear-gradient(115deg,#8fdcf5aa 0 5px,transparent 5px 9px);-webkit-mask-image:linear-gradient(90deg,#000 40%,#0003);mask-image:linear-gradient(90deg,#000 40%,#0003)}
 html.th #app .acc>span:first-child .gi{filter:drop-shadow(0 0 4px currentColor)}
 html.th #app .acc .act{min-width:0}
@@ -737,7 +737,7 @@ html.th #app .acc.op .act .st::after{content:")"}
 html.th #app .acc.op .acx{display:none}
 html.th #app .acb{margin:0 0 10px;padding:8px 5px 0;border:1px solid var(--hl);border-top:0;border-radius:0 0 6px 6px;background:#0f202f66}
 /* Subacordeones (`.sub`, Lugares y Eventos): el mismo marco y flecha que su padre, más pequeños y sangrados; abiertos conservan la caja de la derecha */
-html.th #app .card.card.acc.sub[data-acc]{min-height:48px;margin:0 0 6px 10px;padding:6px 9px;border-image-width:11px}
+html.th #app .card.acc.sub[data-acc]{min-height:48px;margin:0 0 6px 10px;padding:6px 9px;border-image-width:11px}
 html.th #app .acc.sub::after{right:9px;bottom:2px;width:22px;height:3px}
 html.th #app .acc.sub .act b{font-size:14px}
 html.th #app .acc.sub .act .st{font-size:12px}
@@ -747,7 +747,7 @@ html.th #app .acc.sub .acv::after{width:9px;height:6px}
 html.th #app .acb.sub{margin:0 0 8px 10px;padding:6px 4px 0}
 html.th .hvx{margin-left:10px}
 /* Cola (`.qh`), fichas con nivel (`.lvc`) y cajas de los acordeones de Puerto, Imperio y Mercado (`.acs`): línea tenue y esquinas redondeadas encendidas */
-html.th #app .card.card:is(.lvc,:has(>.qh)):not(.cbd),html.th #app .acb.acs .card:not(.cbd){border:1px solid transparent;border-radius:7px;box-shadow:inset 0 0 18px #4fb8e014;background:linear-gradient(#152c3f,#0e1c2a) padding-box;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='5' fill='none' stroke='%235c9cc055'/%3E%3Cpath d='M1.5 14V6.5Q1.5 1.5 6.5 1.5H14M26 1.5H33.5Q38.5 1.5 38.5 6.5V14M38.5 26V33.5Q38.5 38.5 33.5 38.5H26M14 38.5H6.5Q1.5 38.5 1.5 33.5V26' stroke='%237fd0ee' stroke-width='2' fill='none'/%3E%3C/svg%3E") 16/16px stretch}
+html.th #app .card:is(.lvc,:has(>.qh)):not(.cbd),html.th #app .acb.acs .card:not(.cbd):not(:where(.acc.sub[data-acc])){border:1px solid transparent;border-radius:7px;box-shadow:inset 0 0 18px #4fb8e014;background:linear-gradient(#152c3f,#0e1c2a) padding-box;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='5' fill='none' stroke='%235c9cc055'/%3E%3Cpath d='M1.5 14V6.5Q1.5 1.5 6.5 1.5H14M26 1.5H33.5Q38.5 1.5 38.5 6.5V14M38.5 26V33.5Q38.5 38.5 33.5 38.5H26M14 38.5H6.5Q1.5 38.5 1.5 33.5V26' stroke='%237fd0ee' stroke-width='2' fill='none'/%3E%3C/svg%3E") 16/16px stretch}
 html.th #app .card:has(>.qh){padding:11px 12px}
 html.th #app .qh b{display:flex;align-items:center;gap:9px}
 .qic,.qdot{display:none}
