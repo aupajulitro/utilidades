@@ -522,7 +522,7 @@ html.th .achp i{border-radius:2px}
 html.th .gtt,html.th .card.card[data-tog]{border:solid transparent;border-width:6px 14px;border-image:url(../img/ui/plate.webp) 16 90 fill/9px 40px stretch;background:none;border-radius:0;color:var(--tx);text-shadow:0 1px 2px #000}
 html.th .gtt{padding:2px 4px}
 /* Botones de icono y casillas de logro: marco de metal sin cambiar su tamaño */
-html.th :is(.gib,.mpz button,.trzb,.msh button){border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
+html.th :is(.gib,.mpz button,.trzb button,.msh button){border-color:transparent;border-radius:0;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box}
 html.th .gib:is(.ok,.on){color:#6fcf97}
 html.th .achg button.ach{padding:8px 2px 6px;color:var(--mu);border-color:transparent;border-radius:0;border-image:url(../img/ui/sq-off.webp) 30/11px stretch!important;background:linear-gradient(var(--pn),var(--pn)) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) .achg button.ach.on{color:var(--tx);border-image-source:url(../img/ui/sq-run.webp)!important}
