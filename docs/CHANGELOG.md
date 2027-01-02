@@ -48,6 +48,7 @@
      - Quedan en `#md`: dos grupos que compiten entre sí, los botones de pie y de eventos (`.mbt`, `#evc`, `.mcl`, `#plh`) y las pestañas y pastillas (`.tab`, `.mpr`, con `#app`). Quitarlos de uno en uno cambia quién gana: hay que bajar las competidoras con `:where()` o reordenar el grupo entero. En v722 se probó a quitar un nivel por grupo y por regla: las otras 16 reglas del grupo cambian algún estilo.
      - Comprobación usada: el juego cargado sin red con una partida nueva, sus vistas y modales, estilos calculados antes y después a 390 y 1200 px, con y sin incursión. Lo que no aparece en ellas o depende de `:active` no se ha tocado.
    - 6b: las de solo `#app` y, después, las que no cuelgan de `#md` ni de `#app`, en tandas por zona (cabecera, menú inferior, resto), con sus `!important` y `.card.card` sobrantes.
+     - Menú inferior HECHO (v723): sus 17 reglas quedan sin `:not(#_)`; quedan 218 usos en 118 reglas. Comprobado con una página de prueba (marcado del menú, seis tamaños, con y sin incursión y estados forzados).
    - 6c, lo último: clasificar las declaraciones sombreadas. Con selector y contexto idénticos hay 8 candidatas: `height` en `.gmw` y en `.hd::before`; `color` y `text-shadow` en `.mht`; `flex` en `.gmb button`; `--pad` en `html.th`; `padding-bottom` en `html.sc.th #app`; `bottom` en `#tt`. Respaldo intencionado (p. ej. `vh` antes de `dvh`): se queda, con un comentario corto. Duplicado real: se borra la que pierde.
    - Pedir: nada si se puede leer el repo; si no, `index.html`, `style.css`.
    - Probar: todas las modales de `#md`, Colonia, colas, cabecera, menú inferior, incursión y partida finalizada; `#mpo`, `#cio` y `#tro` no deben cambiar.
@@ -69,6 +70,7 @@
 
 ## Historial
 
+- 2027-01-02 · v723 · Fase 6b (menú inferior) de «PLAN EN CURSO · Limpieza de la UI»: las reglas del menú dejan de usar `:not(#_)`, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar: el menú en móvil (vertical), tablet y PC, activo, apagado y con incursión.
 - 2027-01-02 · v722 · Fase 6a (parcial) de «PLAN EN CURSO · Limpieza de la UI»: se quita especificidad sobrante en dos reglas de los botones de pie, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar: pulsar un botón de pie y mirar una modal con dos, sin incursión y con ella.
 - 2027-01-02 · v721 · Fase 6a (parcial) de «PLAN EN CURSO · Limpieza de la UI»: se quita especificidad sobrante en las reglas de `#md`, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar en PC y móvil, sin incursión y con ella: modales, Colonia, Mercado y mapa.
 - 2027-01-02 · v720 · Fase 5b de «PLAN EN CURSO · Limpieza de la UI»: los colores de botón y los marcos fijos pasan a clases y `style.css` queda sin selectores `[style…]`, sin cambios de aspecto. Los `.js` de botones y marcos, `style.css`, `index.html` y las docs. Probar en PC y móvil, sin incursión y con ella: modales (Cancelar y acción), Ver colonia, doctrina y gobernador elegidos, «Acelerar» usado, Imperio → Producciones, mapa y partida finalizada.
