@@ -28,6 +28,20 @@ h1{font-size:20px;margin:0}
 button{font:inherit;cursor:pointer}
 .card button,.go{width:100%;background:var(--ok);color:#06231a;border:0;border-radius:8px;padding:10px;font-weight:600}
 button:disabled{background:#26344f!important;color:var(--mu)!important;cursor:default}
+/* colores de botón que antes iban en línea */
+button.bsec{background:#26344f;color:var(--tx)}
+button.bcd{background:#1d2b49;color:var(--tx);border:1px solid var(--ln)}
+button.bcd.is-on{border-color:#e8a86a}
+button.bac{background:#e8a86a}
+button.brd{background:#ff8a8a}
+button.bln{background:none;color:var(--mu);border:1px solid var(--ln)}
+button.boff{background:#1a2336;color:#7d8fb5}
+button.trd{color:#ff8a8a}
+/* marcos con color propio (fichas cbd) */
+.card.cba{border-color:#e8a86a}
+.card.cbr{border-color:#ff8a8a}
+.card.cbg{border-color:#5be3b0}
+.card.cbch{border-color:#e8a86a55}
 html{touch-action:manipulation}nav{z-index:10;touch-action:manipulation;position:fixed;left:0;right:0;bottom:0;display:flex;padding-bottom:var(--sab)}
 nav button{flex:1;background:none;border:0}
 nav button:disabled{background:none!important;opacity:.35}
@@ -227,9 +241,9 @@ html.inv nav{background:#12080d}
 /* Botones en burdeos apagado durante la incursión (v219): sustituyen al azul acero #26344f; los de color en línea (Cancelar, etc.) necesitan !important; los del mapa usan el panel rojizo */
 html.inv .card button.mx{background:#4a2231e6}
 html.inv .card button:disabled,html.inv .go:disabled{background:#3a1d2b!important}
-html.inv [style*="26344f"],html.inv [style*="1d2b49"]{background:#4a2231!important}
-html.inv [style*="1a2336"]{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important}
-html.inv [data-state="off"]{color:#b08a9c!important} /* !important: gana al color de la casilla; .ro gana a esta regla */
+html.inv :is(.bsec,.bcd,.ivt){background:#4a2231!important} /* !important: gana al estilo en línea de .ivt y a los colores de los botones */
+html.inv .boff{background:#3a1d2b!important;color:#b08a9c!important;border-color:#5a2c40!important} /* !important: gana a las reglas de botón de Acero */
+html.inv [data-state="off"]{color:#b08a9c!important} /* !important: gana al color de los botones de ficha en «Desbloquear»; .ro gana a esta regla */
 html.inv #mpo .mpr:not(.mpbar) button,html.inv #mpo .mpz button{background:#291621e6}
 nav button[data-tab="b"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hl{animation:hl 1.6s ease-out}@keyframes hl{0%,60%{box-shadow:0 0 0 3px #f2c94c,0 0 14px #f2c94c}100%{box-shadow:0 0 0 0 #f2c94c00}}
@@ -451,9 +465,15 @@ html.th .card:not(.fm,.msrr,.cbd){border:9px solid transparent;border-image:url(
 /* Botones */
 html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab),.gmh button.gso,.tab,.card button.tab,.lgt button,.gsn button):not([data-rc]){background:none!important;border:0 solid transparent;border-radius:0;box-shadow:none;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch}
 html.th :is(.go,.card button:not(.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab)):not([data-rc]){border-image-source:url(../img/ui/b-main.webp);color:#2b1800;padding:11px 14px}
-html.th :is(.go,.card button):not([data-rc]):is([style*="26344f"],[style*="1d2b49"],[style*="1a2336"]){border-image-source:url(../img/ui/b-gray.webp)!important;color:var(--tx)}
-html.th :is(.go,.card button):not([data-rc])[style*="e8a86a"]:not([style*="color:#e8a86a"]){border-image-source:url(../img/ui/b-sec.webp)!important;color:#04202c}
-html.th :is(.go,.card button):not([data-rc])[style*="background:#ff8a8a"]{border-image-source:url(../img/ui/b-red.webp)!important;color:#fff}
+html.th :is(.go,.card button):not([data-rc]):is(.bsec,.bcd,.boff){border-image-source:url(../img/ui/b-gray.webp)!important}
+html.th :is(.go,.card button):not([data-rc]):is(.bsec,.bcd){color:var(--tx)}
+html.th :is(.go,.card button):not([data-rc]):is(.bac,.bcd.is-on){border-image-source:url(../img/ui/b-sec.webp)!important}
+html.th :is(.go,.card button):not([data-rc]).bac{color:#04202c}
+html.th :is(.go,.card button):not([data-rc]).brd{border-image-source:url(../img/ui/b-red.webp)!important;color:#fff}
+html.th :is(.go,.card button):not([data-rc]).trd{color:#ff8a8a}
+html.th button.boff:is(.go,.card button):not([data-rc]){color:#7d8fb5}
+html.th button.bcd:is(.go,.card button):not([data-rc]){border:1px solid var(--ln)}
+html.th button.bcd.is-on:is(.go,.card button):not([data-rc]){border-color:#e8a86a}
 html.th :is(.go,.card button:not(.gib,.mx)):not([data-rc]):is(:disabled,.ro){border-image-source:url(../img/ui/b-off.webp)!important}
 /* Pestañas */
 html.th :is(.tab,.card button.tab,.lgt button,.gsn button){border-image-width:9px 13px!important;color:var(--tx)}
@@ -522,7 +542,7 @@ html.th .bar6{box-sizing:content-box;border:2px solid #56687f;background:#0c1117
 html.th .bar22{border:solid transparent;border-width:5px 9px;border-image:url(../img/ui/bar.webp) 18 34 22 34 stretch;border-radius:0}
 /* ✕ de modales y botones sin relleno («Cerrar» de las copias) */
 html.th:not(#_) .mx{width:34px;height:34px;border:0;border-radius:0;color:#fff;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat}
-html.th:not(#_) .card button.go[style*="background:none;color:var(--mu)"]{border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
+html.th:not(#_) .card button.go.bln{border:solid transparent!important;border-width:0!important;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
 /* Campos de texto y listas desplegables de colonia */
 html.th input:not([type=range],[type=checkbox],[type=file]){border:2px solid #56687f;border-radius:4px;background:#0c1117}
 html.th :is(.tpl,.mpcl){border:9px solid transparent;border-image:url(../img/ui/frame.webp) 46/9px stretch;border-radius:0;background:linear-gradient(var(--pn),var(--pn)) padding-box;padding:2px}
@@ -540,8 +560,8 @@ html.th:not(#_) .scl{border:solid transparent;border-width:2px;border-radius:0;b
 .plc{margin-top:14px}.gvh{margin-top:12px}
 html.th #plh>div.plc{border:solid transparent;border-width:9px;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:2px 3px 6px}
 html.th :is(#plh>div.plc>b,#gvm>.st.gvh){display:block;border:solid transparent;border-width:5px 12px;border-image:url(../img/ui/plate.webp) 16 90 fill/8px 34px stretch;color:var(--tx);text-shadow:0 1px 2px #000}
-html.th:not(#_) .card button.go:is([style*="background:#1d2b49"]){border:2px solid transparent!important;border-radius:0;padding:10px;border-image:url(../img/ui/sq-off.webp) 30/10px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) .card button.go[style*="border:1px solid #e8a86a"]{border-image-source:url(../img/ui/sq-run.webp)!important}
+html.th:not(#_) .card button.go.bcd{border:2px solid transparent!important;border-radius:0;padding:10px;border-image:url(../img/ui/sq-off.webp) 30/10px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th:not(#_) .card button.go:where(.bcd).is-on{border-image-source:url(../img/ui/sq-run.webp)!important}
 /* La ✕ tiene su propia fila: no tapa lo que hay debajo */
 html.th #md>.card>.mxw{height:30px;top:0;margin:-2px 0 4px}
 html.th:not(#_) #md>.card>.mxw>.mx{width:30px;height:30px;top:0;right:0}
@@ -576,8 +596,8 @@ html.th #md :is(#plh>div.plc>b,#gvm>.st.gvh){display:block;margin:-10px -10px 8p
 html.th #md #gvm>.st.gvh{margin:12px 0 6px}
 /* Botones: piezas de luz, con filo claro arriba */
 html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 10px #ffffff14,0 0 8px color-mix(in srgb,var(--b) 35%,transparent)!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
-html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]):is([style*="26344f"],[style*="1d2b49"],[style*="1a2336"],[style*="background:none"]),html.th:not(#_):not(#_) :is(#md,#app) button.mcl:not(.mhx,.mx){--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px!important;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
-html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc])[style*="background:#ff8a8a"]{--b:#ff8a8a;--f1:#8e2f36;--f2:#4c171d}
+html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]):is(.bsec,.bcd,.boff,.bln),html.th:not(#_):not(#_) :is(#md,#app) button.mcl:not(.mhx,.mx){--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px!important;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
+html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]).brd{--b:#ff8a8a;--f1:#8e2f36;--f2:#4c171d}
 html.th:not(#_):not(#_) :is(#md,#app) .card button.go:not([data-rc]):is(:disabled,.ro){border:1px solid #47606f!important;background:#0e1a2599!important;box-shadow:none!important;color:var(--mu)!important;text-shadow:none}
 /* Opciones de Políticas y gobernadores: filas de pantalla con barra de luz a la izquierda */
 html.th:not(#_) :is(#md,#app) #plh .card button.go,html.th:not(#_) :is(#md,#app) #plh button.go:not([data-rc]){border-width:1px 1px 1px 3px!important;border-color:var(--hl) var(--hl) var(--hl) var(--hi)!important;background:linear-gradient(90deg,#24506e99,#12263766)!important;box-shadow:inset 0 0 14px #4fb8e01a!important}
@@ -597,7 +617,7 @@ html.th:not(#_):not(#_) :is(#md,#app) .card button:is(.gfc,.sdb,.gsw){border:1px
 html.th:not(#_):not(#_) :is(#md,#app) .card button:is(.gfc.on,.sdb.on,.gsw.is-on){border-color:#e8a86a!important;background:#33291a!important;box-shadow:0 0 8px #e8a86a40}
 /* Botones sin clase `go` (guía, crónicas): la misma pieza de luz */
 html.th:not(#_) :is(#md,#app) .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],.mcl,.gsw){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,0 0 8px color-mix(in srgb,var(--b) 35%,transparent);color:#fff!important;text-shadow:0 1px 2px #000;padding:11px 10px}
-html.th:not(#_) :is(#md,#app) .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],.mcl,.gsw):is([style*="26344f"]),html.th:not(#_) :is(#md,#app) .card .crnv button{--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d}
+html.th:not(#_) :is(#md,#app) .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],.mcl,.gsw):is(.bsec),html.th:not(#_) :is(#md,#app) .card .crnv button{--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d}
 html.th:not(#_) :is(#md,#app) .card button:not(.go,.gib,.mx,.gfc,.csb,.sdb,.scl,.chb,.gdt,.gdf,.gdbk,.inx,.lgd,.tab,.mhx,[data-rc],.mcl,.gsw):disabled{border-color:#47606f!important;background:#0e1a2599!important;box-shadow:none;color:var(--mu)!important}
 /* Crónicas: la página es parte de la pantalla, sin piedra ni marco, con las esquinas encendidas */
 html.th #md .crp{--k:linear-gradient(var(--hi),var(--hi));border:1px solid var(--hl)!important;border-radius:4px;box-shadow:var(--glow)!important;padding:22px 16px;background:var(--k) 0 0/22px 2px,var(--k) 0 0/2px 22px,var(--k) 100% 0/22px 2px,var(--k) 100% 0/2px 22px,var(--k) 0 100%/22px 2px,var(--k) 0 100%/2px 22px,var(--k) 100% 100%/22px 2px,var(--k) 100% 100%/2px 22px,linear-gradient(#1b344899,#10202fcc)!important;background-repeat:no-repeat!important}
@@ -677,7 +697,7 @@ html.th .hd .lts i.net.on{color:#8fe9ff}
 html.th #md #evc :is(.rw,.rwm,.rwc){border-radius:3px}
 html.th:not(#_):not(#_) #md #evc button.go{--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
 html.th:not(#_):not(#_) #md #evc button#erg{--i:url(../img/ui/ch-ok.webp)}
-html.th:not(#_):not(#_) #md #evc button.go[style*="background:#ff8a8a"]{--i:url(../img/ui/ch-red.webp)}
+html.th:not(#_):not(#_) #md #evc button.go.brd{--i:url(../img/ui/ch-red.webp)}
 html.th:not(#_):not(#_) #md #evc :is(.erl,.row) button.go{padding:10px 18px;border-image-width:5px 24px!important}
 html.th:not(#_):not(#_) #md #evc button.go:disabled{color:var(--mu)!important;filter:grayscale(1) brightness(.75)}
 html.th:not(#_):not(#_) #md #evc .chb{--i:url(../img/ui/ch-ok.webp);--c:#6fcf9788}
