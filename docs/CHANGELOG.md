@@ -78,6 +78,7 @@
 
 ## Historial
 
+- 2027-01-02 · v732 · En el árbol de tecnologías (PC), el marco cuadrado deja de salir estirado detrás de los botones ＋/－ y pasa a cada botón, como en el zoom del mapa. `tree.js`, `style.css`, `index.html`, `CHANGELOG.md`. Probar en PC, sin incursión y con ella: los dos botones de zoom del árbol.
 - 2027-01-02 · v731 · Fase 6b (botones redondos y listas desplegables) de «PLAN EN CURSO · Limpieza de la UI»: las reglas de `.gib`, `.mpz`, `.tpl` y `.mpcl` dejan de usar `:not(#_)` y se borran las declaraciones que no llegaban a verse, sin cambios de aspecto. `tree.js`, `index.html`, `style.css`, `CHANGELOG.md`. Probar en móvil y PC, sin incursión y con ella: botones con icono del menú de la cuenta y del chat, zoom del mapa y del árbol, y las listas de colonias del mapa y del árbol.
 - 2027-01-02 · v730 · Fase 6b (pastillas de colonia) de «PLAN EN CURSO · Limpieza de la UI»: las reglas de la cabecera cambian `:not(#_)` por `[data-pid]`, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar en móvil, tablet y PC, sin incursión y con ella: pastillas de colonia activa, inactiva y con aviso, y deslizarlas.
 - 2027-01-02 · v729 · Fase 6b (botones de pie y de eventos) de «PLAN EN CURSO · Limpieza de la UI»: las reglas de `.mbt`, `#evc`, `.go` apagado y desmantelar nivel bajan un nivel de `:not(#_)`, sin cambios de aspecto. `style.css`, `index.html`, `CHANGELOG.md`. Probar en móvil y PC, sin incursión y con ella: una modal de consulta, un evento, refugiados, un encargo y un «Desmantelar nivel» apagado.
