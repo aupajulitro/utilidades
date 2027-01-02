@@ -497,14 +497,14 @@ html.th input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30
 html.th input[type=range]::-moz-range-track{background:none}
 html.th input[type=range]::-moz-range-thumb{width:30px;height:28px;border:0;border-radius:0;background:url(../img/ui/sl-thumb.webp) center/contain no-repeat}
 /* Casillas (nivel, cola, fichas y «Desbloquear»): marco de metal encima y el color del estado dentro; no cambian de tamaño. El estado es `data-state` (`casA`, levels.js) */
-html.th:not(#_) :is(div.cas,button.cas.tgb){border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#1a2336,#1a2336) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="ok"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="done"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#6fcf97,#6fcf97) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
-html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="run"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th :is(div.cas,button.cas.tgb){border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#1a2336,#1a2336) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th :is(div.cas,button.cas.tgb)[data-state="ok"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th :is(div.cas,button.cas.tgb)[data-state="done"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-ok.webp) center/100% 100% no-repeat border-box,linear-gradient(#6fcf97,#6fcf97) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th :is(div.cas,button.cas.tgb)[data-state="run"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#f2c94c,#f2c94c) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) :is(div.cas,button.cas.tgb)[data-state="queue"]{border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-run.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a2410,#2a2410) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) :is(div.cas,button.cas.tgb):is([data-state="err"],.is-rv){border-color:transparent!important;box-shadow:none!important;background:url(../img/ui/sq-red.webp) center/100% 100% no-repeat border-box,linear-gradient(#2a1418,#2a1418) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) :is(div.cas,button.cas.tgb).is-full{outline:1px dashed #6fcf97;outline-offset:-6px}
-html.th:not(#_) :is(div.cas,button.cas.tgb).ro{background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#26344f,#26344f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;outline:0}
+html.th :is(div.cas,button.cas.tgb).ro{background:url(../img/ui/sq-off.webp) center/100% 100% no-repeat border-box,linear-gradient(#26344f,#26344f) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important;outline:0}
 /* «Desbloquear» es ancho: las esquinas no se estiran (el marco sale del borde sin cambiar su grosor) */
 html.th:not(#_) button.cas.tgb{background:linear-gradient(#1a2336,#1a2336) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image:url(../img/ui/sq-off.webp) 30/13px stretch!important}
 html.th:not(#_) button.cas.tgb[data-state="ok"]{background:linear-gradient(#0f2a1f,#0f2a1f) center/calc(100% - 8px) calc(100% - 8px) no-repeat border-box!important;border-image-source:url(../img/ui/sq-ok.webp)!important}
@@ -560,7 +560,7 @@ html.th:not(#_) .scl{border:solid transparent;border-width:2px;border-radius:0;b
 .plc{margin-top:14px}.gvh{margin-top:12px}
 html.th #plh>div.plc{border:solid transparent;border-width:9px;border-image:url(../img/ui/frame.webp) 46/9px stretch;padding:2px 3px 6px}
 html.th :is(#plh>div.plc>b,#gvm>.st.gvh){display:block;border:solid transparent;border-width:5px 12px;border-image:url(../img/ui/plate.webp) 16 90 fill/8px 34px stretch;color:var(--tx);text-shadow:0 1px 2px #000}
-html.th:not(#_) .card button.go.bcd{border:2px solid transparent!important;border-radius:0;padding:10px;border-image:url(../img/ui/sq-off.webp) 30/10px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
+html.th .card button.go.bcd{border:2px solid transparent!important;border-radius:0;padding:10px;border-image:url(../img/ui/sq-off.webp) 30/10px stretch!important;background:linear-gradient(#1a2533,#1a2533) center/calc(100% - 6px) calc(100% - 6px) no-repeat border-box!important}
 html.th:not(#_) .card button.go:where(.bcd).is-on{border-image-source:url(../img/ui/sq-run.webp)!important}
 /* La ✕ tiene su propia fila: no tapa lo que hay debajo */
 html.th #md>.card>.mxw{height:30px;top:0;margin:-2px 0 4px}
@@ -585,7 +585,7 @@ html.th #toast{background:none;color:#fff;border:solid transparent;border-width:
 /* Recuadros de recursos: la capacidad va en su propia línea para que no se salga */
 html.th .rs strong i{display:block;font-size:11px;opacity:.75}
 /* «Ver colonia» y el lápiz: botón gris */
-html.th:not(#_):not(#_) button:is(.bcv,.bren){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
+html.th button:is(.bcv,.bren){background:none!important;border:solid transparent!important;border-width:0!important;border-radius:0;border-image:url(../img/ui/b-gray.webp) 34 54 fill/11px 18px stretch!important;color:var(--tx)!important}
 /* Dentro de la modal: una pantalla. Fondo con cuadrícula, paneles de luz con esquinas marcadas y botones planos con brillo; el metal queda en el marco exterior y la cabecera */
 html.th #md{--hl:#5c9cc04d;--hi:#8fdcf5;--glow:0 0 8px #4fb8e026,inset 0 0 18px #4fb8e014}
 html.th #md>.card:not(.cbd){background-color:#0b1622;background-image:radial-gradient(120% 55% at 50% 0,#2b628433,transparent 70%),linear-gradient(#76c8f21f 1px,transparent 1px),linear-gradient(90deg,#76c8f21f 1px,transparent 1px),linear-gradient(#76c8f20d 1px,transparent 1px),linear-gradient(90deg,#76c8f20d 1px,transparent 1px);background-size:100% 100%,32px 32px,32px 32px,8px 8px,8px 8px;background-position:center top;background-clip:padding-box}
@@ -716,16 +716,16 @@ html.th #app .gtt{padding:6px 10px}
 html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb):not([data-rc],.hd .tab),html.th:not(#_):not(#_) :is(.mpr:not(.mpbar) button){border:1px solid var(--hl)!important;border-image:none!important;border-radius:4px!important;background:#12263799!important;box-shadow:inset 0 0 12px #4fb8e01a!important;color:var(--tx)}
 html.th:not(#_):not(#_) :is(#app,#md) :is(.tab,.lgt button,.gsn button,.gfe button,.gfc,.sdb).on:not(.hd .tab),html.th:not(#_):not(#_) :is(.mpr:not(.mpbar) button[aria-pressed=true]){border-color:var(--hi)!important;background:linear-gradient(#2c6284,#183a52)!important;box-shadow:inset 0 -3px 0 var(--hi),0 0 8px #4fb8e040!important;color:#fff}
 html.th:not(#_):not(#_) #app .tab.warn:not(.hd .tab){border-color:#ffb547!important;color:#ffb547}
-html.th:not(#_):not(#_) #app button:is(.bcv,.bren){border:1px solid #6fa9cc!important;border-image:none!important;border-radius:5px;background:linear-gradient(#284e6b,#152b3d)!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033}
+html.th #app button:is(.bcv,.bren){border:1px solid #6fa9cc!important;border-image:none!important;border-radius:5px;background:linear-gradient(#284e6b,#152b3d)!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033}
 html.th:not(#_) :is(.tpl,.mpcl){border:1px solid var(--hi);border-image:none;border-radius:4px;background:#0e1c2a}
 /* Casillas de nivel, cola y fichas: el color del estado en la línea, sin metal */
-html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb){--q:var(--hl);--f:#12263799;border-color:var(--q)!important;border-radius:4px!important;background:var(--f)!important;box-shadow:inset 0 0 10px color-mix(in srgb,var(--q) 30%,transparent)!important}
-html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="ok"]{--q:#6fcf97;--f:#0f2a1f}
-html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="done"]{--q:#a8f0c8;--f:#6fcf97}
-html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="run"]{--q:#ffe08a;--f:#f2c94c}
+html.th #app :is(div.cas,button.cas.tgb){--q:var(--hl);--f:#12263799;border-color:var(--q)!important;border-radius:4px!important;background:var(--f)!important;box-shadow:inset 0 0 10px color-mix(in srgb,var(--q) 30%,transparent)!important}
+html.th #app :is(div.cas,button.cas.tgb)[data-state="ok"]{--q:#6fcf97;--f:#0f2a1f}
+html.th #app :is(div.cas,button.cas.tgb)[data-state="done"]{--q:#a8f0c8;--f:#6fcf97}
+html.th #app :is(div.cas,button.cas.tgb)[data-state="run"]{--q:#ffe08a;--f:#f2c94c}
 html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb)[data-state="queue"]{--q:#f2c94c;--f:#2a2410}
 html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb):is([data-state="err"],.is-rv){--q:#ff8a8a;--f:#2a1418}
-html.th:not(#_):not(#_) #app :is(div.cas,button.cas.tgb).ro{--q:var(--hl);--f:#26344f}
+html.th #app :is(div.cas,button.cas.tgb).ro{--q:var(--hl);--f:#26344f}
 /* Acordeones de Colonia, Laboratorio, Puerto, Imperio y Mercado (`.acc` cabecera, `.acb` contenido): marco achaflanado con doble línea y barra izquierda, contador en su caja, flecha entre esquinas; abierto, marco encendido, título en una línea y contenido enmarcado */
 html.th #app .card.card.acc[data-acc],html.th #app .card.card.acc.sub[data-acc]{position:relative;box-sizing:border-box;min-height:66px;padding:10px 12px;border:0 solid transparent;border-radius:0;background:none;box-shadow:none;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%23152a3c' stroke='%234f86a6' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%235c9cc033'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%236cc4e4'/%3E%3C/svg%3E") 14 fill/14px stretch}
 html.th #app .card.card.acc.op[data-acc],html.th #app .card.card.acc.sub.op[data-acc]{margin-bottom:0;border-image-source:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3.5 .75H31L39.25 9V31L31 39.25H3.5L.75 36.5V3.5Z' fill='%231d415a' stroke='%238fdcf5' stroke-width='1.5'/%3E%3Cpath d='M7 4.5H29.5L35.5 10.5V29.5L29.5 35.5H7Z' fill='none' stroke='%238fdcf559'/%3E%3Cpath d='M.75 3.5L3.5 .75H5V39.25H3.5L.75 36.5Z' fill='%238fdcf5'/%3E%3C/svg%3E");filter:drop-shadow(0 0 5px #5fd0f580)}
@@ -772,8 +772,8 @@ html.th #app .lvc .lv::after{content:"";display:block;height:5px;margin-top:3px;
 html.th #app .lvc div.casr{gap:5px}
 html.th #app .lvc div.casr>div{flex:1 1 0;min-width:25px;max-width:34px}
 html.th #app .lvc div.casr>div.casq{min-width:30px}
-html.th:not(#_):not(#_) #app .card.lvc div.cas30[data-state="done"]{--q:#4fae7a;--f:#1b4536;color:#8ff0bb;outline:1px solid #4fae7a40;outline-offset:1px}
-html.th:not(#_):not(#_) #app .card.lvc div.cas30[data-state="done"]:last-child{--q:#8fdcf5;--f:#14404f;color:#fff;outline-color:#8fdcf566;box-shadow:0 0 8px #8fdcf588!important} /* !important: gana a la sombra !important de las casillas */
+html.th #app .card.lvc div.cas30[data-state="done"]{--q:#4fae7a;--f:#1b4536;color:#8ff0bb;outline:1px solid #4fae7a40;outline-offset:1px}
+html.th:not(#_) #app .card.lvc div.cas30[data-state="done"]:last-child{--q:#8fdcf5;--f:#14404f;color:#fff;outline-color:#8fdcf566;box-shadow:0 0 8px #8fdcf588!important} /* !important: gana a la sombra !important de las casillas */
 /* «Nivel máximo» a todo el ancho; en ese estado no quedan huecos reservados para costes ni para el tiempo de obra */
 html.th #app .lvc span.lvmx{width:100%;height:36px;border-color:#4fae7a80;border-radius:4px;background:#1b453666}
 html.th #app .lvc div.lvsl:has(>span.lvmx){min-height:0}
@@ -782,7 +782,7 @@ html.th #app .lvc:has(span.lvmx)>:is(.chs.chmx,.casl.is-fix){display:none}
 /* «Desmantelar» con motivo: botón rayado y aviso ámbar, partidos */
 .dbw .gi{display:none}
 .dbs{font-style:normal}
-html.th:not(#_):not(#_):not(#_) #app .card button.go.dbn:disabled:has(.dbw){display:flex;align-items:stretch;height:40px;padding:0!important;overflow:hidden;border:1px solid #56707f!important;border-radius:5px!important;background:#0e1a25!important}
+html.th:not(#_):not(#_) #app .card button.go.dbn:disabled:has(.dbw){display:flex;align-items:stretch;height:40px;padding:0!important;overflow:hidden;border:1px solid #56707f!important;border-radius:5px!important;background:#0e1a25!important}
 html.th #app .dbn:disabled:has(.dbw) .dbt{flex:none;display:grid;place-items:center;padding:0 12px;border-right:1px solid #7b98a8;color:#dbe6ee;background:repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) left/14px 100% no-repeat,repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) right/14px 100% no-repeat,linear-gradient(#3c5262,#253845)}
 html.th #app .dbn:disabled:has(.dbw) .dbw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:38px;padding:0 8px;color:#f5b45c;background:#33261499;box-shadow:inset 0 0 0 1px #a8763a;font-size:13px}
 html.th #app .dbn .dbw .gi{display:inline;margin-right:5px}
@@ -791,7 +791,7 @@ html.th #app .dbn:disabled .dbs{display:none}
 
 /* Consola de las composiciones: cabecera entera recortada (`hd-*`), datos en sus huecos (unidades de la lámina: --x, --y), tramo de pared repetido (`rail-*`), placa y botones */
 html.th{--x:calc(100vw/756);--y:min(var(--x),.62px);--rw:calc(42*var(--x));--hh:calc(362*var(--y));--fh:min(32.3vw,150px);--pad:var(--rw)}
-html.th:not(#_):not(#_) .top{position:relative;height:calc(40*var(--y) + var(--sat));box-sizing:border-box;margin:0 calc(50% - 50vw);padding:var(--sat) 12px 0;justify-content:flex-end;background:url(../img/ui/top-m.webp) left bottom/100% calc(40*var(--y)) no-repeat,#111b27}
+html.th:not(#_) .top{position:relative;height:calc(40*var(--y) + var(--sat));box-sizing:border-box;margin:0 calc(50% - 50vw);padding:var(--sat) 12px 0;justify-content:flex-end;background:url(../img/ui/top-m.webp) left bottom/100% calc(40*var(--y)) no-repeat,#111b27}
 html.th .hd{display:block;height:var(--hh);margin:0 calc(50% - 50vw) 8px;padding:0;border:0;filter:none;background:url(../img/ui/hd-m.webp) center/100% 100% no-repeat}
 html.th .hd::before,html.th .hd>.row::before,html.th .hd>.row::after{display:none}
 html.th .hd::before{content:"";display:block;position:absolute;left:0;right:0;top:100%;margin:0;height:calc(100vh - var(--hh) - var(--fh) + 52*var(--x) - var(--sat) - var(--sab));height:calc(100dvh - var(--hh) - var(--fh) + 52*var(--x) - var(--sat) - var(--sab));pointer-events:none;background:url(../img/ui/rail-ml.webp) left top/var(--rw) auto repeat-y,url(../img/ui/rail-mr.webp) right top/var(--rw) auto repeat-y}
@@ -822,7 +822,7 @@ html.th .hd .lts .gi{width:calc(14*var(--y));height:calc(14*var(--y))}
 html.th .hd .lts i{opacity:.55}
 html.th .hd .lts i.on{opacity:1}
 html.th .hd>#rbi{position:absolute;left:calc(40*var(--x));top:calc(290*var(--y));width:calc(676*var(--x));height:calc(62*var(--y));margin:0!important;padding:0;box-sizing:border-box;display:block;align-content:center;overflow:hidden;border:0;background:none;text-align:center;font-size:clamp(9px,2.8vw,14px);line-height:1.2}
-@media (max-width:899px){html.sc.th:not(#_) #app{padding-left:var(--rw);padding-right:var(--rw)}}
+@media (max-width:899px){html.sc.th #app{padding-left:var(--rw);padding-right:var(--rw)}}
 html.sc.th #app{padding-bottom:calc(var(--fh) + 16px + var(--sab))}
 html.th #tt{bottom:calc(var(--fh) + 12px + var(--sab))}
 html.th nav{height:calc(var(--fh) + var(--sab));box-sizing:border-box;justify-content:center;align-items:flex-start;padding:0 0 var(--sab);border:0;filter:none;background:url(../img/ui/ft-phone.webp) left top/100% var(--fh) no-repeat,linear-gradient(transparent 50%,#2b3440 50%)}
@@ -842,7 +842,7 @@ html.th nav button[data-tab="k"]{--ic:url(../img/ui/ft-ic-k.webp)}
 html.th nav button[data-tab="e"]{--ic:url(../img/ui/ft-ic-e.webp)}
 @media (min-width:900px){
 html.th{--x:calc(100vw/1344);--y:min(var(--x),calc(100vh/756));--rw:calc(45*var(--x));--hh:calc(206*var(--y));--fh:calc(130*var(--y))}
-html.th:not(#_):not(#_) .top{background-image:url(../img/ui/top-t.webp);height:calc(36*var(--y) + var(--sat));background-size:100% 100%}
+html.th:not(#_) .top{background-image:url(../img/ui/top-t.webp);height:calc(36*var(--y) + var(--sat));background-size:100% 100%}
 html.th .hd{background-image:url(../img/ui/hd-t.webp)}
 html.th .hd>.row{left:calc(451*var(--x));top:calc(8*var(--y));width:calc(442*var(--x));height:calc(41*var(--y))}
 html.th .hd>.row>.st{left:calc(-440*var(--x))}
