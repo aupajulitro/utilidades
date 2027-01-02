@@ -4,7 +4,7 @@
 let TFT=0;
 function tfWhy(p,k){return p.oc?'colonia ocupada':lv(p,k)<maxL(p,k)?'requiere la mina al máximo':''}
 function tfBtn(p,k){if(!tfCan(p,k))return'';const w=tfWhy(p,k),r=maxL(p,k);
-return`<button class="go nw" style="margin-top:8px${w?';background:#26344f;color:var(--tx)':''}"${w?' disabled':''} onclick="tfOpen('${k}')">Terraformar · ${w||`máximo ${r} → ${r+1}`}</button>`}
+return`<button class="go nw${w?' bsec':''}" style="margin-top:8px"${w?' disabled':''} onclick="tfOpen('${k}')">Terraformar · ${w||`máximo ${r} → ${r+1}`}</button>`}
 /* coste recurso a recurso; lo que no se puede pagar, en rojo con lo que falta para tenerlo */
 function tfCs(p,c){return Object.entries(c).map(([k,v])=>{const t=avT(p,{[k]:v});return`<b class="${t?'lack':k}">${fmt(v)} de ${RN[k].toLowerCase()}${t>0?' · en '+fmtT(t):t===-2?' · sin producción':t===-1?' · mejora el almacén':''}</b>`}).join('<br>')}
 function tfOpen(k){const p=P(SP),w=tfCan(p,k)?tfWhy(p,k):'riqueza suficiente';if(w){toast('No se puede terraformar: '+w);return}

@@ -7,7 +7,7 @@ frRaw=()=>ACC&&ACD===key()?Object.keys(ACC.ns).filter(i=>ACC.am[i]).length:0,frD
 frSt=i=>i===ACC.id?'yo':ACC.bl[i]?'bl':ACC.am[i]?'am':ACC.se[i]?'se':ACC.sr[i]?'sr':'ok',
 frD=t=>t?new Date(t).toLocaleDateString('es-ES'):'—',
 frB=(c,ic,lb,f)=>`<button type=button class="gib ${c}" aria-label="${lb}" title="${lb}" onclick="${f}">${gly(ic,18)}</button>`,
-frCl='<button class="go mcl" style="margin-top:12px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button>',
+frCl='<button class="bsec go mcl" style="margin-top:12px" onclick="closeM()">Cerrar</button>',
 frNmOf=i=>(FRC[i]||{n:'…'}).n,frLv=i=>achSt((FRC[i]||{}).l,34,1),frCs=i=>(FRC[i]||{}).c||{},
 frHd=(p,a)=>{const c=csSh(p);return`<div class="frh${csFc(c)}"${csFs(c)}>${achSt(achOf(p.vg),40)}<div style="min-width:0"><b>${escH(p.n)}</b>${csTt(c)}<span class=st>Cuenta creada el ${frD(p.t)} · ${Object.keys(p.am).length} ${Object.keys(p.am).length===1?'amigo':'amigos'}</span></div>${a?`<div style="display:flex;gap:6px;margin-left:auto">${a}</div>`:''}</div>`};
 /* Carga de la cuenta al entrar en el menú o en Amigos; reinicia lo de sesión si cambió de cuenta */
@@ -79,7 +79,7 @@ ${frCl}</div>`}
 /* Cuadrícula de logros del amigo en la misma modal; si ya está abierta se repinta en sitio y conserva su scroll */
 function frAch(k){const m=$('#frm');if(!m||!FRP)return;if(k)FRP.k=k;const e=$('#achf'),h=achGrid(FRP.p.vg,FRP.k,'frAch');
 if(e){const y=e.querySelector('.achg').scrollTop;e.innerHTML=h;e.querySelector('.achg').scrollTop=y;return}
-m.innerHTML=`<b class=frt2>Logros de ${escH(FRP.p.n)}</b><div id=achf>${h}</div><button type=button class=go style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="frBack()">Volver</button>`;
+m.innerHTML=`<b class=frt2>Logros de ${escH(FRP.p.n)}</b><div id=achf>${h}</div><button type=button class="go bsec" style="margin-top:8px" onclick="frBack()">Volver</button>`;
 if(k){const s=$('#achf .ach.sel');if(s)s.scrollIntoView({block:'nearest'})}}
 function frBack(){const m=$('#frm');if(m&&FRP)m.innerHTML=frCard()}
 /* Al cargar las tiras de imágenes, repinta lo que esté abierto de la ficha */
@@ -109,7 +109,7 @@ delete ACC.bl[i];toast('Cuenta desbloqueada');if(frOn())render()}
 finally{ACB=0}}
 function frNo(i,s){if(s==='sr')frReq(i);else toast(s==='bl'?'Has bloqueado esa cuenta':s==='am'?'Ya sois amigos':s==='se'?'Ya has enviado una solicitud a esa cuenta':'Esa cuenta eres tú')}
 function frInv(i){const s=frSt(i);if(s!=='ok'){frNo(i,s);return}
-frPr(i,p=>`<b>Solicitar amistad</b>${frHd(p)}<textarea id=frx maxlength=140 rows=3 placeholder="Hola, ¿quieres ser mi amigo?"></textarea><div class=fra><button class="go mcl" style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frSend('${i}')">Enviar solicitud</button></div>`)}
+frPr(i,p=>`<b>Solicitar amistad</b>${frHd(p)}<textarea id=frx maxlength=140 rows=3 placeholder="Hola, ¿quieres ser mi amigo?"></textarea><div class=fra><button class="bsec go mcl" style="flex:1" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frSend('${i}')">Enviar solicitud</button></div>`)}
 async function frSend(i){if(ACB)return;ACB=1;
 try{const e=$('#frx'),x=((e?e.value:'')||'').replace(/[<>"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,140)||'Hola, ¿quieres ser mi amigo?';
 if(!await acLoad()){toast('No se pudo conectar con Firebase');return}
@@ -127,7 +127,7 @@ delete ACC.se[i];toast('Solicitud cancelada');frRp()}
 finally{ACB=0}}
 function frReq(i){const q=ACC.sr[i];if(!q){toast('Esa solicitud ya no existe');return}
 if(!q.v){q.v=1;acPatch({[`cuentas/${ACC.id}/sr/${i}/v`]:1});if(frOn())render()}
-frPr(i,p=>`<b>Solicitud de amistad</b>${frHd(p)}<div class=frq>${escH(q.x)||'Hola, ¿quieres ser mi amigo?'}</div><div class=fra><button class=go style="flex:1;background:#26344f;color:#ff8a8a" onclick="frAns('${i}',0)">${gly('close',16)}Rechazar</button><button class=go style="flex:1" onclick="frAns('${i}',1)">${gly('check',16)}Aceptar</button></div><button class=go style="margin-top:12px;background:#26344f;color:#ff8a8a" onclick="frBlkAsk('${i}')">${gly('lock',16)}Bloquear</button>${frCl.replace('Cerrar','Decidir luego')}`)}
+frPr(i,p=>`<b>Solicitud de amistad</b>${frHd(p)}<div class=frq>${escH(q.x)||'Hola, ¿quieres ser mi amigo?'}</div><div class=fra><button class="go bsec trd" style="flex:1" onclick="frAns('${i}',0)">${gly('close',16)}Rechazar</button><button class=go style="flex:1" onclick="frAns('${i}',1)">${gly('check',16)}Aceptar</button></div><button class="go bsec trd" style="margin-top:12px" onclick="frBlkAsk('${i}')">${gly('lock',16)}Bloquear</button>${frCl.replace('Cerrar','Decidir luego')}`)}
 async function frAns(i,ok){if(ACB||!ACC||!ACC.sr[i])return;ACB=1;
 try{const s0=ok?achSnap():null,me=ACC.id,t=Date.now(),o={[`cuentas/${me}/sr/${i}`]:null,[`cuentas/${i}/se/${me}`]:null};
 if(ok){o[`cuentas/${me}/am/${i}`]=t;o[`cuentas/${i}/am/${me}`]=t;o[`cuentas/${me}/se/${i}`]=null;o[`cuentas/${i}/sr/${me}`]=null;o[`cuentas/${i}/ns/${me}`]=t}
@@ -139,7 +139,7 @@ function frPk(){const u=csUn(ACC.vg),c={t:u.find(x=>x.k===FRK.t&&x.t),m:u.find(x
 op=(f,x)=>{const ok=x&&x[f],v=x?x.k:'',q=x?(f==='t'?x.qt:x.qm):0;return`<button type=button class="csb${x&&f==='m'?' mk'+csFc({m:x}):''}${FRK[f]===v&&(!x||ok)?' on':''}"${x?` style="--fm:${x.c}"`:''}${x&&!ok?' disabled':''} onclick="frPick('${f}','${v}')">${!x?'Ninguno':f==='t'?`<b style="color:${x.c}">${x.ti}</b><span>${x.n}</span>`:`<b>${x.n}</b>`}${x&&!ok?`<span>${gly('lock',11)} <span style="display:inline;color:${semC(x.h/q*100,70,40)}">${x.h}/${q}</span> logros</span>`:''}</button>`};
 return`<div class="card glr${csFc(c)}"${csFs(c)}><div class=gln><div class=gnl><b>${escH(ACC.n)}</b></div>${csTt(c)}</div></div><p class=st>Título · con la mitad de los logros de un tema; con todos, mejora</p><div class=cso>${[null,...u].map(x=>op('t',x)).join('')}</div><p class=st>Marco · con tres cuartas partes de los logros de un tema</p><div class=cso>${[null,...u].map(x=>op('m',x)).join('')}</div>`}
 function frEdit(){if(!ACC||!ACC.n)return;const c=ACC.cos||{};FRK={t:c.t||'',m:c.m||'',t0:c.t||'',m0:c.m||''};
-frMd(`<b>Editar cuenta</b><p class=st>Nombre que verán los demás: de 3 a 20 caracteres (letras, números, _ y -). Solo puedes cambiarlo una vez cada 24 horas.${ACC.tn+ACNW>Date.now()?` Podrás hacerlo en ${fmtT(Math.ceil((ACC.tn+ACNW-Date.now())/1000))}.`:''}</p><input id=acn maxlength=20 value="${escH(ACC.n)}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frEdSave()"><div id=cse>${frPk()}</div><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class="go mcl" style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frEdSave()">Guardar</button></div>`)}
+frMd(`<b>Editar cuenta</b><p class=st>Nombre que verán los demás: de 3 a 20 caracteres (letras, números, _ y -). Solo puedes cambiarlo una vez cada 24 horas.${ACC.tn+ACNW>Date.now()?` Podrás hacerlo en ${fmtT(Math.ceil((ACC.tn+ACNW-Date.now())/1000))}.`:''}</p><input id=acn maxlength=20 value="${escH(ACC.n)}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frEdSave()"><div id=cse>${frPk()}</div><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class="bsec go mcl" style="flex:1" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frEdSave()">Guardar</button></div>`)}
 function frPick(f,v){const e=$('#cse');if(!FRK||!e)return;FRK[f]=v;e.innerHTML=frPk()}
 /* Solo escribe lo que ha cambiado: una elección guardada que ahora está bloqueada no se borra si no se toca */
 async function frEdSave(){const e=$('#acn'),m=$('#acer');if(!e||!FRK||!ACC)return;const n=e.value.trim();
@@ -148,7 +148,7 @@ if(FRK.t!==FRK.t0||FRK.m!==FRK.m0){if(ACB)return;ACB=1;let ok=false;try{ok=await
 if(!ok){if(m)m.textContent='No se pudo guardar el título o el marco. Comprueba la conexión y las reglas de Firebase.';return}}
 closeM();toast('Cuenta guardada');if(frOn())render()}
 /* Primera elección del nombre público */
-function frAsk(){frMd(`<b>Elige tu nombre</b><p class=st>Es el nombre que verán los demás al buscarte. De 3 a 20 caracteres: letras, números, _ y -. Después solo podrás cambiarlo una vez cada 24 horas.</p><input id=acn maxlength=20 value="${escH(ACC?ACC.n:'')}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frName()"><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class="go mcl" style="flex:1;background:#26344f;color:var(--tx)" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frName()">Guardar</button></div>`)}
+function frAsk(){frMd(`<b>Elige tu nombre</b><p class=st>Es el nombre que verán los demás al buscarte. De 3 a 20 caracteres: letras, números, _ y -. Después solo podrás cambiarlo una vez cada 24 horas.</p><input id=acn maxlength=20 value="${escH(ACC?ACC.n:'')}" autocapitalize=off autocomplete=off onkeydown="if(event.key==='Enter')frName()"><p id=acer class=st style="color:#ff8a8a;min-height:16px;margin:0"></p><div class=fra><button class="bsec go mcl" style="flex:1" onclick="closeM()">Cancelar</button><button class=go style="flex:1" onclick="frName()">Guardar</button></div>`)}
 async function frName(){const e=$('#acn'),m=$('#acer');if(!e)return;const r=await acSetName(e.value.trim());if(r){if(m)m.textContent=r;return}closeM();toast('Nombre guardado');if(frOn())render()}
 /* Con la cuenta cargada (en el menú o con una partida abierta), cada 30 s se mira si hay solicitudes, amigos nuevos (el bolito) o amigos que te han eliminado; solo repinta en el menú y no con un campo de texto enfocado (con partida abierta, `tick` actualiza el bolito del icono de perfil) */
 setInterval(()=>{if(!code||document.hidden||FRL||!ACC||ACD!==key())return;const sg=()=>frPend()+'/'+frRaw()+'/'+Object.keys(ACC.am).length+'/'+msSg()+'/'+achNew().length,n=sg(),s0=achSnap();FRL=1;

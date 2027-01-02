@@ -9,7 +9,7 @@ psBin=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCo
 /* Al cargar, si este dispositivo ya estaba suscrito, anota su clave (psOff la necesita sin esperas) */
 async function psInit(){try{if(!psSup())return;const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){PSR=r;PSK=await psHash(s.endpoint)}}catch(e){}}
 psInit();
-function psOpen(){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Avisos de mensajes</b><p class=st>Recibe un aviso en este dispositivo cuando un amigo te escriba y el juego esté cerrado. Puede tardar media hora o más.</p><div id=psm><p class=st>Cargando…</p></div><button class="go mcl" style="margin-top:8px;background:#26344f;color:var(--tx)" onclick="closeM()">Cerrar</button></div>`;psDraw()}
+function psOpen(){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class=card style="width:100%;max-width:420px"><b>Avisos de mensajes</b><p class=st>Recibe un aviso en este dispositivo cuando un amigo te escriba y el juego esté cerrado. Puede tardar media hora o más.</p><div id=psm><p class=st>Cargando…</p></div><button class="bsec go mcl" style="margin-top:8px" onclick="closeM()">Cerrar</button></div>`;psDraw()}
 /* Estado del dispositivo; la clave pública y sw.js se preparan aquí para que Activar pida el permiso sin esperas */
 async function psDraw(){const p=t=>{const b=$('#psm');if(b)b.innerHTML=t},st=t=>p(`<p class=st>${t}</p>`);
 if(!psSup()){st('Este navegador no admite avisos. En iPhone o iPad, añade el juego a la pantalla de inicio y ábrelo desde ahí.');return}
@@ -19,7 +19,7 @@ const r=await authFetch(`${DB}/avisos_pub.json`);if(!r.ok)throw 0;PSP=await r.js
 if(!/^[A-Za-z0-9_-]{87}$/.test(PSP)){PSP='';st('Los avisos todavía no están disponibles.');return}
 const s=await PSR.pushManager.getSubscription();let on=false;PSK='';
 if(s){PSK=await psHash(s.endpoint);const q=await authFetch(psUrl(ACC.id,PSK));if(!q.ok)throw 0;on=!!await q.json()}
-p(on?`<p class=st style="color:#6fcf97">Activados en este dispositivo.</p><button class=go style="background:#26344f;color:#ff8a8a" onclick="psDel()">Desactivar</button>`:`<p class=st>Desactivados en este dispositivo.</p><button class=go onclick="psOn()">Activar</button>`)}
+p(on?`<p class=st style="color:#6fcf97">Activados en este dispositivo.</p><button class="go bsec trd" onclick="psDel()">Desactivar</button>`:`<p class=st>Desactivados en este dispositivo.</p><button class=go onclick="psOn()">Activar</button>`)}
 catch(e){st('No se pudo comprobar. Revisa la conexión.')}}
 async function psOn(){if(PSB||!PSR||!PSP||!ACC||!ACC.id)return;PSB=1;
 try{if(await Notification.requestPermission()!=='granted'){psDraw();return}
