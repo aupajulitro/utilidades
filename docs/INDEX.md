@@ -505,7 +505,7 @@ Resumen de victoria. Lee `S.fw`, `S.t0`, `S.phl` y `S.cr`. Textos a aprobar.
 
 ## confirm.js
 - `CFM` (confirmación pendiente; no se guarda; no lee ni escribe S)
-- `cfOpen(o)` · `o` = `{t,i,g,f,c?,x?}` (título, texto, texto de la acción, función que la ejecuta, color opcional, onclick de cancelar opcional) · tarjeta `.card` sobre `#md` con Cancelar (`o.x` o `closeM()`) y la acción (color `o.c` o `#e8a86a`) · → $
+- `cfOpen(o)` · `o` = `{t,i,g,f,c?,x?}` (título, texto, texto de la acción, función que la ejecuta, color opcional, onclick de cancelar opcional) · tarjeta `.card` sobre `#md` con Cancelar (`o.x` o `closeM()`) y la acción (`bac`, o `brd` si viene `o.c`) · → $
 - `cfGo()` · vacía `CFM`, cierra con `closeM` y ejecuta `f` · → closeM
 
 ## info.js
