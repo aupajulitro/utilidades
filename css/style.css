@@ -598,7 +598,7 @@ html.th #md #gvm>.st.gvh{margin:12px 0 6px}
 html.th :is(#md,#app) .card button.go:not([data-rc]){--b:#ffc06a;--f1:#8a5a1f;--f2:#4a2f10;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 10px #ffffff14,0 0 8px color-mix(in srgb,var(--b) 35%,transparent)!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
 html.th :is(#md,#app) .card button.go:not([data-rc]):is(.bsec,.bcd,.boff,.bln),html.th:not(#_) :is(#md,#app) button.mcl:not(.mhx,.mx){--b:#6fa9cc;--f1:#284e6b;--f2:#152b3d;border:1px solid var(--b)!important;border-image:none!important;border-radius:5px!important;background:linear-gradient(var(--f1),var(--f2))!important;box-shadow:inset 0 1px 0 #ffffff33,0 0 8px #4fb8e033!important;color:#fff!important;text-shadow:0 1px 2px #000;padding:12px 10px}
 html.th :is(#md,#app) .card button.go:not([data-rc]).brd{--b:#ff8a8a;--f1:#8e2f36;--f2:#4c171d}
-html.th:not(#_):not(#_) :is(#md,#app) .card button.go:not([data-rc]):is(:disabled,.ro){border:1px solid #47606f!important;background:#0e1a2599!important;box-shadow:none!important;color:var(--mu)!important;text-shadow:none}
+html.th:not(#_) :is(#md,#app) .card button.go:not([data-rc]):is(:disabled,.ro){border:1px solid #47606f!important;background:#0e1a2599!important;box-shadow:none!important;color:var(--mu)!important;text-shadow:none}
 /* Opciones de Políticas y gobernadores: filas de pantalla con barra de luz a la izquierda */
 html.th :is(#md,#app) #plh .card button.go,html.th :is(#md,#app) #plh button.go:not([data-rc]){border-width:1px 1px 1px 3px!important;border-color:var(--hl) var(--hl) var(--hl) var(--hi)!important;background:linear-gradient(90deg,#24506e99,#12263766)!important;box-shadow:inset 0 0 14px #4fb8e01a!important}
 /* Cajas, barras, campos, casillas y fichas */
@@ -695,11 +695,11 @@ html.th .hd .lts i.moon.on{color:#e4ecff}
 html.th .hd .lts i.net.on{color:#8fe9ff}
 /* Modales de evento: cajas de decisión y botones con la barra de flechas de `ui_example2` (verde, rojo, azul y ámbar) */
 html.th #md #evc :is(.rw,.rwm,.rwc){border-radius:3px}
-html.th:not(#_):not(#_) #md #evc button.go{--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
-html.th:not(#_):not(#_) #md #evc button#erg{--i:url(../img/ui/ch-ok.webp)}
-html.th:not(#_):not(#_) #md #evc button.go.brd{--i:url(../img/ui/ch-red.webp)}
-html.th:not(#_):not(#_) #md #evc :is(.erl,.row) button.go{padding:10px 18px;border-image-width:5px 24px!important}
-html.th:not(#_):not(#_) #md #evc button.go:disabled{color:var(--mu)!important;filter:grayscale(1) brightness(.75)}
+html.th:not(#_) #md #evc button.go{--i:url(../img/ui/ch-blue.webp);min-height:44px;padding:10px 34px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--i) 12 152 fill/5px 46px stretch!important;color:#fff!important;text-shadow:0 1px 3px #000}
+html.th:not(#_) #md #evc button#erg{--i:url(../img/ui/ch-ok.webp)}
+html.th:not(#_) #md #evc button.go.brd{--i:url(../img/ui/ch-red.webp)}
+html.th:not(#_) #md #evc :is(.erl,.row) button.go{padding:10px 18px;border-image-width:5px 24px!important}
+html.th:not(#_) #md #evc button.go:disabled{color:var(--mu)!important;filter:grayscale(1) brightness(.75)}
 html.th #md #evc .chb{--i:url(../img/ui/ch-ok.webp);--c:#6fcf9788}
 html.th #md #evc .chb.chx{--i:url(../img/ui/ch-amb.webp);--c:#f2c94c88}
 html.th #md #evc .chb.chn{--i:url(../img/ui/ch-red.webp);--c:#ff8a8a88}
@@ -782,7 +782,7 @@ html.th #app .lvc:has(span.lvmx)>:is(.chs.chmx,.casl.is-fix){display:none}
 /* «Desmantelar» con motivo: botón rayado y aviso ámbar, partidos */
 .dbw .gi{display:none}
 .dbs{font-style:normal}
-html.th:not(#_):not(#_) #app .card button.go.dbn:disabled:has(.dbw){display:flex;align-items:stretch;height:40px;padding:0!important;overflow:hidden;border:1px solid #56707f!important;border-radius:5px!important;background:#0e1a25!important}
+html.th:not(#_) #app .card button.go.dbn:disabled:has(.dbw){display:flex;align-items:stretch;height:40px;padding:0!important;overflow:hidden;border:1px solid #56707f!important;border-radius:5px!important;background:#0e1a25!important}
 html.th #app .dbn:disabled:has(.dbw) .dbt{flex:none;display:grid;place-items:center;padding:0 12px;border-right:1px solid #7b98a8;color:#dbe6ee;background:repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) left/14px 100% no-repeat,repeating-linear-gradient(135deg,#ffffff1f 0 5px,transparent 5px 10px) right/14px 100% no-repeat,linear-gradient(#3c5262,#253845)}
 html.th #app .dbn:disabled:has(.dbw) .dbw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:38px;padding:0 8px;color:#f5b45c;background:#33261499;box-shadow:inset 0 0 0 1px #a8763a;font-size:13px}
 html.th #app .dbn .dbw .gi{display:inline;margin-right:5px}
@@ -872,15 +872,15 @@ html.th nav button .ni{width:89%;height:calc(98*var(--x));margin-bottom:calc(5*v
 html.th nav button.on::after{bottom:calc(38*var(--x))}
 }
 /* Botón de cerrar o aceptar al pie de las modales (.mbt): banda pegada al pie y placa metálica con pantalla verde. Los !important ganan a los de .go de más arriba y al margen en línea del botón */
-html.th:not(#_):not(#_):not(#_) #md .card button.mbt{position:sticky;bottom:-10px;z-index:1;display:block;width:calc(100% + 20px);min-height:62px;margin:12px -10px -10px!important;padding:12px 18%!important;border:0!important;border-top:1px solid #5d7a8f!important;border-radius:0!important;border-image:none!important;background:linear-gradient(#2d3e50,#202d3b)!important;box-shadow:0 -6px 12px #0006!important;color:#a9f5d5!important;font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 8px #4fe0a866}
+html.th:not(#_):not(#_) #md .card button.mbt{position:sticky;bottom:-10px;z-index:1;display:block;width:calc(100% + 20px);min-height:62px;margin:12px -10px -10px!important;padding:12px 18%!important;border:0!important;border-top:1px solid #5d7a8f!important;border-radius:0!important;border-image:none!important;background:linear-gradient(#2d3e50,#202d3b)!important;box-shadow:0 -6px 12px #0006!important;color:#a9f5d5!important;font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 8px #4fe0a866}
 html.th #md .card button.mbt::before,html.th #md .card button.mbt::after{content:"";position:absolute;z-index:-1;pointer-events:none}
 html.th #md .card button.mbt::before{inset:8px 15%;background:linear-gradient(#8ea4b5,#4a5d6e 45%,#2f3f4d);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 html.th #md .card button.mbt::after{inset:13px calc(15% + 5px);border:1px solid var(--mb,#6fe3b4);border-radius:4px;background:linear-gradient(var(--m1,#2b6a5c),var(--m2,#143a34));box-shadow:inset 0 0 12px #6fe3b433}
 html.th #md .card button.mbt:active{filter:brightness(1.2)}
 /* aia y ail llevan borde propio y el relleno de .card (12 px) en vez del marco */
-html.th:not(#_):not(#_):not(#_) #md .card:is([data-k=aia],[data-k=ail]) >button.go.mbt{bottom:-12px;width:calc(100% + 24px);margin:12px -12px -12px!important}
+html.th:not(#_):not(#_) #md .card:is([data-k=aia],[data-k=ail]) >button.go.mbt{bottom:-12px;width:calc(100% + 24px);margin:12px -12px -12px!important}
 html.th #md .card .mbr{position:sticky;bottom:-12px;z-index:1;margin:12px -12px -12px;background:linear-gradient(#2d3e50,#202d3b);border-top:1px solid #5d7a8f;gap:0}
-html.th:not(#_):not(#_):not(#_) #md .card .mbr>button.go.mbt{position:relative;bottom:0;flex:1;width:auto;margin:0!important;padding:12px 14px!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px}
+html.th:not(#_):not(#_) #md .card .mbr>button.go.mbt{position:relative;bottom:0;flex:1;width:auto;margin:0!important;padding:12px 14px!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px}
 html.th #md .card .mbr>button.mbt::before{inset:8px 6px}
 html.th #md .card .mbr>button.mbt::after{inset:13px 11px}
 html.th #md .card .mbr>button.mbt:first-child{--mb:#ff9a9a;--m1:#8e2f36;--m2:#4c171d;color:#fff!important}
